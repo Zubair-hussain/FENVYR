@@ -42,3 +42,8 @@ function md(text) {
   }
   return out;
 }
+const link = (file, line) => press('f', () => showFile(file, line), file + (line ? ':' + line : ''));
+/** One quiet line about what was done. With `inside`, it opens. */
+function act(verb, rest, inside, open) {
+  const top = [el('b', '', verb), ...[].concat(rest)];
+  if (!inside) return el('div', 'act', el('div', '', ...top));
