@@ -47,3 +47,15 @@ pub struct Compiled { rule: Rule, re: Regex, unless: Option<Regex> }
 
 pub fn parse(json: &str) -> Result<Vec<Rule>> { serde_json::from_str(json).context("the rules file is not valid") }
 
+pub fn compile(rules: &[Rule]) -> Result<Vec<Compiled>> {
+    rules.par_iter().map(|r| {
+        if !matches!(r.severity.as_str(), "critical" | "high" | "medium" | "low") { bail!("rule {}: severity must be critical, high, medium or low", r.id); }
+        if !matches!(r.on.as_str(), "code" | "text") { bail!("rule {}: match must be code or text", r.id); }
+        Ok(Compiled {
+            re: Regex::new(&format!("(?m){}", r.pattern)).with_context(|| format!("rule {}: the pattern is not valid", r.id))?,
+            unless: if r.unless.is_empty() { None } else { Some(Regex::new(&r.unless).with_context(|| format!("rule {}: \"unless\" is not valid", r.id))?) },
+            rule: r.clone(),
+        })
+    }).collect()
+}
+
