@@ -88,3 +88,10 @@ func TestResultsAndProblemsAreShown(t *testing.T) {
 	m := screen(t, f)
 	enter(m, "/errors")
 	out := ansi.Strip(m.View())
+	for _, want := range []string{"a.go:3", "undefined: x", "1 error, 0 warnings", "not checked tsc: missing", "/trust"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("%q is missing from\n%s", want, out)
+		}
+	}
+	f.err = errors.New("disk full")
+	enter(m, "/index")
