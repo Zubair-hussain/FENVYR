@@ -409,3 +409,10 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 			}
 			return nil, true
 		}
+	case "tab":
+		if len(menu) > 0 {
+			m.input.SetValue(menu[m.pick].name + " ")
+			m.input.CursorEnd()
+			m.layout(false)
+		}
+		return nil, true
