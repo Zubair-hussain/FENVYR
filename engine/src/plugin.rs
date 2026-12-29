@@ -135,3 +135,10 @@ mod tests {
         std::fs::write(d.path().join("rules.json"), rules).unwrap();
         read(d.path())
     }
+    #[test] fn bundled_plugins_are_valid() {
+        for (m, r) in BUNDLED {
+            let m: Manifest = serde_json::from_str(m).unwrap();
+            check(&m).unwrap();
+            if m.kind == "audit" { assert_eq!(crate::audit::parse(r).unwrap().len(), 56); }
+        }
+    }
