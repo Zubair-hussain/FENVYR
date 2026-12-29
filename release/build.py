@@ -31,3 +31,13 @@ import json, random, torch
 from huggingface_hub import hf_hub_download
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
+BASE = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+LANGS = {"c": "c", "c++": "cpp", "rust": "rust", "go": "go", "javascript": "javascript", "jsx": "jsx", "typescript": "typescript", "python": "python", "java": "java"}
+PER_LANGUAGE = 1500   # more examples take longer
+MAX_TOKENS = 1024
+random.seed(7)
+tok = AutoTokenizer.from_pretrained(BASE)
+"""),
+    md("""
+## The training examples
+
