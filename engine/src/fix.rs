@@ -537,3 +537,11 @@ mod tests {
         assert_eq!((t.file.as_str(), t.line), ("calc.py", 1));
         assert!(t.help.contains("add(1, 2) == 3"));
     }
+    #[test] fn the_error_line_is_found() {
+        assert_eq!(error_line("node:internal/x:1\nC:\\a.js:3\n  x\nTypeError: x is undefined\n    at f (a.js:3:1)\n"), "TypeError: x is undefined");
+        assert_eq!(error_line("Traceback (most recent call last)\n  ValueError: a\nKeyError: 'b'\n"), "KeyError: 'b'");
+        assert!(error_line("thread 'main' panicked at src/a.rs:1:1:\nboom").starts_with("thread"));
+        assert_eq!(error_line("--- FAIL: TestA\n    a_test.go:5: got 1, want 2\n"), "a_test.go:5: got 1, want 2");
+        assert_eq!(error_line("all good"), "");
+    }
+}
