@@ -153,3 +153,9 @@ Leave room for the final `\0`, and use sized calls such as snprintf.
 ## undefined reference to; unresolved external symbol | cpp | The linker cannot find a function
 Compile and link the file that defines it, add the library with `-l`, and place libraries after your sources. In C++, wrap C headers in `extern "C"`. Templates belong in headers.
 
+## implicit declaration of function | c | A function is used before it is declared
+Include its header, or write a prototype above.
+
+## expected ';' | c | A semicolon is missing
+It is usually missing at the end of the line above. Structs and classes need `;` after `}`.
+
