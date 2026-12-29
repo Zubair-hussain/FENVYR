@@ -18,3 +18,14 @@ const words = /(\/\/.*|#(?!\[).*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|
 function code(text, to) { let at = 0; for (const m of text.matchAll(words)) { to.append(text.slice(at, m.index), el('span', m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : 'n', m[0])); at = m.index + m[0].length } to.append(text.slice(at)); return to }
 function block(text, lang) { const c = tool('copy', 'Copy', () => copy(text, c)); return el('div', 'code', el('div', '', el('span', '', lang || 'text'), c), el('pre', '', code(text, el('code')))) }
 function copy(text, b) { navigator.clipboard.writeText(text).then(() => { b.replaceChildren(icon('check')); setTimeout(() => b.replaceChildren(icon('copy')), 1300) }) }
+function inline(s, to) {
+  let at = 0;
+  for (const m of s.matchAll(/`([^`\n]+)`|\*\*([^*\n]+)\*\*/g)) {
+    to.append(s.slice(at, m.index)); at = m.index + m[0].length;
+    if (m[2]) to.append(el('b', '', m[2]));
+    else { const f = /^([\w./\\-]+\.(?:rs|go|py|jsx?|tsx?|mjs|c|h|cc|cpp|hpp|java|cs|kt|php|rb|swift|sh|json|toml|ya?ml|md|html|css|sql))(?::(\d+))?$/.exec(m[1]); to.append(f ? link(f[1], +f[2]) : el('code', '', m[1])) }
+  }
+  to.append(s.slice(at)); return to;
+}
+/** The small part of Markdown that models use. */
+function md(text) {
