@@ -160,3 +160,30 @@ func Handler(a *App, host, key string) http.Handler {
 		_, _ = w.Write(b)
 	})
 	handle("PUT /api/chat/{id}", func(w http.ResponseWriter, r *http.Request) {
+		var c chat
+		path, err := chatPath(r.PathValue("id"))
+		if err == nil {
+			err = json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<20)).Decode(&c)
+		}
+		if err == nil {
+			c.ID, c.Updated = r.PathValue("id"), time.Now()
+			err = write(path, c)
+		}
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	handle("DELETE /api/chat/{id}", func(w http.ResponseWriter, r *http.Request) {
+		path, err := chatPath(r.PathValue("id"))
+		if err == nil {
+			err = os.Remove(path)
+		}
+		if err != nil && !errors.Is(err, os.ErrNotExist) {
+			fail(w, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	handle("GET /api/file", func(w http.ResponseWriter, r *http.Request) {
