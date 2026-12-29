@@ -81,3 +81,8 @@ Only one large model is in memory at a time, so a 4 GB graphics card is enough. 
 
 ## Safety
 
+- The engine makes no network requests except to the language model on `127.0.0.1`, which uses a random port and a random key. Tools it runs for you, such as `cargo`, can download your project's dependencies.
+- Builds and commands only run in folders you trusted.
+- The app window checks a key and the address on every request, and never treats project text as HTML.
+- Control codes are removed from project text before it reaches your terminal.
+- Secrets found by the audit are never printed.
