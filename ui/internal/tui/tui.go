@@ -348,3 +348,8 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.busy = ""
 		m.layout(stick)
 		return m, nil
+	case tea.KeyMsg:
+		if c, done := m.key(msg); done {
+			return m, c
+		}
+	case tea.MouseMsg:
