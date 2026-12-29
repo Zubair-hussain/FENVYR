@@ -22,3 +22,9 @@ import (
 //	FENVYR_RECORD=out.json FENVYR_ROOT=folder FENVYR_SIZE=100x30 FENVYR_TYPE="/fix\n/image a fox"
 func TestRecord(t *testing.T) {
 	out := os.Getenv("FENVYR_RECORD")
+	if out == "" {
+		t.Skip("only for making pictures and videos")
+	}
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	lipgloss.SetHasDarkBackground(true)
+	c, err := engine.Start(os.Getenv("FENVYR_ROOT"))
