@@ -125,3 +125,10 @@ func (m *Model) Init() tea.Cmd {
 
 type trustMsg bool
 
+func (m *Model) findTrust() tea.Msg {
+	raw, _ := m.engine.Call("status", nil, nil)
+	var r struct{ Trusted bool }
+	_ = json.Unmarshal(raw, &r)
+	return trustMsg(r.Trusted)
+}
+
