@@ -111,3 +111,9 @@ Set `"type": "module"` in package.json for import, or use `.cjs` for require.
 ## Cannot find module; ERR_MODULE_NOT_FOUND | javascript | A module cannot be found
 Run `npm install`, check the relative path, and include the file extension in ES modules.
 
+## Too many re-renders | react | State is set while rendering
+Pass a function, `onClick={() => set(1)}`, not `onClick={set(1)}`. Move updates into an effect or handler.
+
+## Rendered more hooks; Invalid hook call; Rendered fewer hooks | react | Hooks ran in the wrong place
+Call hooks at the top of a component, never inside an if, a loop or after an early return.
+
