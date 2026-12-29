@@ -226,3 +226,14 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 	if err := json.Unmarshal(raw, &r); err != nil {
 		return red.Render("The engine sent something this version cannot read: " + err.Error())
 	}
+	var b strings.Builder
+	p := func(f string, a ...any) { fmt.Fprintf(&b, f+"\n", a...) }
+	switch method {
+	case "index":
+		p("%s %s, %s, %s in %.2fs", green.Render("Indexed"), plural(string(r.Files), "file"), plural(fmt.Sprint(r.Lines), "line"), plural(string(r.Symbols), "symbol"), r.Seconds)
+		for i, l := range r.Languages {
+			if i == 8 {
+				break
+			}
+			p("    %-12v %.0f lines", l[0], l[1])
+		}
