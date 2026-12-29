@@ -151,3 +151,9 @@ func TestAnotherProjectCanBeOpened(t *testing.T) {
 	}
 }
 
+func TestOnlyPicturesCanBeAdded(t *testing.T) {
+	t.Setenv("FENVYR_GALLERY", t.TempDir())
+	a := app(&fake{})
+	if w := ask(a, "POST", "/api/upload", "\x89PNG\r\n\x1a\nrest"); w.Code != 200 || !strings.Contains(w.Body.String(), ".png") {
+		t.Error(w.Code, w.Body)
+	}
