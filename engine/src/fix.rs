@@ -375,3 +375,14 @@ fn reindent(old: &[&str], new: &str) -> Vec<String> {
 fn go_imports(src: &str, eol: &str) -> String {
     const STD: &[&str] = &["bufio", "bytes", "context", "encoding/json", "errors", "fmt", "io", "log", "maps", "math", "net/http", "os", "path/filepath", "slices", "sort", "strconv", "strings", "sync", "time", "unicode", "unicode/utf8"];
     let code = lex(src.as_bytes(), Lang::Go).mask(src.as_bytes(), &[Kind::Code]);
+    let missing: Vec<String> = STD.iter().filter(|p| {
+        let name = p.rsplit('/').next().unwrap_or(p);
+        let used = Regex::new(&format!(r"(?:^|[^\w.]){name}\.[A-Z]")).unwrap().is_match(&code);
+        let local = Regex::new(&format!(r"\b{name}\b\s*(?::=|,|=[^=]|\s[\w*\[])")).unwrap().is_match(&code);
+        used && !local && !src.contains(&format!("\"{p}\""))
+    }).map(|p| format!("\"{p}\"")).collect();
+    if missing.is_empty() { return src.to_string(); }
+    if let Some(i) = src.find("import (") {
+        let at = i + "import (".len();
+        return format!("{}{}{}", &src[..at], missing.iter().map(|m| format!("{eol}\t{m}")).collect::<String>(), &src[at..]);
+    }
