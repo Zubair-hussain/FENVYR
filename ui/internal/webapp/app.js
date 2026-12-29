@@ -269,3 +269,9 @@ const folder = () => question('Open a folder', 'Paste the full path of a project
 async function access() {
   if (run) return;
   if (!trusted && !await question('Allow builds in this project?', 'A full check starts the project’s own build, and a build can run code that belongs to the project. Only allow it for projects you trust.', 'Allow builds')) return;
+  const r = await quiet(trusted ? 'untrust' : 'trust'); if (r) trusted = !trusted; state();
+}
+async function plugins() {
+  const r = await quiet('plugins'); if (!r) return;
+  page('plug', 'Plugins', 'Plugins add commands. They run on this computer, like everything else.', el('div', 'card', ...r.plugins.map(g => { const s = press('switch', async () => { if (await quiet('plugin', { text: (g.on ? 'off ' : 'on ') + g.name })) { await start(); plugins() } }); s.setAttribute('role', 'switch'); s.setAttribute('aria-checked', g.on); s.setAttribute('aria-label', g.name); return el('div', 'r', icon('plug'), el('div', '', el('b', '', '/' + g.command), el('p', '', g.about)), s) })), el('p', 'mute', 'To add one of your own, run this in a terminal:'), block('fenvyr plugin add FOLDER', 'terminal')); narrow();
+}
