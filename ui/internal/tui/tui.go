@@ -582,3 +582,12 @@ func (m *Model) layout(bottom bool) {
 	m.view.Width = m.w
 	m.view.Height = max(m.h-strings.Count(m.foot(), "\n")-1, 1)
 	parts := append([]string{m.welcome()}, m.log...)
+	if m.stream.Len() > 0 {
+		parts = append(parts, hang("● ", clean(m.stream.String()), m.w))
+	}
+	m.view.SetContent(ansi.Wrap(strings.Join(parts, "\n\n"), max(m.w, 1), " "))
+	if bottom {
+		m.view.GotoBottom()
+	}
+}
+
