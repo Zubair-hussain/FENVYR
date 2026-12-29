@@ -36,3 +36,12 @@ with sync_playwright() as w:
         pg.wait_for_selector("#stop", state="hidden", timeout=400000)
         pg.wait_for_timeout(350)
 
+    def shot(name):
+        # The temporary path is not worth showing.
+        pg.screenshot(path=str(WORK / f"app_{name}.png"))
+
+    def say(t):
+        pg.fill("#q", t)
+        pg.press("#q", "Enter")
+        idle()
+
