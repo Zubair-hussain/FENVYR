@@ -83,3 +83,8 @@ func TestTextGoesToTheRightCommand(t *testing.T) {
 	}
 }
 
+func TestResultsAndProblemsAreShown(t *testing.T) {
+	f := &fake{reply: `{"diagnostics":[{"file":"a.go","line":3,"col":1,"severity":"error","message":"undefined: x"}],"ran":["go in ."],"skipped":["tsc: missing"]}`}
+	m := screen(t, f)
+	enter(m, "/errors")
+	out := ansi.Strip(m.View())
