@@ -17,3 +17,9 @@ import (
 	"github.com/Zubair-hussain/fenvyr/ui/internal/webapp"
 )
 
+const usage = `Fenvyr
+
+  fenvyr [FOLDER]            open the terminal interface
+  fenvyr app [FOLDER]        open the app window
+  fenvyr COMMAND ...         run one command, for scripts and CI
+
