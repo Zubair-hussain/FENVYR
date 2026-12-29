@@ -20,3 +20,10 @@ type Event struct {
 	Data json.RawMessage
 }
 
+// Text returns the event's data when it is a plain string.
+func (e Event) Text() string {
+	var s string
+	_ = json.Unmarshal(e.Data, &s)
+	return s
+}
+
