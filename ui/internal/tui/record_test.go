@@ -16,3 +16,9 @@ import (
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
 )
 
+// TestRecord is a tool, not a check: it uses the real interface and engine,
+// and saves every screen for pictures and videos. See videos/terminal.py.
+//
+//	FENVYR_RECORD=out.json FENVYR_ROOT=folder FENVYR_SIZE=100x30 FENVYR_TYPE="/fix\n/image a fox"
+func TestRecord(t *testing.T) {
+	out := os.Getenv("FENVYR_RECORD")
