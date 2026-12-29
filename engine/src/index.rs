@@ -60,3 +60,11 @@ pub struct Hit { pub file: String, pub line: u32, pub text: String, pub score: f
 /// queuing on a single lock.
 struct Vocab { shards: Vec<RwLock<HashMap<Box<str>, u32>>>, next: std::sync::atomic::AtomicU32 }
 
+impl Vocab {
+    fn new(existing: Vec<String>) -> Self {
+        let v = Vocab { shards: (0..64).map(|_| RwLock::default()).collect(), next: (existing.len() as u32).into() };
+        for (i, t) in existing.into_iter().enumerate() {
+            v.shards[shard(&t)].write().unwrap().insert(t.into(), i as u32);
+        }
+        v
+    }
