@@ -141,3 +141,12 @@ func TestPluginCommandsAppearAndRun(t *testing.T) {
 	m := screen(t, f)
 	m.Update(m.findPlugins())
 	m.input.SetValue("/sig")
+	if got := m.matches(); len(got) != 1 || got[0].name != "/sightaud" {
+		t.Fatalf("menu shows %v", got)
+	}
+	enter(m, "/sightaud src")
+	if f.method != "plugin_run" || f.params["command"] != "sightaud" || f.params["text"] != "src" {
+		t.Errorf("ran %q with %v", f.method, f.params)
+	}
+	f.method = ""
+	enter(m, "/hidden")
