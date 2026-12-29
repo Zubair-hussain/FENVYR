@@ -120,3 +120,12 @@ func TestEveryLineFitsTheWindow(t *testing.T) {
 	}
 }
 
+func TestEscapeStopsWorkAndDoesNotQuit(t *testing.T) {
+	f := &fake{}
+	m := screen(t, f)
+	m.busy = "ask"
+	if _, c := m.Update(tea.KeyMsg{Type: tea.KeyEsc}); c != nil || !f.cancelled {
+		t.Error("Esc should cancel the running call")
+	}
+}
+
