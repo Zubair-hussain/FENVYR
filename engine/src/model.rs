@@ -39,3 +39,15 @@ pub fn best(code: bool) -> Option<ModelFile> {
 }
 
 impl Model {
+    pub fn start(file: &ModelFile, progress: &dyn Fn(&str)) -> Result<Model> {
+        let exe = which("llama-server").with_context(|| format!("llama-server is missing. Run {} once (see docs/INSTALL.md)", crate::proc::SETUP))?;
+        let gpu = std::env::var("FENVYR_GPU_LAYERS").unwrap_or_else(|_| "99".into());
+        progress(&format!("loading {}", file.name));
+        match Self::launch(&exe, file, &gpu) {
+            Ok(m) => Ok(m),
+            // A graphics card that is too small or has an old driver fails here.
+            Err(_) if gpu != "0" => { progress("the graphics card could not load it, using the processor"); Self::launch(&exe, file, "0") }
+            Err(e) => Err(e),
+        }
+    }
+
