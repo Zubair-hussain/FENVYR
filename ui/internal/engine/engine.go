@@ -143,3 +143,8 @@ func (c *Client) handle(line []byte) {
 	}
 	c.mu.Unlock()
 	switch {
+	case w == nil:
+	case m.Event != "":
+		if w.onEvent != nil {
+			w.onEvent(Event{m.Event, m.Data})
+		}
