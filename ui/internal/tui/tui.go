@@ -209,3 +209,10 @@ func (m *Model) call(method string, params map[string]any) tea.Cmd {
 	m.busy, m.step, m.started, m.streamed = method, "", time.Now(), false
 	m.facts = false
 	m.asked, _ = params["text"].(string)
+	if s, ok := params["run"].(string); ok {
+		m.asked = "until " + s + " passes"
+	}
+	m.stream.Reset()
+	if params == nil {
+		params = map[string]any{}
+	}
