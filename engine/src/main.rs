@@ -158,3 +158,12 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             if !src.is_empty() { o += &format!("\n\nRead: {}\n", src.iter().map(s).collect::<Vec<_>>().join(", ")); }
             o += "\n";
         }
+        "sightaud" => match p.get("format").and_then(|f| f.as_str()) {
+            Some("md") => o += &s(&r["markdown"]),
+            Some("sarif") => o += &format!("{}\n", serde_json::to_string_pretty(&r["sarif"]).unwrap_or_default()),
+            _ => {
+                for f in list(&r["findings"]) { o += &format!("{:<8} {} {}:{}\n         {}\n         {}\n         fix: {}\n", s(&f["severity"]).to_uppercase(), s(&f["rule"]), s(&f["file"]), f["line"], s(&f["title"]), s(&f["text"]), s(&f["fix"])); }
+                let c = &r["counts"];
+                o += &format!("\n{} critical, {} high, {} medium, {} low in {} ({}, {} rules, {} ignored by comment)\n", c["critical"], c["high"], c["medium"], c["low"], many(&r["files"], "file"), many(&r["lines"], "line"), r["rules"], r["suppressed"]);
+            }
+        },
