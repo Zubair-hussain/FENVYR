@@ -20,3 +20,9 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+)
+
+//go:embed index.html app.css app.js
+var files embed.FS
+
