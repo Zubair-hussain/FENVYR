@@ -5,3 +5,9 @@ body:
   - type: textarea
     attributes: { label: What happened, description: "What you typed, what you expected, and what came out. Please remove private code." }
     validations: { required: true }
+  - type: dropdown
+    attributes: { label: System, options: [Windows, "macOS, Apple chip", "macOS, Intel chip", "Linux, x64", "Linux, arm64"] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Version, description: "The output of: fenvyr --version" }
+    validations: { required: true }
