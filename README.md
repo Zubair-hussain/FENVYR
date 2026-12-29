@@ -2,6 +2,8 @@
 
 **A free assistant that fixes code, draws pictures and makes short videos, with models on your own computer.**
 
+**[Watch the 30-second film](videos/intro.mp4)**
+
 ![The app window after fixing errors in a Rust project](docs/app.png)
 
 ![The same work in the terminal](docs/terminal.png)
