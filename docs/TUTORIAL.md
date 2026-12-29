@@ -136,3 +136,9 @@ A plugin is a folder with a `plugin.json`. This one adds `/names`:
 }
 ```
 
+```powershell
+fenvyr plugin add C:\plugins\names
+fenvyr plugin off names
+fenvyr plugins
+```
+
