@@ -78,3 +78,8 @@ func TestTextGoesToTheRightCommand(t *testing.T) {
 	}
 	f := &fake{reply: "{}"}
 	enter(screen(t, f), "/fix run go test ./...")
+	if f.params["run"] != "go test ./..." {
+		t.Errorf("got %v", f.params)
+	}
+}
+
