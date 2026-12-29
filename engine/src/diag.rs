@@ -220,3 +220,9 @@ fn cargo(exe: &Path, dir: &Path, prefix: &str) -> Result<Vec<Diagnostic>> {
     if let Some(bin) = exe.parent() { prepend_path(&mut cmd, bin); }
     let o = run(&mut cmd, dir, None, Duration::from_secs(600))?;
     if o.timed_out { anyhow::bail!("took longer than 10 minutes"); }
+    let v: Vec<_> = o.stdout.lines().filter_map(|l| parse_rustc(l, prefix, dir)).collect();
+    // For example a broken Cargo.toml, which has no JSON message.
+    if v.is_empty() && !o.ok { anyhow::bail!("{}", o.stderr.lines().find(|l| l.starts_with("error")).unwrap_or("cargo check failed")); }
+    Ok(v)
+}
+
