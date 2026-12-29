@@ -136,3 +136,8 @@ func TestProjectTextCannotControlTheTerminal(t *testing.T) {
 	}
 }
 
+func TestPluginCommandsAppearAndRun(t *testing.T) {
+	f := &fake{reply: `{"plugins":[{"name":"sightaud","command":"sightaud","args":"[path]","about":"Audit","on":true},{"name":"x","command":"hidden","on":false}]}`}
+	m := screen(t, f)
+	m.Update(m.findPlugins())
+	m.input.SetValue("/sig")
