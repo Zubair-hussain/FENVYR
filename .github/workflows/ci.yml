@@ -24,3 +24,11 @@ jobs:
         with:
           go-version-file: ui/go.mod
           cache-dependency-path: ui/go.sum
+      - name: Engine tests
+        working-directory: engine
+        run: cargo test --locked
+      - name: Interface tests
+        if: always()
+        working-directory: ui
+        run: go vet ./... && go test ./...
+
