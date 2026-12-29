@@ -117,3 +117,9 @@ Pass a function, `onClick={() => set(1)}`, not `onClick={set(1)}`. Move updates 
 ## Rendered more hooks; Invalid hook call; Rendered fewer hooks | react | Hooks ran in the wrong place
 Call hooks at the top of a component, never inside an if, a loop or after an early return.
 
+## unique "key" | react | List items need a key
+Give each item a stable id: `<li key={item.id}>`. Avoid the index if the list can change order.
+
+## Maximum update depth exceeded | react | An effect triggers itself
+The effect changes something in its own dependency list. Remove that dependency, or use the function form `set(x => x + 1)`.
+
