@@ -19,3 +19,9 @@ Two programs, so that a crash in one never freezes the other. They talk in JSON 
 3. Everything goes into one file, `.fenvyr/index.bin`.
 4. Next time, only files whose size or date changed are read again.
 
+Files over 2 MB are skipped and counted. They are nearly always generated.
+
+An exact search uses the word list to rule out files, then reads the remaining ones from disk. What it shows is what the file says now, not a stale copy.
+
+## Finding errors
+
