@@ -79,3 +79,9 @@ impl Vocab {
         out
     }
 }
+fn shard(t: &str) -> usize {
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    t.hash(&mut h);
+    h.finish() as usize % 64
+}
+
