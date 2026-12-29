@@ -42,3 +42,15 @@ main() {
     got=$(if has sha256sum; then sha256sum "$tmp/$file"; else shasum -a 256 "$tmp/$file"; fi | cut -d ' ' -f 1)
     if [ -z "$want" ] || [ "$want" != "$got" ]; then fail "the download is damaged: its hash does not match. Nothing was installed."; fi
 
+    mkdir "$tmp/app"
+    tar -xzf "$tmp/$file" -C "$tmp/app"
+    [ -f "$tmp/app/fenvyr" ] && [ -f "$tmp/app/fenvyr-engine" ] || fail "the download is not complete. Nothing was installed."
+    rm -rf "$base/app.old"
+    if [ -d "$base/app" ]; then mv "$base/app" "$base/app.old"; fi
+    mv "$tmp/app" "$base/app"
+    rm -rf "$base/app.old"
+    ln -sf "$base/app/fenvyr" "$bin/fenvyr"
+    ln -sf "$base/app/fenvyr-engine" "$bin/fenvyr-engine"
+    echo "Installed in $base/app"
+    if [ "$models" = 1 ]; then sh "$base/app/scripts/setup.sh" "$@"; fi
+
