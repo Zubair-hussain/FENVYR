@@ -193,3 +193,10 @@ pub fn mean(total: u32, count: u32) -> f64 {
 }
 """, "", "assert_eq!(mean(3, 2), 1.5);")
 add("borrow_conflict", "rust", "heldout", "check", 3, """
+pub fn close_with_first(v: &mut Vec<i32>) {
+    let first = &v[0];
+    v.push(0);
+    v.push(*first);
+}
+""", "", "let mut v = vec![4, 5]; close_with_first(&mut v); assert_eq!(v, vec![4, 5, 0, 4]);")
+add("missing_arm", "rust", "heldout", "check", 8, """
