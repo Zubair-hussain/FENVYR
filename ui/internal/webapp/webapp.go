@@ -32,3 +32,8 @@ type Engine interface {
 	Cancel()
 }
 
+// App is one window. It works in one project at a time.
+type App struct {
+	mu     sync.Mutex
+	engine Engine
+	root   string
