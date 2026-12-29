@@ -331,3 +331,12 @@ mod tests {
         for (t, want) in [("a lighthouse, tall", "tall"), ("a cat, 4k, square", "square"), ("a cat, Wide, 4K", "wide"), ("a tall tree", ""), ("a tall, square tower at night", "")] { assert_eq!(shape_in(t), want, "{t}"); }
     }
 
+    #[test]
+    fn a_reset_graphics_card_is_recognised() {
+        assert!(card_stopped("sd-cli failed: [E] flux graph execution failed on Vulkan1: vk::Device::waitSemaphores: ErrorDeviceLost"));
+        assert!(card_stopped("sd-cli failed: [E] Vulkan1 scheduler cleanup failed: resource deadlock would occur"));
+        assert!(card_stopped("sd-cli failed: [E] generate failed: line 59, column 14: diffusion compute failed"));
+        assert!(!card_stopped("sd-cli failed: cannot open the file x.png"));
+        assert!(!card_stopped("stopped"));
+    }
+
