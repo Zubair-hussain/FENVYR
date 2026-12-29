@@ -11,3 +11,9 @@ for split in ("practice", "heldout"):
     (out / f"{split}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
     print(split, len(rows))
 
+md = lambda s: {"cell_type": "markdown", "metadata": {}, "source": s.strip("\n").splitlines(keepends=True)}
+code = lambda s: {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.strip("\n").splitlines(keepends=True)}
+cells = [
+    md("""
+# Train one coding model for every Fenvyr language
+
