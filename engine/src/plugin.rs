@@ -126,3 +126,12 @@ pub fn switch(name: &str, on: bool) -> Result<()> {
     Ok(())
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn made(json: &str, rules: &str) -> Result<Plugin> {
+        let d = tempfile::tempdir().unwrap();
+        std::fs::write(d.path().join("plugin.json"), json).unwrap();
+        std::fs::write(d.path().join("rules.json"), rules).unwrap();
+        read(d.path())
+    }
