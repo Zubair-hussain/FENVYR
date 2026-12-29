@@ -195,3 +195,9 @@ Assigning inside a function makes the name local. Pass it in, or use `nonlocal` 
 ## RecursionError; maximum recursion depth | python | A function calls itself for ever
 Add or fix the case that stops it.
 
+## was never closed; invalid syntax; unterminated string literal | python | Syntax error
+Look for a missing bracket, quote or colon, often on the line above.
+
+## NullPointerException | java | A null was used
+Check for null or use Optional. Modern Java names the null variable in the message.
+
