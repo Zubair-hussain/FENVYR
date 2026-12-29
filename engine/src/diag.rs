@@ -5,3 +5,17 @@
 //! (cargo, go, tsc) can run code that belongs to the project, such as a
 //! build.rs, so they only run in folders the user has marked as trusted.
 
+use crate::index::{clip, read_text, Index};
+use crate::lang::{bracket_error, lex, line_of, Lang};
+use crate::proc::{app_dir, run, which};
+use anyhow::Result;
+use rayon::prelude::*;
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::HashSet;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::sync::LazyLock;
+use std::time::Duration;
+
