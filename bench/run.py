@@ -7,3 +7,11 @@ passes, so an answer that merely satisfies the visible check is reported as wron
 """
 import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile, time
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from tasks import T
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+EXE = ".exe" if os.name == "nt" else ""
+FILES = {"javascript": "task.js", "python": "task.py", "rust": "src/lib.rs", "go": "task.go"}
+
+
