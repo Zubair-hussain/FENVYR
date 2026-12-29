@@ -16,3 +16,8 @@ base="${FENVYR_HOME:-$HOME/.fenvyr}"
 models="$base/models"
 mkdir -p "$base/runtime" "$models"
 
+fail() { echo "Error: $*" >&2; exit 1; }
+has() { command -v "$1" >/dev/null 2>&1; }
+has curl || fail "curl is needed. Install it with your package manager."
+
+hash_of() { if has sha256sum; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -d ' ' -f 1; }
