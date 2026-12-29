@@ -24,3 +24,12 @@ pub struct Engine { root: PathBuf, ix: Option<Index>, stats: Option<Stats>, mode
 type Emit<'a> = &'a (dyn Fn(&str, Value) + Sync);
 
 impl Engine {
+    pub fn new(root: &str, cancel: Arc<AtomicBool>) -> Result<Engine> {
+        let p = std::fs::canonicalize(root).with_context(|| format!("the folder {root} does not exist"))?;
+        // Compilers do not accept Windows' \\?\ paths.
+        let s = p.to_string_lossy();
+        let root = if let Some(r) = s.strip_prefix(r"\\?\").filter(|r| r.as_bytes().get(1) == Some(&b':')) { PathBuf::from(r) } else { p.clone() };
+        if !root.is_dir() { bail!("{} is not a folder", root.display()); }
+        Ok(Engine { root, ix: None, stats: None, model: None, cancel, talk: vec![] })
+    }
+
