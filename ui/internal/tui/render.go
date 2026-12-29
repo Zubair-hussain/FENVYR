@@ -304,3 +304,13 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			p("    fix: %s", clean(f.Fix))
 		}
 		p("%s, %d high, %d medium, %d low in %s (%s, %d rules)", bold.Render(fmt.Sprintf("%d critical", r.Counts["critical"])), r.Counts["high"], r.Counts["medium"], r.Counts["low"], plural(string(r.Files), "file"), plural(fmt.Sprint(r.Lines), "line"), r.Rules)
+	case "docs", "facts":
+		for _, f := range r.Frames {
+			p("%s  %s", f, clean(f.Text))
+		}
+		for _, d := range r.Docs {
+			p("%s %s\n%s", bold.Render(clean(d.Title)), dim.Render(clean(d.Source)), indent(first(d.Body, 12)))
+		}
+		if b.Len() == 0 && method == "docs" {
+			p("Nothing found in the offline documentation.")
+		}
