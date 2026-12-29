@@ -46,3 +46,8 @@ impl Diagnostic {
 pub struct Report {
     pub diagnostics: Vec<Diagnostic>,
     pub ran: Vec<String>,
+    /// Checks that could not run, and why. Never hidden from the user: a clean
+    /// result only means something if you know what was checked.
+    pub skipped: Vec<String>,
+}
+
