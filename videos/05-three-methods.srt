@@ -1,0 +1,59 @@
+1
+00:00:00,450 --> 00:00:03,312
+Some code runs, but gives the wrong answer.
+
+2
+00:00:03,312 --> 00:00:05,168
+A compiler cannot see that.
+
+3
+00:00:05,168 --> 00:00:06,441
+A test can.
+
+4
+00:00:07,241 --> 00:00:08,657
+This test fails.
+
+5
+00:00:08,657 --> 00:00:10,606
+The price list has two bugs.
+
+6
+00:00:11,406 --> 00:00:14,132
+Fenvyr has three ways to ask the model.
+
+7
+00:00:14,132 --> 00:00:17,308
+If one does not work, it moves on to the next.
+
+8
+00:00:18,108 --> 00:00:20,181
+The loop went one step too far.
+
+9
+00:00:20,181 --> 00:00:24,215
+After the change, the failure moved on, so that bug is gone.
+
+10
+00:00:24,215 --> 00:00:28,125
+The model also added a question mark that is not needed.
+
+11
+00:00:28,125 --> 00:00:30,284
+That is why you read each change.
+
+12
+00:00:31,084 --> 00:00:33,146
+Then it went on to the second bug.
+
+13
+00:00:33,146 --> 00:00:37,789
+The price was never rounded to two decimals, because the call was missing.
+
+14
+00:00:38,589 --> 00:00:40,119
+And the test passes.
+
+15
+00:00:42,099 --> 00:00:45,911
+If the test never passes, every change is taken back.
