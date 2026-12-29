@@ -276,3 +276,14 @@ func Average(nums []int) int {
 add("reverse_text", "go", "heldout", "test", 5, """
 package task
 
+func Reverse(s string) string {
+	r := []rune(s)
+	for i, j := 0, len(r); i < j; i, j = i+1, j-1 {
+		r[i], r[j] = r[j], r[i]
+	}
+	return string(r)
+}
+""", 'if Reverse("abc") != "cba" { t.Fatal(Reverse("abc")) }', 'if Reverse("") != "" || Reverse("ab") != "ba" { t.Fatal() }')
+add("wrong_result_type", "go", "heldout", "check", 4, """
+package task
+
