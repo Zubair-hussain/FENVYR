@@ -255,3 +255,8 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
         }
         g += &format!(",format=yuv420p[v{i}];");
     }
+    let mut last = "v0".to_string();
+    for i in 1..n {
+        g += &format!("[{last}][v{i}]xfade=transition=fade:duration={fade}:offset={:.4}[x{i}];", i as f64 * (each - fade));
+        last = format!("x{i}");
+    }
