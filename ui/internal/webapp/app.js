@@ -147,3 +147,15 @@ const figure = n => el('figure', '', press('', () => showMedia(n), media(n, isFi
 
 /* ---------- One question and its answer ---------- */
 function turn(it) {
+  const t = el('section', 'turn'), u = el('div', 'user');
+  if (it.picture) u.append(media(it.picture)); u.append(el('div', 'b', it.text)); t.append(u);
+  const f = it.facts, live = run?.item == it, r = it.result, as = r?.as || it.method;
+  if (f) { const inside = frames(f); if (inside.length) t.append(act('Looked at', [f.frames?.length ? many(f.frames.length, 'place') : '', f.docs?.length ? many(f.docs.length, 'page') + ' of documentation' : ''].filter(Boolean).join(' and '), inside)) }
+  if (it.shots?.length) t.append(el('div', 'strip', ...it.shots.map(s => el('figure', '', press('', () => showMedia(s.name), media(s.name)), el('figcaption', '', s.caption)))));
+  if (r) { try { t.append(...((draw[as] || draw.ask)({ ...r, answer: it.answer || r.answer })).filter(Boolean)) } catch (e) { t.append(el('p', 'bad', 'This result cannot be shown: ' + e.message)) } }
+  else if (it.answer) t.append(md(it.answer));
+  if (live && !it.answer) { if (/image|edit/.test(it.method) || /drawing|picture|pixels|4K/.test(it.step || '')) t.append(el('div', 'wait')); t.append(el('div', 'work', el('span', '', sentence(it.step) || 'Thinking'), el('i', 'clock', ''))) }
+  if (it.error) t.append(it.error == 'stopped' ? el('p', 'mute', 'Stopped') : el('div', 'card', el('div', 'r', el('span', 'sev bad', 'Failed'), el('div', '', it.error), press('btn', () => send(it.asked || it.text, it.text), 'Try again'))));
+  if (!live && !it.error) { const said = it.answer || r?.answer; const c = said ? tool('copy', 'Copy', () => copy(said, c)) : null; t.append(el('div', 'foot', c, el('span', '', [it.seconds >= 1 && !r?.name ? 'Took ' + time(it.seconds) : '', r?.usage?.model].filter(Boolean).join(' · ')))) }
+  return t;
+}
