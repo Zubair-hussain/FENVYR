@@ -229,3 +229,14 @@ func (m *Model) call(method string, params map[string]any) tea.Cmd {
 	})
 }
 
+func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	switch msg := msg.(type) {
+	case tea.WindowSizeMsg:
+		m.w, m.h = msg.Width, msg.Height
+		if !m.ready {
+			m.view = viewport.New(m.w, 1)
+			m.ready = true
+		}
+		m.input.SetWidth(max(m.w-1, 10))
+		m.layout(true)
+		return m, nil
