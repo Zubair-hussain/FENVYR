@@ -126,3 +126,13 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             for x in list(&r["ran"]) { o += &format!("  checked: {}\n", s(&x)); }
             for x in list(&r["skipped"]) { o += &format!("  NOT checked: {}\n", s(&x)); }
         }
+        "fix" => {
+            for x in list(&r["results"]) {
+                let t = &x["target"];
+                o += &format!("{} {}:{}: {}\n", if x["fixed"] == true { "FIXED" } else { "NOT FIXED" }, s(&t["file"]), t["line"], s(&t["message"]).lines().next().unwrap_or(""));
+                for a in list(&x["attempts"]) { o += &format!("  {:<9} {} {:.1}s {}\n", s(&a["method"]), if a["ok"] == true { "worked" } else { "failed" }, a["seconds"].as_f64().unwrap_or(0.0), s(&a["reason"]).lines().next().unwrap_or("")); }
+                if x["fixed"] == true { o += &format!("  proved by: {}\n{}", s(&x["verified_by"]), s(&x["diff"])); }
+                if !s(&x["note"]).is_empty() { o += &format!("  {}\n", s(&x["note"])); }
+            }
+            o += &format!("{} of {} fixed\n", r["fixed"], r["total"]);
+        }
