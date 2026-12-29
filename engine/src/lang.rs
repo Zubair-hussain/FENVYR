@@ -283,3 +283,22 @@ fn find(src: &[u8], pat: &[u8], from: usize) -> Option<usize> {
     src.get(from..)?.windows(pat.len()).position(|w| w == pat).map(|p| p + from)
 }
 
+/// First bracket problem in the file: (byte offset, message).
+pub fn bracket_error(src: &[u8], lexed: &Lexed) -> Option<(usize, String)> {
+    let mut stack: Vec<(u8, usize)> = Vec::new();
+    for (i, &b) in src.iter().enumerate() {
+        if lexed.kinds[i] != Kind::Code { continue; }
+        let open = match b {
+            b'(' | b'[' | b'{' => { stack.push((b, i)); continue; }
+            b')' => b'(', b']' => b'[', b'}' => b'{',
+            _ => continue,
+        };
+        match stack.pop() {
+            Some((o, _)) if o == open => {}
+            Some((o, at)) => return Some((i, format!("`{}` closes `{}` opened on line {}", b as char, o as char, line_of(src, at)))),
+            None => return Some((i, format!("`{}` has no matching opening bracket", b as char))),
+        }
+    }
+    stack.pop().map(|(o, at)| (at, format!("`{}` is never closed", o as char)))
+}
+
