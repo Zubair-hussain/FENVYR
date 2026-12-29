@@ -9,3 +9,12 @@ import (
 	"strings"
 )
 
+// picture draws a file with coloured half blocks: each character shows two
+// pixels, one above the other. It returns "" when the file cannot be read.
+func picture(path string, cols, rows int) string {
+	f, err := os.Open(path)
+	if err != nil {
+		return ""
+	}
+	defer f.Close()
+	img, _, err := image.Decode(f)
