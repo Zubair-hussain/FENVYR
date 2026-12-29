@@ -97,3 +97,10 @@ func allowed(method string, params map[string]any) bool {
 	return methods[method]
 }
 
+func fail(w http.ResponseWriter, err error) { http.Error(w, err.Error(), http.StatusBadRequest) }
+
+func send(w http.ResponseWriter, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	_ = json.NewEncoder(w).Encode(v)
+}
+
