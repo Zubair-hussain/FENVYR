@@ -23,3 +23,10 @@ const usage = `Fenvyr
   fenvyr app [FOLDER]        open the app window
   fenvyr COMMAND ...         run one command, for scripts and CI
 
+Code:     errors, fix, undo, explain, ask, search, find, symbol, docs, index
+Create:   image, edit, video
+Talk:     chat
+Plugins:  plugins, plugin, sightaud, review
+Settings: models, trust, untrust
+Run "fenvyr COMMAND --help" for their options.`
+
