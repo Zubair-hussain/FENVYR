@@ -123,3 +123,11 @@ func severity(s string) string {
 	return dim.Render(s)
 }
 
+func first(s string, n int) string {
+	l := strings.Split(strings.TrimSpace(clean(s)), "\n")
+	if len(l) > n {
+		l = append(l[:n], dim.Render("..."))
+	}
+	return strings.Join(l, "\n")
+}
+
