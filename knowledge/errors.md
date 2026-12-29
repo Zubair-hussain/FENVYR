@@ -15,3 +15,9 @@ A reference to it is still in use. Finish with the reference first, or clone the
 ## E0507; behind a shared reference | rust | Cannot take a value out through a reference
 Use `.clone()`, `.as_ref()`, `Option::take`, or `std::mem::take` on a mutable reference.
 
+## E0308; mismatched types | rust | The type is not what was expected
+Read "expected X, found Y". Convert numbers with `as` or `try_into()`, `&str` to `String` with `.to_string()`. If it found `()`, remove the `;` after the last expression.
+
+## E0425; cannot find value; cannot find function | rust | This name does not exist here
+Check spelling, add a `use` line, or prefix it with its module or `self.`.
+
