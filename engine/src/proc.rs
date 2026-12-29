@@ -72,3 +72,9 @@ pub fn no_window(cmd: &mut Command) {
     use std::os::windows::process::CommandExt;
     cmd.creation_flags(0x0800_0000);
 }
+#[cfg(not(windows))]
+pub fn no_window(_: &mut Command) {}
+
+/// Outside Windows a program and all it starts share a group that can be ended at once.
+#[cfg(unix)]
+pub fn own_group(cmd: &mut Command) { std::os::unix::process::CommandExt::process_group(cmd, 0); }
