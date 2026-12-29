@@ -155,3 +155,15 @@ func (c *Client) handle(line []byte) {
 	}
 }
 
+// Call runs one engine method and waits for its result.
+func (c *Client) Call(method string, params map[string]any, onEvent func(Event)) (json.RawMessage, error) {
+	c.mu.Lock()
+	if c.dead != nil {
+		c.mu.Unlock()
+		return nil, c.dead
+	}
+	c.next++
+	id := c.next
+	w := &call{onEvent: onEvent, done: make(chan reply, 1)}
+	c.waiting[id] = w
+	c.mu.Unlock()
