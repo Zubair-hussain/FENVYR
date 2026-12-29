@@ -119,3 +119,9 @@ func Run(e Engine, root string) error {
 	return err
 }
 
+func (m *Model) Init() tea.Cmd {
+	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findTrust)
+}
+
+type trustMsg bool
+
