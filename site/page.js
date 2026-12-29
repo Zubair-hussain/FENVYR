@@ -7,12 +7,12 @@
   const hero = $(".hero"), film = $("#film"), intro = $("#intro");
   const scroll = () => {
     const room = hero.offsetHeight - innerHeight, t = Math.min(1, Math.max(0, scrollY / (room * 0.82))), p = t * t * (3 - 2 * t);
-    hero.style.setProperty("--p", p.toFixed(4)); film.classList.toggle("big", p > 0.6);
+    hero.style.setProperty("--p", p.toFixed(4)); $(".float").classList.toggle("on", scrollY > hero.offsetHeight * 0.8); film.classList.toggle("big", p > 0.6);
   };
   addEventListener("scroll", scroll, { passive: true }); addEventListener("resize", scroll); scroll();
   hero.addEventListener("pointermove", (e) => { if (still.matches || e.pointerType !== "mouse") return; hero.style.setProperty("--mx", `${(0.5 - e.clientX / innerWidth) * 18}px`); hero.style.setProperty("--my", `${(0.5 - e.clientY / innerHeight) * 12}px`); });
   $("#sound").addEventListener("click", () => {
-    intro.muted = false; intro.loop = false; intro.controls = true; intro.currentTime = 0; film.classList.add("loud"); intro.play();
+    intro.muted = false; intro.loop = false; intro.controls = true; intro.currentTime = 0; film.classList.add("loud"); intro.play().catch(() => {});
     if (!film.classList.contains("big")) scrollTo({ top: (hero.offsetHeight - innerHeight) * 0.86, behavior: still.matches ? "auto" : "smooth" });
   });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) intro.pause(); else if (!still.matches && !film.classList.contains("loud")) intro.play().catch(() => {}); }).observe(film);
@@ -29,17 +29,21 @@
   const tell = (id) => { [$("#tell-title").textContent, $("#tell-text").textContent, $("#tell-code").textContent] = TELL[id]; };
   addEventListener("toy", (e) => tell(e.detail)); tell("fox");
 
-  // ---------- The lessons ----------
-  const FILMS = [["01-what-it-is", "What it is", 36], ["02-set-up", "Set it up", 50], ["03-find-errors", "Find errors", 35], ["04-fix-errors", "Fix errors", 40], ["05-three-methods", "Three methods", 46], ["06-audit", "Audit a project", 28], ["07-millions-of-lines", "Search millions of lines", 47], ["08-explain", "Explain code", 30], ["09-app-window", "The app window", 34], ["10-pictures-and-videos", "Pictures and films", 55], ["11-how-good-is-it", "How good is it?", 40]];
-  const player = $("#player"), list = $("#list");
-  function show(i, start) {
-    const [file, name] = FILMS[i]; player.poster = `posters/${file}.jpg`; player.src = `../videos/${file}.mp4`; player.setAttribute("aria-label", `Film ${i + 1}: ${name}`);
-    [...list.querySelectorAll("button")].forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
-    if (start) { intro.pause(); player.play().catch(() => {}); if (innerWidth < 900) player.scrollIntoView({ block: "center" }); }
+  // ---------- The videos ----------
+  const cards = [...document.querySelectorAll("[data-film]")], cinema = $("#cinema"), player = $("#player"); let now = 0;
+  function show(i) {
+    now = (i + cards.length) % cards.length; const c = cards[now]; player.poster = c.querySelector("img").src; player.src = c.href; $("#now").textContent = c.querySelector("strong").textContent;
+    intro.pause(); if (!cinema.open) cinema.showModal(); player.play().catch(() => {});
   }
-  FILMS.forEach(([, name, s], i) => { const b = make("button", { type: "button" }, name, make("span", { textContent: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` })); b.addEventListener("click", () => show(i, true)); list.append(make("li", {}, b)); });
-  player.addEventListener("ended", () => { const i = [...list.querySelectorAll("button")].findIndex((b) => b.getAttribute("aria-current") === "true"); if (i + 1 < FILMS.length) show(i + 1, true); });
-  show(0, false);
+  cards.forEach((c, i) => c.addEventListener("click", (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); show(i); }));
+  $("#prev").addEventListener("click", () => show(now - 1)); $("#next").addEventListener("click", () => show(now + 1)); $("#shut").addEventListener("click", () => cinema.close());
+  cinema.addEventListener("click", (e) => { if (e.target === cinema) cinema.close(); }); cinema.addEventListener("close", () => player.pause());
+  player.addEventListener("ended", () => { if (now + 1 < cards.length) show(now + 1); });
+
+  // ---------- What it can do ----------
+  $("#compare input").addEventListener("input", (e) => $("#compare").style.setProperty("--cut", `${e.target.value}%`));
+  const loops = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting && !still.matches) e.target.play().catch(() => {}); else e.target.pause(); }));
+  document.querySelectorAll(".loop").forEach((v) => loops.observe(v));
 
   // ---------- The audit ----------
   const LANGS = { python: "Python", javascript: "JavaScript", typescript: "TypeScript", c: "C", cpp: "C++", go: "Go", rust: "Rust", java: "Java", php: "PHP", ruby: "Ruby", csharp: "C#", kotlin: "Kotlin", swift: "Swift", shell: "Shell" };
@@ -86,7 +90,7 @@
 
   // ---------- Feedback ----------
   const open = (path, values) => window.open(`${REPO}/${path}?${new URLSearchParams(values)}`, "_blank", "noopener");
-  $("#feedback").addEventListener("submit", (e) => {
+  $("#report").addEventListener("submit", (e) => {
     e.preventDefault(); const f = new FormData(e.target), kind = f.get("kind");
     open("issues/new", { template: `${kind}.yml`, title: f.get("title"), [kind === "idea" ? "wish" : "what"]: f.get("text") });
   });
