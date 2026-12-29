@@ -164,3 +164,12 @@ const low = () => { const l = $('log'); return l.scrollHeight - l.scrollTop - l.
 let due = 0;
 /** Draws the running answer again, at most once per frame. */
 function refresh() { if (due) return; due = requestAnimationFrame(() => { due = 0; const i = run ? chat?.items.indexOf(run.item) : -1; if (i == null || i < 0 || !$('log').children[i]?.classList.contains('turn')) return; const stay = low(); $('log').children[i].replaceWith(turn(run.item)); tick(); if (stay) $('log').scrollTo(0, 1e9) }) }
+function tick() { const c = document.querySelector('.clock'); if (c && run) c.textContent = time((Date.now() - run.at) / 1000) }
+setInterval(tick, 1000);
+
+function show() {
+  const empty = !chat?.items.length; $('main').classList.toggle('start', empty);
+  $('title').textContent = empty ? '' : chat.title; document.title = empty ? 'Fenvyr' : chat.title + ' · Fenvyr';
+  $('log').replaceChildren(...(chat?.items || []).map(turn)); tick(); $('log').scrollTo(0, 1e9);
+  document.querySelectorAll('#side nav button').forEach(b => b.classList.remove('on')); side(); state();
+}
