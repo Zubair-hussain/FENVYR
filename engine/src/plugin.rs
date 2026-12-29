@@ -90,3 +90,9 @@ pub fn command(name: &str) -> Result<Plugin> {
     Ok(p)
 }
 
+/// Installs a copy, so later changes to the original do not take effect unseen.
+pub fn add(from: &Path) -> Result<Plugin> {
+    let p = read(from)?;
+    if let Some(q) = all().iter().find(|q| q.about.name == p.about.name || q.about.command == p.about.command) {
+        bail!("{} is already installed{}", q.about.name, if q.bundled { " with Fenvyr" } else { ". Remove it first" });
+    }
