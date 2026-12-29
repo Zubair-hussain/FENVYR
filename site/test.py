@@ -37,7 +37,7 @@ with sync_playwright() as p:
     for lang, n in (("javascript", 3), ("c", 3), ("python", 4)):
         page.click(f"[data-sample={lang}]"); check(f"the audit finds problems in {lang}", page.locator("#found li").count() >= n, page.locator("#found li").count())
     page.fill("#code", "print('hello')\n"); page.wait_for_timeout(350); check("clean code has no findings", page.inner_text("#count").startswith("Nothing"))
-    for system, word in (("mac", "macos-arm64.tar.gz"), ("linux", "linux-x64.tar.gz"), ("windows", "windows-x64.zip")):
+    for system, word in (("mac", "macos-arm64.tar.gz"), ("linux", "linux-x64.tar.gz"), ("npm", "fenvyr-npm.tgz"), ("windows", "windows-x64.zip")):
         page.click(f"[data-system={system}]"); check(f"the {system} file is offered", word in page.locator("#files a").first.get_attribute("href"))
     page.click("#copy"); check("the install line is copied", "install.ps1" in (page.evaluate("window.copied") or ""))
     page.fill("#report [name=title]", "It stops & waits"); page.fill("#report [name=text]", "Line one\nLine two"); page.click("#report button")
