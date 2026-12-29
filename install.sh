@@ -31,3 +31,14 @@ main() {
         *) fail "there is no ready-made program for $(uname -m). Build it with ./build.sh." ;;
     esac
 
+    file="fenvyr-$os-$arch.tar.gz"
+    mkdir -p "$base" "$bin"
+    tmp=$(mktemp -d "$base/install.XXXXXX")
+    trap 'rm -rf "$tmp"' EXIT
+    echo "Downloading $file"
+    curl -fL --retry 3 -o "$tmp/$file" "$from/$file" || fail "the download failed: $from/$file"
+    curl -fsSL --retry 3 -o "$tmp/sums" "$from/SHA256SUMS" || fail "the download failed: $from/SHA256SUMS"
+    want=$(grep " $file\$" "$tmp/sums" | cut -d ' ' -f 1)
+    got=$(if has sha256sum; then sha256sum "$tmp/$file"; else shasum -a 256 "$tmp/$file"; fi | cut -d ' ' -f 1)
+    if [ -z "$want" ] || [ "$want" != "$got" ]; then fail "the download is damaged: its hash does not match. Nothing was installed."; fi
+
