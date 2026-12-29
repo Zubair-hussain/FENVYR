@@ -49,3 +49,17 @@ pub fn run(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) 
         let text = text.to_string();
         std::thread::spawn(move || { let _ = si.write_all(text.as_bytes()); });
     }
+    let start = Instant::now();
+    let mut timed_out = false;
+    let ok = loop {
+        if let Some(s) = child.try_wait()? { break s.success(); }
+        if start.elapsed() > limit { timed_out = true; break false; }
+        std::thread::sleep(Duration::from_millis(10));
+    };
+    if timed_out {
+        // Grandchildren must end too, or they keep the pipes open.
+        drop(_job);
+        end_group(&child);
+        let _ = child.kill();
+        let _ = child.wait();
+    }
