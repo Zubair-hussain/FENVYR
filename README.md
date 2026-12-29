@@ -115,6 +115,7 @@ plugins/     sightaud and review. Yours go in ~/.fenvyr/plugins
 knowledge/   the offline error guide
 bench/       the benchmark, with every task and result
 examples/    small projects with mistakes, to try it on
+site/        the landing page: open site/index.html in a browser
 videos/      the intro film, eleven lessons, and the scripts that make them
 release/     the Hugging Face dataset and the Kaggle training notebook
 ```
