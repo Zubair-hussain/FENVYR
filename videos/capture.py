@@ -26,3 +26,26 @@ def cap(key, folder, *args, stdin=None):
     print(f"--- {key} (exit {r.returncode})\n" + "\n".join(out[key][:40]))
 
 
+cap("index", "shop", "index")
+cap("untrusted", "shop", "errors")
+cap("trust", "shop", "trust")
+cap("errors", "shop", "errors")
+cap("fix_all", "shop", "fix", "--all")
+cap("undo", "shop", "undo")
+subprocess.run([str(EXE), "trust"], cwd=tmp / "price", capture_output=True)
+r = subprocess.run(["node", "price.test.js"], cwd=tmp / "price", capture_output=True, encoding="utf-8")
+out["test_before"] = [l.replace(str(tmp) + os.sep, "C:\\code\\") for l in r.stderr.split("\n") if l.strip() and "node:internal" not in l][:6]
+cap("fix_run", "price", "fix", "--run", "node price.test.js")
+r = subprocess.run(["node", "price.test.js"], cwd=tmp / "price", capture_output=True, encoding="utf-8")
+out["test_after"] = (r.stdout or r.stderr).strip().split("\n")[:4]
+print("test after:", out["test_after"])
+cap("audit", "api", "sightaud")
+shutil.copytree(ROOT / "examples" / "shop", tmp / "shop2")
+cap("explain", "shop2", "explain", "src/main.rs:13")
+cap("docs", "shop2", "docs", "E0382")
+if len(sys.argv) > 1:
+    big = sys.argv[1]
+    cap("big_search", "", "--root", big, "find", "ReadMIMEHeader", "--limit", "8")
+    cap("big_index", "", "--root", big, "index")
+for n in ("shop", "price", "shop2"):
+    subprocess.run([str(EXE), "untrust"], cwd=tmp / n, capture_output=True)
