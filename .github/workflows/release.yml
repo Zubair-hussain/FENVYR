@@ -91,3 +91,12 @@ jobs:
           FENVYR_GPU_LAYERS: "0"
         run: sh scripts/try.sh "$HOME/.fenvyr/app"
 
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: try
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
