@@ -199,3 +199,45 @@ func Handler(a *App, host, key string) http.Handler {
 	})
 	handle("GET /api/gallery", func(w http.ResponseWriter, _ *http.Request) { send(w, creations()) })
 	handle("GET /api/media", func(w http.ResponseWriter, r *http.Request) {
+		// Only files directly in the gallery folder, and only pictures and videos.
+		name := r.URL.Query().Get("name")
+		kind := kinds[strings.ToLower(filepath.Ext(name))]
+		if kind == "" || name != filepath.Base(name) {
+			http.Error(w, "unknown file", http.StatusBadRequest)
+			return
+		}
+		b, err := readIn(gallery(), name, 1<<30)
+		if err != nil {
+			http.Error(w, "that file is not there any more", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", kind)
+		_, _ = w.Write(b)
+	})
+	handle("POST /api/upload", func(w http.ResponseWriter, r *http.Request) {
+		b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 40<<20))
+		if err != nil {
+			fail(w, errors.New("a picture can be at most 40 MB"))
+			return
+		}
+		ext := map[string]string{"image/png": ".png", "image/jpeg": ".jpg"}[http.DetectContentType(b)]
+		if ext == "" {
+			fail(w, errors.New("only PNG and JPEG pictures can be added"))
+			return
+		}
+		name := "added-" + time.Now().Format("20060102-150405.000") + ext
+		if err := os.MkdirAll(gallery(), 0o755); err == nil {
+			err = os.WriteFile(filepath.Join(gallery(), name), b, 0o644)
+		}
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		send(w, map[string]string{"name": name})
+	})
+	handle("POST /api/cancel", func(w http.ResponseWriter, _ *http.Request) {
+		e, _ := a.now()
+		e.Cancel()
+		w.WriteHeader(http.StatusNoContent)
+	})
+	handle("POST /api/call", func(w http.ResponseWriter, r *http.Request) {
