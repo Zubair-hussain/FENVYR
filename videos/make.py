@@ -19,3 +19,12 @@ def lessons():
     full = b["1.5b-chain"]
     n = full["tasks"]
 
+    def part(key, start=None, count=18, stop=None):
+        ls = c[key]
+        i = next((k for k, l in enumerate(ls) if start in l), 0) if start else 0
+        ls = ls[i:]
+        if stop:
+            j = next((k for k, l in enumerate(ls) if k and stop in l), len(ls))
+            ls = ls[:j]
+        return [l for l in ls[:count]]
+
