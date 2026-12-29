@@ -54,3 +54,12 @@ main() {
     echo "Installed in $base/app"
     if [ "$models" = 1 ]; then sh "$base/app/scripts/setup.sh" "$@"; fi
 
+    echo
+    case ":$PATH:" in
+        *":$bin:"*) ;;
+        *) echo "Add this line to your ~/.profile or ~/.zshrc, then open a new terminal:"
+           echo "  export PATH=\"$bin:\$PATH\"" ;;
+    esac
+    echo "Start it with: fenvyr path/to/your/project"
+}
+main "$@"
