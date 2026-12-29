@@ -1,0 +1,27 @@
+1
+00:00:00,450 --> 00:00:04,231
+Paste an error, or point to a line, and ask what it means.
+
+2
+00:00:05,031 --> 00:00:08,744
+You get the line itself, then a short answer from the model.
+
+3
+00:00:08,744 --> 00:00:11,967
+The model's part is marked, because it can be wrong.
+
+4
+00:00:12,767 --> 00:00:16,624
+The documentation comes from your computer, not the internet.
+
+5
+00:00:16,624 --> 00:00:22,427
+There is a built in guide, the Rust compiler's own manual, and Go's documentation.
+
+6
+00:00:23,227 --> 00:00:24,812
+You can add your own.
+
+7
+00:00:25,827 --> 00:00:29,824
+No internet search, and no guessing where an answer came from.
