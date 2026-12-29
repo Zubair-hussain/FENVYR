@@ -23,3 +23,9 @@ pub struct Rule {
     pub id: String,
     pub languages: Vec<Lang>,
     pub severity: String,
+    #[serde(default)] pub cwe: u32,
+    pub title: String,
+    pub fix: String,
+    /// "code", or "text" to look inside strings too: for SQL, keys and URLs.
+    #[serde(rename = "match")] pub on: String,
+    pub pattern: String,
