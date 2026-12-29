@@ -166,3 +166,11 @@ func TestPicturesAreDrawnWithBlocks(t *testing.T) {
 	_ = png.Encode(f, img)
 	_ = f.Close()
 	got := picture(path, 20, 30)
+	if strings.Count(got, "\n") != 5 || !strings.Contains(got, "38;2;200;30;40") {
+		t.Errorf("got %q", got)
+	}
+	if picture(path+"x", 20, 30) != "" {
+		t.Error("a missing file must draw nothing")
+	}
+}
+
