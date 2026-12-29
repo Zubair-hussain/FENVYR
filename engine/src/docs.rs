@@ -22,3 +22,9 @@ static GUIDE: LazyLock<Vec<Entry>> = LazyLock::new(|| include_str!("../../knowle
 }).collect());
 
 fn related(a: &str, b: &str) -> bool {
+    let family = |l: &str| match l { "c" | "cpp" => 1, "javascript" | "jsx" | "typescript" | "tsx" | "react" => 2, "rust" => 3, "go" => 4, "python" => 5, "java" => 6, _ => 0 };
+    a == b || (family(a) != 0 && family(a) == family(b))
+}
+
+/// Guide entries whose key appears in the error text, best match first.
+pub fn guide(text: &str, lang: Option<&str>) -> Vec<Doc> {
