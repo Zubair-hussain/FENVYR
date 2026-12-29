@@ -78,3 +78,14 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
     let mut engine = serve::Engine::new(&root, Arc::new(AtomicBool::new(false)))?;
     if cmd == "serve" { return serve::serve(engine).map(|_| 0); }
 
+    let quiet = as_json;
+    let (streamed, told) = (AtomicBool::new(false), AtomicBool::new(false));
+    let r = engine.call(&cmd, &Value::Object(p.clone()), &|event, v| match event {
+        "progress" if !quiet => eprintln!("  {}", v.as_str().unwrap_or("")),
+        "facts" if !quiet => { print!("{}", render("facts", &v, &p, false)); told.store(true, Ordering::Relaxed); }
+        "token" if !quiet && !streamed.load(Ordering::Relaxed) && told.load(Ordering::Relaxed) => { print!("The model's view (it can be wrong):\n{}", v.as_str().unwrap_or("")); streamed.store(true, Ordering::Relaxed); }
+        "token" if !quiet => { use std::io::Write; print!("{}", v.as_str().unwrap_or("")); let _ = std::io::stdout().flush(); streamed.store(true, Ordering::Relaxed); }
+        _ => {}
+    })?;
+    if as_json { println!("{}", serde_json::to_string_pretty(&r)?); } else { print!("{}", render(r["as"].as_str().unwrap_or(&cmd), &r, &p, streamed.load(Ordering::Relaxed))); }
+
