@@ -245,3 +245,10 @@ import (
 	"os"
 )
 
+func Hello(name string) string {
+	return fmt.Sprintf("hello %s", name)
+}
+""", "", 'if Hello("a") != "hello a" { t.Fatal() }')
+add("max_start", "go", "heldout", "test", 4, """
+package task
+
