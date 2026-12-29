@@ -59,3 +59,19 @@ func TestCallsEventsAndErrors(t *testing.T) {
 	}
 }
 
+func TestManyCallsAtOnceGetTheirOwnAnswers(t *testing.T) {
+	c := fake(t)
+	var wg sync.WaitGroup
+	for i := range 50 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			want := fmt.Sprintf("%q", fmt.Sprint(i))
+			if r, err := c.Call("echo", map[string]any{"text": fmt.Sprint(i)}, nil); err != nil || string(r) != want {
+				t.Errorf("got %s %v, want %s", r, err, want)
+			}
+		}()
+	}
+	wg.Wait()
+}
+
