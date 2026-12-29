@@ -55,3 +55,8 @@ fn check(m: &Manifest) -> Result<()> {
         "audit" if m.rules.is_empty() => bail!("an audit plugin needs \"rules\", the name of its rules file"),
         "prompt" if m.prompt.is_empty() => bail!("a prompt plugin needs \"prompt\""),
         "run" if m.run.is_empty() => bail!("a run plugin needs \"run\", such as [\"python\", \"{{plugin}}/main.py\"]"),
+        "audit" | "prompt" | "run" => Ok(()),
+        k => bail!("\"kind\" is \"{k}\", but it must be audit, prompt or run"),
+    }
+}
+
