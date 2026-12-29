@@ -10,3 +10,9 @@ fenvyr C:\code\shop
 
 Fenvyr reads the project and tells you how many files and lines it found. Type a question, paste an error, or type `/` to see every command. If you prefer a window to a terminal, use `fenvyr app C:\code\shop`.
 
+## 2. Set it up once
+
+The [install command](INSTALL.md) for Windows, macOS or Linux gets the programs and the model. After that you can switch the internet off.
+
+## 3. Find errors
+
