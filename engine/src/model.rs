@@ -75,3 +75,8 @@ impl Model {
         }
     }
 
+    /// Sends a chat and calls `on` with each piece of text as it arrives.
+    pub fn chat(&self, messages: &[(&str, String)], temperature: f32, max_tokens: usize, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<(String, Usage)> {
+        self.chat_with(messages, temperature, max_tokens, json!({}), cancel, on)
+    }
+
