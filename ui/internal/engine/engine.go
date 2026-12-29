@@ -56,3 +56,8 @@ type message struct {
 	Error  string          `json:"error"`
 }
 
+// Path finds the engine program: FENVYR_ENGINE, then next to this program,
+// then the build folder of a source checkout. The current folder is never
+// searched, because it is usually someone's project.
+func Path() (string, error) {
+	name := "fenvyr-engine"
