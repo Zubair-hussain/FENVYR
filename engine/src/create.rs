@@ -304,3 +304,10 @@ pub fn wants(text: &str) -> Option<&'static str> {
     (PICTURE.is_match(&rest) || Regex::new(r"(?i)^\s*(?:please\s+|can you\s+|could you\s+)*(?:draw|paint)\b").unwrap().is_match(text)).then_some("image")
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn sentences_go_to_the_right_place() {
+        for (s, w) in [("make an image of a red fox", Some("image")), ("Please draw a cat in space", Some("image")), ("can you create a 30 second video about rain?", Some("video")),
+            ("create an image upload component", None), ("make a function that parses video metadata", None), ("where is the image loaded?", None), ("what is a mutex?", None)] { assert_eq!(wants(s), w, "{s}"); }
+    }
