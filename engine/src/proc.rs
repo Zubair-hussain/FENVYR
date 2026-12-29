@@ -19,3 +19,10 @@ pub fn which(tool: &str) -> Option<PathBuf> {
     }
     dirs.push(app_dir().join("runtime"));
     dirs.push("C:/Program Files/Go/bin".into());
+    // A program started from the Mac desktop does not get the PATH of the terminal.
+    dirs.extend(["/usr/local/go/bin", "/opt/homebrew/bin", "/usr/local/bin"].map(PathBuf::from));
+    // Relative PATH entries are skipped: they would resolve inside the project
+    // being checked, which could then supply its own "node.exe".
+    dirs.into_iter().filter(|d| d.is_absolute()).map(|d| d.join(&exe)).find(|p| p.is_file())
+}
+
