@@ -4,3 +4,10 @@ Used and tested on Windows 10 with 16 GB of memory and an NVIDIA GTX 1050 (4 GB)
 
 ## What you need
 
+| | |
+|---|---|
+| Disk space | 2 GB. With pictures, videos and chat: 8 GB |
+| Memory | 8 GB or more. 16 GB for pictures and videos |
+| Graphics card | Optional. Without one, answers are slower |
+| Internet | Once, for setup. Never after that |
+
