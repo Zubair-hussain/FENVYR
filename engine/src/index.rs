@@ -468,3 +468,8 @@ mod tests {
         assert_eq!(ix.symbol("gamma_ray", 1).len(), 1);
         assert_eq!(ix.search(d.path(), "gamma", 3).len(), 1);
     }
+    #[test] fn very_long_words_are_still_found() {
+        let w = "a".repeat(300);
+        let d = project(&[("a.js", &format!("x = '{w}'"))]);
+        assert_eq!(build(d.path()).0.find(d.path(), "aaaa", false, 5).unwrap().len(), 1);
+    }
