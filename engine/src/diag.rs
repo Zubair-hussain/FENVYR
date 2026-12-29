@@ -61,3 +61,11 @@ pub fn is_trusted(root: &Path) -> bool {
 }
 pub fn set_trusted(root: &Path, yes: bool) -> Result<()> {
     let mut list: Vec<String> = std::fs::read(trust_file()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    let me = canonical(root);
+    list.retain(|p| *p != me);
+    if yes { list.push(me); }
+    std::fs::create_dir_all(app_dir())?;
+    std::fs::write(trust_file(), serde_json::to_vec_pretty(&list)?)?;
+    Ok(())
+}
+
