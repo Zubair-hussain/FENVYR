@@ -45,3 +45,13 @@ Videos and 4K also need [ffmpeg](https://ffmpeg.org) on your PATH: `winget insta
 - **Linux:** the model runner is built for Ubuntu 22.04 or newer, and the picture model runner for Ubuntu 24.04. Other systems of the same age usually work. The graphics card is used when a Vulkan driver is installed, and the processor when not.
 - **Linux on arm64:** there is no ready-made picture model runner.
 
+## Build it yourself
+
+You need [Rust](https://rustup.rs) and [Go](https://go.dev/dl).
+
+| | Windows | macOS and Linux |
+|---|---|---|
+| Build | `.\build.ps1` | `./build.sh` |
+| Get the models | `.\scripts\setup.ps1` | `./scripts/setup.sh` |
+| Start | `.\dist\fenvyr.exe C:\path\to\project` | `./dist/fenvyr path/to/project` |
+
