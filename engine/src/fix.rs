@@ -497,3 +497,10 @@ mod tests {
         assert!(!o.fixed && o.attempts[0].reason.contains("still there"));
         assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), bad);
     }
+    #[test] fn undo_never_overwrites_newer_work() {
+        let (d, _) = setup(&[("a.c", "old")]);
+        Backup::save(d.path(), &[("a.c".into(), b"old".to_vec(), b"new".to_vec())]).unwrap();
+        std::fs::write(d.path().join("a.c"), "my own edit").unwrap();
+        assert!(undo(d.path()).is_err());
+        assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), "my own edit");
+    }
