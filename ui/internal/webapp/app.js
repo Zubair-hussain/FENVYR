@@ -142,3 +142,8 @@ const draw = {
   untrust: () => [md('Builds are no longer allowed in this project.')],
 };
 draw.find = draw.search; draw.explain = draw.chat = draw.ask;
+const time = s => s < 60 ? Math.round(s) + 's' : `${Math.floor(s / 60)}m ${Math.round(s % 60)}s`;
+const figure = n => el('figure', '', press('', () => showMedia(n), media(n, isFilm(n))));
+
+/* ---------- One question and its answer ---------- */
+function turn(it) {
