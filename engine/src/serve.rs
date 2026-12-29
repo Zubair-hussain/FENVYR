@@ -264,3 +264,11 @@ impl Engine {
         Ok(json!({ "file": out, "name": out.file_name().map(|n| n.to_string_lossy()), "video": true, "length": seconds, "shots": shots.iter().map(|s| json!({ "file": s.picture, "caption": s.caption })).collect::<Vec<_>>(), "seconds": start.elapsed().as_secs_f64(), "as": "video" }))
     }
 
+    fn fix(&mut self, p: &Value, text: &str, trusted: bool, emit: Emit) -> Result<Value> {
+        let progress = |s: &str| emit("progress", json!(s));
+        let methods: Vec<String> = p["methods"].as_str().unwrap_or("").split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
+        if let Some(m) = methods.iter().find(|m| !fix::METHODS.contains(&m.as_str())) { bail!("unknown method {m}. Choose from {}", fix::METHODS.join(", ")); }
+        let argv: Vec<String> = p["run"].as_str().unwrap_or("").split_whitespace().map(String::from).collect();
+        let limit = p["limit"].as_u64().unwrap_or(20) as usize;
+        let mut results: Vec<Outcome> = vec![];
+
