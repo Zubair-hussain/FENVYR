@@ -13,3 +13,8 @@ const api = async (path, o = {}) => { const r = await fetch('/api/' + path, { ..
 
 let home = { projects: [], chats: [] }, chat = null, run = null, spoken = null, own = {}, models = [], model = '', trusted = false, attached = null, opened = null;
 
+/* ---------- Text ---------- */
+const words = /(\/\/.*|#(?!\[).*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(fn|let|mut|pub|impl|struct|enum|match|use|mod|trait|func|package|import|type|var|const|def|class|return|if|else|elif|for|while|loop|in|not|and|or|from|as|async|await|function|new|this|self|None|True|False|null|nil|true|false|try|except|catch|throw|raise|with|yield|break|continue|static|void|int|string|public|private|final|interface|extends|where|move|unsafe|go|defer|range|switch|case|default|export)\b|\b(\d[\d_.]*\w*)\b/g;
+function code(text, to) { let at = 0; for (const m of text.matchAll(words)) { to.append(text.slice(at, m.index), el('span', m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : 'n', m[0])); at = m.index + m[0].length } to.append(text.slice(at)); return to }
+function block(text, lang) { const c = tool('copy', 'Copy', () => copy(text, c)); return el('div', 'code', el('div', '', el('span', '', lang || 'text'), c), el('pre', '', code(text, el('code')))) }
+function copy(text, b) { navigator.clipboard.writeText(text).then(() => { b.replaceChildren(icon('check')); setTimeout(() => b.replaceChildren(icon('copy')), 1300) }) }
