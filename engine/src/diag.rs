@@ -178,3 +178,11 @@ fn diag(file: &str, line: u32, col: u32, severity: &str, message: impl Into<Stri
 
 /// Unclosed strings, comments and brackets. Needs no toolchain at all.
 pub fn builtin(root: &Path, path: &str, lang: Lang) -> Option<Diagnostic> {
+    let src = std::fs::read(root.join(path)).ok()?;
+    let x = lex(&src, lang);
+    let conditional = matches!(lang, Lang::C | Lang::Cpp | Lang::CSharp) && src.windows(3).any(|w| w == b"#if");
+    let (at, msg) = match x.unterminated {
+        Some((at, m)) => (at, m.to_string()),
+        None if lang.brackets_must_balance() && !conditional => bracket_error(&src, &x)?,
+        None => return None,
+    };
