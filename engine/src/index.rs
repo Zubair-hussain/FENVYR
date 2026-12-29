@@ -15,3 +15,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, RwLock};
 use std::time::UNIX_EPOCH;
 
+const VERSION: u32 = 1;
+const MAX_FILE: u64 = 2 * 1024 * 1024;
+const MAX_TERM: usize = 96;
+const SKIP_DIRS: &[&str] = &["node_modules", "target", "__pycache__", ".git", ".fenvyr", ".venv", "venv", "dist", ".next", "vendor"];
+
