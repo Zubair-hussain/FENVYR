@@ -224,3 +224,10 @@ pub fn factorial(n: u64) -> u64 {
 }
 """, "assert_eq!(factorial(5), 120);", "assert_eq!(factorial(0), 1); assert_eq!(factorial(1), 1); assert_eq!(factorial(6), 720);")
 add("char_index", "rust", "heldout", "test", 2, """
+pub fn initial(name: &str) -> char {
+    name.chars().nth(1).unwrap()
+}
+""", "assert_eq!(initial(\"Zara\"), 'Z');", "assert_eq!(initial(\"q\"), 'q');")
+add("missing_return", "go", "heldout", "check", 7, """
+package task
+
