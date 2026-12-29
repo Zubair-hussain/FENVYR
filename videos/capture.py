@@ -17,3 +17,12 @@ old = WORK / "captures.json"
 out = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
 
 
+def cap(key, folder, *args, stdin=None):
+    r = subprocess.run([str(EXE), *args], cwd=tmp / folder if folder else tmp, capture_output=True, encoding="utf-8", input=stdin, timeout=170)
+    text = r.stdout.replace("\t", "    ")
+    for shown in (str(tmp) + os.sep, str(tmp).replace("\\", "\\\\") + "\\\\"):
+        text = text.replace(shown, "C:\\code\\")
+    out[key] = text.rstrip().split("\n")
+    print(f"--- {key} (exit {r.returncode})\n" + "\n".join(out[key][:40]))
+
+
