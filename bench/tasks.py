@@ -214,3 +214,8 @@ pub fn seconds(l: Light) -> u32 {
 }
 """, "", "assert_eq!(seconds(Light::Red), 30); assert_eq!(seconds(Light::Green), 25); let _ = seconds(Light::Amber);")
 add("lifetime", "rust", "heldout", "check", 1, """
+pub fn longer(a: &str, b: &str) -> &str {
+    if a.len() >= b.len() { a } else { b }
+}
+""", "", 'assert_eq!(longer("abc", "de"), "abc"); assert_eq!(longer("a", "de"), "de");')
+add("inclusive_range", "rust", "heldout", "test", 2, """
