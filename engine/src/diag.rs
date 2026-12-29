@@ -192,3 +192,9 @@ pub fn builtin(root: &Path, path: &str, lang: Lang) -> Option<Diagnostic> {
 
 fn count(n: usize, kind: &str) -> String { format!("{n} {kind}file{}", if n == 1 { "" } else { "s" }) }
 
+fn syntax(root: &Path, files: &[&str], tool: &str, args: &[&str], progress: &dyn Fn(&str), r: &mut Report) {
+    let Some(exe) = which(tool).or_else(|| (tool == "python").then(|| which("python3")).flatten()) else {
+        r.skipped.push(format!("{tool} syntax check: {tool} is not installed"));
+        return;
+    };
+    progress(&format!("checking {} with {tool}", count(files.len(), "")));
