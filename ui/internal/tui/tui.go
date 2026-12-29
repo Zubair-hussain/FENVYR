@@ -25,3 +25,31 @@ type Engine interface {
 	Cancel()
 }
 
+type command struct{ name, args, about string }
+
+var commands = []command{
+	{"/errors", "[file]", "find errors in the project"},
+	{"/fix", "[file:line] or run CMD", "fix errors, or fix until a command passes"},
+	{"/undo", "", "take back the newest fix"},
+	{"/image", "what to draw", "draw a picture (add 4k for a large one)"},
+	{"/edit", "[picture] what to change", "change a picture, or the newest one"},
+	{"/video", "topic", "a short film (say how long: 30s)"},
+	{"/chat", "anything", "talk about anything"},
+	{"/new", "", "forget the conversation so far"},
+	{"/explain", "file:line or an error", "explain code or a pasted error"},
+	{"/search", "words", "ranked search"},
+	{"/find", "text", "exact text search"},
+	{"/symbol", "name", "where something is defined"},
+	{"/docs", "topic", "offline documentation"},
+	{"/index", "", "read the project again"},
+	{"/plugins", "", "installed plugins"},
+	{"/plugin", "add FOLDER, remove, on, off", "manage plugins"},
+	{"/models", "", "installed models"},
+	{"/model", "name", "choose the model"},
+	{"/trust", "", "allow full compiler checks here"},
+	{"/untrust", "", "stop allowing them"},
+	{"/clear", "", "clear the screen"},
+	{"/help", "", "show this list"},
+	{"/quit", "", "leave"},
+}
+
