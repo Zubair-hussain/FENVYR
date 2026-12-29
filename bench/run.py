@@ -56,3 +56,16 @@ class Engine:
         self.p = subprocess.Popen([exe, "--root", str(root), "serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8", env={**os.environ, "FENVYR_HOME": str(home)})
         self.n = 0
 
+    def call(self, method, **params):
+        self.n += 1
+        self.p.stdin.write(json.dumps({"id": self.n, "method": method, "params": params}) + "\n")
+        self.p.stdin.flush()
+        for line in self.p.stdout:
+            v = json.loads(line)
+            if "result" in v:
+                return v["result"]
+            if "error" in v:
+                raise RuntimeError(v["error"])
+        raise RuntimeError("the engine stopped")
+
+
