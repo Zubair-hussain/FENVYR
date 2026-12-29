@@ -297,3 +297,67 @@ impl Engine {
             if !all_easy { if let Err(e) = self.load_model(p, emit) { progress(&format!("no model: {e:#}")); } }
         }
 
+        if !argv.is_empty() {
+            let made = fix::backups(&self.root);
+            let mut originals: Vec<(String, Vec<u8>)> = vec![];
+            let mut passed = false;
+            // Each round repairs one failure. Nothing is kept unless the last one passes.
+            for round in 0..5 {
+                let f = Fixer { root: &self.root, ix: self.ix.as_ref().unwrap(), model: self.model.as_ref(), trusted, cancel: &self.cancel, progress: &progress, methods: methods.clone() };
+                let found = f.locate(&command_output).and_then(|mut t| {
+                    if let (Some(at), 0) = (p["at"].as_str(), round) { let (file, line) = self.place(at).context("--at needs FILE:LINE inside this project")?; t.file = file; t.line = line; t.text.clear(); }
+                    Ok(t)
+                });
+                let t = match found { Ok(t) => t, Err(e) if round == 0 => return Err(e), Err(_) => break };
+                progress(&format!("the failure leads to {}:{}", t.file, t.line));
+                if !originals.iter().any(|(f, _)| *f == t.file) { originals.push((t.file.clone(), std::fs::read(self.root.join(&t.file))?)); }
+                let o = f.fix(&t, &Goal::Command { argv: argv.clone(), before: f.failure(&command_output) });
+                let ok = matches!(&o, Ok(o) if o.fixed);
+                let stop = match o { Ok(o) => { results.push(o); None } Err(e) => Some(e) };
+                let now = fix::run_command(&self.root, &argv);
+                if ok { if let Ok(n) = &now { if n.ok { passed = true; break; } } }
+                if !ok || now.is_err() {
+                    for (f, old) in &originals { std::fs::write(self.root.join(f), old)?; }
+                    for d in fix::backups(&self.root).iter().filter(|d| !made.contains(d)) { let _ = std::fs::remove_dir_all(d); }
+                    if let Some(e) = stop { return Err(e); }
+                    break;
+                }
+                let n = now?;
+                command_output = format!("{}\n{}", n.stdout, n.stderr);
+                self.refresh(emit)?;
+            }
+            if passed {
+                let new: Vec<_> = fix::backups(&self.root).into_iter().filter(|d| !made.contains(d)).collect();
+                if new.len() > 1 { fix::merge_backups(&self.root, &originals, &new)?; }
+            } else {
+                for (f, old) in &originals { std::fs::write(self.root.join(f), old)?; }
+                for d in fix::backups(&self.root).iter().filter(|d| !made.contains(d)) { let _ = std::fs::remove_dir_all(d); }
+                for r in results.iter_mut().filter(|r| r.fixed) { r.fixed = false; r.note = "This step helped, but the command never passed, so every change was taken back.".into(); }
+            }
+        } else {
+            let mut goal = before;
+            let mut done: Vec<(String, String, String)> = vec![];
+            while let Some(t) = queue.first().cloned() {
+                if results.len() >= limit { break; }
+                progress(&format!("{}:{}: {}", t.file, t.line, t.message));
+                done.push(t.key());
+                let f = Fixer { root: &self.root, ix: self.ix.as_ref().unwrap(), model: self.model.as_ref(), trusted, cancel: &self.cancel, progress: &progress, methods: methods.clone() };
+                // Compare like with like: a one-file check against a one-file check.
+                let base = if p["all"] == true { diag::check(&self.root, self.ix.as_ref().unwrap(), Some(&t.file), trusted, &|_| {}) } else { goal.take().unwrap_or_default() };
+                if !base.diagnostics.iter().any(|d| d.key() == t.key()) { queue.remove(0); continue; }
+                let o = f.fix(&t, &Goal::Check(base))?;
+                let fixed = o.fixed;
+                results.push(o);
+                queue.remove(0);
+                if fixed && p["all"] == true {
+                    // Lines have moved and later errors may have appeared.
+                    self.refresh(emit)?;
+                    let r = diag::check(&self.root, self.ix.as_ref().unwrap(), None, trusted, &|_| {});
+                    queue = r.diagnostics.into_iter().filter(|d| d.is_error() && !done.contains(&d.key())).collect();
+                }
+            }
+        }
+        let fixed = results.iter().filter(|r| r.fixed).count();
+        Ok(json!({ "total": results.len(), "fixed": fixed, "results": results, "left": queue.len() }))
+    }
+
