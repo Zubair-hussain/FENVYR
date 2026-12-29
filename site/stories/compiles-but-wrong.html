@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A fix that compiles can still be wrong | Fenvyr</title>
+<meta name="description" content="We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="A fix that compiles can still be wrong">
+<meta property="og:description" content="We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/sunrise.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="story">
+<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<main>
+<div class="cover"><img src="../art/sunrise.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
+<article>
+<h1>A fix that compiles can still be wrong</h1>
+<p class="intro">We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.</p>
+<p>It is easy to make a coding assistant look good: count every answer that compiles. We wanted to know how many answers are right.</p>
+<h2>How we measured</h2>
+<p>There were 24 small programs in JavaScript, Python, Rust and Go, each with one mistake. Fenvyr repaired what it could. Then a hidden test ran on each result.</p>
+<table><tr><th>Model</th><th>Really repaired</th><th>Looked repaired but wrong</th></tr><tr><td>1.5B, the default</td><td>20 of 24</td><td>2</td></tr><tr><td>0.5B, for small computers</td><td>14 of 24</td><td>4</td></tr></table>
+<h2>The two that fooled the compiler</h2>
+<p>One program divided whole numbers. The compiler's own suggestion made the types fit, and 3 divided by 2 was still 1. The other compiled after the change and then failed its test.</p>
+<h2>More methods did not help</h2>
+<p>Fenvyr tries up to three methods with the model, one after the other. We expected this to raise the score. On these 24 programs the first method alone repaired 21, one more than the whole chain. A difference of one is too small to say which is better, but it is not the result we hoped for, so it stands in the documentation.</p>
+<h2>What you can do</h2>
+<p>Give it your tests. <code>/fix run go test ./...</code> keeps a change only when your own tests pass, which is a much harder judge than a compiler.</p>
+</article>
+<a class="onward" href="make-a-film.html"><img src="../art/home.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>Make a short film from four pictures</b></a>
+</main>
+</body>
+</html>
