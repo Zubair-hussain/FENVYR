@@ -186,3 +186,23 @@ func (m *Model) fixes(raw json.RawMessage) {
 	if json.Unmarshal(raw, &r) != nil {
 		return
 	}
+	for _, x := range r.Results {
+		tried := make([]string, 0, len(x.Attempts))
+		for _, a := range x.Attempts {
+			if !a.OK {
+				tried = append(tried, dim.Render(fmt.Sprintf("%s did not work: %s", a.Method, first(a.Reason, 1))))
+			}
+		}
+		at := fmt.Sprintf("%s:%d", x.Target.File, x.Target.Line)
+		if !x.Fixed {
+			s := red.Render("Not fixed: ") + first(x.Target.Message, 1)
+			if x.Note != "" {
+				tried = append(tried, clean(x.Note))
+			}
+			m.did(false, "Fix", at, strings.Join(append([]string{s}, tried...), "\n"))
+			continue
+		}
+		d, plus, minus := diff(x.Diff, max(min(m.w-8, 110), 10))
+		s := fmt.Sprintf("Added %s, removed %s. Proved by %s", many(plus, "line"), many(minus, "line"), clean(x.VerifiedBy))
+		m.did(true, "Update", at, dim.Render(first(x.Target.Message, 1))+"\n"+strings.Join(append(tried, s), "\n")+"\n"+d)
+	}
