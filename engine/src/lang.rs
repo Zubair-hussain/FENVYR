@@ -260,3 +260,19 @@ fn regex_may_start(src: &[u8], i: usize) -> bool {
     matches!(&src[s..=p], b"return" | b"typeof" | b"case" | b"in" | b"of" | b"delete" | b"void")
 }
 
+fn regex_end(src: &[u8], i: usize) -> Option<usize> {
+    let (mut j, mut class) = (i + 1, false);
+    while j < src.len() {
+        match src[j] {
+            b'\\' => j += 1,
+            b'\n' => return None,
+            b'[' => class = true,
+            b']' => class = false,
+            b'/' if !class => return Some(j + 1),
+            _ => {}
+        }
+        j += 1;
+    }
+    None
+}
+
