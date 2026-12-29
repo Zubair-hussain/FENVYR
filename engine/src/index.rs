@@ -73,3 +73,9 @@ impl Vocab {
         if let Some(&id) = s.read().unwrap().get(t) { return id; }
         *s.write().unwrap().entry(t.into()).or_insert_with(|| self.next.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
     }
+    fn into_terms(self) -> Vec<String> {
+        let mut out = vec![String::new(); self.next.into_inner() as usize];
+        for s in self.shards { for (t, id) in s.into_inner().unwrap() { out[id as usize] = t.into(); } }
+        out
+    }
+}
