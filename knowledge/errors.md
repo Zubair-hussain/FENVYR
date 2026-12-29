@@ -57,3 +57,9 @@ Unsigned numbers cannot go below zero. Use `checked_sub`, `saturating_sub`, or a
 ## declared and not used | go | A variable is never used
 First check whether a later line was meant to use this variable: that is a common cause, and the right fix is to use it there. Delete it only if nothing needs it. To ignore a result, assign it to `_`.
 
+## imported and not used | go | An import is never used
+Delete the import line. `goimports` does this for you.
+
+## undefined: | go | This name does not exist
+Check spelling and capital letters, import the package, or build the whole folder (`go run .`) and not one file.
+
