@@ -150,3 +150,8 @@ func TestPluginCommandsAppearAndRun(t *testing.T) {
 	}
 	f.method = ""
 	enter(m, "/hidden")
+	if f.method != "" {
+		t.Errorf("a plugin that is off was run")
+	}
+}
+
