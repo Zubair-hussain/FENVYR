@@ -260,3 +260,9 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
         g += &format!("[{last}][v{i}]xfade=transition=fade:duration={fade}:offset={:.4}[x{i}];", i as f64 * (each - fade));
         last = format!("x{i}");
     }
+    let total = each * n as f64 - fade * (n as f64 - 1.0);
+    if let Some(m) = music { c.args(["-stream_loop", "-1", "-i"]).arg(m); g += &format!("[{n}:a]atrim=0:{total:.3},afade=t=in:d=0.6,afade=t=out:st={:.3}:d=1.6,loudnorm=I=-16:TP=-1.5[a];", (total - 1.6).max(0.0)); }
+    let part = out.with_extension("part.mp4");
+    c.args(["-filter_complex", g.trim_end_matches(';'), "-map", &format!("[{last}]")]);
+    if music.is_some() { c.args(["-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]); }
+    c.args(["-t", &format!("{total:.3}"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]).arg(&part);
