@@ -131,3 +131,9 @@ func first(s string, n int) string {
 	return strings.Join(l, "\n")
 }
 
+func indent(s string) string { return "    " + strings.ReplaceAll(s, "\n", "\n    ") }
+
+var hunk = regexp.MustCompile(`^@@ -(\d+)(?:,\d+)? \+(\d+)`)
+
+// diff numbers the lines of a change and colours the ones that differ.
+func diff(d string, width int) (text string, plus, minus int) {
