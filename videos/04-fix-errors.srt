@@ -1,0 +1,47 @@
+1
+00:00:00,450 --> 00:00:03,118
+One command repairs the whole project.
+
+2
+00:00:03,918 --> 00:00:06,816
+The first error needed no model at all.
+
+3
+00:00:06,816 --> 00:00:11,172
+The compiler knew the answer, so Fenvyr used it, and checked again.
+
+4
+00:00:11,972 --> 00:00:14,148
+The second one needed the model.
+
+5
+00:00:14,148 --> 00:00:17,599
+The change is shown line by line, with what proved it.
+
+6
+00:00:18,399 --> 00:00:20,506
+In total it fixed 3 of 4.
+
+7
+00:00:20,506 --> 00:00:24,131
+The last one needs two changes that belong together.
+
+8
+00:00:24,131 --> 00:00:29,473
+The small model could not do it, so Fenvyr says so, and leaves your code alone.
+
+9
+00:00:30,273 --> 00:00:31,679
+Changed your mind?
+
+10
+00:00:31,679 --> 00:00:33,963
+Undo takes back the newest fix.
+
+11
+00:00:34,763 --> 00:00:37,004
+Always read a fix before you keep it.
+
+12
+00:00:37,004 --> 00:00:39,405
+Code that compiles can still be wrong.
