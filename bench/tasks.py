@@ -94,3 +94,14 @@ func Area(w, h int) int {
 add("nil_map", "go", "practice", "test", 6, """
 package task
 
+func Count(words []string) map[string]int {
+	var out map[string]int
+	for _, w := range words {
+		out[w]++
+	}
+	return out
+}
+""", 'if Count([]string{"a", "a"})["a"] != 2 { t.Fatal("want 2") }', 'c := Count([]string{"x", "y"}); if len(c) != 2 || c["y"] != 1 { t.Fatal(c) }')
+add("string_number", "go", "practice", "check", 4, """
+package task
+
