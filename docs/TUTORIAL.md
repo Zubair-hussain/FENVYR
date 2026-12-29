@@ -36,3 +36,9 @@ The first time, builds are off. A build can run code that belongs to the project
 /undo                 take the newest fix back
 ```
 
+Every change is shown as a diff, together with what proved it. Read it before you keep it: a program that compiles can still be wrong.
+
+## 5. Fix code that runs but gives the wrong answer
+
+No compiler can see this kind of mistake, but a test can:
+
