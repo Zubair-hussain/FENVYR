@@ -110,3 +110,9 @@ fn device(exe: &std::path::Path) -> Option<String> {
     pick_device(&format!("{}\n{}", o.stdout, o.stderr))
 }
 
+fn pick_device(list: &str) -> Option<String> {
+    list.lines().filter_map(|l| l.trim().split_once(": "))
+        .find(|(id, name)| !id.contains(' ') && ["NVIDIA", "GeForce", "Radeon RX", "Radeon Pro", "Arc(TM)"].iter().any(|k| name.contains(k)))
+        .map(|(id, _)| id.to_string())
+}
+
