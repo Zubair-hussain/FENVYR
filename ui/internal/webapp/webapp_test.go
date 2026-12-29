@@ -116,3 +116,9 @@ func TestChatsAreKept(t *testing.T) {
 	}
 }
 
+func TestFilesOutsideTheProjectAreRefused(t *testing.T) {
+	dir := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(dir, "shop", "src"), 0o755)
+	_ = os.WriteFile(filepath.Join(dir, "shop", "src", "a.go"), []byte("package a"), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, "secret.txt"), []byte("private"), 0o644)
+	a := &App{engine: &fake{}, root: filepath.Join(dir, "shop")}
