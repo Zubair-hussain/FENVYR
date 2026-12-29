@@ -110,3 +110,19 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             for h in list(&r["hits"]) { o += &format!("{}:{}: {}\n", s(&h["file"]), h["line"], s(&h["text"])); }
             if o.is_empty() { o += "Nothing found.\n"; }
         }
+        "symbol" => {
+            for h in list(&r["symbols"]) { o += &format!("{}:{}: {} {}\n", s(&h["file"]), h["line"], s(&h["kind"]), s(&h["name"])); }
+            if o.is_empty() { o += "Nothing found.\n"; }
+        }
+        "errors" => {
+            let d = list(&r["diagnostics"]);
+            for d in &d {
+                o += &format!("{}:{}:{}: {}: {}{}\n", s(&d["file"]), d["line"], d["col"], s(&d["severity"]), s(&d["message"]), if s(&d["code"]).is_empty() { String::new() } else { format!(" [{}]", s(&d["code"])) });
+                if !s(&d["text"]).is_empty() { o += &format!("    {}\n", s(&d["text"])); }
+                if !s(&d["help"]).is_empty() { o += &format!("    help: {}\n", s(&d["help"])); }
+            }
+            let e = d.iter().filter(|d| d["severity"] == "error").count();
+            o += &format!("\n{}, {}\n", many(&json!(e), "error"), many(&json!(d.len() - e), "warning"));
+            for x in list(&r["ran"]) { o += &format!("  checked: {}\n", s(&x)); }
+            for x in list(&r["skipped"]) { o += &format!("  NOT checked: {}\n", s(&x)); }
+        }
