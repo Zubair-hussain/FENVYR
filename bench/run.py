@@ -69,3 +69,23 @@ class Engine:
         raise RuntimeError("the engine stopped")
 
 
+def validate():
+    """Every task must really be broken before Fenvyr sees it."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(t):
+        d = pathlib.Path(tempfile.mkdtemp(prefix="fenvyrbench-check-"))
+        write(d, FILES[t["lang"]], t["code"])
+        if t["lang"] == "rust":
+            write(d, "Cargo.toml", '[package]\nname = "task"\nversion = "0.1.0"\nedition = "2021"\n')
+        if t["lang"] == "go":
+            write(d, "go.mod", "module task\n\ngo 1.21\n")
+        broken = not hidden_passes(d, t)
+        shutil.rmtree(d, ignore_errors=True)
+        return broken
+    with ThreadPoolExecutor(4) as ex:
+        bad = [t["name"] for t, broken in zip(T, ex.map(one, T)) if not broken]
+    print(f"{len(T) - len(bad)} of {len(T)} tasks are really broken at the start.", "Not broken: " + ", ".join(bad) if bad else "")
+    return bool(bad)
+
+
