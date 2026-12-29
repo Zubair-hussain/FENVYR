@@ -280,3 +280,14 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		for _, s := range r.Ran {
 			p("    %s %s", green.Render("checked"), clean(s))
 		}
+		var skipped []string
+		_ = json.Unmarshal(r.Skipped, &skipped)
+		for _, s := range skipped {
+			p("    %s %s", yellow.Render("not checked"), clean(s))
+		}
+		if !r.Trusted && len(skipped) > 0 {
+			p("%s", dim.Render("Type /trust to allow full compiler checks in this folder."))
+		}
+		if errs > 0 {
+			p("%s", dim.Render("Type /fix to repair them, or /fix FILE:LINE for one."))
+		}
