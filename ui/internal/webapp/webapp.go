@@ -4,7 +4,6 @@ package webapp
 import (
 	"context"
 	"crypto/rand"
-	"crypto/subtle"
 	"embed"
 	"encoding/hex"
 	"encoding/json"
@@ -104,11 +103,11 @@ func send(w http.ResponseWriter, v any) {
 	_ = json.NewEncoder(w).Encode(v)
 }
 
-// Handler checks every request twice. The key stops other programs and web
-// pages from using the engine; the host check stops a website from pointing
-// its own name at this address.
+// Handler checks every request twice. Its one-time code (see sign.go) stops
+// other programs and web pages from using the engine; the host check stops a
+// website from pointing its own name at this address.
 func Handler(a *App, host, key string) http.Handler {
-	mux := http.NewServeMux()
+	mux, guard := http.NewServeMux(), newGuard(key)
 	for path, kind := range map[string]string{"index.html": "text/html", "app.css": "text/css", "app.js": "text/javascript"} {
 		body, _ := files.ReadFile(path)
 		at := "GET /" + path
@@ -122,8 +121,8 @@ func Handler(a *App, host, key string) http.Handler {
 	}
 	handle := func(at string, h http.HandlerFunc) {
 		mux.HandleFunc(at, func(w http.ResponseWriter, r *http.Request) {
-			if subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Fenvyr-Key")), []byte(key)) != 1 {
-				http.Error(w, "open the app from the link Fenvyr printed", http.StatusForbidden)
+			if err := guard.check(w, r); err != nil {
+				http.Error(w, err.Error(), http.StatusForbidden)
 				return
 			}
 			h(w, r)
@@ -215,9 +214,9 @@ func Handler(a *App, host, key string) http.Handler {
 		_, _ = w.Write(b)
 	})
 	handle("POST /api/upload", func(w http.ResponseWriter, r *http.Request) {
-		b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 40<<20))
+		b, err := io.ReadAll(r.Body)
 		if err != nil {
-			fail(w, errors.New("a picture can be at most 40 MB"))
+			fail(w, err)
 			return
 		}
 		ext := map[string]string{"image/png": ".png", "image/jpeg": ".jpg"}[http.DetectContentType(b)]
