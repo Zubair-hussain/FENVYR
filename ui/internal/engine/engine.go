@@ -14,3 +14,9 @@ import (
 	"sync"
 )
 
+// Event is something the engine reports while a call is still running.
+type Event struct {
+	Name string
+	Data json.RawMessage
+}
+
