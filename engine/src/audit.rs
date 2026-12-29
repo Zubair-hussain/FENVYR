@@ -35,3 +35,9 @@ pub struct Rule {
     #[serde(default)] #[cfg_attr(not(test), allow(dead_code))] pub good: String,
 }
 
+#[derive(Serialize, Clone, Debug)]
+pub struct Finding { pub rule: String, pub severity: String, pub cwe: u32, pub title: String, pub fix: String, pub file: String, pub line: u32, pub text: String, pub in_test: bool }
+
+#[derive(Serialize, Debug)]
+pub struct Audit { pub findings: Vec<Finding>, pub counts: BTreeMap<String, usize>, pub files: usize, pub lines: u64, pub rules: usize, pub suppressed: usize }
+
