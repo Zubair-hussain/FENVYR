@@ -19,3 +19,9 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 #side nav button:hover,.line:hover{background:var(--hover)}#side nav svg,.line>svg{color:var(--mid)}
 #side nav button.on,.line.on{background:var(--on)}
 .scroll{flex:1;overflow:auto;padding:0 8px 12px}
+#side h2{display:flex;align-items:center;justify-content:space-between;height:30px;margin:12px 0 2px;padding:0 0 0 8px;font-size:12.5px;font-weight:500;color:var(--mute)}#side h2 .icon{width:26px;height:26px}#side h2 svg{width:15px;height:15px}
+.line{position:relative}.line .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line time{color:var(--mute);font-size:12px}
+.line .icon{display:none;width:24px;height:24px}.line .icon svg{width:15px;height:15px}.line:hover .icon,.line:focus-within .icon{display:grid}.line:hover time,.line:focus-within time{display:none}
+.none{padding:4px 8px;color:var(--mute);font-size:13px}
+#side footer{display:flex;align-items:center;gap:9px;padding:12px 16px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line)}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);flex:none}#local{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
