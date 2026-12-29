@@ -183,3 +183,9 @@ Use `d.get(key)` or check `key in d`.
 ## IndexError | python | Index past the end
 Check `len(x)`, and remember that the last index is `len(x) - 1`.
 
+## ModuleNotFoundError; ImportError | python | A package cannot be imported
+Install it in the same environment with `python -m pip install name`. Do not give your own file the same name as a package.
+
+## TypeError | python | Wrong type or number of arguments
+Compare the call with the definition. Convert text with `int()` or `str()`.
+
