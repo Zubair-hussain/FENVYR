@@ -273,3 +273,11 @@ impl Index {
         Ok((ix, stats))
     }
 
+    fn save(&self, root: &Path) -> Result<()> {
+        let dir = state_dir(root)?;
+        let tmp = dir.join(format!("index.{}.tmp", std::process::id()));
+        std::fs::write(&tmp, postcard::to_stdvec(self)?).context("cannot write the index (is the disk full?)")?;
+        std::fs::rename(&tmp, index_path(root))?;
+        Ok(())
+    }
+
