@@ -558,3 +558,18 @@ func (m *Model) foot() string {
 		work = m.spin.View() + " " + title.Render(s+"…") + dim.Render(fmt.Sprintf(" (%ds · esc to interrupt)", int(time.Since(m.started).Seconds())))
 	}
 	under := m.menuView()
+	if under == "" {
+		builds := "builds: ask first"
+		if m.trusted {
+			builds = "builds: allowed"
+		}
+		model := m.model
+		if model == "" {
+			model = "auto model"
+		}
+		l, r := "  ? for shortcuts", builds+" · "+clean(model)+"  "
+		under = ansi.Truncate(dim.Render(l+strings.Repeat(" ", max(m.w-lipgloss.Width(l)-lipgloss.Width(r), 2))+r), m.w, "…")
+	}
+	return ansi.Truncate(work, m.w, "…") + "\n" + rule + "\n" + m.input.View() + "\n" + rule + "\n" + strings.TrimRight(under, "\n")
+}
+
