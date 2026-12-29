@@ -45,3 +45,8 @@ func enter(m *Model, text string) {
 	run(m, c)
 }
 
+// run carries out commands the way Bubble Tea would, without the spinner.
+func run(m *Model, c tea.Cmd) {
+	if c == nil {
+		return
+	}
