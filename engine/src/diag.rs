@@ -69,3 +69,9 @@ pub fn set_trusted(root: &Path, yes: bool) -> Result<()> {
     Ok(())
 }
 
+// ------------------------------------------------------------------- checking
+
+/// Runs every check that applies. `only` limits it to one file and the build it
+/// belongs to. The result can still name other files of that build, so a fix
+/// that breaks a neighbour is noticed.
+pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progress: &dyn Fn(&str)) -> Report {
