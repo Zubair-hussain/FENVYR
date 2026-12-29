@@ -289,3 +289,62 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			}
 			m.did(false, name, m.asked, red.Render("Error: "+clean(msg.err.Error())))
 		default:
+			var r struct {
+				As, File string
+				Name     string
+				Trusted  bool
+				Files    json.RawMessage
+				Lines    int64
+				Video    bool
+				Shots    []struct{ File string }
+			}
+			_ = json.Unmarshal(msg.raw, &r)
+			if r.As != "" {
+				msg.method = r.As
+			}
+			if r.Video && len(r.Shots) > 0 {
+				r.File = r.Shots[0].File
+			}
+			first := msg.method == "index" && m.about == ""
+			if msg.method == "index" {
+				m.about = plural(string(r.Files), "file") + ", " + many(int(r.Lines), "line")
+			}
+			switch s := render(msg.method, msg.raw, m.streamed); {
+			case first:
+			case msg.method == "fix":
+				m.fixes(msg.raw)
+			case msg.method == "image", msg.method == "video":
+				m.did(true, names[msg.method], m.asked, s)
+				if art := picture(r.File, min(m.w-6, 96), max(m.h-9, 6)); art != "" {
+					m.log = append(m.log, indent(strings.TrimRight(art, "\n")))
+				}
+			case msg.method == "ask", msg.method == "chat", msg.method == "explain":
+				if !m.streamed && r.As != "" {
+					m.say(s)
+				} else if s != "" {
+					m.log = append(m.log, hang(dim.Render("  ⎿  "), s, m.w))
+				}
+			case s != "":
+				name := names[msg.method]
+				if name == "" {
+					name = msg.method
+				}
+				m.did(true, name, m.asked, s)
+			}
+			switch msg.method {
+			case "trust":
+				m.trusted = true
+			case "untrust":
+				m.trusted = false
+			case "errors":
+				m.trusted = r.Trusted
+			}
+			if msg.method == "plugins" || msg.method == "plugin" {
+				m.busy = ""
+				m.layout(stick)
+				return m, m.findPlugins
+			}
+		}
+		m.busy = ""
+		m.layout(stick)
+		return m, nil
