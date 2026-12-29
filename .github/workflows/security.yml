@@ -71,3 +71,8 @@ jobs:
           sarif_file: sightaud.sarif
           category: sightaud
 
+  dependencies:
+    name: New libraries in a pull request
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    steps:
