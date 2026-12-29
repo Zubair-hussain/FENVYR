@@ -32,3 +32,10 @@ func (f *fake) Call(m string, p map[string]any, _ func(engine.Event)) (json.RawM
 }
 func (f *fake) Cancel() { f.cancelled = true }
 
+func screen(t *testing.T, f *fake) *Model {
+	t.Helper()
+	m := New(f, "C:/work/shop")
+	m.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
+	return m
+}
+
