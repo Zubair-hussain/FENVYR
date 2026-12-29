@@ -1,0 +1,43 @@
+1
+00:00:00,450 --> 00:00:03,179
+How does it handle a really big project?
+
+2
+00:00:03,979 --> 00:00:10,457
+This test project has more than 11 million lines, in more than 35,000 files.
+
+3
+00:00:10,457 --> 00:00:13,206
+It is made of copies of the Go source code.
+
+4
+00:00:14,006 --> 00:00:19,252
+The first read took about seven seconds when Windows had already seen the files.
+
+5
+00:00:19,252 --> 00:00:23,930
+With brand new files it had not finished after a hundred and ten seconds,
+
+6
+00:00:23,930 --> 00:00:27,030
+because Windows checks each one for viruses.
+
+7
+00:00:27,030 --> 00:00:29,785
+After that, only changed files are read.
+
+8
+00:00:30,585 --> 00:00:33,614
+Exact search takes about one and a half seconds.
+
+9
+00:00:33,614 --> 00:00:39,022
+The index rules out files that cannot match, and the rest are read from the disk.
+
+10
+00:00:39,822 --> 00:00:42,311
+Search by meaning with slash search,
+
+11
+00:00:42,311 --> 00:00:46,810
+by exact text with slash find, and by name with slash symbol.
