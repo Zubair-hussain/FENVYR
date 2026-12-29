@@ -50,3 +50,9 @@ pub fn name_for(text: &str, ext: &str) -> Result<PathBuf> {
     Ok((1..).map(|i| gallery().join(if i == 1 { format!("{slug}.{ext}") } else { format!("{slug}-{i}.{ext}") })).find(|p| !p.exists()).unwrap())
 }
 
+pub fn newest_picture() -> Option<PathBuf> {
+    std::fs::read_dir(gallery()).ok()?.flatten().map(|e| e.path()).filter(|p| is_picture(p)).max_by_key(|p| p.metadata().and_then(|m| m.modified()).ok())
+}
+
+pub fn is_picture(p: &Path) -> bool { p.extension().and_then(|e| e.to_str()).is_some_and(|e| matches!(e.to_ascii_lowercase().as_str(), "png" | "jpg" | "jpeg")) }
+
