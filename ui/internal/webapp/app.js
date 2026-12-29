@@ -196,3 +196,10 @@ async function open(path) {
   if (path) await api('open', { method: 'POST', body: JSON.stringify({ path }) });
   spoken = null; opened = null; await again(); fresh(); start();
 }
+async function start() {
+  const s = await quiet('status'); if (s) { trusted = s.trusted; models = s.models } state();
+  const p = await quiet('plugins'); own = Object.fromEntries((p?.plugins || []).map(g => [g.command, g])); ideas();
+  $('local').textContent = 'Reading the project'; const x = await quiet('index'); opened = x;
+  $('local').textContent = x ? `${many(x.files, 'file')}, ${x.lines.toLocaleString()} lines. On this computer` : 'Runs on this computer';
+}
+
