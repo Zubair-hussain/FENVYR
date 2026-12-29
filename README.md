@@ -38,3 +38,10 @@ fenvyr path/to/your/project
 
 Pictures, videos and chat are 5.3 GB more: see [docs/INSTALL.md](docs/INSTALL.md), which also explains how to build it yourself.
 
+| System | Programs | State |
+|---|---|---|
+| Windows 10 and 11, 64-bit | ready-made | Used and tested on Windows 10 |
+| Linux, x64 and arm64 | ready-made | New. Reports are welcome |
+| macOS, Apple chip | ready-made | New. Reports are welcome |
+| macOS, Intel chip | ready-made, with `brew install llama.cpp` first | New. No ready-made picture model runner |
+
