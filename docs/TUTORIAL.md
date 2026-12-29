@@ -87,3 +87,9 @@ Paste the whole message. Fenvyr shows the lines of your project it points to, th
 /docs strings.Split
 ```
 
+Add your own notes or a framework's documentation, and they are searched too:
+
+```powershell
+fenvyr docs --add C:\docs\react
+```
+
