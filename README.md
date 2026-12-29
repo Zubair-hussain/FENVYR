@@ -79,3 +79,9 @@ New here? Follow the [tutorial](docs/TUTORIAL.md), or watch the eleven short [vi
 | Java | Full, with javac | Yes | Yes |
 | C#, Kotlin, PHP, Ruby, Swift, Shell | Basic or none | Some rules | Mostly |
 
+The compiler checks for C, C++, Java and TypeScript types are written, and their output parsers are tested, but they have not been run against the real compilers yet. Reports are welcome.
+
+## How good is it?
+
+On 24 small mistakes in JavaScript, Python, Rust and Go that were not used for tuning, judged by hidden tests:
+
