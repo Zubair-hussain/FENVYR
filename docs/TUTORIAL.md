@@ -105,3 +105,9 @@ The same features in a window. Projects and past chats are on the left, the conv
 
 Run [setup with Create](INSTALL.md#install) once, and install [ffmpeg](https://ffmpeg.org) for videos and 4K. Then describe what you want, in any chat:
 
+```
+/image a red fox with a lantern in a snowy forest, 4k, wide
+/edit make it sunrise
+/video 20s the fox finds its way home
+```
+
