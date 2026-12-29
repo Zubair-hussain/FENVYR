@@ -273,3 +273,9 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
         let done = (m[1].parse::<u32>().unwrap_or(0) * 100 / all.max(1)).min(100);
         if done >= shown + 20 { shown = done; progress(&format!("filming, {done}%")); }
     });
+    let _ = std::fs::remove_dir_all(&tmp);
+    if let Err(e) = r { let _ = std::fs::remove_file(&part); return Err(e); }
+    std::fs::rename(&part, out)?;
+    Ok(())
+}
+
