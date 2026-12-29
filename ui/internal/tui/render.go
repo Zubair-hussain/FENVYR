@@ -206,3 +206,17 @@ func (m *Model) fixes(raw json.RawMessage) {
 		s := fmt.Sprintf("Added %s, removed %s. Proved by %s", many(plus, "line"), many(minus, "line"), clean(x.VerifiedBy))
 		m.did(true, "Update", at, dim.Render(first(x.Target.Message, 1))+"\n"+strings.Join(append(tried, s), "\n")+"\n"+d)
 	}
+	switch {
+	case r.Message != "":
+		m.say(clean(r.Message))
+	case r.Total == 0:
+		m.say("There are no errors to fix.")
+	default:
+		s := bold.Render(fmt.Sprintf("%d of %d fixed.", r.Fixed, r.Total))
+		if r.Fixed > 0 {
+			s += " Read the changes before you keep them. /undo takes back the newest one."
+		}
+		m.say(s)
+	}
+}
+
