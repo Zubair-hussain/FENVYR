@@ -79,3 +79,16 @@ On a GTX 1050 with 4 GB, one picture takes about four minutes and an edit six to
 
 **Update your graphics driver first, and save your work.** Drawing uses the whole card. On the laptop this was built on, with an NVIDIA driver from early 2023, Windows crashed once while a video was being made. Setting `FENVYR_IMAGE_DEVICE` or `FENVYR_GPU_LAYERS` changes which part of the computer does the work.
 
+## Settings
+
+| Variable | Meaning |
+|---|---|
+| `FENVYR_HOME` | Folder for models and settings. Default `~/.fenvyr` |
+| `FENVYR_GALLERY` | Folder for pictures and videos. Default `~/Fenvyr` |
+| `FENVYR_DEVICE` | Graphics device, such as `Vulkan1`. Chosen for you by default |
+| `FENVYR_IMAGE_DEVICE` | Device that draws, such as `Vulkan0`. `CPU` uses the processor, which is much slower |
+| `FENVYR_GPU_LAYERS` | `0` uses only the processor |
+| `FENVYR_ENGINE` | Path of the engine program |
+| `FENVYR_PORT` | Port of the app window. Random by default |
+| `FENVYR_NO_BROWSER` | Set to `1` to stop the app window opening by itself |
+
