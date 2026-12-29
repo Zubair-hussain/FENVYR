@@ -44,3 +44,24 @@ unpack() { # archive, program, folder
     rm -rf "$tmp" "$1"
 }
 
+vulkan() { { has ldconfig && ldconfig -p; /sbin/ldconfig -p; } 2>/dev/null | grep -q 'libvulkan\.so\.1'; }
+
+runner='' run_hash='' draw='' draw_hash=''
+case "$(uname -s)-$(uname -m)" in
+    Darwin-arm64)
+        runner=macos-arm64 run_hash=2a02258c145384f428207ac4b315861250a4b798a005188d2a7f48309a881b41
+        draw=Darwin-macOS-26.7.3-arm64 draw_hash=102e391f5a3cebfba1c31aa78d00bf3f26a6f5fcb013e5100797234af396a904 ;;
+    Darwin-x86_64) ;;
+    Linux-x86_64)
+        if vulkan; then
+            runner=ubuntu-vulkan-x64 run_hash=a503a4882ad27bff381b087f2a724fb8979d8e25a5366f31b9af992a1b564ee6
+            draw=Linux-Ubuntu-24.04-x86_64-vulkan draw_hash=62a5d3f3913ec80cda499c2d2bd52e6d2e49eff6aa021dfbb2a5aa2bb8193d61
+        else
+            echo "No Vulkan driver was found, so the processor will be used."
+            runner=ubuntu-x64 run_hash=f740b64cefd0de80e83fb9075fad7be447b48fa2e68417ea1158219d8cb97f2c
+            draw=Linux-Ubuntu-24.04-x86_64 draw_hash=d4ea6a1a1e3d98ae55efb136ea62c1e86406547896766fc14dd75cc75e9393dd
+        fi ;;
+    Linux-aarch64|Linux-arm64)
+        if vulkan; then runner=ubuntu-vulkan-arm64 run_hash=c2e14056d197001d32c8523199348dbbb74e6d348bb3ec632d11093399eaa4e8
+        else runner=ubuntu-arm64 run_hash=3faec8796c792c4bdc9f84259646ea86b5f396c030b83ddc1d9cd51bb0308586; fi ;;
+    *) fail "there is no ready-made model runner for $(uname -s) $(uname -m). On Windows, use scripts/setup.ps1." ;;
