@@ -12,3 +12,8 @@ WORK.mkdir(exist_ok=True)
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="fenvyr-video-")).resolve()  # the full name, so it can be replaced below
 for n in ("shop", "price", "api"):
     shutil.copytree(ROOT / "examples" / n, tmp / n)
+# Without a big project, the recording of it from last time is kept.
+old = WORK / "captures.json"
+out = json.loads(old.read_text(encoding="utf-8")) if old.exists() else {}
+
+
