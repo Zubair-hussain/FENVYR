@@ -62,3 +62,8 @@ pub struct Fixer<'a> {
     pub methods: Vec<String>,
 }
 
+pub const METHODS: &[&str] = &["compiler", "patch", "context", "loop"];
+
+struct Window { start: usize, end: usize }
+
+impl Fixer<'_> {
