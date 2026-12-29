@@ -164,3 +164,14 @@ def is_palindrome(text):
     return text == text[::-1]
 """, "assert m.is_palindrome('Level')", "assert m.is_palindrome('noon'); assert not m.is_palindrome('Noob'); assert m.is_palindrome('Abba')")
 add("text_plus_number", "python", "heldout", "test", 2, """
+def greeting(name, age):
+    return name + " is " + age
+""", "assert m.greeting('Ali', 30) == 'Ali is 30'", "assert m.greeting('Sana', 5) == 'Sana is 5'")
+add("missing_key", "python", "heldout", "test", 4, """
+def tally(words):
+    counts = {}
+    for w in words:
+        counts[w] += 1
+    return counts
+""", "assert m.tally(['a', 'b', 'a']) == {'a': 2, 'b': 1}", "assert m.tally([]) == {}; assert m.tally(['z', 'z', 'z']) == {'z': 3}")
+add("bad_indent", "python", "heldout", "check", 4, """
