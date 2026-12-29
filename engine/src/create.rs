@@ -279,3 +279,14 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
     Ok(())
 }
 
+fn wrap(s: &str, width: usize) -> String {
+    let (mut out, mut n) = (String::new(), 0);
+    for w in s.split_whitespace() {
+        let l = w.chars().count();
+        if n > 0 && n + 1 + l > width { out.push('\n'); n = 0; } else if n > 0 { out.push(' '); n += 1; }
+        out += w;
+        n += l;
+    }
+    out
+}
+
