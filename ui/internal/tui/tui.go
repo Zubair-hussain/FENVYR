@@ -451,3 +451,12 @@ var pastedError = regexp.MustCompile(`(?i)(traceback \(most recent|panicked at|g
 func (m *Model) submit(text string) tea.Cmd {
 	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang("❯ ", first(text, 12), m.w-2)))
 	defer m.layout(true)
+	if !strings.HasPrefix(text, "/") {
+		if pastedError.MatchString(text) {
+			return m.call("explain", map[string]any{"text": text})
+		}
+		return m.call("talk", map[string]any{"text": text})
+	}
+	name, rest, _ := strings.Cut(text, " ")
+	rest = strings.TrimSpace(rest)
+	args := map[string]any{"text": rest}
