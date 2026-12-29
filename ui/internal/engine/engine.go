@@ -99,3 +99,14 @@ func startCommand(cmd *exec.Cmd) (*Client, error) {
 		return nil, err
 	}
 	out, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, err
+	}
+	if err := cmd.Start(); err != nil {
+		return nil, fmt.Errorf("cannot start the engine: %w", err)
+	}
+	c := &Client{cmd: cmd, in: in, waiting: map[int]*call{}}
+	go c.read(out)
+	return c, nil
+}
+
