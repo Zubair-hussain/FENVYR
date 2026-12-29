@@ -89,3 +89,16 @@ func TestRecord(t *testing.T) {
 	update(tea.WindowSizeMsg{Width: w, Height: h})
 	do(m.Init())
 	idle()
+	for text := range strings.SplitSeq(os.Getenv("FENVYR_TYPE"), "\n") {
+		for _, r := range text {
+			update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{r}})
+			time.Sleep(35 * time.Millisecond)
+		}
+		time.Sleep(300 * time.Millisecond)
+		if !strings.HasSuffix(text, "/") {
+			update(tea.KeyMsg{Type: tea.KeyEnter})
+			idle()
+		}
+		time.Sleep(400 * time.Millisecond)
+	}
+	b, _ := json.Marshal(frames)
