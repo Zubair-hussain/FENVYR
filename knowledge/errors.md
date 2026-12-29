@@ -27,3 +27,9 @@ Add the crate to Cargo.toml, declare the file with `mod name;`, or fix the `use`
 ## E0277; is not satisfied | rust | A type lacks a required trait
 Derive or implement the trait. For `?`, the function's error type must convert from the inner one. Index with `usize`.
 
+## E0106; missing lifetime specifier | rust | A returned reference needs a lifetime
+Say which input it comes from: `fn f<'a>(x: &'a str) -> &'a str`. Or return an owned value.
+
+## E0373; may outlive the current function | rust | A closure borrows something that may be gone
+Add `move` before the closure. Clone first if you still need the value.
+
