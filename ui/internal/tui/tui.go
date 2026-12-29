@@ -139,3 +139,11 @@ func (m *Model) findPlugins() tea.Msg {
 		return nil
 	}
 	out := pluginsMsg{}
+	for _, p := range r.Plugins {
+		if p.On {
+			out = append(out, command{"/" + clean(p.Command), clean(p.Args), clean(p.About)})
+		}
+	}
+	return out
+}
+
