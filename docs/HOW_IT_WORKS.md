@@ -47,3 +47,11 @@ The model is **not** asked to find errors. Small models report problems that are
 | `context` | Adds the whole function, related definitions from the index, and the offline guide | Editors that search the codebase first |
 | `loop` | The model explains the cause, tries, reads why the try failed, and tries again, three times | Agents that work in a loop |
 
+Coding tools such as Claude Code, Codex and Cursor are known for these general ideas. Fenvyr does not contain their code or call their services: every method here is its own, and all of them use the model on your computer.
+
+After **every** attempt the change is written to disk and checked by the same tool that found the error. It is taken back if:
+
+- the error is still there, or a new one appears in the changed lines
+- it deletes working code, or rewrites far more than needed
+- it hides the problem, with `@ts-ignore`, `as any`, `#[allow]`, `todo!()` and similar
+
