@@ -50,3 +50,14 @@ impl Lang {
         })
     }
 
+    pub fn name(self) -> &'static str {
+        match self {
+            C => "c", Cpp => "cpp", Rust => "rust", Go => "go", JavaScript => "javascript",
+            Jsx => "jsx", TypeScript => "typescript", Tsx => "tsx", Python => "python",
+            Java => "java", CSharp => "csharp", Kotlin => "kotlin", Swift => "swift",
+            Php => "php", Ruby => "ruby", Shell => "shell", Sql => "sql", Html => "html",
+            Css => "css", Json => "json", Yaml => "yaml", Toml => "toml",
+            Markdown => "markdown", Text => "text",
+        }
+    }
+
