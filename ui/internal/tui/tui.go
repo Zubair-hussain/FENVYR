@@ -500,3 +500,8 @@ func (m *Model) submit(text string) tea.Cmd {
 	return nil
 }
 
+// commands lists the built-in commands and the ones plugins add.
+func (m *Model) commands() []command {
+	return append(commands[:len(commands):len(commands)], m.plugins...)
+}
+
