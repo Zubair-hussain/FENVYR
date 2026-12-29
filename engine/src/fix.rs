@@ -275,3 +275,10 @@ fn is_test(file: &str, line: &str) -> bool {
     f.split('/').any(|p| p == "tests" || p == "test" || p == "__tests__") || f.contains("_test.") || f.contains(".test.") || f.contains(".spec.") || f.rsplit('/').next().is_some_and(|n| n.starts_with("test")) || line.contains("assert")
 }
 
+pub fn run_command(root: &Path, argv: &[String]) -> Result<crate::proc::Output> {
+    let exe = which(&argv[0]).with_context(|| format!("{} was not found", argv[0]))?;
+    let o = run(Command::new(exe).args(&argv[1..]).env("GOTOOLCHAIN", "local"), root, None, Duration::from_secs(120))?;
+    if o.timed_out { bail!("`{}` ran for more than 2 minutes", argv.join(" ")); }
+    Ok(o)
+}
+
