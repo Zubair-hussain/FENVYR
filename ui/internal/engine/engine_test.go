@@ -54,3 +54,8 @@ func TestCallsEventsAndErrors(t *testing.T) {
 	if err != nil || string(r) != `"hi"` || len(events) != 1 || events[0] != "working" {
 		t.Fatalf("got %s %v %v", r, err, events)
 	}
+	if _, err := c.Call("fail", nil, nil); err == nil || err.Error() != "no such file" {
+		t.Fatalf("got %v", err)
+	}
+}
+
