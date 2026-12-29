@@ -232,3 +232,8 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
     const FPS: f64 = 30.0;
     let (w, h) = dimensions(&shots[0].picture)?;
     let (w, h) = if w > h { (1920, 1080) } else if h > w { (1080, 1920) } else { (1080, 1080) };
+    let n = shots.len();
+    let fade = if n > 1 { 0.7 } else { 0.0 };
+    let each = (seconds + fade * (n as f64 - 1.0)) / n as f64;
+    if each < fade * 2.0 + 0.5 { bail!("{seconds:.0} seconds is too short for {n} pictures"); }
+    let frames = (each * FPS).round() as u32;
