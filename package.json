@@ -1,0 +1,15 @@
+{
+  "name": "fenvyr",
+  "version": "0.1.0",
+  "description": "A free, open-source coding assistant that runs on your own computer: finds and fixes errors, draws pictures and makes short films",
+  "keywords": ["coding-assistant", "offline", "local-llm", "cli", "terminal", "code-review", "security-audit", "developer-tools"],
+  "homepage": "https://zubair-hussain.github.io/FENVYR/",
+  "bugs": "https://github.com/Zubair-hussain/FENVYR/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/Zubair-hussain/FENVYR.git" },
+  "license": "MIT",
+  "bin": { "fenvyr": "npm/fenvyr.js" },
+  "files": ["npm/fenvyr.js", "install.ps1", "install.sh", "THIRD_PARTY_NOTICES.md"],
+  "os": ["win32", "darwin", "linux"],
+  "cpu": ["x64", "arm64"],
+  "engines": { "node": ">=18" }
+}
