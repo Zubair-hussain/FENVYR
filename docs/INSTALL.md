@@ -11,3 +11,11 @@ Used and tested on Windows 10 with 16 GB of memory and an NVIDIA GTX 1050 (4 GB)
 | Graphics card | Optional. Without one, answers are slower |
 | Internet | Once, for setup. Never after that |
 
+## Install
+
+**Windows**, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
+```
+
