@@ -311,3 +311,17 @@ mod tests {
         for (s, w) in [("make an image of a red fox", Some("image")), ("Please draw a cat in space", Some("image")), ("can you create a 30 second video about rain?", Some("video")),
             ("create an image upload component", None), ("make a function that parses video metadata", None), ("where is the image loaded?", None), ("what is a mutex?", None)] { assert_eq!(wants(s), w, "{s}"); }
     }
+    #[test] fn sizes_are_read_and_fitted() {
+        let d = tempfile::tempdir().unwrap();
+        let p = d.path().join("a.png");
+        let mut b = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+        b.extend([0, 0, 15, 0, 0, 0, 8, 112, 8, 2]);
+        std::fs::write(&p, &b).unwrap();
+        assert_eq!(dimensions(&p).unwrap(), (3840, 2160));
+        assert_eq!(edit_size(&p).unwrap(), (1280, 720));
+        let j = d.path().join("a.jpg");
+        std::fs::write(&j, [0xff, 0xd8, 0xff, 0xe0, 0, 4, 1, 2, 0xff, 0xc0, 0, 17, 8, 2, 0, 3, 0, 3]).unwrap();
+        assert_eq!(dimensions(&j).unwrap(), (768, 512));
+        std::fs::write(&p, "hello").unwrap();
+        assert!(dimensions(&p).is_err());
+    }
