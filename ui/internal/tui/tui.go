@@ -110,3 +110,12 @@ func New(e Engine, root string) *Model {
 	return &Model{engine: e, root: root, input: in, spin: spinner.New(spinner.WithSpinner(spinner.Spinner{Frames: []string{"·", "◇", "◈", "◆", "◈", "◇"}, FPS: time.Second / 7}), spinner.WithStyle(lipgloss.NewStyle().Foreground(accent)))}
 }
 
+// Run shows the interface until the user leaves.
+func Run(e Engine, root string) error {
+	m := New(e, root)
+	p := tea.NewProgram(m, tea.WithAltScreen(), tea.WithMouseCellMotion())
+	m.send = func(msg tea.Msg) { p.Send(msg) }
+	_, err := p.Run()
+	return err
+}
+
