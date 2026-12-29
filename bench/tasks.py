@@ -188,3 +188,8 @@ def slug(title):
     return "-".join(parts)
 """, "", "assert m.slug('My Big Post') == 'my-big-post'")
 add("wrong_type", "rust", "heldout", "check", 2, """
+pub fn mean(total: u32, count: u32) -> f64 {
+    total / count
+}
+""", "", "assert_eq!(mean(3, 2), 1.5);")
+add("borrow_conflict", "rust", "heldout", "check", 3, """
