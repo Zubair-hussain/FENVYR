@@ -259,3 +259,27 @@ func Handler(a *App, host, key string) http.Handler {
 			_ = json.NewEncoder(w).Encode(v)
 			_ = http.NewResponseController(w).Flush()
 		}
+		// Closing the page stops the work it asked for.
+		stop := context.AfterFunc(r.Context(), e.Cancel)
+		defer stop()
+		res, err := e.Call(req.Method, req.Params, func(ev engine.Event) { line(map[string]any{"event": ev.Name, "data": ev.Data}) })
+		if err != nil {
+			line(map[string]any{"error": err.Error()})
+			return
+		}
+		line(map[string]any{"result": res})
+	})
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Host != host {
+			http.Error(w, "wrong address", http.StatusForbidden)
+			return
+		}
+		h := w.Header()
+		h.Set("Content-Security-Policy", "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src data: blob:; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+		h.Set("X-Content-Type-Options", "nosniff")
+		h.Set("Referrer-Policy", "no-referrer")
+		h.Set("Cache-Control", "no-store")
+		mux.ServeHTTP(w, r)
+	})
+}
+
