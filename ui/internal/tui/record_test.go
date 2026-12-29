@@ -49,3 +49,43 @@ func TestRecord(t *testing.T) {
 	update := func(msg tea.Msg) {
 		mu.Lock()
 		_, cmd := m.Update(msg)
+		// Drawing takes minutes, so long waits keep one screen every two seconds.
+		now := time.Since(start).Seconds()
+		long := m.busy != "" && time.Since(m.started) > 6*time.Second && len(frames) > 0 && now-frames[len(frames)-1].At < 2
+		if v := m.View(); !long && (len(frames) == 0 || frames[len(frames)-1].Screen != v) {
+			frames = append(frames, frame{now, v})
+		}
+		mu.Unlock()
+		do(cmd)
+	}
+	do = func(cmd tea.Cmd) {
+		if cmd == nil {
+			return
+		}
+		go func() {
+			switch msg := cmd().(type) {
+			case nil:
+			case tea.BatchMsg:
+				for _, c := range msg {
+					do(c)
+				}
+			default:
+				update(msg)
+			}
+		}()
+	}
+	m.send = update
+	idle := func() {
+		for {
+			time.Sleep(150 * time.Millisecond)
+			mu.Lock()
+			busy := m.busy != ""
+			mu.Unlock()
+			if !busy {
+				return
+			}
+		}
+	}
+	update(tea.WindowSizeMsg{Width: w, Height: h})
+	do(m.Init())
+	idle()
