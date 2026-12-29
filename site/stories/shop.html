@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three of four errors fixed, and one honest no | Fenvyr</title>
+<meta name="description" content="A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/stories/shop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Three of four errors fixed, and one honest no">
+<meta property="og:description" content="A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/shop.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/lantern.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="story">
+<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<main>
+<div class="cover"><img src="../art/lantern.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
+<article>
+<h1>Three of four errors fixed, and one honest no</h1>
+<p class="intro">A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.</p>
+<p>The project is <a href="https://github.com/Zubair-hussain/FENVYR/tree/main/examples/shop">examples/shop</a>: a cart that adds up prices. Its errors are the kind that everybody who learns Rust meets. We typed <code>/fix</code> and watched.</p>
+<h2>What it changed</h2>
+<ul><li><strong>Line 13.</strong> A function wanted to change the cart but had only borrowed it to read. The fix was one word: <code>&amp;self</code> became <code>&amp;mut self</code>.</li><li><strong>Line 17.</strong> A sum mixed two sizes of number. The values are now converted before they are added.</li><li><strong>Line 18.</strong> The total had the wrong type for the function that returns it. It is now converted.</li></ul>
+<figure><img src="../art/terminal.png" alt="The terminal after /fix: three changes proved by cargo and one error that was not fixed" width="1418" height="1282"><figcaption>The real run, from start to finish.</figcaption></figure>
+<h2>What it refused</h2>
+<p>The last error needs two changes that belong together. The first two methods caused a new error on another line. The third deleted working code. Fenvyr checked each try with the compiler, threw it away and put the file back as it was.</p>
+<p>That refusal is the point. A tool that writes something in every case leaves you to find out which answers were wrong. Here the report says 3 of 4, and the fourth is yours.</p>
+<h2>What to take from it</h2>
+<p>Read the changes before you keep them. The conversion on line 18 stops the program if the total ever becomes too large, which is fine for a small shop and wrong for a bank. <code>/undo</code> takes back the newest change.</p>
+</article>
+<a class="onward" href="eleven-million-lines.html"><img src="../art/library.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>Searching eleven million lines on an old laptop</b></a>
+</main>
+</body>
+</html>
