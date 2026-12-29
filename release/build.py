@@ -37,8 +37,8 @@ Small models can write code, but they are weak at **repairing** it: they often g
 The numbers below are what came out, good or bad.
 """)
     yield code("""
-!git clone -q --depth 1 https://github.com/Zubair-hussain/FENVYR.git fenvyr
-%cd fenvyr/release/kaggle
+!git clone -q --depth 1 https://github.com/Zubair-hussain/FENVYR.git /kaggle/tmp/fenvyr
+%cd /kaggle/tmp/fenvyr/release/kaggle
 %pip install -q -U bitsandbytes peft
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 """)
