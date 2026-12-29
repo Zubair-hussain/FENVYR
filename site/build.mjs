@@ -1,5 +1,6 @@
-// Writes site/data.js and checks that every rule also works in the page: node site/build.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+// Writes site/data.js, the story pages and the cards on the front page, and checks that every rule also works in the page: node site/build.mjs
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import stories from "./stories.mjs";
 const at = (p) => new URL(p, import.meta.url), rules = JSON.parse(readFileSync(at("../plugins/sightaud/rules.json"), "utf8"));
 globalThis.window = globalThis; await import("./audit.js");
 // Rust can ignore upper and lower case from the middle of a pattern on; browsers cannot, so letters are spelled out.
@@ -29,4 +30,54 @@ for (const r of rules) for (const l of r.languages) {
   if (!hit(r.bad) || (r.good && hit(r.good))) { wrong++; console.log("WRONG", r.id, l, hit(r.bad) ? "catches the good example" : "misses the bad example"); }
 }
 writeFileSync(at("data.js"), "// Made by site/build.mjs from plugins/sightaud/rules.json\nwindow.RULES = " + JSON.stringify(rules.map(({ bad, good, ...r }) => r)) + ";\n");
+
+const FILMS = [["01-what-it-is", "What it is", 36], ["02-set-up", "Set it up", 50], ["03-find-errors", "Find errors", 35], ["04-fix-errors", "Fix errors", 40], ["05-three-methods", "Three methods", 46], ["06-audit", "Audit a project", 28], ["07-millions-of-lines", "Search millions of lines", 47], ["08-explain", "Explain code", 30], ["09-app-window", "The app window", 34], ["10-pictures-and-videos", "Pictures and films", 55], ["11-how-good-is-it", "How good is it?", 40]];
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const parts = {
+  films: FILMS.map(([f, name, s]) => `<a class="film-card" href="../videos/${f}.mp4" data-film><span><img src="posters/${f}.jpg" alt="" width="1280" height="720" loading="lazy"><time>${time(s)}</time></span><strong>${name}</strong></a>`),
+  cases: stories.filter((s) => s.kind === "Case study").map((s) => `<a class="case" href="stories/${s.id}.html"><img src="art/${s.art}.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>${s.title}</h3><p>${s.intro}</p><u>Read the case study</u></div></a>`),
+  posts: stories.filter((s) => s.kind === "Article").map((s) => `<a class="post" href="stories/${s.id}.html"><img src="art/${s.art}.jpg" alt="" width="1100" height="619" loading="lazy"><h3>${s.title}</h3><p>${s.intro}</p></a>`),
+};
+let home = readFileSync(at("index.html"), "utf8");
+for (const [k, v] of Object.entries(parts)) home = home.replace(new RegExp(`<!-- ${k} -->[\\s\\S]*?<!-- /${k} -->`), () => `<!-- ${k} -->\n${v.join("\n")}\n<!-- /${k} -->`);
+writeFileSync(at("index.html"), home);
+mkdirSync(at("stories"), { recursive: true });
+const site = "https://zubair-hussain.github.io/FENVYR/", plain = (t) => t.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
+stories.forEach((s, i) => {
+  const next = stories[(i + 1) % stories.length];
+  writeFileSync(at(`stories/${s.id}.html`), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${s.title} | Fenvyr</title>
+<meta name="description" content="${plain(s.intro)}">
+<link rel="canonical" href="${site}stories/${s.id}.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="${s.title}">
+<meta property="og:description" content="${plain(s.intro)}">
+<meta property="og:url" content="${site}stories/${s.id}.html">
+<meta property="og:image" content="${site}art/${s.art}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="story">
+<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<main>
+<div class="cover"><img src="../art/${s.art}.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
+<article>
+<h1>${s.title}</h1>
+<p class="intro">${s.intro}</p>
+${s.body}
+</article>
+<a class="onward" href="${next.id}.html"><img src="../art/${next.art}.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>${next.title}</b></a>
+</main>
+</body>
+</html>
+`);
+});
+console.log(`${stories.length} stories, ${FILMS.length} videos`);
 console.log(`${rules.length} rules, ${wrong} wrong`); process.exit(wrong ? 1 : 0);
