@@ -351,3 +351,10 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		if u := r.Usage; u != nil && u.Seconds > 0 {
 			p("%s", dim.Render(fmt.Sprintf("%s, %.0f tokens a second, on this computer", u.Model, float64(u.Tokens)/u.Seconds)))
 		}
+	case "models":
+		for _, m := range r.Models {
+			p("%s  %s", m.Name, dim.Render(fmt.Sprintf("%d MB", m.Bytes/1e6)))
+		}
+		if len(r.Models) == 0 {
+			p("No models are installed. Put a .gguf file in ~/.fenvyr/models")
+		}
