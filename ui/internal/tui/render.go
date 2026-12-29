@@ -7,3 +7,23 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/charmbracelet/lipgloss"
+	"github.com/charmbracelet/x/ansi"
+)
+
+var (
+	accent  = lipgloss.AdaptiveColor{Light: "#A45A10", Dark: "#E8A857"}
+	muted   = lipgloss.AdaptiveColor{Light: "#6F6F6F", Dark: "#8C8C8C"}
+	title   = lipgloss.NewStyle().Bold(true).Foreground(accent)
+	dim     = lipgloss.NewStyle().Foreground(muted)
+	bold    = lipgloss.NewStyle().Bold(true)
+	red     = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "#B91C1C", Dark: "#F87171"})
+	yellow  = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "#A16207", Dark: "#FBBF24"})
+	green   = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "#15803D", Dark: "#4ADE80"})
+	asked   = lipgloss.NewStyle().Background(lipgloss.AdaptiveColor{Light: "#EEEEEE", Dark: "#303030"})
+	added   = lipgloss.NewStyle().Background(lipgloss.AdaptiveColor{Light: "#DDF4E3", Dark: "#143D22"})
+	removed = lipgloss.NewStyle().Background(lipgloss.AdaptiveColor{Light: "#FBE1E1", Dark: "#4A1E1E"})
+	blue    = lipgloss.NewStyle().Foreground(lipgloss.AdaptiveColor{Light: "#1D4ED8", Dark: "#93C5FD"})
+	control = regexp.MustCompile("\x1b\\[[0-9;?]*[ -/]*[@-~]|\x1b\\][^\x07\x1b]*(?:\x07|\x1b\\\\)|[\x00-\x08\x0b-\x1f\x7f]|\u009b")
+)
+
