@@ -80,3 +80,11 @@ func chats() []chatInfo {
 	return out[:min(len(out), 200)]
 }
 
+func projects() []string {
+	var all []string
+	if b, err := os.ReadFile(filepath.Join(dataDir(), "projects.json")); err == nil {
+		_ = json.Unmarshal(b, &all)
+	}
+	return slices.DeleteFunc(all, func(p string) bool { st, err := os.Stat(p); return err != nil || !st.IsDir() })
+}
+
