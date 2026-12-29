@@ -52,3 +52,22 @@ fn main() {
     std::process::exit(match run(args) { Ok(c) => c, Err(e) => { eprintln!("error: {e:#}"); 2 } });
 }
 
+fn run(args: Vec<String>) -> anyhow::Result<i32> {
+    let (mut root, mut as_json, mut words, mut p) = (".".to_string(), false, Vec::<String>::new(), Map::new());
+    let mut it = args.into_iter();
+    while let Some(a) = it.next() {
+        let mut val = |name: &str| it.next().ok_or_else(|| anyhow::anyhow!("{name} needs a value"));
+        match a.as_str() {
+            "--root" => root = val("--root")?,
+            "--json" => as_json = true,
+            "--limit" => { p.insert("limit".into(), val("--limit")?.parse::<u64>().map_err(|_| anyhow::anyhow!("--limit needs a number"))?.into()); }
+            "--seconds" | "--seed" => { p.insert(a[2..].into(), val(&a)?.parse::<i64>().map_err(|_| anyhow::anyhow!("{a} needs a number"))?.into()); }
+            "--shape" | "--music" | "--pictures" | "--model" | "--methods" | "--run" | "--at" | "--format" | "--fail-on" | "--add" => { let v = val(&a)?; p.insert(a[2..].replace('-', "_"), v.into()); }
+            "--four-k" | "--no-captions" | "--regex" | "--all" | "--tests" | "--no-model" => { p.insert(a[2..].replace('-', "_"), true.into()); }
+            "-h" | "--help" | "help" => { println!("{HELP}"); return Ok(0); }
+            "--version" => { println!("fenvyr-engine {}", env!("CARGO_PKG_VERSION")); return Ok(0); }
+            s if s.starts_with("--") => anyhow::bail!("unknown option {s}. Run with --help to see them all"),
+            _ => words.push(a),
+        }
+    }
+    if words.is_empty() { println!("{HELP}"); return Ok(0); }
