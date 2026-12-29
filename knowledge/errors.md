@@ -63,3 +63,9 @@ Delete the import line. `goimports` does this for you.
 ## undefined: | go | This name does not exist
 Check spelling and capital letters, import the package, or build the whole folder (`go run .`) and not one file.
 
+## cannot use | go | The type does not match
+Convert explicitly, such as `int64(x)` or `strconv.Itoa(n)`. For interfaces, check that every method exists and whether it needs a pointer receiver.
+
+## missing return | go | A path ends without returning
+Add a return after the last if or loop.
+
