@@ -134,3 +134,29 @@ func Handler(a *App, host, key string) http.Handler {
 		send(w, map[string]any{"root": root, "projects": projects(), "chats": chats(), "gallery": gallery()})
 	})
 	handle("POST /api/open", func(w http.ResponseWriter, r *http.Request) {
+		var req struct{ Path string }
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&req); err != nil {
+			fail(w, err)
+			return
+		}
+		if err := a.open(req.Path); err != nil {
+			fail(w, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	handle("GET /api/chat/{id}", func(w http.ResponseWriter, r *http.Request) {
+		path, err := chatPath(r.PathValue("id"))
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			http.Error(w, "that chat is not there any more", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write(b)
+	})
+	handle("PUT /api/chat/{id}", func(w http.ResponseWriter, r *http.Request) {
