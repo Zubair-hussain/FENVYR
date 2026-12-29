@@ -416,3 +416,8 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 			m.layout(false)
 		}
 		return nil, true
+	case "?":
+		if m.input.Value() == "" && m.busy == "" {
+			return m.submit("/help"), true
+		}
+	case "enter":
