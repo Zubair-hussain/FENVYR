@@ -61,3 +61,15 @@ Put any chat model in GGUF format in `~/.fenvyr/models`. Code uses the best code
 
 ## Checkers
 
+Fenvyr finds more errors when these are installed. It always tells you which checks did not run.
+
+| Language | Tool | Without it |
+|---|---|---|
+| Rust | cargo | Unclosed brackets, strings and comments only |
+| Go | go | Same |
+| JavaScript | Node.js 22 or newer | Same |
+| TypeScript, React | Node.js, and `typescript` in the project's `node_modules` | `.ts` syntax only. `.tsx` and `.jsx` need `typescript` |
+| Python | Python 3 | Same as Rust |
+| C, C++ | clang or gcc | Same as Rust |
+| Java | javac | Same as Rust |
+
