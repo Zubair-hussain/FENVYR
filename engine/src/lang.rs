@@ -316,3 +316,9 @@ mod tests {
         assert_eq!(bracket_error(s.as_bytes(), &x), None, "{s}");
     }
 
+    #[test] fn comments_and_strings_are_not_code() {
+        assert!(!code("x = 1; // eval(a)", JavaScript).contains("eval"));
+        assert!(!code("s := `eval(` + \"eval(\"", Go).contains("eval"));
+        assert!(!code("# eval(\nx = '''eval('''", Python).contains("eval"));
+        assert!(code("a /* x */ eval(b)", C).contains("eval"));
+    }
