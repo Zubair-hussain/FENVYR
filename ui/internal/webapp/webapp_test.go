@@ -84,3 +84,12 @@ func TestOnlyFilesFromTheGalleryAreServed(t *testing.T) {
 	}
 }
 
+func ask(a *App, method, path, body string) *httptest.ResponseRecorder {
+	r := httptest.NewRequest(method, path, strings.NewReader(body))
+	r.Host = "127.0.0.1:9"
+	r.Header.Set("X-Fenvyr-Key", "secret")
+	w := httptest.NewRecorder()
+	Handler(a, "127.0.0.1:9", "secret").ServeHTTP(w, r)
+	return w
+}
+
