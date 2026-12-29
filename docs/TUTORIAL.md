@@ -28,3 +28,11 @@ The first time, builds are off. A build can run code that belongs to the project
 /trust
 ```
 
+## 4. Fix errors
+
+```
+/fix                  every error
+/fix src/main.rs:13   one error
+/undo                 take the newest fix back
+```
+
