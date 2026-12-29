@@ -157,3 +157,12 @@ mod tests {
         assert_eq!((f.len(), f[0].line, n), (1, 2, 1));
         assert_eq!(scan("// sightaud:ignore\neval(x)\n", JavaScript, "a.js").1, 1);
     }
+    #[test] fn secrets_are_never_printed() {
+        let s = concat!("pass", "word = \"hunter2hunter\"");
+        assert!(!format!("{:?}", scan(s, Python, "a.py").0).contains("hunter2"));
+    }
+    #[test] fn test_code_is_marked() {
+        let f = scan("fn a() { b().unwrap(); }\n#[cfg(test)]\nmod t { fn c() { d().unwrap(); } }", Rust, "src/a.rs").0;
+        assert_eq!(f.iter().map(|f| f.in_test).collect::<Vec<_>>(), [false, true]);
+    }
+}
