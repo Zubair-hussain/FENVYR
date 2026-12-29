@@ -62,3 +62,9 @@ pub fn size(shape: &str) -> Result<(u32, u32)> {
 
 /// The shape at the end of a wish: "a lighthouse, tall" or "a cat, 4k, square".
 pub fn shape_in(text: &str) -> &'static str {
+    static SHAPE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i),\s*(wide|tall|square)\s*(?:,\s*4k\s*)?$").unwrap());
+    SHAPE.captures(text).map_or("", |m| match m[1].to_lowercase().as_str() { "tall" => "tall", "square" => "square", _ => "wide" })
+}
+
+/// Width and height, from the first bytes of a PNG or JPEG.
+pub fn dimensions(p: &Path) -> Result<(u32, u32)> {
