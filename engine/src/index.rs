@@ -151,3 +151,21 @@ static SYMBOLS: LazyLock<Vec<SymRule>> = LazyLock::new(|| {
     ]
 });
 
+pub fn symbols_of(src: &[u8], lang: Lang) -> Vec<(String, &'static str, u32)> {
+    if !SYMBOLS.iter().any(|r| r.langs.contains(&lang)) { return vec![]; }
+    let code = lex(src, lang).mask(src, &[Kind::Code]);
+    let mut out = vec![];
+    for r in SYMBOLS.iter().filter(|r| r.langs.contains(&lang)) {
+        let (mut at, mut line) = (0, 1u32);
+        for c in r.re.captures_iter(&code) {
+            let m = c.get(1).unwrap();
+            if matches!(m.as_str(), "if" | "for" | "while" | "switch" | "return" | "catch" | "else") { continue; }
+            line += code.as_bytes()[at..m.start()].iter().filter(|&&b| b == b'\n').count() as u32;
+            at = m.start();
+            out.push((m.as_str().to_string(), r.kind, line));
+        }
+    }
+    out.sort_by_key(|s| s.2);
+    out
+}
+
