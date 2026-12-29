@@ -110,3 +110,18 @@ func startCommand(cmd *exec.Cmd) (*Client, error) {
 	return c, nil
 }
 
+func (c *Client) read(r io.Reader) {
+	br := bufio.NewReaderSize(r, 1<<20)
+	for {
+		line, err := br.ReadBytes('\n')
+		if len(line) > 0 {
+			c.handle(line)
+		}
+		if err != nil {
+			break
+		}
+	}
+	_ = c.cmd.Wait()
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.dead = errors.New("the engine has stopped. Restart Fenvyr")
