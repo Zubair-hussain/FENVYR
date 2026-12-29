@@ -125,3 +125,9 @@ python bench/run.py --split heldout --model fenvyr-1.5b --out bench/results/held
 python bench/run.py --split heldout --model qwen2.5-coder-1.5b --out bench/results/heldout-base.json
 ```
 
+**Publish it only if it repairs more tasks than the base model.** Fine-tuning can also make a model worse.
+"""),
+    code('''
+FIXED, BASE_FIXED = None, None   # fill in both measured numbers, out of 24
+REPO = "YOUR_NAME/fenvyr-1.5b"
+
