@@ -18,3 +18,11 @@ import (
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
 )
 
+type fake struct {
+	method    string
+	params    map[string]any
+	reply     string
+	err       error
+	cancelled bool
+}
+
