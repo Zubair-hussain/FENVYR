@@ -183,3 +183,8 @@ def positive(values):
     return out
 """, "", "assert m.positive([1, -2, 3]) == [1, 3]")
 add("open_string", "python", "heldout", "check", 2, """
+def slug(title):
+    parts = title.lower().split(" )
+    return "-".join(parts)
+""", "", "assert m.slug('My Big Post') == 'my-big-post'")
+add("wrong_type", "rust", "heldout", "check", 2, """
