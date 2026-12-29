@@ -179,3 +179,9 @@ function page(id, title, about, ...body) { $('main').classList.remove('start'); 
 function ago(t) { const m = (Date.now() - new Date(t)) / 60000; return m < 1 ? 'now' : m < 60 ? Math.floor(m) + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : m < 10080 ? Math.floor(m / 1440) + 'd' : Math.floor(m / 10080) + 'w' }
 /** A line in the sidebar. A button cannot hold another button, so it is a div that acts as one. */
 function entry(label, f, on, ...k) { const e = el('div', 'line' + (on ? ' on' : ''), ...k); e.tabIndex = 0; e.setAttribute('role', 'button'); e.title = label; if (on) e.setAttribute('aria-current', 'true'); e.onclick = f; e.onkeydown = v => { if (v.target == e && (v.key == 'Enter' || v.key == ' ')) { v.preventDefault(); f() } }; return e }
+function side() {
+  $('projects').replaceChildren(...home.projects.slice(0, 6).map(p => entry(p, () => open(p), p == home.root, icon('folder'), el('span', 't', base(p)))));
+  const list = home.chats.filter(c => c.project == home.root);
+  $('chats').replaceChildren(...list.length ? list.map(c => entry(c.title, () => load(c.id), c.id == chat?.id, el('span', 't', c.title), el('time', '', run?.chat.id == c.id ? '●' : ago(c.updated)), tool('trash', 'Delete this chat', async e => { e.stopPropagation(); if (run?.chat.id == c.id || !await question('Delete this chat?', `“${c.title}” will be removed from this computer. Pictures, videos and code changes stay.`, 'Delete')) return; await api('chat/' + c.id, { method: 'DELETE' }); if (chat?.id == c.id) fresh(); await again() }))) : [el('div', 'none', 'Chats about this project appear here')]);
+  $('where').children[1].textContent = home.root ? base(home.root) : '';
+}
