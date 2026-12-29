@@ -366,3 +366,5 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 	return strings.TrimRight(b.String(), "\n")
 }
 
+// place lets hits print themselves without repeating the conversion above.
+func (p place) place() string { return p.String() }
