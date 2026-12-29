@@ -13,11 +13,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: windows-x64, os: windows-latest, target: x86_64-pc-windows-msvc, goos: windows, goarch: amd64 }
-          - { name: linux-x64, os: ubuntu-latest, target: x86_64-unknown-linux-musl, goos: linux, goarch: amd64 }
-          - { name: linux-arm64, os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, goos: linux, goarch: arm64 }
-          - { name: macos-arm64, os: macos-latest, target: aarch64-apple-darwin, goos: darwin, goarch: arm64 }
-          - { name: macos-x64, os: macos-latest, target: x86_64-apple-darwin, goos: darwin, goarch: amd64 }
+          # Each build is NAME:RUST_TARGET:GO_ARCH.
+          - { name: windows, os: windows-latest, goos: windows, builds: "windows-x64:x86_64-pc-windows-msvc:amd64" }
+          - { name: linux-x64, os: ubuntu-latest, goos: linux, builds: "linux-x64:x86_64-unknown-linux-musl:amd64" }
+          - { name: linux-arm64, os: ubuntu-24.04-arm, goos: linux, builds: "linux-arm64:aarch64-unknown-linux-musl:arm64" }
+          # Mac machines are scarce, so one builds both.
+          - { name: macos, os: macos-latest, goos: darwin, builds: "macos-arm64:aarch64-apple-darwin:arm64 macos-x64:x86_64-apple-darwin:amd64" }
+    name: build ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -36,18 +38,19 @@ jobs:
           cache-dependency-path: ui/go.sum
       - name: Build
         env:
-          TARGET: ${{ matrix.target }}
+          BUILDS: ${{ matrix.builds }}
           GOOS: ${{ matrix.goos }}
-          GOARCH: ${{ matrix.goarch }}
-          NAME: ${{ matrix.name }}
         run: |
-          rustup target add "$TARGET"
           exe=""; if [ "$GOOS" = windows ]; then exe=.exe; fi
-          mkdir -p dist
-          (cd engine && cargo build --release --locked --target "$TARGET")
-          cp "engine/target/$TARGET/release/fenvyr-engine$exe" dist/
-          (cd ui && go build -trimpath -ldflags "-s -w" -o "../dist/fenvyr$exe" .)
-          sh scripts/package.sh "$NAME"
+          for build in $BUILDS; do
+            IFS=: read -r name target goarch <<< "$build"
+            rustup target add "$target"
+            rm -rf dist; mkdir dist
+            (cd engine && cargo build --release --locked --target "$target")
+            cp "engine/target/$target/release/fenvyr-engine$exe" dist/
+            (cd ui && GOARCH="$goarch" go build -trimpath -ldflags "-s -w" -o "../dist/fenvyr$exe" .)
+            sh scripts/package.sh "$name"
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.name }}
@@ -56,14 +59,17 @@ jobs:
 
   try:
     needs: build
+    # A system whose build is missing fails here, without holding up the others.
+    if: ${{ !cancelled() }}
+    name: try ${{ matrix.name }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: windows-x64, os: windows-latest }
+          - { name: windows, os: windows-latest }
           - { name: linux-x64, os: ubuntu-latest }
           - { name: linux-arm64, os: ubuntu-24.04-arm }
-          - { name: macos-arm64, os: macos-latest }
+          - { name: macos, os: macos-latest }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     defaults:
@@ -93,7 +99,7 @@ jobs:
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: try
+    needs: [build, try]
     runs-on: ubuntu-latest
     permissions:
       contents: write
