@@ -188,3 +188,13 @@ func (c *Client) Close() {
 	_ = c.in.Close()
 }
 
+func (c *Client) send(v any) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	c.writeMu.Lock()
+	defer c.writeMu.Unlock()
+	_, err = c.in.Write(append(b, '\n'))
+	return err
+}
