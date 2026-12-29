@@ -244,3 +244,15 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		if len(r.Hits) == 0 {
 			p("Nothing found.")
 		}
+	case "symbol":
+		var s []struct {
+			place
+			Name, Kind string
+		}
+		_ = json.Unmarshal(r.Symbols, &s)
+		for _, h := range s {
+			p("%s  %s %s", h.place, dim.Render(h.Kind), clean(h.Name))
+		}
+		if len(s) == 0 {
+			p("Nothing found.")
+		}
