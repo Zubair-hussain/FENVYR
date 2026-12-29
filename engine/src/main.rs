@@ -152,3 +152,9 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             if !r["removed_plugin"].is_null() { o += &format!("Removed {}\n", s(&r["removed_plugin"])); }
             for g in list(&r["plugins"]) { o += &format!("{:<4} {:<12} {}{}\n", if g["on"] == true { "on" } else { "off" }, s(&g["command"]), s(&g["about"]), if g["bundled"] == true { "  (comes with Fenvyr)" } else { "" }); }
         }
+        "explain" | "ask" | "chat" => {
+            if !streamed { o += &s(&r["answer"]); }
+            let src = list(&r["sources"]);
+            if !src.is_empty() { o += &format!("\n\nRead: {}\n", src.iter().map(s).collect::<Vec<_>>().join(", ")); }
+            o += "\n";
+        }
