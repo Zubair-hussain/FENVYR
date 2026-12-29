@@ -351,3 +351,8 @@ impl Window {
     }
 }
 
+/// Small models often drop the indentation the whole block shares.
+fn reindent(old: &[&str], new: &str) -> Vec<String> {
+    let ind = |l: &str| l.len() - l.trim_start().len();
+    let first = |ls: &[&str]| ls.iter().find(|l| !l.trim().is_empty()).map(|l| l.to_string()).unwrap_or_default();
+    let mut ls: Vec<&str> = new.split('\n').map(|l| l.trim_end_matches('\r')).collect();
