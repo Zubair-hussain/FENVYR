@@ -252,3 +252,10 @@ func Handler(a *App, host, key string) http.Handler {
 		delete(req.Params, "add")
 		e, _ := a.now()
 		w.Header().Set("Content-Type", "application/x-ndjson")
+		var mu sync.Mutex
+		line := func(v any) {
+			mu.Lock()
+			defer mu.Unlock()
+			_ = json.NewEncoder(w).Encode(v)
+			_ = http.NewResponseController(w).Flush()
+		}
