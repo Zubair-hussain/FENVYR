@@ -10,3 +10,8 @@ function Find-Tool([string]$name, [string[]]$places, [string]$help) {
     }
     throw "$name was not found. $help"
 }
+$cargo = Find-Tool 'cargo.exe' @("$HOME\.cargo\bin\cargo.exe") 'Install Rust from https://rustup.rs'
+$go = Find-Tool 'go.exe' @("$HOME\sdk\go*\bin\go.exe", 'C:\Program Files\Go\bin\go.exe') 'Install Go from https://go.dev/dl'
+$dist = Join-Path $root 'dist'
+New-Item -ItemType Directory -Force $dist | Out-Null
+
