@@ -83,3 +83,12 @@ func Path() (string, error) {
 	return "", fmt.Errorf("%s was not found next to %s", name, self)
 }
 
+// Start runs the engine for one project folder.
+func Start(root string) (*Client, error) {
+	path, err := Path()
+	if err != nil {
+		return nil, err
+	}
+	return startCommand(exec.Command(path, "--root", root, "serve"))
+}
+
