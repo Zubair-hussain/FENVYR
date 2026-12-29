@@ -21,3 +21,10 @@ python bench/run.py --validate
 - Do not tune prompts on the `heldout` tasks. Use `practice`.
 - Never report a benchmark number that nobody measured.
 - Nothing may send a user's code to the internet.
+
+**A new version**, for the owner
+
+1. Write the same version in `engine/Cargo.toml` and `package.json`, and let `cargo build` update `Cargo.lock`.
+2. Push a tag such as `v0.2.0`. The programs are built, tested and published, and then the npm package.
+
+npm wants the very first version to come from a person: `npm login`, then `npm publish` in this folder. After that, let npm trust the workflow, so that no password is stored: `npm trust github fenvyr --repo Zubair-hussain/FENVYR --file npm.yml --allow-publish`.
