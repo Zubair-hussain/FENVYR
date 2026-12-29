@@ -102,3 +102,8 @@ pub fn audit(rules: &[Rule], root: &Path, ix: &Index, under: Option<&str>, inclu
     let suppressed = parts.iter().map(|p| p.1).sum();
     let mut findings: Vec<Finding> = parts.into_iter().flat_map(|p| p.0).filter(|f| include_tests || !f.in_test).collect();
     findings.sort_by(|a, b| (rank(&a.severity), &a.file, a.line, &a.rule).cmp(&(rank(&b.severity), &b.file, b.line, &b.rule)));
+    let mut counts: BTreeMap<String, usize> = ["critical", "high", "medium", "low"].iter().map(|s| (s.to_string(), 0)).collect();
+    for f in &findings { *counts.entry(f.severity.clone()).or_default() += 1; }
+    Ok(Audit { findings, counts, files: files.len(), lines: files.iter().map(|f| f.lines as u64).sum(), rules: rules.len(), suppressed })
+}
+
