@@ -85,3 +85,8 @@ The compiler checks for C, C++, Java and TypeScript types are written, and their
 
 On 24 small mistakes in JavaScript, Python, Rust and Go that were not used for tuning, judged by hidden tests:
 
+| | Found | Really repaired | Looked repaired but wrong |
+|---|---|---|---|
+| 1.5B model (the default) | 24 | **20** | 2 |
+| 0.5B model | 24 | **14** | 4 |
+
