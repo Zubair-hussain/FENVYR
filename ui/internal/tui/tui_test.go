@@ -129,3 +129,10 @@ func TestEscapeStopsWorkAndDoesNotQuit(t *testing.T) {
 	}
 }
 
+func TestProjectTextCannotControlTheTerminal(t *testing.T) {
+	got := clean("a\x1b[2Jb\x1b]0;owned\x07c\x07\rd\te")
+	if got != "abcd    e" {
+		t.Errorf("got %q", got)
+	}
+}
+
