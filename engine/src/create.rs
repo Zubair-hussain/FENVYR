@@ -96,3 +96,21 @@ fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn 
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     no_window(cmd);
     own_group(cmd);
+    let mut child = cmd.spawn().with_context(|| format!("cannot start {name}"))?;
+    let _job = tie_to_us(&child);
+    let (tx, rx) = std::sync::mpsc::channel::<String>();
+    let pipes: [Box<dyn Read + Send>; 2] = [Box::new(child.stdout.take().unwrap()), Box::new(child.stderr.take().unwrap())];
+    for mut p in pipes {
+        let tx = tx.clone();
+        std::thread::spawn(move || {
+            // Progress bars end their lines with \r, so read_line would miss them.
+            let (mut buf, mut line) = ([0u8; 4096], vec![]);
+            while let Ok(n) = p.read(&mut buf) {
+                if n == 0 { break; }
+                for &b in &buf[..n] { if b == b'\n' || b == b'\r' { if !line.is_empty() && tx.send(String::from_utf8_lossy(&line).into_owned()).is_err() { return; } line.clear(); } else { line.push(b); } }
+            }
+            if !line.is_empty() { let _ = tx.send(String::from_utf8_lossy(&line).into_owned()); }
+        });
+    }
+    drop(tx);
+    let (start, mut last) = (Instant::now(), std::collections::VecDeque::new());
