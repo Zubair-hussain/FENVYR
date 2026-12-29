@@ -14,3 +14,8 @@ svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .closed #side{display:none}#show{display:none}.closed #show{display:grid}
 .sidetop{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px 16px}
 .brand{display:flex;gap:9px;align-items:center;font-weight:600;font-size:15px}.brand svg{width:20px;height:20px}
+#side nav{padding:4px 8px 6px;display:grid}
+#side nav button,.line{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:0 8px;border-radius:9px;text-align:left}
+#side nav button:hover,.line:hover{background:var(--hover)}#side nav svg,.line>svg{color:var(--mid)}
+#side nav button.on,.line.on{background:var(--on)}
+.scroll{flex:1;overflow:auto;padding:0 8px 12px}
