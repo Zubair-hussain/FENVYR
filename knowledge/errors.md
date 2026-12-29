@@ -123,3 +123,9 @@ Give each item a stable id: `<li key={item.id}>`. Avoid the index if the list ca
 ## Maximum update depth exceeded | react | An effect triggers itself
 The effect changes something in its own dependency list. Remove that dependency, or use the function form `set(x => x + 1)`.
 
+## Hydration failed; did not match | react | Server and browser HTML differ
+Do not use dates, random values or `window` during the first render. Set them in `useEffect`.
+
+## TS2322; TS2345; is not assignable to | typescript | The type does not fit
+Compare both types in the message. Fix the value, widen the declared type, or narrow with a check. Avoid `as any`.
+
