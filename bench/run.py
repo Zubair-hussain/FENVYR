@@ -50,3 +50,9 @@ def hidden_passes(d, t):
         return False
 
 
+class Engine:
+    def __init__(self, root, home):
+        exe = os.environ.get("FENVYR_ENGINE") or str(ROOT / "dist" / ("fenvyr-engine" + EXE))
+        self.p = subprocess.Popen([exe, "--root", str(root), "serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8", env={**os.environ, "FENVYR_HOME": str(home)})
+        self.n = 0
+
