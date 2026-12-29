@@ -104,3 +104,8 @@ func send(w http.ResponseWriter, v any) {
 	_ = json.NewEncoder(w).Encode(v)
 }
 
+// Handler checks every request twice. The key stops other programs and web
+// pages from using the engine; the host check stops a website from pointing
+// its own name at this address.
+func Handler(a *App, host, key string) http.Handler {
+	mux := http.NewServeMux()
