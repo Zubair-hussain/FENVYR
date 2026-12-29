@@ -60,3 +60,8 @@ pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
     out
 }
 
+pub fn docs_dir() -> std::path::PathBuf { app_dir().join("docs") }
+
+/// Copies Markdown and text files into the offline library.
+pub fn add(path: &Path) -> Result<usize> {
+    if !path.exists() { bail!("{} does not exist", path.display()); }
