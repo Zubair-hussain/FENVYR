@@ -1,0 +1,338 @@
+{
+ "summary": {
+  "split": "heldout",
+  "model": "1.5b",
+  "methods": "all",
+  "tasks": 24,
+  "found": 24,
+  "fixed": 20,
+  "wrongly_claimed": 2,
+  "seconds": 123.0,
+  "by_language": {
+   "javascript": "5/6",
+   "python": "5/6",
+   "rust": "4/6",
+   "go": "6/6"
+  }
+ },
+ "tasks": [
+  {
+   "name": "celsius",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: the answer changed nothing"
+   ],
+   "seconds": 19.6,
+   "correct": false
+  },
+  {
+   "name": "sort_numbers",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.3,
+   "correct": true
+  },
+  {
+   "name": "deep_name",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.2,
+   "correct": true
+  },
+  {
+   "name": "const_change",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.9,
+   "correct": true
+  },
+  {
+   "name": "await_plain",
+   "lang": "javascript",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.1,
+   "correct": true
+  },
+  {
+   "name": "extra_brace",
+   "lang": "javascript",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.4,
+   "correct": true
+  },
+  {
+   "name": "last_item",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.2,
+   "correct": true
+  },
+  {
+   "name": "palindrome",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: the answer changed nothing"
+   ],
+   "seconds": 10.0,
+   "correct": false
+  },
+  {
+   "name": "text_plus_number",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.6,
+   "correct": true
+  },
+  {
+   "name": "missing_key",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.9,
+   "correct": true
+  },
+  {
+   "name": "bad_indent",
+   "lang": "python",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.8,
+   "correct": true
+  },
+  {
+   "name": "open_string",
+   "lang": "python",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.3,
+   "correct": true
+  },
+  {
+   "name": "wrong_type",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "compiler"
+   ],
+   "reasons": [],
+   "seconds": 1.5,
+   "correct": false
+  },
+  {
+   "name": "borrow_conflict",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "context"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing"
+   ],
+   "seconds": 5.5,
+   "correct": false
+  },
+  {
+   "name": "missing_arm",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 3.8,
+   "correct": true
+  },
+  {
+   "name": "lifetime",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 3.3,
+   "correct": true
+  },
+  {
+   "name": "inclusive_range",
+   "lang": "rust",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 6.8,
+   "correct": true
+  },
+  {
+   "name": "char_index",
+   "lang": "rust",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 7.5,
+   "correct": true
+  },
+  {
+   "name": "missing_return",
+   "lang": "go",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 4.2,
+   "correct": true
+  },
+  {
+   "name": "unused_import",
+   "lang": "go",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 4.6,
+   "correct": true
+  },
+  {
+   "name": "max_start",
+   "lang": "go",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 8.6,
+   "correct": true
+  },
+  {
+   "name": "divide_zero",
+   "lang": "go",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 9.0,
+   "correct": true
+  },
+  {
+   "name": "reverse_text",
+   "lang": "go",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 9.5,
+   "correct": true
+  },
+  {
+   "name": "wrong_result_type",
+   "lang": "go",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 4.4,
+   "correct": true
+  }
+ ]
+}
