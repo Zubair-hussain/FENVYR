@@ -238,3 +238,9 @@ async function send(text, label) {
   save(c).catch(e => { $('note').textContent = 'This chat could not be saved: ' + e.message });
 }
 
+/* ---------- Message box ---------- */
+function state() {
+  $('go').hidden = !!run; $('stop').hidden = !run; $('go').disabled = !$('q').value.trim();
+  $('access').className = 'chip' + (trusted ? ' full' : ''); $('access').children[1].textContent = trusted ? 'Builds allowed' : 'Ask before builds';
+  $('model').firstChild.textContent = model ? nice(model) : 'Auto'; $('q').placeholder = attached ? 'Say what to change in this picture' : chat?.items.length ? 'Ask for a follow-up' : 'Ask about your code, or describe a picture or video';
+}
