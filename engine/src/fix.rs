@@ -34,3 +34,8 @@ pub struct Outcome {
     pub target: Diagnostic,
     pub attempts: Vec<Attempt>,
     pub diff: String,
+    /// What proved the fix. Compiling is not the same as being correct.
+    pub verified_by: String,
+    pub note: String,
+}
+
