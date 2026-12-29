@@ -48,3 +48,9 @@ No compiler can see this kind of mistake, but a test can:
 /fix run python test_calc.py
 ```
 
+Fenvyr runs the command, follows the failure to the code that caused it, and repairs it until the command passes. If fixing one bug uncovers the next, it carries on. If the command never passes, every change is taken back.
+
+## 6. Audit with /sightaud
+
+sightaud is a plugin that comes with Fenvyr.
+
