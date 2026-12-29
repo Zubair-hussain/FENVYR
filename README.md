@@ -45,3 +45,22 @@ Pictures, videos and chat are 5.3 GB more: see [docs/INSTALL.md](docs/INSTALL.md
 | macOS, Apple chip | ready-made | New. Reports are welcome |
 | macOS, Intel chip | ready-made, with `brew install llama.cpp` first | New. No ready-made picture model runner |
 
+## Use
+
+| Type | To |
+|---|---|
+| `/errors` | find every error in the project |
+| `/fix` or `/fix src/main.rs:13` | fix all errors, or one |
+| `/fix run go test ./...` | fix code until your tests pass |
+| `/undo` | take back the newest fix |
+| `/image a red fox in the snow, 4k` | draw a picture |
+| `/edit make it sunrise` | change the newest picture |
+| `/video 20s the fox finds its way home` | make a short film |
+| `/chat` and any question | talk about anything |
+| `/sightaud` | check security and risky code |
+| `/explain src/main.rs:17`, or paste an error | understand it |
+| `/search where is the token checked` | find code by what it is about |
+| `/find text` and `/symbol name` | find exact text, or a definition |
+| `/docs E0382` | read offline documentation |
+| `/plugins` | see your plugins |
+
