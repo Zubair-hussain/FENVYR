@@ -1,0 +1,8 @@
+{
+  "name": "sightaud",
+  "version": "1.0.0",
+  "about": "Security and quality audit: 56 rules, no model, no internet",
+  "kind": "audit",
+  "command": "sightaud",
+  "rules": "rules.json"
+}
