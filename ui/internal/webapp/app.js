@@ -262,3 +262,10 @@ const opt = (n, title, about, f, on) => press('opt', () => { shut(); f() }, icon
 
 /** Asks in a window of its own. With `field`, returns the text that was typed. */
 function question(title, text, yes, field, test) {
+  const d = $('ask'), [h, p, i, bad, row] = d.firstChild.children; h.textContent = title; p.textContent = text; row.lastChild.textContent = yes; bad.textContent = ''; i.hidden = field == null; i.value = field || '';
+  return new Promise(done => { let ok = false; row.firstChild.onclick = () => d.close(); d.firstChild.onsubmit = async e => { e.preventDefault(); if (test) try { await test(i.value) } catch (x) { bad.textContent = sentence(x.message); return } ok = true; d.close() }; d.onclose = () => done(ok && (field == null || i.value)); d.showModal(); if (field != null) i.focus() });
+}
+const folder = () => question('Open a folder', 'Paste the full path of a project. It opens here, and nothing in it is changed.', 'Open', '', path => open(path));
+async function access() {
+  if (run) return;
+  if (!trusted && !await question('Allow builds in this project?', 'A full check starts the project’s own build, and a build can run code that belongs to the project. Only allow it for projects you trust.', 'Allow builds')) return;
