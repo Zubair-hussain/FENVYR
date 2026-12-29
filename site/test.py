@@ -4,6 +4,7 @@ import sys
 from urllib.parse import parse_qs, unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
+ICONS = "[...document.querySelectorAll('link[rel=icon], link[rel=apple-touch-icon], link[rel=manifest]')].map(l => l.href)"
 here, bad = pathlib.Path(__file__).parent, []
 
 
@@ -49,12 +50,14 @@ with sync_playwright() as p:
         page.set_viewport_size({"width": size[0], "height": size[1]}); check(f"no sideways scrolling at {size[0]}", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
     page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); page.wait_for_timeout(500)
     check("every picture is there", page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)") == [], page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"))
+    there = lambda l: pathlib.Path(unquote(urlsplit(l).path).lstrip("/")).exists()
+    icons = page.evaluate(ICONS); check("the tab and phone icons are there", len(icons) == 4 and all(map(there, icons)), icons)
     names = page.evaluate("[...document.querySelectorAll('.case, .post')].map(a => a.getAttribute('href'))"); check("three case studies and four articles", len(names) == 7, names)
     for name in names:
         page.goto((here / name).as_uri()); page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); page.wait_for_timeout(150)
         links = page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith('file:'))")
-        gone = [l for l in links if not pathlib.Path(unquote(urlsplit(l).path).lstrip("/")).exists()] + page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
-        check(f"{name} reads well", page.locator("article p").count() >= 5 and not gone, gone)
+        gone = [l for l in links + page.evaluate(ICONS) if not there(l)] + page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
+        check(f"{name} reads well", page.locator("article p").count() >= 5 and len(page.evaluate(ICONS)) == 4 and not gone, gone)
     plain = browser.new_context(java_script_enabled=False).new_page(); plain.goto((here / "index.html").as_uri())
     check("the page also shows without scripts", all(plain.locator(q).count() == n and plain.locator(q).first.is_visible() for q, n in ((".film-card", 11), (".case", 3), (".post", 4), (".feat", 3), ("#report", 1))))
     browser.close()
