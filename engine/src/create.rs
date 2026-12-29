@@ -114,3 +114,20 @@ fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn 
     }
     drop(tx);
     let (start, mut last) = (Instant::now(), std::collections::VecDeque::new());
+    let mut stop = |why: &str| { end_group(&child); let _ = child.kill(); let _ = child.wait(); anyhow::anyhow!("{why}") };
+    loop {
+        match rx.recv_timeout(Duration::from_millis(200)) {
+            Ok(l) => { on(&l); last.push_back(l); if last.len() > 12 { last.pop_front(); } }
+            Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => break,
+            Err(_) => {}
+        }
+        if cancel.load(Ordering::Relaxed) { return Err(stop("stopped")); }
+        if start.elapsed() > limit { return Err(stop(&format!("{name} took longer than {} minutes", limit.as_secs() / 60))); }
+    }
+    if !child.wait()?.success() {
+        let why = last.iter().rev().find(|l| l.to_lowercase().contains("error") || l.contains("failed")).or(last.back()).cloned().unwrap_or_default();
+        bail!("{name} failed: {}", why.trim().chars().take(300).collect::<String>());
+    }
+    Ok(())
+}
+
