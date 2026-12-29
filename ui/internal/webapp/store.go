@@ -100,3 +100,16 @@ type made struct {
 	At   time.Time `json:"at"`
 }
 
+func creations() []made {
+	out := []made{}
+	files, _ := os.ReadDir(gallery())
+	for _, f := range files {
+		if st, err := f.Info(); err == nil && st.Mode().IsRegular() && kinds[strings.ToLower(filepath.Ext(f.Name()))] != "" && !strings.Contains(f.Name(), ".part.") {
+			out = append(out, made{f.Name(), st.ModTime()})
+		}
+	}
+	slices.SortFunc(out, func(a, b made) int { return b.At.Compare(a.At) })
+	return out[:min(len(out), 60)]
+}
+
+var kinds = map[string]string{".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".mp4": "video/mp4"}
