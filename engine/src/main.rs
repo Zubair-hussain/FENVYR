@@ -41,3 +41,9 @@ Usage: fenvyr-engine [--root DIR] [--json] COMMAND
   models                      list installed models
   serve                       JSON lines on stdin and stdout, for user interfaces
 
+Options: --limit N  --model NAME  --methods compiler,patch,context,loop
+         --at FILE:LINE  --tests (audit test code too)  --format text|md|sarif
+         --fail-on critical|high|medium|low  --no-model";
+
+fn many(n: &Value, word: &str) -> String { format!("{n} {word}{}", if n == 1 { "" } else { "s" }) }
+
