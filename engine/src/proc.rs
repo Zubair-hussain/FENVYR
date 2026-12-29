@@ -63,3 +63,12 @@ pub fn run(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) 
         let _ = child.kill();
         let _ = child.wait();
     }
+    let text = |h: std::thread::JoinHandle<Vec<u8>>| String::from_utf8_lossy(&h.join().unwrap_or_default()).into_owned();
+    Ok(Output { ok, stdout: text(a), stderr: text(b), timed_out })
+}
+
+#[cfg(windows)]
+pub fn no_window(cmd: &mut Command) {
+    use std::os::windows::process::CommandExt;
+    cmd.creation_flags(0x0800_0000);
+}
