@@ -129,3 +129,9 @@ Do not use dates, random values or `window` during the first render. Set them in
 ## TS2322; TS2345; is not assignable to | typescript | The type does not fit
 Compare both types in the message. Fix the value, widen the declared type, or narrow with a check. Avoid `as any`.
 
+## TS2339; does not exist on type | typescript | This property is not on the type
+Fix the spelling, add it to the interface, or narrow the union first.
+
+## TS2532; TS18048; possibly 'undefined'; TS18047; possibly 'null' | typescript | The value may be missing
+Check it with `if (x)`, use `x?.y`, or give a default with `??`.
+
