@@ -34,3 +34,17 @@ jobs:
         with:
           go-version-file: ui/go.mod
           cache-dependency-path: ui/go.sum
+      - name: Build
+        env:
+          TARGET: ${{ matrix.target }}
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          NAME: ${{ matrix.name }}
+        run: |
+          rustup target add "$TARGET"
+          exe=""; if [ "$GOOS" = windows ]; then exe=.exe; fi
+          mkdir -p dist
+          (cd engine && cargo build --release --locked --target "$TARGET")
+          cp "engine/target/$TARGET/release/fenvyr-engine$exe" dist/
+          (cd ui && go build -trimpath -ldflags "-s -w" -o "../dist/fenvyr$exe" .)
+          sh scripts/package.sh "$NAME"
