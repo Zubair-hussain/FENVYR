@@ -34,3 +34,12 @@ func dataDir() string {
 	return filepath.Join(home, ".fenvyr")
 }
 
+// gallery is where the engine keeps what it makes. See engine/src/create.rs.
+func gallery() string {
+	if d := os.Getenv("FENVYR_GALLERY"); d != "" {
+		return d
+	}
+	home, _ := os.UserHomeDir()
+	return filepath.Join(home, "Fenvyr")
+}
+
