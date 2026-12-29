@@ -30,3 +30,9 @@ opt-level = 3
 lto = "thin"
 strip = true
 
+# Same speed for day-to-day work, much faster to build.
+[profile.quick]
+inherits = "release"
+lto = false
+incremental = true
+opt-level = 2
