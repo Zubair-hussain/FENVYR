@@ -200,3 +200,9 @@ pub fn close_with_first(v: &mut Vec<i32>) {
 }
 """, "", "let mut v = vec![4, 5]; close_with_first(&mut v); assert_eq!(v, vec![4, 5, 0, 4]);")
 add("missing_arm", "rust", "heldout", "check", 8, """
+pub enum Light {
+    Red,
+    Amber,
+    Green,
+}
+
