@@ -109,3 +109,12 @@ base = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float16, dev
 PeftModel.from_pretrained(base, "adapter").merge_and_unload().save_pretrained("merged", safe_serialization=True)
 tok.save_pretrained("merged")
 
+!git clone -q --depth 1 https://github.com/ggml-org/llama.cpp
+%pip install -q -r llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+!python llama.cpp/convert_hf_to_gguf.py merged --outfile fenvyr-1.5b-f16.gguf --outtype f16
+!cmake -S llama.cpp -B llama.cpp/build -DLLAMA_CURL=OFF > /dev/null && cmake --build llama.cpp/build --target llama-quantize -j 4 > /dev/null
+!llama.cpp/build/bin/llama-quantize fenvyr-1.5b-f16.gguf fenvyr-1.5b-q4_k_m.gguf Q4_K_M
+"""),
+    md("""
+## Measure it before you publish it
+
