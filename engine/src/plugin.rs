@@ -14,3 +14,8 @@ use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
+#[derive(Deserialize, Serialize, Clone, Debug, Default)]
+#[serde(default, deny_unknown_fields)]
+pub struct Manifest {
+    pub name: String, pub version: String, pub about: String, pub author: String, pub license: String,
+    pub kind: String, pub command: String, pub args: String,
