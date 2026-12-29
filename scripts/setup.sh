@@ -76,3 +76,8 @@ else fail "llama.cpp has no ready-made program for Macs with an Intel chip. Run 
 if [ -x "$base/runtime/llama-server" ] && ! "$base/runtime/llama-server" --version >/dev/null 2>&1; then
     "$base/runtime/llama-server" --version >&2 || true
     fail "the model runner does not start on this system (reason above). It is built for Ubuntu 22.04 or newer. Build llama.cpp yourself and put llama-server on your PATH, then delete $base/runtime."
+fi
+
+hub=https://huggingface.co
+if [ "$small" = 1 ]; then
+    get "$hub/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf" "$models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf" 1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32
