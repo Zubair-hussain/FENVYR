@@ -29,3 +29,8 @@ impl Drop for Model { fn drop(&mut self) { let _ = self.child.kill(); let _ = se
 #[derive(Default, Clone, Copy, Debug, Serialize)]
 pub struct Usage { pub tokens: u64, pub seconds: f64 }
 
+pub const CONTEXT: usize = 8192;
+
+/// Code questions go to a coding model, everything else to a general one.
+/// With only one kind installed, that one answers both.
+pub fn best(code: bool) -> Option<ModelFile> {
