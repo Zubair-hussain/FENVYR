@@ -11,3 +11,9 @@ use std::process::Command;
 use std::sync::LazyLock;
 use std::time::Duration;
 
+#[derive(Serialize, Clone, Debug)]
+pub struct Doc { pub title: String, pub source: String, pub body: String }
+
+struct Entry { keys: Vec<String>, lang: String, title: String, body: String }
+static GUIDE: LazyLock<Vec<Entry>> = LazyLock::new(|| include_str!("../../knowledge/errors.md").split("\n## ").skip(1).filter_map(|s| {
+    let (head, body) = s.split_once('\n')?;
