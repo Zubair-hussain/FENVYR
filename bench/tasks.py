@@ -130,3 +130,13 @@ function cityOf(user) {
 module.exports = { cityOf };
 """, "assert.strictEqual(m.cityOf({}), undefined);", "assert.strictEqual(m.cityOf({ address: { city: 'Lahore' } }), 'Lahore'); assert.strictEqual(m.cityOf({ address: null }) ?? 'none', 'none');")
 add("const_change", "javascript", "heldout", "test", 4, """
+function countVowels(text) {
+  const n = 0;
+  for (const c of text) {
+    if ('aeiou'.includes(c)) n++;
+  }
+  return n;
+}
+module.exports = { countVowels };
+""", "assert.strictEqual(m.countVowels('hello'), 2);", "assert.strictEqual(m.countVowels('xyz'), 0); assert.strictEqual(m.countVowels('aeiou'), 5);")
+add("await_plain", "javascript", "heldout", "check", 2, """
