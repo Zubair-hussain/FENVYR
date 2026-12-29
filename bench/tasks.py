@@ -86,3 +86,11 @@ pub fn remaining(limit: u32, used: u32) -> u32 {
 add("unused_var", "go", "practice", "check", 4, """
 package task
 
+func Area(w, h int) int {
+	size := w * h
+	return w + h
+}
+""", "", "if Area(2, 3) != 6 { t.Fatal(Area(2, 3)) }")
+add("nil_map", "go", "practice", "test", 6, """
+package task
+
