@@ -113,3 +113,13 @@ type result struct {
 	}
 }
 
+func severity(s string) string {
+	switch s {
+	case "critical", "high", "error":
+		return red.Bold(true).Render(s)
+	case "medium", "warning":
+		return yellow.Render(s)
+	}
+	return dim.Render(s)
+}
+
