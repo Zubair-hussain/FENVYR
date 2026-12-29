@@ -60,3 +60,21 @@ func run(m *Model, c tea.Cmd) {
 	}
 }
 
+func TestTextGoesToTheRightCommand(t *testing.T) {
+	for text, want := range map[string]string{
+		"where is login checked?":                          "talk",
+		"thread 'main' panicked at src/main.rs:4:5:\nboom": "explain",
+		"TypeError: x is not a function":                   "explain",
+		"/image a red fox":                                 "image",
+		"/plugin off review":                               "plugin",
+		"/errors":                                          "errors",
+		"/fix":                                             "fix",
+	} {
+		f := &fake{reply: "{}"}
+		enter(screen(t, f), text)
+		if f.method != want {
+			t.Errorf("%q ran %q, want %q", text, f.method, want)
+		}
+	}
+	f := &fake{reply: "{}"}
+	enter(screen(t, f), "/fix run go test ./...")
