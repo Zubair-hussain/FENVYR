@@ -283,3 +283,10 @@ func Handler(a *App, host, key string) http.Handler {
 	})
 }
 
+func readIn(dir, name string, limit int64) ([]byte, error) {
+	d, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer d.Close()
+	f, err := d.Open(name)
