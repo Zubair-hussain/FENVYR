@@ -27,3 +27,9 @@ var (
 	control = regexp.MustCompile("\x1b\\[[0-9;?]*[ -/]*[@-~]|\x1b\\][^\x07\x1b]*(?:\x07|\x1b\\\\)|[\x00-\x08\x0b-\x1f\x7f]|\u009b")
 )
 
+// clean removes control codes, so text from a project file cannot recolour,
+// move or retitle the user's terminal.
+func clean(s string) string {
+	return control.ReplaceAllString(strings.ReplaceAll(s, "\t", "    "), "")
+}
+
