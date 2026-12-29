@@ -187,3 +187,15 @@ func Handler(a *App, host, key string) http.Handler {
 		w.WriteHeader(http.StatusNoContent)
 	})
 	handle("GET /api/file", func(w http.ResponseWriter, r *http.Request) {
+		// OpenRoot refuses paths and links that lead out of the project.
+		_, root := a.now()
+		b, err := readIn(root, filepath.FromSlash(r.URL.Query().Get("path")), 2<<20)
+		if err != nil || !utf8.Valid(b) {
+			http.Error(w, "that file cannot be shown", http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		_, _ = w.Write(b)
+	})
+	handle("GET /api/gallery", func(w http.ResponseWriter, _ *http.Request) { send(w, creations()) })
+	handle("GET /api/media", func(w http.ResponseWriter, r *http.Request) {
