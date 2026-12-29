@@ -339,3 +339,11 @@ mod tests {
     #[test] fn cpp_raw_strings_and_separators() {
         ok("auto s = R\"x(a \" ) { )x\"; int n = 1'000'000;", Cpp);
     }
+    #[test] fn finds_unclosed_things() {
+        let s = b"int main() {\n  foo(1;\n}\n";
+        let (at, msg) = bracket_error(s, &lex(s, C)).unwrap();
+        assert_eq!(line_of(s, at), 3);
+        assert!(msg.contains("line 2"));
+        assert!(lex(b"x := \"abc\ny := 1", Go).unterminated.is_some());
+        assert!(lex(b"/* abc", C).unterminated.is_some());
+    }
