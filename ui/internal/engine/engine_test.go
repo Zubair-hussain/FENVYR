@@ -40,3 +40,10 @@ func fake(t *testing.T) *Client {
 	cmd := exec.Command(os.Args[0])
 	cmd.Env = append(os.Environ(), "FAKE_ENGINE=1")
 	c, err := startCommand(cmd)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(c.Close)
+	return c
+}
+
