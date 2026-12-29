@@ -83,3 +83,10 @@ pub fn dimensions(p: &Path) -> Result<(u32, u32)> {
     got.filter(|(w, h)| *w > 0 && *h > 0).with_context(|| format!("{} is not a PNG or JPEG picture", p.display()))
 }
 
+/// The closest size of about one megapixel with the same shape.
+fn fit(w: u32, h: u32) -> (u32, u32) {
+    let k = (921_600.0 / (w as f64 * h as f64)).sqrt();
+    let r = |x: u32| (((x as f64 * k) / 16.0).round() as u32 * 16).clamp(256, 2048);
+    (r(w), r(h))
+}
+
