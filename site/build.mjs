@@ -1,7 +1,7 @@
 // Writes site/data.js and checks that every rule also works in the page: node site/build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 const at = (p) => new URL(p, import.meta.url), rules = JSON.parse(readFileSync(at("../plugins/sightaud/rules.json"), "utf8"));
-globalThis.window = globalThis; new Function(readFileSync(at("audit.js"), "utf8"))();
+globalThis.window = globalThis; await import("./audit.js");
 // Rust can ignore upper and lower case from the middle of a pattern on; browsers cannot, so letters are spelled out.
 const spell = (p) => {
   let out = "", on = false, set = false; const outer = [];
