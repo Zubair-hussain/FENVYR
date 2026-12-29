@@ -177,3 +177,9 @@ Define or import it before this line, and check spelling.
 ## AttributeError; 'NoneType' object | python | The object has no such attribute
 If it says NoneType, an earlier call returned None. Methods such as `list.sort()` return None.
 
+## KeyError | python | The key is not in the dictionary
+Use `d.get(key)` or check `key in d`.
+
+## IndexError | python | Index past the end
+Check `len(x)`, and remember that the last index is `len(x) - 1`.
+
