@@ -25,3 +25,12 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::LazyLock;
 use std::time::{Duration, Instant};
 
+#[derive(Serialize, Clone, Debug)]
+pub struct Attempt { pub method: String, pub ok: bool, pub reason: String, pub seconds: f64 }
+
+#[derive(Serialize, Debug)]
+pub struct Outcome {
+    pub fixed: bool,
+    pub target: Diagnostic,
+    pub attempts: Vec<Attempt>,
+    pub diff: String,
