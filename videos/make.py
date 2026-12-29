@@ -207,3 +207,8 @@ def render(num):
     return f"{out.name}: {total / FPS:.0f}s, {total} frames, {shots} drawn, ffmpeg {ff.returncode}" + (f" PAGE ERRORS {errors[:2]}" if errors else "")
 
 
+if __name__ == "__main__":
+    nums = [int(a) for a in sys.argv[1:]] or sorted(lessons())
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", 3))) as ex:
+        for r in ex.map(render, nums):
+            print(r, flush=True)
