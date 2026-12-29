@@ -394,3 +394,18 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 			m.view.GotoBottom()
 		}
 		return nil, true
+	case "up", "down":
+		d := map[string]int{"up": -1, "down": 1}[k.String()]
+		if len(menu) > 0 {
+			m.pick = (m.pick + d + len(menu)) % len(menu)
+			return nil, true
+		}
+		if len(m.history) > 0 && !strings.Contains(m.input.Value(), "\n") {
+			m.hpos = min(max(m.hpos+d, 0), len(m.history))
+			if m.hpos == len(m.history) {
+				m.input.Reset()
+			} else {
+				m.input.SetValue(m.history[m.hpos])
+			}
+			return nil, true
+		}
