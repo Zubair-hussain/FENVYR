@@ -13,3 +13,8 @@ trap '"$engine" --root "$tmp/lantern" untrust >/dev/null 2>&1 || true; rm -rf "$
 fail() { echo "FAILED: $*" >&2; exit 1; }
 
 "$engine" --version
+"$app/fenvyr" --version
+"$engine" --root "$tmp/lantern" trust
+"$engine" --root "$tmp/lantern" errors > "$tmp/errors.txt" 2>/dev/null && fail "the error was not found"
+cat "$tmp/errors.txt"
+grep -q '^1 error,' "$tmp/errors.txt" || fail "expected 1 error"
