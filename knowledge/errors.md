@@ -207,3 +207,8 @@ Check spelling and imports, and that the variable is in scope.
 ## ConcurrentModificationException | java | A list was changed while looping over it
 Use `removeIf` or an Iterator.
 
+## incompatible types | java | The type does not fit
+Cast it, parse it, or change the declared type.
+
+## detected dubious ownership; merge conflict; CONFLICT | git | Git needs a decision
+For a conflict, open the file, keep the right lines between `<<<<<<<` and `>>>>>>>`, delete the markers, then `git add`.
