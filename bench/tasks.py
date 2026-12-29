@@ -124,3 +124,9 @@ function sorted(numbers) {
 module.exports = { sorted };
 """, "assert.deepStrictEqual(m.sorted([10, 9, 1]), [1, 9, 10]);", "assert.deepStrictEqual(m.sorted([-1, -10, 5, 100]), [-10, -1, 5, 100]);")
 add("deep_name", "javascript", "heldout", "test", 2, """
+function cityOf(user) {
+  return user.address.city;
+}
+module.exports = { cityOf };
+""", "assert.strictEqual(m.cityOf({}), undefined);", "assert.strictEqual(m.cityOf({ address: { city: 'Lahore' } }), 'Lahore'); assert.strictEqual(m.cityOf({ address: null }) ?? 'none', 'none');")
+add("const_change", "javascript", "heldout", "test", 4, """
