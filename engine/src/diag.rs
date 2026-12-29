@@ -349,3 +349,15 @@ pub fn trace(root: &Path, ix: &Index, text: &str) -> Vec<Frame> {
     out
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn parses_compiler_formats() {
+        let r = Path::new("C:/p");
+        let g = parse_gnu("# demo\n.\\main.go:5:2: undefined: x\nvet: ./a.go:3:1: expected ')'\n", "go", r, "svc/");
+        assert_eq!((g[0].file.as_str(), g[0].line, g[0].col, g[0].message.as_str()), ("svc/main.go", 5, 2, "undefined: x"));
+        assert_eq!(g[1].file, "svc/a.go");
+        let c = parse_gnu("a.c:4:9: warning: unused variable 'q' [-Wunused-variable]\na.c:4:9: note: here\na.c:9:1: error: expected ';'\n/usr/include/stdio.h:1:1: error: no\n", "gcc", r, "");
+        assert_eq!((c.len(), c[0].code.as_str(), c[0].severity.as_str(), c[0].help.as_str()), (2, "-Wunused-variable", "warning", "here"));
+        assert_eq!(parse_gnu("A.java:7: error: ';' expected\n", "javac", r, "")[0].line, 7);
+    }
