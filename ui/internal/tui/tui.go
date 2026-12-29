@@ -132,3 +132,10 @@ func (m *Model) findTrust() tea.Msg {
 	return trustMsg(r.Trusted)
 }
 
+func (m *Model) findPlugins() tea.Msg {
+	raw, err := m.engine.Call("plugins", nil, nil)
+	var r struct{ Plugins []pluginInfo }
+	if err != nil || json.Unmarshal(raw, &r) != nil {
+		return nil
+	}
+	out := pluginsMsg{}
