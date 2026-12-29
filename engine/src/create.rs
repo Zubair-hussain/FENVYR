@@ -56,3 +56,9 @@ pub fn newest_picture() -> Option<PathBuf> {
 
 pub fn is_picture(p: &Path) -> bool { p.extension().and_then(|e| e.to_str()).is_some_and(|e| matches!(e.to_ascii_lowercase().as_str(), "png" | "jpg" | "jpeg")) }
 
+pub fn size(shape: &str) -> Result<(u32, u32)> {
+    Ok(match shape { "" | "wide" => (1280, 720), "tall" => (720, 1280), "square" => (1024, 1024), s => bail!("the shape {s} is not known. Choose wide, tall or square") })
+}
+
+/// The shape at the end of a wish: "a lighthouse, tall" or "a cat, 4k, square".
+pub fn shape_in(text: &str) -> &'static str {
