@@ -4,3 +4,11 @@ updates:
     directory: /engine
     schedule: { interval: weekly }
     groups: { rust: { patterns: ["*"] } }
+  - package-ecosystem: gomod
+    directory: /ui
+    schedule: { interval: weekly }
+    groups: { go: { patterns: ["*"] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }
