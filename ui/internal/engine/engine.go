@@ -138,3 +138,8 @@ func (c *Client) handle(line []byte) {
 	}
 	c.mu.Lock()
 	w := c.waiting[*m.ID]
+	if w != nil && m.Event == "" {
+		delete(c.waiting, *m.ID)
+	}
+	c.mu.Unlock()
+	switch {
