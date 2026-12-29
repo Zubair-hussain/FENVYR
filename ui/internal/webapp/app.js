@@ -159,3 +159,8 @@ function turn(it) {
   if (!live && !it.error) { const said = it.answer || r?.answer; const c = said ? tool('copy', 'Copy', () => copy(said, c)) : null; t.append(el('div', 'foot', c, el('span', '', [it.seconds >= 1 && !r?.name ? 'Took ' + time(it.seconds) : '', r?.usage?.model].filter(Boolean).join(' · ')))) }
   return t;
 }
+const sentence = s => { s = (s || '').replace(/^loading (\S+)$/, (_, m) => 'loading ' + nice(m)); return s ? s[0].toUpperCase() + s.slice(1) : '' };
+const low = () => { const l = $('log'); return l.scrollHeight - l.scrollTop - l.clientHeight < 90 };
+let due = 0;
+/** Draws the running answer again, at most once per frame. */
+function refresh() { if (due) return; due = requestAnimationFrame(() => { due = 0; const i = run ? chat?.items.indexOf(run.item) : -1; if (i == null || i < 0 || !$('log').children[i]?.classList.contains('turn')) return; const stay = low(); $('log').children[i].replaceWith(turn(run.item)); tick(); if (stay) $('log').scrollTo(0, 1e9) }) }
