@@ -9,3 +9,18 @@ if index.exists():
 p = subprocess.Popen([exe, "--root", str(root), "serve"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8")
 
 
+def call(label, method, **params):
+    t = time.time()
+    p.stdin.write(json.dumps({"id": 1, "method": method, "params": params}) + "\n")
+    p.stdin.flush()
+    for line in p.stdout:
+        v = json.loads(line)
+        if "result" in v or "error" in v:
+            break
+    print(f"{label:<34}{time.time() - t:8.2f}s  ", end="")
+    if "error" in v:
+        print("ERROR", v["error"])
+        return {}
+    return v["result"]
+
+
