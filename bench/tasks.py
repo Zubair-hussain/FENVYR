@@ -231,3 +231,12 @@ pub fn initial(name: &str) -> char {
 add("missing_return", "go", "heldout", "check", 7, """
 package task
 
+func Sign(n int) int {
+	if n < 0 {
+		return -1
+	}
+}
+""", "", "if Sign(-4) != -1 || Sign(4) == -1 { t.Fatal(Sign(4)) }")
+add("unused_import", "go", "heldout", "check", 5, """
+package task
+
