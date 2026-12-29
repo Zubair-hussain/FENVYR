@@ -479,3 +479,11 @@ func (m *Model) submit(text string) tea.Cmd {
 		} else {
 			m.log = append(m.log, "Using "+clean(rest)+" from the next question on.")
 		}
+	case "/fix":
+		if rest == "" || rest == "all" {
+			return m.call("fix", map[string]any{"all": true})
+		}
+		if cmd, ok := strings.CutPrefix(rest, "run "); ok {
+			return m.call("fix", map[string]any{"run": strings.Trim(strings.TrimSpace(cmd), `"`)})
+		}
+		return m.call("fix", args)
