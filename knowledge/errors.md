@@ -9,3 +9,9 @@ Only one `&mut` may be alive. End the first borrow before starting the second, s
 ## E0502; also borrowed as immutable; also borrowed as mutable | rust | Read and write borrows overlap
 Copy out what you need first (`let n = v.len();`), then do the change. The borrow ends at its last use, so reordering lines is often enough.
 
+## E0505; cannot move out of | rust | A borrowed value was moved
+A reference to it is still in use. Finish with the reference first, or clone the value.
+
+## E0507; behind a shared reference | rust | Cannot take a value out through a reference
+Use `.clone()`, `.as_ref()`, `Option::take`, or `std::mem::take` on a mutable reference.
+
