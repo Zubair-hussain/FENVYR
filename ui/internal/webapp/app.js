@@ -126,3 +126,19 @@ const draw = {
     return out;
   },
   sightaud(r) {
+    const c = r.counts;
+    return [act('Checked', `${many(r.files, 'file')} against ${r.rules} rules`), md(r.findings.length ? `**${c.critical} critical, ${c.high} high**, ${c.medium} medium and ${c.low} low.` : 'Nothing suspicious found.'),
+      r.findings.length ? rows(r.findings.slice(0, 300).map(f => el('div', 'r', sev(f.severity), el('div', '', f.title, el('p', '', link(f.file, f.line), `  ${f.fix} (${f.rule}, CWE-${f.cwe})`)))), 10) : null,
+      el('p', 'mute', 'These rules show where to look. A clean result does not prove that a project is safe.')];
+  },
+  docs: r => [act('Read', 'the offline documentation'), ...(r.docs || []).length ? r.docs.map(d => el('div', '', md('### ' + d.title), el('p', 'mute', d.source), md(d.body))) : [md('Nothing found.')]],
+  ask: r => [r.sources?.length ? act('Read', many(r.sources.length, 'file'), r.sources.map(s => { const m = /^(.*?\.\w+)(?::(\d+))?/.exec(s); return el('p', '', m && !s.includes(' ') ? link(m[1], +m[2]) : s) })) : null, r.answer ? md(r.answer) : null],
+  image: r => [figure(r.name), el('div', 'btns', press('btn', () => attach(r.name), icon('wrench'), 'Edit'), press('btn', () => put(`/video 15s --pictures `, r.name), icon('film'), 'Make a video')), el('p', 'mute', `${r.width} × ${r.height}, drawn in ${time(r.seconds)}, saved in ${home.gallery}`)],
+  video: r => [figure(r.name), el('p', 'mute', `${Math.round(r.length)} seconds long, made in ${time(r.seconds)}, saved in ${home.gallery}`)],
+  undo: r => [act('Restored', r.restored.join(', ')), md('I took back the newest change.')],
+  models: r => [r.models.length ? el('div', 'card', ...r.models.map(m => el('div', 'r', el('div', '', m.name), el('span', 'mute', (m.bytes / 1e9).toFixed(1) + ' GB')))) : md('No models are installed.')],
+  plugins: () => [md('Plugins are in the sidebar.')],
+  trust: () => [md('Builds are allowed in this project now, so I can check it fully.')],
+  untrust: () => [md('Builds are no longer allowed in this project.')],
+};
+draw.find = draw.search; draw.explain = draw.chat = draw.ask;
