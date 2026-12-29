@@ -267,3 +267,9 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.layout(m.view.AtBottom())
 		}
 		return m, nil
+	case trustMsg:
+		m.trusted = bool(msg)
+		return m, nil
+	case pluginsMsg:
+		m.plugins = msg
+		return m, nil
