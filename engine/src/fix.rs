@@ -433,3 +433,13 @@ impl Backup {
     }
 }
 
+/// Takes back the newest fix, unless the file was edited since.
+pub fn undo(root: &Path) -> Result<Vec<String>> {
+    let dir = backups(root).pop().context("there is no fix to undo")?;
+    let list: Vec<Saved> = serde_json::from_slice(&std::fs::read(dir.join("files.json"))?)?;
+    for s in &list {
+        if std::fs::read(root.join(&s.file)).map(|b| hash(&b)).ok() != Some(s.after) { bail!("{} was edited after the fix, so it was left alone. The old version is in {}", s.file, dir.display()); }
+    }
+    Backup { dir }.restore(root)
+}
+
