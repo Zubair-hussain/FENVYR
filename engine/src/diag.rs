@@ -80,3 +80,9 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
     let of = |ls: &[Lang]| -> Vec<&str> { files.iter().filter(|(_, l)| ls.contains(l)).map(|(p, _)| *p).collect() };
     use Lang::*;
 
+    progress("reading files");
+    r.diagnostics.extend(files.par_iter().filter_map(|(p, l)| builtin(root, p, *l)).collect::<Vec<_>>());
+    if !files.is_empty() { r.ran.push(format!("built-in syntax checks on {}", count(files.len(), ""))); }
+
+    let js = of(&[JavaScript, TypeScript]);
+    if !js.is_empty() { syntax(root, &js, "node", &["--no-warnings", "--experimental-vm-modules", "-e", include_str!("check_js.cjs")], progress, &mut r); }
