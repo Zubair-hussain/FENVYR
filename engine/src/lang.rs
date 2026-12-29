@@ -98,3 +98,8 @@ impl Lexed {
     }
 }
 
+pub fn lex(src: &[u8], lang: Lang) -> Lexed {
+    let n = src.len();
+    let mut kinds = vec![Kind::Code; n];
+    let mut unterminated = None;
+    let slash = matches!(lang, C | Cpp | Rust | Go | JavaScript | Jsx | TypeScript | Tsx | Java | CSharp | Kotlin | Swift | Php | Css);
