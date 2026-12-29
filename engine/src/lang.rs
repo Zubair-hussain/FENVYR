@@ -309,3 +309,10 @@ pub fn line_of(src: &[u8], at: usize) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn code(s: &str, l: Lang) -> String { lex(s.as_bytes(), l).mask(s.as_bytes(), &[Kind::Code]) }
+    fn ok(s: &str, l: Lang) {
+        let x = lex(s.as_bytes(), l);
+        assert_eq!(x.unterminated, None, "{s}");
+        assert_eq!(bracket_error(s.as_bytes(), &x), None, "{s}");
+    }
+
