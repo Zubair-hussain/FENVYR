@@ -42,3 +42,8 @@ const BUNDLED: &[(&str, &str)] = &[
     (include_str!("../../plugins/review/plugin.json"), ""),
 ];
 
+fn dir() -> PathBuf { app_dir().join("plugins") }
+fn off_file() -> PathBuf { app_dir().join("plugins-off.json") }
+fn off() -> Vec<String> { std::fs::read(off_file()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default() }
+
+fn check(m: &Manifest) -> Result<()> {
