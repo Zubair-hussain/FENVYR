@@ -63,6 +63,7 @@ stories.forEach((s, i) => {
 <meta name="theme-color" content="#2f0805">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: s.title, description: s.intro, image: `${site}art/${s.art}.jpg`, mainEntityOfPage: `${site}stories/${s.id}.html`, publisher: { "@type": "Organization", name: "Fenvyr", url: site } })}</script>
 </head>
 <body class="story">
 <header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
@@ -79,5 +80,8 @@ ${s.body}
 </html>
 `);
 });
+// For search engines.
+const pages = ["", ...stories.map((s) => `stories/${s.id}.html`)];
+writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`${stories.length} stories, ${FILMS.length} videos`);
 console.log(`${rules.length} rules, ${wrong} wrong`); process.exit(wrong ? 1 : 0);
