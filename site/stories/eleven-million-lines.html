@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searching eleven million lines on an old laptop | Fenvyr</title>
+<meta name="description" content="35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/stories/eleven-million-lines.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Searching eleven million lines on an old laptop">
+<meta property="og:description" content="35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/eleven-million-lines.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/library.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="story">
+<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<main>
+<div class="cover"><img src="../art/library.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
+<article>
+<h1>Searching eleven million lines on an old laptop</h1>
+<p class="intro">35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.</p>
+<p>Most assistants see the file you have open. The question you really have is often somewhere else in the project, so Fenvyr reads all of it first.</p>
+<h2>The test</h2>
+<p>We made five copies of the source code of the Go language and gave the functions and types new names in each copy, so that nothing could be found twice. The laptop has an Intel Core i7-7700HQ.</p>
+<table><tr><th>Step</th><th>Time</th></tr><tr><td>First read</td><td>7.3 s</td></tr><tr><td>Read again, nothing changed</td><td>1.4 s</td></tr><tr><td>Ranked search</td><td>1.4 s</td></tr><tr><td>Exact search</td><td>1.5 s</td></tr><tr><td>Find a definition</td><td>1.4 s</td></tr><tr><td>Security audit of everything</td><td>4.9 s</td></tr></table>
+<h2>How it works</h2>
+<p>All cores read at the same time. For each file Fenvyr keeps the words in it, with the parts of long names, so <code>parseHttpHeader</code> is found by “header”. The whole index is one file of 43 MB. Next time, only files that changed are read again.</p>
+<h2>Where it was slow</h2>
+<p>These times are for files that Windows had opened before. With files that were brand new, the first read had not finished after 110 seconds, and we stopped it. Most of that is the disk and the virus scanner, which looks at every new file. On a fresh copy of a very large project, start it and get a coffee.</p>
+</article>
+<a class="onward" href="the-audit-stopped-us.html"><img src="../art/guard.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>The day our own audit stopped this website</b></a>
+</main>
+</body>
+</html>
