@@ -300,3 +300,10 @@ func readIn(dir, name string, limit int64) ([]byte, error) {
 	return io.ReadAll(f)
 }
 
+// Serve runs until ctx ends. ready receives the address to open.
+func Serve(ctx context.Context, a *App, port string, ready func(url string)) error {
+	l, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", port))
+	if err != nil {
+		return err
+	}
+	b := make([]byte, 24)
