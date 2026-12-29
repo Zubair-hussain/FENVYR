@@ -282,3 +282,11 @@ pub fn run_command(root: &Path, argv: &[String]) -> Result<crate::proc::Output> 
     Ok(o)
 }
 
+/// The line that names the error. Python puts it last, the others first.
+pub fn error_line(out: &str) -> String {
+    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^\s*(?:\w*\.)*\w*(?:error|exception)\b(?:\s*\[[^\]]*\])?\s*:?|panicked at|^panic:|^\s*\S+_test\.go:\d+:|assertion|^fatal").unwrap());
+    let mut hits = out.lines().filter(|l| RE.is_match(l) && !l.contains("node:internal") && !l.trim_start().starts_with("throw "));
+    let hit = if out.contains("Traceback (most recent call last)") { hits.next_back() } else { hits.next() };
+    hit.unwrap_or("").trim().to_string()
+}
+
