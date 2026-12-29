@@ -48,3 +48,15 @@ pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
             if o.ok { out.push(Doc { title: format!("{}: the Rust compiler's explanation", c.as_str()), source: "rustc --explain".into(), body: o.stdout.trim().into() }); }
         }
     }
+    let q = query.trim().trim_end_matches("()");
+    if GO.is_match(q) && lang.is_none_or(|l| l == "go") {
+        if let Some(exe) = which("go") {
+            if let Ok(o) = run(Command::new(exe).args(["doc", q]).env("GOTOOLCHAIN", "local").env("GOPROXY", "off"), &std::env::temp_dir(), None, Duration::from_secs(20)) {
+                if o.ok { out.push(Doc { title: q.into(), source: "go doc".into(), body: o.stdout.trim().into() }); }
+            }
+        }
+    }
+    out.extend(user_docs(query, 3));
+    out
+}
+
