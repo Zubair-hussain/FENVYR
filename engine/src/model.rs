@@ -23,3 +23,9 @@ pub fn installed() -> Vec<ModelFile> {
     v
 }
 
+pub struct Model { child: Child, _job: Option<Job>, port: u16, key: String, pub name: String, agent: ureq::Agent }
+impl Drop for Model { fn drop(&mut self) { let _ = self.child.kill(); let _ = self.child.wait(); } }
+
+#[derive(Default, Clone, Copy, Debug, Serialize)]
+pub struct Usage { pub tokens: u64, pub seconds: f64 }
+
