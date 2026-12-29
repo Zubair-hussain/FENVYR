@@ -214,3 +214,9 @@ fn syntax(root: &Path, files: &[&str], tool: &str, args: &[&str], progress: &dyn
     r.ran.push(format!("{tool} syntax check on {} files", files.len()));
 }
 
+fn cargo(exe: &Path, dir: &Path, prefix: &str) -> Result<Vec<Diagnostic>> {
+    let mut cmd = Command::new(exe);
+    cmd.args(["check", "--workspace", "--all-targets", "--message-format=json", "--quiet"]);
+    if let Some(bin) = exe.parent() { prepend_path(&mut cmd, bin); }
+    let o = run(&mut cmd, dir, None, Duration::from_secs(600))?;
+    if o.timed_out { anyhow::bail!("took longer than 10 minutes"); }
