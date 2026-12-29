@@ -38,3 +38,8 @@ type Client struct {
 	dead    error
 }
 
+type call struct {
+	onEvent func(Event)
+	done    chan reply
+}
+
