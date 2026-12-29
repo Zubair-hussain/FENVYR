@@ -112,3 +112,8 @@ pub fn tie_to_us(child: &Child) -> Option<Job> {
         (set != 0 && AssignProcessToJobObject(h, child.as_raw_handle() as _) != 0).then_some(job)
     }
 }
+#[cfg(not(windows))]
+pub struct Job;
+#[cfg(not(windows))]
+pub fn tie_to_us(_: &Child) -> Option<Job> { None }
+
