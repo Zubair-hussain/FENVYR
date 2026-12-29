@@ -202,7 +202,7 @@ func Handler(a *App, host, key string) http.Handler {
 		// Only files directly in the gallery folder, and only pictures and videos.
 		name := r.URL.Query().Get("name")
 		kind := kinds[strings.ToLower(filepath.Ext(name))]
-		if kind == "" || name != filepath.Base(name) {
+		if kind == "" || name != filepath.Base(name) || strings.ContainsAny(name, `/\`) {
 			http.Error(w, "unknown file", http.StatusBadRequest)
 			return
 		}
