@@ -30,3 +30,8 @@ Plugins:  plugins, plugin, sightaud, review
 Settings: models, trust, untrust
 Run "fenvyr COMMAND --help" for their options.`
 
+var direct = map[string]bool{"index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "sightaud": true, "docs": true, "trust": true, "untrust": true, "models": true, "chat": true, "talk": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "review": true, "serve": true, "status": true, "--version": true}
+
+var word = regexp.MustCompile(`^[a-z][a-z0-9-]+$`)
+
+func main() {
