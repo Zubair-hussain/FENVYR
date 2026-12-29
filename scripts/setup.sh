@@ -11,3 +11,8 @@ for a in "$@"; do
         --create) create=1 ;;
         *) echo "Unknown option: $a. Use --small or --create." >&2; exit 2 ;;
     esac
+done
+base="${FENVYR_HOME:-$HOME/.fenvyr}"
+models="$base/models"
+mkdir -p "$base/runtime" "$models"
+
