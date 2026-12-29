@@ -108,3 +108,19 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
             None => r.skipped.push("C and C++ compiler checks: neither clang nor gcc is installed, so only built-in checks ran".into()),
         }
     }
+    let java = of(&[Java]);
+    if !java.is_empty() {
+        match which("javac") {
+            Some(exe) => {
+                progress("checking with javac");
+                let out = std::env::temp_dir().join(format!("fenvyr-javac-{}", std::process::id()));
+                let _ = std::fs::create_dir_all(&out);
+                let mut cmd = Command::new(exe);
+                cmd.args(["-proc:none", "-Xlint:all", "-Xmaxerrs", "1000", "-d"]).arg(&out).args(ix.files.iter().filter(|f| f.lang == Java).map(|f| &f.path));
+                if let Ok(o) = run(&mut cmd, root, None, Duration::from_secs(180)) { r.diagnostics.extend(parse_gnu(&o.stderr, "javac", root, "")); r.ran.push("javac".into()); }
+                let _ = std::fs::remove_dir_all(out);
+            }
+            None => r.skipped.push("Java compiler checks: javac is not installed".into()),
+        }
+    }
+
