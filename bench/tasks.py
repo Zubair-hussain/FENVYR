@@ -252,3 +252,16 @@ func Hello(name string) string {
 add("max_start", "go", "heldout", "test", 4, """
 package task
 
+func Max(nums []int) int {
+	best := 0
+	for _, n := range nums {
+		if n > best {
+			best = n
+		}
+	}
+	return best
+}
+""", 'if Max([]int{-3, -7}) != -3 { t.Fatalf("got %d, want -3", Max([]int{-3, -7})) }', "if Max([]int{1, 9, 2}) != 9 || Max([]int{-5}) != -5 { t.Fatal() }")
+add("divide_zero", "go", "heldout", "test", 8, """
+package task
+
