@@ -153,3 +153,19 @@ A fine-tune of [{BASE}](https://huggingface.co/{BASE}) on real bug-fix commits i
 | This model | {FIXED} |
 | Base model | {BASE_FIXED} |
 
+The tasks are small and cover JavaScript, Python, Rust and Go only. Check every change it makes.
+"""
+    open("README.md", "w").write(card)
+    api = HfApi(token=UserSecretsClient().get_secret("HF_TOKEN"))
+    api.create_repo(REPO, private=True, exist_ok=True)   # make it public yourself when you are happy with it
+    for f in ("README.md", "fenvyr-1.5b-q4_k_m.gguf"):
+        api.upload_file(path_or_fileobj=f, path_in_repo=f, repo_id=REPO)
+'''),
+]
+nb = {"cells": [{"id": f"cell-{i}", **c} for i, c in enumerate(cells)], "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+(ROOT / "release" / "kaggle" / "fenvyr-coder-finetune.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8", newline="\n")
+for i, c in enumerate(cells):
+    if c["cell_type"] == "code":
+        src = "\n".join("pass" if l.lstrip().startswith(("%", "!")) else l for l in "".join(c["source"]).splitlines())
+        compile(src, f"cell-{i}", "exec")
+print("notebook", len(cells), "cells, all valid Python")
