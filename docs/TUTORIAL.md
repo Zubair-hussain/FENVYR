@@ -99,3 +99,9 @@ fenvyr docs --add C:\docs\react
 fenvyr app C:\code\shop
 ```
 
+The same features in a window. Projects and past chats are on the left, the conversation is in the middle, and changed code, files and pictures open on the right. You can drop or paste a picture into the message box to edit it. The page is only reachable from your own computer and needs the key in its link.
+
+## 10. Make pictures and videos
+
+Run [setup with Create](INSTALL.md#install) once, and install [ffmpeg](https://ffmpeg.org) for videos and 4K. Then describe what you want, in any chat:
+
