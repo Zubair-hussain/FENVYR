@@ -26,3 +26,9 @@ irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | i
 
 **macOS and Linux**, in a terminal:
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
+```
+
+This installs the program in your user folder and downloads the model for code, 1.1 GB. Then open a new terminal and start it in your project:
+
