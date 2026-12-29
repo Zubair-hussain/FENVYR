@@ -99,6 +99,6 @@ jobs:
       - name: Publish on npm
         run: |
           version=$(node -p 'require("./package.json").version')
-          if ! npm view fenvyr name > /dev/null 2>&1; then echo "::notice::The owner publishes the first version by hand: see docs/INSTALL.md"
+          if ! npm view fenvyr name > /dev/null 2>&1; then echo "::notice::The owner publishes the first version by hand: see CONTRIBUTING.md"
           elif npm view "fenvyr@$version" version | grep .; then echo "Version $version is already there"
           else npm publish --access public; fi
