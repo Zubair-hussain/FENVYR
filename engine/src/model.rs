@@ -34,3 +34,8 @@ pub const CONTEXT: usize = 8192;
 /// Code questions go to a coding model, everything else to a general one.
 /// With only one kind installed, that one answers both.
 pub fn best(code: bool) -> Option<ModelFile> {
+    let all = installed();
+    all.iter().rev().find(|m| m.name.to_lowercase().contains("cod") == code).or(all.last()).cloned()
+}
+
+impl Model {
