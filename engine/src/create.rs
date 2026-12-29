@@ -15,3 +15,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::LazyLock;
 use std::time::{Duration, Instant};
 
+type Progress<'a> = &'a (dyn Fn(&str) + Sync);
+
+pub struct Kit { exe: PathBuf, draw: PathBuf, vae: PathBuf, text: PathBuf }
+
+fn first(dir: &Path, wanted: impl Fn(&str) -> bool) -> Option<PathBuf> {
