@@ -270,3 +270,8 @@ impl Fixer<'_> {
     }
 }
 
+fn is_test(file: &str, line: &str) -> bool {
+    let f = file.to_lowercase();
+    f.split('/').any(|p| p == "tests" || p == "test" || p == "__tests__") || f.contains("_test.") || f.contains(".test.") || f.contains(".spec.") || f.rsplit('/').next().is_some_and(|n| n.starts_with("test")) || line.contains("assert")
+}
+
