@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six things to check before you publish your code | Fenvyr</title>
+<meta name="description" content="The moment a repository becomes public, everything in its history does too. Here is what we look for first.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/stories/before-you-publish.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Six things to check before you publish your code">
+<meta property="og:description" content="The moment a repository becomes public, everything in its history does too. Here is what we look for first.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/before-you-publish.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/night.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="story">
+<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<main>
+<div class="cover"><img src="../art/night.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
+<article>
+<h1>Six things to check before you publish your code</h1>
+<p class="intro">The moment a repository becomes public, everything in its history does too. Here is what we look for first.</p>
+<h2>1. Keys in the history</h2>
+<p>Deleting a password in the newest version is not enough, because older versions stay readable. Search the whole history. If you find a key, replace it at the service first and clean up afterwards.</p>
+<h2>2. Commands built from text</h2>
+<p>A line such as <code>os.system("tar czf backup.tgz " + folder)</code> runs whatever the folder is called. Pass a list of arguments, so that a name stays a name.</p>
+<h2>3. Questions to a database</h2>
+<p>If you join text to build SQL, a visitor can add their own. Use placeholders and send the values separately.</p>
+<h2>4. Files that can run code</h2>
+<p>Python's <code>pickle</code> runs code while it loads. Only load files that you made yourself, or use JSON.</p>
+<h2>5. Old ways to hide passwords</h2>
+<p>MD5 and SHA-1 can be tried billions of times per second. Use a method made for passwords, such as Argon2.</p>
+<h2>6. The libraries underneath</h2>
+<p>Your own code can be clean while something it uses has a known hole. Tools such as <code>cargo audit</code> and <code>govulncheck</code> compare your list with the public reports.</p>
+<h2>Let a machine do it every time</h2>
+<p>You can <a href="../index.html#audit">paste a file into the audit</a> now. For a whole project, install Fenvyr and type <code>/sightaud</code>. Our own <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/.github/workflows/security.yml">security workflow</a> covers most of this list, and you are free to copy it.</p>
+</article>
+<a class="onward" href="why-offline.html"><img src="../art/meadow.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>Why your assistant should work without the internet</b></a>
+</main>
+</body>
+</html>
