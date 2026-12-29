@@ -66,3 +66,15 @@ func (a *App) open(root string) error {
 		return errors.New(`write the full path of the folder, such as C:\code\shop`)
 	}
 	root = filepath.Clean(root)
+	if st, err := os.Stat(root); err != nil || !st.IsDir() {
+		return fmt.Errorf("there is no folder at %s", root)
+	}
+	e, err := a.start(root)
+	if err != nil {
+		return err
+	}
+	a.mu.Lock()
+	old := a.engine
+	a.engine, a.root = e, root
+	a.mu.Unlock()
+	old.Cancel()
