@@ -75,3 +75,9 @@ Check err before using the result, and make sure the struct was created. Look at
 ## assignment to entry in nil map | go | The map was never created
 Create it first: `m := make(map[string]int)`.
 
+## index out of range | go | Index past the end of a slice
+Check `len(s)` first. Loops should use `i < len(s)`.
+
+## all goroutines are asleep; deadlock | go | Every goroutine is waiting
+A channel has no reader or writer. Close channels when done, receive in another goroutine, and match every `wg.Add` with `Done`.
+
