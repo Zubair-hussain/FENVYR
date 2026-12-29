@@ -82,3 +82,8 @@ pub enum Kind { Code, Comment, Str }
 
 pub struct Lexed {
     pub kinds: Vec<Kind>,
+    /// Byte offset and description of a string or comment that never ends.
+    pub unterminated: Option<(usize, &'static str)>,
+}
+
+impl Lexed {
