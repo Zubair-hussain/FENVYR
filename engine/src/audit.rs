@@ -6,3 +6,13 @@
 //! must leave alone; the tests run both. These are pattern checks, not proof:
 //! they show where to look, and a clean audit does not mean a project is safe.
 
+use anyhow::{bail, Context, Result};
+use crate::index::{clip, read_text, Index};
+use crate::lang::{lex, Kind, Lang};
+use rayon::prelude::*;
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use std::collections::BTreeMap;
+use std::path::Path;
+
