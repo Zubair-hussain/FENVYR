@@ -87,3 +87,14 @@ pub struct Lexed {
 }
 
 impl Lexed {
+    /// Source with everything except the wanted kinds blanked out. Offsets and
+    /// line numbers stay identical to the original file.
+    pub fn mask(&self, src: &[u8], keep: &[Kind]) -> String {
+        let out: Vec<u8> = src.iter().zip(&self.kinds)
+            .map(|(&b, k)| if b == b'\n' || (keep.contains(k) && b < 128) { b } else { b' ' })
+            .collect();
+        // Only ASCII bytes are ever emitted, so this cannot fail.
+        String::from_utf8(out).unwrap_or_default()
+    }
+}
+
