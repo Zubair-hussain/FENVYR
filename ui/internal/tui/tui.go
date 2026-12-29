@@ -53,3 +53,14 @@ var commands = []command{
 	{"/quit", "", "leave"},
 }
 
+type (
+	eventMsg engine.Event
+	// pluginsMsg holds the commands that plugins add.
+	pluginsMsg []command
+	resultMsg  struct {
+		method string
+		raw    json.RawMessage
+		err    error
+	}
+)
+
