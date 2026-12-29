@@ -40,3 +40,17 @@ impl Engine {
         Ok(())
     }
 
+    fn load_model(&mut self, p: &Value, emit: Emit) -> Result<()> { self.load_for(p, true, emit) }
+
+    fn load_for(&mut self, p: &Value, code: bool, emit: Emit) -> Result<()> {
+        let all = installed();
+        let want = p["model"].as_str().unwrap_or("");
+        let usual = best(code);
+        let file = if want.is_empty() { usual.as_ref() } else { all.iter().find(|m| m.name == want).or_else(|| all.iter().find(|m| m.name.contains(want))) };
+        let file = file.with_context(|| if all.is_empty() { "no model is installed. Put a .gguf file in ~/.fenvyr/models".to_string() } else { format!("no installed model matches {want}") })?;
+        if self.model.as_ref().is_some_and(|m| m.name == file.name) { return Ok(()); }
+        self.model = None;
+        self.model = Some(Model::start(file, &|s| emit("progress", json!(s)))?);
+        Ok(())
+    }
+
