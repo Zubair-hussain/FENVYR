@@ -35,3 +35,13 @@ var direct = map[string]bool{"index": true, "search": true, "find": true, "symbo
 var word = regexp.MustCompile(`^[a-z][a-z0-9-]+$`)
 
 func main() {
+	if err := run(os.Args[1:]); err != nil {
+		var exit *exec.ExitError
+		if errors.As(err, &exit) {
+			os.Exit(exit.ExitCode())
+		}
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(2)
+	}
+}
+
