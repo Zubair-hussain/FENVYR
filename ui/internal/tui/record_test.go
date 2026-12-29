@@ -102,3 +102,7 @@ func TestRecord(t *testing.T) {
 		time.Sleep(400 * time.Millisecond)
 	}
 	b, _ := json.Marshal(frames)
+	if err := os.WriteFile(out, b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
