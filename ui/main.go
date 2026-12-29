@@ -91,3 +91,19 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if !app {
+		defer c.Close()
+		return tui.Run(c, root)
+	}
+	window := webapp.New(c, root, func(root string) (webapp.Engine, error) { return engine.Start(root) })
+	defer window.Close()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	return webapp.Serve(ctx, window, os.Getenv("FENVYR_PORT"), func(url string) {
+		fmt.Printf("Fenvyr is open at\n\n  %s\n\nKeep this window open. Press Ctrl+C to stop.\n", url)
+		if os.Getenv("FENVYR_NO_BROWSER") == "" {
+			openBrowser(url)
+		}
+	})
+}
+
