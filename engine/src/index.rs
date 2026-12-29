@@ -27,3 +27,10 @@ pub struct FileRec {
     pub size: u64,
     pub mtime: u64,
     pub lines: u32,
+    /// Holds a word too long to index, so searches must always open this file.
+    pub long_words: bool,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Symbol { pub name: String, pub kind: String, pub file: u32, pub line: u32 }
+
