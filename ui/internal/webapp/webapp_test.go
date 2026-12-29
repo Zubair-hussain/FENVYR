@@ -106,3 +106,13 @@ func TestChatsAreKept(t *testing.T) {
 		t.Error("the chat came back without its messages", w.Body)
 	}
 	ask(a, "DELETE", "/api/chat/abcdef123456", "")
+	if w := ask(a, "GET", "/api/chat/abcdef123456", ""); w.Code != 404 {
+		t.Error("the chat was not deleted")
+	}
+	for _, id := range []string{"..%2f..%2fx", "short", "ABCDEF123456"} {
+		if w := ask(a, "PUT", "/api/chat/"+id, `{}`); w.Code == 204 {
+			t.Errorf("%s was accepted as a chat name", id)
+		}
+	}
+}
+
