@@ -20,3 +20,9 @@ function Get-Checked([string]$url, [string]$to, [string]$sha256) {
     Move-Item $part $to -Force
 }
 
+$zip = Join-Path $base 'llama.zip'
+if (-not (Test-Path (Join-Path $runtime 'llama-server.exe'))) {
+    Get-Checked 'https://github.com/ggml-org/llama.cpp/releases/download/b13751/llama-b13751-bin-win-vulkan-x64.zip' $zip 'f34d777f0580c6553a7d36689059e48eca683378660fa3c3f533f607824ce004'
+    Expand-Archive $zip $runtime -Force
+    Remove-Item $zip
+}
