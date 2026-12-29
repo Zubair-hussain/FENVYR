@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The day our own audit stopped this website | Fenvyr</title>
+<meta name="description" content="Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="The day our own audit stopped this website">
+<meta property="og:description" content="Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/guard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="story">
+<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<main>
+<div class="cover"><img src="../art/guard.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
+<article>
+<h1>The day our own audit stopped this website</h1>
+<p class="intro">Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.</p>
+<p>Fenvyr comes with <code>/sightaud</code>, a plugin with 56 rules for risky code. The same rules run on GitHub each time something in the project changes. A finding of high severity stops the check.</p>
+<h2>Two findings</h2>
+<ul><li><strong>Dangerous code in a page script.</strong> It was the sample code that you can load into <a href="../index.html#audit">the audit on the front page</a>. It is full of holes on purpose, but it sat in the middle of a script that we ship.</li><li><strong>Text run as a program.</strong> A build script read one of our own files and ran it with <code>new Function</code>. It was harmless, because the file was ours, but it is a habit that goes wrong as soon as the text comes from somewhere else.</li></ul>
+<h2>What we did</h2>
+<p>We did not silence the rules. The samples moved to a folder named <code>examples</code>, which the audit knows is not part of the program. The build script now uses an ordinary <code>import</code>, which does the same job in one line.</p>
+<p>The next run counted 0 critical, 0 high, 20 medium and 42 low findings in 10,944 lines. The low ones are places where the program ends instead of explaining what went wrong. They are still on the list.</p>
+<h2>What to take from it</h2>
+<p>The rules look for known patterns and do not understand your program. A finding is a place to look. A clean result is not a promise that the code is safe.</p>
+</article>
+<a class="onward" href="compiles-but-wrong.html"><img src="../art/sunrise.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>A fix that compiles can still be wrong</b></a>
+</main>
+</body>
+</html>
