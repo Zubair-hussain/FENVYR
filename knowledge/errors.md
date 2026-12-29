@@ -147,3 +147,9 @@ Usual causes: a NULL or freed pointer, an index past the end, or a pointer to a 
 ## double free; use-after-free; free(): invalid pointer | c | Memory was freed wrongly
 Free each block once, then set the pointer to NULL. Only free what malloc returned.
 
+## buffer overflow; stack smashing | c | A write went past the end of an array
+Leave room for the final `\0`, and use sized calls such as snprintf.
+
+## undefined reference to; unresolved external symbol | cpp | The linker cannot find a function
+Compile and link the file that defines it, add the library with `-l`, and place libraries after your sources. In C++, wrap C headers in `extern "C"`. Templates belong in headers.
+
