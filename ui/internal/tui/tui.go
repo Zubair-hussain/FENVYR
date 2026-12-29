@@ -64,3 +64,30 @@ type (
 	}
 )
 
+// Model is the whole screen.
+type Model struct {
+	engine   Engine
+	send     func(tea.Msg)
+	view     viewport.Model
+	input    textarea.Model
+	spin     spinner.Model
+	log      []string
+	stream   strings.Builder
+	about    string
+	trusted  bool
+	asked    string
+	streamed bool
+	facts    bool
+	busy     string
+	step     string
+	started  time.Time
+	root     string
+	model    string
+	pick     int
+	history  []string
+	hpos     int
+	w, h     int
+	ready    bool
+	plugins  []command
+}
+
