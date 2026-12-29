@@ -1,0 +1,43 @@
+1
+00:00:00,450 --> 00:00:02,770
+Let's find the errors in a project.
+
+2
+00:00:03,570 --> 00:00:06,128
+The first time, it reports no errors.
+
+3
+00:00:06,128 --> 00:00:07,428
+But look closer.
+
+4
+00:00:07,428 --> 00:00:12,563
+It tells you that cargo did not run, because this folder is not trusted yet.
+
+5
+00:00:13,363 --> 00:00:14,479
+Why ask?
+
+6
+00:00:14,479 --> 00:00:19,157
+Because building a project can run code that belongs to that project.
+
+7
+00:00:19,157 --> 00:00:20,483
+So you decide.
+
+8
+00:00:21,283 --> 00:00:23,289
+If you know the project, trust it.
+
+9
+00:00:25,233 --> 00:00:29,214
+Now the full compiler runs, and here are the four errors.
+
+10
+00:00:29,214 --> 00:00:32,506
+Each one has its place, the line of code, and a hint.
+
+11
+00:00:33,306 --> 00:00:34,785
+Next, we fix them.
