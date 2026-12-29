@@ -183,3 +183,8 @@ func hang(mark, text string, width int) string {
 	return mark + strings.Join(lines, "\n"+strings.Repeat(" ", in))
 }
 
+// say adds the assistant's words, step adds what it did and what came of it.
+func (m *Model) say(text string) { m.log = append(m.log, hang("● ", strings.TrimSpace(text), m.w)) }
+
+func (m *Model) did(ok bool, name, args, text string) {
+	dot := green.Render("● ")
