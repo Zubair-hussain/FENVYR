@@ -102,3 +102,11 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
     let list = |v: &Value| v.as_array().cloned().unwrap_or_default();
     let mut o = String::new();
     match cmd {
+        "index" => {
+            o += &format!("{}, {}, {} ({} updated, {} removed, {} too large) in {:.2}s\n", many(&r["files"], "file"), many(&r["lines"], "line"), many(&r["symbols"], "symbol"), r["updated"], r["removed"], r["skipped"], r["seconds"].as_f64().unwrap_or(0.0));
+            for l in list(&r["languages"]).iter().take(12) { o += &format!("  {:<12} {} lines\n", s(&l[0]), l[1]); }
+        }
+        "search" | "find" => {
+            for h in list(&r["hits"]) { o += &format!("{}:{}: {}\n", s(&h["file"]), h["line"], s(&h["text"])); }
+            if o.is_empty() { o += "Nothing found.\n"; }
+        }
