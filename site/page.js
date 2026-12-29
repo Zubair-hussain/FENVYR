@@ -71,6 +71,7 @@
     windows: { name: "Windows", say: "Open PowerShell, paste this line and press Enter. For Windows 10 and 11, 64-bit.", cmd: `irm ${RAW}/install.ps1 | iex`, files: [["Windows", "windows-x64.zip"]] },
     mac: { name: "macOS", say: "Open Terminal, paste this line and press Enter. On a Mac with an Intel chip, run “brew install llama.cpp” first.", cmd: SH, files: [["Apple chip", "macos-arm64.tar.gz"], ["Intel chip", "macos-x64.tar.gz"]] },
     linux: { name: "Linux", say: "Open a terminal, paste this line and press Enter.", cmd: SH, files: [["x64", "linux-x64.tar.gz"], ["arm64", "linux-arm64.tar.gz"]] },
+    npm: { name: "npm", say: "If you have Node.js, this works in every terminal, on Windows, macOS and Linux. Then type fenvyr in your project.", cmd: "npm install -g fenvyr", files: [["npm package", "npm.tgz"]] },
   };
   const phone = /Android|iPhone|iPad/i.test(navigator.userAgent), here = /Mac/i.test(navigator.userAgent) ? "mac" : /Linux|X11/i.test(navigator.userAgent) ? "linux" : "windows";
   function system(k) {
