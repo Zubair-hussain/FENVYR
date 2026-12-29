@@ -327,3 +327,17 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		}
 		p("%s %s", green.Render("Filmed"), clean(r.File))
 		p("%s", dim.Render(fmt.Sprintf("%.0f seconds long, made in %.0f seconds, on this computer", r.Length, r.Seconds)))
+	case "plugins", "plugin":
+		if r.Added != nil {
+			p("%s %s. Use it with /%s", green.Render("Added"), clean(r.Added.Name), clean(r.Added.Command))
+		}
+		if r.RemovedPlugin != "" {
+			p("Removed %s", clean(r.RemovedPlugin))
+		}
+		for _, g := range r.Plugins {
+			state := green.Render("on ")
+			if !g.On {
+				state = dim.Render("off")
+			}
+			p("%s  %s  %s", state, title.Render(fmt.Sprintf("/%-12s", clean(g.Command))), clean(g.About))
+		}
