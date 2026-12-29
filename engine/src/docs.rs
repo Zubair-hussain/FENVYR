@@ -28,3 +28,13 @@ fn related(a: &str, b: &str) -> bool {
 
 /// Guide entries whose key appears in the error text, best match first.
 pub fn guide(text: &str, lang: Option<&str>) -> Vec<Doc> {
+    let low = text.to_lowercase();
+    let mut v: Vec<(usize, &Entry)> = GUIDE.iter().filter_map(|e| {
+        let k = e.keys.iter().filter(|k| low.contains(k.as_str())).map(|k| k.len()).max()?;
+        if let Some(l) = lang { if e.lang != "git" && !related(&e.lang, l) { return None; } }
+        Some((k + if lang == Some(e.lang.as_str()) { 3 } else { 0 }, e))
+    }).collect();
+    v.sort_by_key(|x| std::cmp::Reverse(x.0));
+    v.into_iter().take(3).map(|(_, e)| Doc { title: e.title.clone(), source: format!("Fenvyr guide ({})", e.lang), body: e.body.clone() }).collect()
+}
+
