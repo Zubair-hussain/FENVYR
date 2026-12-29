@@ -186,3 +186,10 @@ func TestTheMenuShowsEveryChoiceItHasRoomFor(t *testing.T) {
 	}
 }
 
+func TestChangesAreNumbered(t *testing.T) {
+	got, plus, minus := diff("--- a/x\n+++ b/x\n@@ -4,3 +4,3 @@\n a\n-b\n+c\n d\n", 30)
+	if plus != 1 || minus != 1 || !strings.Contains(ansi.Strip(got), "    5 - b") || !strings.Contains(ansi.Strip(got), "    5 + c") || !strings.Contains(ansi.Strip(got), "    6   d") {
+		t.Errorf("got +%d -%d\n%s", plus, minus, ansi.Strip(got))
+	}
+}
+
