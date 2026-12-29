@@ -471,7 +471,7 @@ mod tests {
     fn fixer<'a>(root: &'a Path, ix: &'a Index, stop: &'a AtomicBool) -> Fixer<'a> { Fixer { root, ix, model: None, trusted: false, cancel: stop, progress: &|_| {}, methods: vec![] } }
 
     #[test] fn a_good_change_is_kept_and_can_be_undone() {
-        let bad = "int main() {\r\n  f(1;\r\n}\r\n";
+        let bad = "void f(int x) {}\r\nint main() {\r\n  f(1;\r\n}\r\n";
         let (d, ix) = setup(&[("a.c", bad)]);
         let before = check(d.path(), &ix, Some("a.c"), false, &|_| {});
         let mut t = before.diagnostics[0].clone();
@@ -487,7 +487,7 @@ mod tests {
         assert!(undo(d.path()).is_err());
     }
     #[test] fn a_bad_change_is_taken_back() {
-        let bad = "int main() {\n  f(1;\n}\n";
+        let bad = "void f(int x) {}\nint main() {\n  f(1;\n}\n";
         let (d, ix) = setup(&[("a.c", bad)]);
         let before = check(d.path(), &ix, Some("a.c"), false, &|_| {});
         let mut t = before.diagnostics[0].clone();
