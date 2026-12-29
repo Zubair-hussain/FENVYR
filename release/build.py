@@ -41,3 +41,8 @@ tok = AutoTokenizer.from_pretrained(BASE)
     md("""
 ## The training examples
 
+Only commits whose message says that they fix something are used, and only small ones. The prompt has the same form that Fenvyr uses.
+"""),
+    code('''
+FIX = ("fix", "bug", "error", "crash", "wrong", "incorrect", "missing")
+
