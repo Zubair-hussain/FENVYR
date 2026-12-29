@@ -43,3 +43,6 @@ jobs:
       - name: Go formatting
         if: always()
         run: test -z "$(gofmt -l ui | tee /dev/stderr)"
+      - name: Python scripts
+        if: always()
+        run: python3 -m compileall -q bench release videos
