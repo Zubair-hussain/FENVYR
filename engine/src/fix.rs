@@ -290,3 +290,8 @@ pub fn error_line(out: &str) -> String {
     hit.unwrap_or("").trim().to_string()
 }
 
+/// Command output without the runtime's own stack frames.
+fn summary(out: &str) -> String {
+    let keep: Vec<&str> = out.lines().map(|l| l.trim_end()).filter(|l| !l.trim().is_empty() && !["node:internal", "Node.js v", "at Module.", "at Object.<anonymous>", "at wrapModuleLoad", "RUST_BACKTRACE", "generatedMessage", "diff: 'simple'", "throw new AssertionError", "node:assert:", "code: 'ERR_"].iter().any(|x| l.contains(x))).collect();
+    let part = if out.contains("Traceback (most recent call last)") { &keep[keep.len().saturating_sub(12)..] } else { &keep[..keep.len().min(16)] };
+    let first = error_line(out);
