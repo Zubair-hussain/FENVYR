@@ -45,3 +45,8 @@ func main() {
 	}
 }
 
+func run(args []string) error {
+	first := ""
+	if len(args) > 0 {
+		first = args[0]
+	}
