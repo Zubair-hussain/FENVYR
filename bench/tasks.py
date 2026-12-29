@@ -287,3 +287,7 @@ func Reverse(s string) string {
 add("wrong_result_type", "go", "heldout", "check", 4, """
 package task
 
+func Half(n int) float64 {
+	return n / 2
+}
+""", "", "if Half(3) != 1.5 { t.Fatal(Half(3)) }")
