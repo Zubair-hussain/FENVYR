@@ -487,3 +487,16 @@ func (m *Model) submit(text string) tea.Cmd {
 			return m.call("fix", map[string]any{"run": strings.Trim(strings.TrimSpace(cmd), `"`)})
 		}
 		return m.call("fix", args)
+	case "/errors", "/undo", "/image", "/edit", "/video", "/chat", "/new", "/plugins", "/plugin", "/explain", "/search", "/find", "/symbol", "/docs", "/index", "/models", "/trust", "/untrust":
+		return m.call(name[1:], args)
+	default:
+		for _, c := range m.plugins {
+			if c.name == name {
+				return m.call("plugin_run", map[string]any{"command": name[1:], "text": rest})
+			}
+		}
+		m.log = append(m.log, "There is no command "+clean(name)+". Type /help to see them all.")
+	}
+	return nil
+}
+
