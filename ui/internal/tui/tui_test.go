@@ -50,3 +50,8 @@ func run(m *Model, c tea.Cmd) {
 	if c == nil {
 		return
 	}
+	switch msg := c().(type) {
+	case tea.BatchMsg:
+		for _, c := range msg {
+			run(m, c)
+		}
