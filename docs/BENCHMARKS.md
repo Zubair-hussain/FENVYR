@@ -22,3 +22,8 @@ A repair counts only if it passes a hidden test that Fenvyr never sees.
   - `wrong_type`: the Rust compiler's own suggestion made the types fit, but still divided whole numbers, so 3 / 2 gave 1.
   - `borrow_conflict`: the change compiled but failed the hidden test.
 
+  When you have a test, use `/fix run`, which checks the result and not only the types.
+- **Never repaired in any 1.5B run:** `celsius` (a wrong sign in a formula) and `palindrome` (ignoring upper case). A discount written as a percentage, in the practice set, is repaired on some runs and not on others.
+
+### What it does not show
+
