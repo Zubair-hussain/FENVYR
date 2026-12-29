@@ -118,3 +118,10 @@ tok.save_pretrained("merged")
     md("""
 ## Measure it before you publish it
 
+Download `fenvyr-1.5b-q4_k_m.gguf`, put it in `~/.fenvyr/models`, and run this on your computer:
+
+```
+python bench/run.py --split heldout --model fenvyr-1.5b --out bench/results/heldout-fenvyr-1.5b.json
+python bench/run.py --split heldout --model qwen2.5-coder-1.5b --out bench/results/heldout-base.json
+```
+
