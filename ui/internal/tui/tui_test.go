@@ -179,3 +179,10 @@ func TestTheMenuShowsEveryChoiceItHasRoomFor(t *testing.T) {
 	m.input.SetValue("/")
 	m.layout(true)
 	out := ansi.Strip(m.View())
+	for _, want := range []string{"/errors", "/fix", "/undo", "/image", "/edit", "/video"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("%s is missing from\n%s", want, out)
+		}
+	}
+}
+
