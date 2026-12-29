@@ -186,3 +186,9 @@ pub fn builtin(root: &Path, path: &str, lang: Lang) -> Option<Diagnostic> {
         None if lang.brackets_must_balance() && !conditional => bracket_error(&src, &x)?,
         None => return None,
     };
+    let start = src[..at].iter().rposition(|&b| b == b'\n').map_or(0, |p| p + 1);
+    Some(diag(path, line_of(&src, at) as u32, (at - start) as u32 + 1, "error", msg, "fenvyr"))
+}
+
+fn count(n: usize, kind: &str) -> String { format!("{n} {kind}file{}", if n == 1 { "" } else { "s" }) }
+
