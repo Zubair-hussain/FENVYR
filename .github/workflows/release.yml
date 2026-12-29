@@ -95,10 +95,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
           REPO: ${{ github.repository }}
+          NOTES: |
+            Install or update with `npm install -g fenvyr`, or see [how to install](https://github.com/${{ github.repository }}/blob/main/docs/INSTALL.md) for one line without npm on Windows, macOS and Linux.
         run: |
           cd files
           sha256sum fenvyr-* > SHA256SUMS
           cat SHA256SUMS
-          gh release create "$TAG" --repo "$REPO" --verify-tag --title "Fenvyr $TAG" --generate-notes fenvyr-* SHA256SUMS
+          gh release create "$TAG" --repo "$REPO" --verify-tag --title "Fenvyr $TAG" --notes "$NOTES" --generate-notes fenvyr-* SHA256SUMS
           # The npm package gets its programs from this release.
           gh workflow run npm.yml --repo "$REPO" --ref "$TAG"
