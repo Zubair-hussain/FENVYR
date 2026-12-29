@@ -4,3 +4,14 @@
 //! used for ranking are rebuilt from those in memory, so a changed file can be
 //! replaced on its own without touching the rest of the index.
 
+use crate::lang::{lex, Kind, Lang};
+use anyhow::{Context, Result};
+use rayon::prelude::*;
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::hash::{Hash, Hasher};
+use std::path::{Path, PathBuf};
+use std::sync::{LazyLock, RwLock};
+use std::time::UNIX_EPOCH;
+
