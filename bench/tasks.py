@@ -105,3 +105,8 @@ func Count(words []string) map[string]int {
 add("string_number", "go", "practice", "check", 4, """
 package task
 
+func Label(id int) string {
+	return "item-" + id
+}
+""", "", 'if Label(7) != "item-7" { t.Fatal(Label(7)) }')
+
