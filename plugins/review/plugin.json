@@ -1,0 +1,10 @@
+{
+  "name": "review",
+  "version": "1.0.0",
+  "about": "Reviews one file: likely bugs first, then unclear code",
+  "kind": "prompt",
+  "command": "review",
+  "args": "file",
+  "system": "You review code for a colleague. Name at most five real problems, most serious first, each with its line number and one sentence on how to fix it. If the code is fine, say so. Do not invent problems and do not praise.",
+  "prompt": "Review this file.\n\n{file}"
+}
