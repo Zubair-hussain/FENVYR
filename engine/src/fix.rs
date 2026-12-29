@@ -361,3 +361,12 @@ fn reindent(old: &[&str], new: &str) -> Vec<String> {
     while ls.last().is_some_and(|l| l.trim().is_empty()) { ls.pop(); }
     let (a, b) = (first(old), first(&ls));
     let pad = if ind(&a) > ind(&b) { a[..ind(&a) - ind(&b)].to_string() } else { String::new() };
+    let mut out: Vec<String> = old.iter().take_while(|l| l.trim().is_empty()).map(|l| l.to_string()).collect();
+    if out.len() < old.len() {
+        out.extend(ls.iter().map(|l| if l.is_empty() { String::new() } else { format!("{pad}{l}") }));
+        let blanks: Vec<String> = old.iter().rev().take_while(|l| l.trim().is_empty()).map(|l| l.to_string()).collect();
+        out.extend(blanks);
+    }
+    out
+}
+
