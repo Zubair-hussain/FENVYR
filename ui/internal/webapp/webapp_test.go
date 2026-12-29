@@ -93,3 +93,9 @@ func ask(a *App, method, path, body string) *httptest.ResponseRecorder {
 	return w
 }
 
+func TestChatsAreKept(t *testing.T) {
+	t.Setenv("FENVYR_HOME", t.TempDir())
+	a := app(&fake{})
+	if w := ask(a, "PUT", "/api/chat/abcdef123456", `{"title":"Fox","project":"p","items":[{"text":"hi"}]}`); w.Code != 204 {
+		t.Fatal(w.Code, w.Body)
+	}
