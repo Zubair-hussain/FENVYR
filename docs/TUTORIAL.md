@@ -42,3 +42,9 @@ Every change is shown as a diff, together with what proved it. Read it before yo
 
 No compiler can see this kind of mistake, but a test can:
 
+```
+/fix run node price.test.js
+/fix run go test ./...
+/fix run python test_calc.py
+```
+
