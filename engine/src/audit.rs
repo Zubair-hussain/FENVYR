@@ -41,3 +41,9 @@ pub struct Finding { pub rule: String, pub severity: String, pub cwe: u32, pub t
 #[derive(Serialize, Debug)]
 pub struct Audit { pub findings: Vec<Finding>, pub counts: BTreeMap<String, usize>, pub files: usize, pub lines: u64, pub rules: usize, pub suppressed: usize }
 
+use Lang::Rust;
+
+pub struct Compiled { rule: Rule, re: Regex, unless: Option<Regex> }
+
+pub fn parse(json: &str) -> Result<Vec<Rule>> { serde_json::from_str(json).context("the rules file is not valid") }
+
