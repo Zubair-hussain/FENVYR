@@ -191,3 +191,8 @@ async function load(id) { if (run?.chat.id == id) chat = run.chat; else try { ch
 async function save(c) { await api('chat/' + c.id, { method: 'PUT', body: JSON.stringify({ title: c.title, project: c.project, items: c.items }) }); await again() }
 const narrow = () => { if (innerWidth <= 760) document.body.classList.add('closed') };
 
+async function open(path) {
+  if (run) { if (!await question('Stop the current work?', 'Opening another project ends what is running now.', 'Stop and open')) return; api('cancel', { method: 'POST' }) }
+  if (path) await api('open', { method: 'POST', body: JSON.stringify({ path }) });
+  spoken = null; opened = null; await again(); fresh(); start();
+}
