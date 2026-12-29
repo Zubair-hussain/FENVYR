@@ -124,3 +124,39 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
         }
     }
 
+    // ---- build checks
+    let near = |marker: &str, langs: &[Lang]| -> Vec<PathBuf> {
+        let mut dirs: Vec<PathBuf> = vec![];
+        for p in of(langs) {
+            let mut d = Path::new(p).parent();
+            let mut found = None;
+            while let Some(x) = d { if root.join(x).join(marker).is_file() { found = Some(x.to_path_buf()); if marker != "Cargo.toml" { break; } } d = x.parent(); }
+            if let Some(f) = found { if !dirs.contains(&f) { dirs.push(f); } }
+        }
+        dirs
+    };
+    for (marker, tool, langs) in [("Cargo.toml", "cargo", &[Rust][..]), ("go.mod", "go", &[Go]), ("tsconfig.json", "node", &[TypeScript, Tsx, JavaScript, Jsx])] {
+        for dir in near(marker, langs) {
+            let label = if dir.as_os_str().is_empty() { ".".to_string() } else { dir.to_string_lossy().replace('\\', "/") };
+            let what = if tool == "node" { "tsc" } else { tool };
+            // The top folder needs no name: "cargo", but "cargo in api".
+            let place = if label == "." { what.to_string() } else { format!("{what} in {label}") };
+            if !trusted { r.skipped.push(format!("{place}: this folder is not trusted yet, and a build can run the project's own code")); continue; }
+            let Some(exe) = which(tool) else { r.skipped.push(format!("{place}: {tool} is not installed")); continue };
+            progress(&format!("checking with {place}"));
+            let full = root.join(&dir);
+            let prefix = if label == "." { String::new() } else { format!("{label}/") };
+            let res = match tool {
+                "cargo" => cargo(&exe, &full, &prefix),
+                "go" => go(&exe, &full, root, &prefix),
+                _ => {
+                    let mut up = Some(full.as_path());
+                    let tsc = std::iter::from_fn(|| { let d = up?; up = if d == root { None } else { d.parent() }; Some(d.join("node_modules/typescript/lib/tsc.js")) }).find(|p| p.is_file());
+                    let Some(tsc) = tsc else { r.skipped.push(format!("{place}: typescript is not in node_modules, so types were not checked")); continue };
+                    tsc_check(&exe, &tsc, &full, root, &prefix)
+                }
+            };
+            match res { Ok(d) => { r.diagnostics.extend(d); r.ran.push(place); } Err(e) => r.skipped.push(format!("{place}: {e:#}")) }
+        }
+    }
+
