@@ -96,3 +96,11 @@ It has **not** been compared with Claude, Codex or Cursor. They use far larger m
 
 **Know its limits**
 
+- 4K pictures are drawn smaller and then enlarged, so they are sharp but do not hold more detail than the original drawing.
+- Pictures work a small graphics card hard. Update its driver and save your work first: on the test laptop, Windows crashed once while a video was being made, and a video made only from a description has not been finished there yet.
+- Videos are moving pictures: drawn scenes with camera moves, captions and music. The people and animals in them do not walk or talk.
+- It is good at small, local mistakes. Changes across several places usually fail, and it tells you so.
+- A fix that compiles can still be wrong. Read the change before you keep it.
+- Explanations come from a small model and can be wrong. They are marked.
+- The audit shows where to look. A clean result does not prove a project is safe.
+
