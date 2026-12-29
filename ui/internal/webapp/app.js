@@ -85,3 +85,12 @@ function showChanges(fixes) {
   $('pbody').replaceChildren(...fixes.map(x => { const d = lines(x.diff); return el('section', '', el('div', 'fname', link(x.target.file, x.target.line), count(d.plus, d.minus)), d.g) }));
   $('pbody').scrollTop = 0; panel(true);
 }
+async function showFile(file, line) {
+  let text; try { text = await (await api('file?path=' + encodeURIComponent(file.replaceAll('\\', '/')))).text() } catch (e) { $('ptitle').textContent = file; $('pact').replaceChildren(); $('pbody').replaceChildren(el('p', 'none', e.message)); return panel(true) }
+  const g = el('div', 'src'); let mark;
+  text.replace(/\r/g, '').split('\n').slice(0, 20000).forEach((l, i) => { const here = i + 1 == line ? 'here' : '', a = el('i', here, String(i + 1)); if (here) mark = a; g.append(a, text.length < 300000 ? code(l || ' ', el('span', here)) : el('span', here, l || ' ')) });
+  $('ptitle').textContent = file + (line ? ':' + line : '');
+  $('pact').replaceChildren(press('btn', () => send('/explain ' + file + ':' + (line || 1), `Explain ${file}:${line || 1}`), 'Explain'));
+  $('pbody').replaceChildren(g); panel(true); mark ? mark.scrollIntoView({ block: 'center' }) : $('pbody').scrollTop = 0;
+}
+
