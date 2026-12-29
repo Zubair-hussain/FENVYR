@@ -175,3 +175,10 @@ pub fn index_path(root: &Path) -> PathBuf { root.join(".fenvyr").join("index.bin
 
 /// Creates `.fenvyr/` with a .gitignore, so the index is never committed.
 pub fn state_dir(root: &Path) -> Result<PathBuf> {
+    let d = root.join(".fenvyr");
+    std::fs::create_dir_all(&d).with_context(|| format!("cannot create {}", d.display()))?;
+    let gi = d.join(".gitignore");
+    if !gi.exists() { std::fs::write(gi, "*\n")?; }
+    Ok(d)
+}
+
