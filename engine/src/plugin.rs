@@ -84,3 +84,9 @@ pub fn all() -> Vec<Plugin> {
     v
 }
 
+pub fn command(name: &str) -> Result<Plugin> {
+    let p = all().into_iter().find(|p| p.about.command == name).with_context(|| format!("unknown command {name}"))?;
+    if !p.on { bail!("the plugin {0} is switched off. Switch it on with: plugin on {0}", p.about.name); }
+    Ok(p)
+}
+
