@@ -92,3 +92,8 @@ fn scan(rules: &[Compiled], src: &str, lang: Lang, path: &str) -> (Vec<Finding>,
     (out, suppressed)
 }
 
+pub fn rank(sev: &str) -> u8 { match sev { "critical" => 0, "high" => 1, "medium" => 2, _ => 3 } }
+
+pub fn audit(rules: &[Rule], root: &Path, ix: &Index, under: Option<&str>, include_tests: bool) -> Result<Audit> {
+    let compiled = compile(rules)?;
+    let under = under.map(|u| u.replace('\\', "/")).map(|u| u.trim_start_matches("./").trim_end_matches('/').to_string()).filter(|u| !u.is_empty() && u != ".");
