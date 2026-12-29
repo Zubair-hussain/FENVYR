@@ -89,3 +89,11 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
     })?;
     if as_json { println!("{}", serde_json::to_string_pretty(&r)?); } else { print!("{}", render(r["as"].as_str().unwrap_or(&cmd), &r, &p, streamed.load(Ordering::Relaxed))); }
 
+    Ok(match cmd.as_str() {
+        "errors" => r["diagnostics"].as_array().is_some_and(|a| a.iter().any(|d| d["severity"] == "error")) as i32,
+        "fix" => (r["fixed"] != r["total"]) as i32,
+        _ if r["as"] == "sightaud" => p.get("fail_on").and_then(|s| s.as_str()).is_some_and(|s| r["findings"].as_array().is_some_and(|a| a.iter().any(|f| audit::rank(f["severity"].as_str().unwrap_or("")) <= audit::rank(s)))) as i32,
+        _ => 0,
+    })
+}
+
