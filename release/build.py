@@ -131,3 +131,16 @@ python bench/run.py --split heldout --model qwen2.5-coder-1.5b --out bench/resul
 FIXED, BASE_FIXED = None, None   # fill in both measured numbers, out of 24
 REPO = "YOUR_NAME/fenvyr-1.5b"
 
+if FIXED is None or BASE_FIXED is None:
+    print("Measure first, then fill in FIXED and BASE_FIXED.")
+else:
+    from huggingface_hub import HfApi
+    from kaggle_secrets import UserSecretsClient
+    card = f"""---
+license: apache-2.0
+base_model: {BASE}
+base_model_relation: finetune
+datasets: [bigcode/commitpackft]
+pipeline_tag: text-generation
+tags: [code, bug-fix, gguf]
+---
