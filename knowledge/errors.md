@@ -201,3 +201,9 @@ Look for a missing bracket, quote or colon, often on the line above.
 ## NullPointerException | java | A null was used
 Check for null or use Optional. Modern Java names the null variable in the message.
 
+## cannot find symbol | java | A name does not exist
+Check spelling and imports, and that the variable is in scope.
+
+## ConcurrentModificationException | java | A list was changed while looping over it
+Use `removeIf` or an Iterator.
+
