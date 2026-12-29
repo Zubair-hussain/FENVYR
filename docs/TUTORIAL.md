@@ -54,3 +54,8 @@ Fenvyr runs the command, follows the failure to the code that caused it, and rep
 
 sightaud is a plugin that comes with Fenvyr.
 
+```
+/sightaud
+/sightaud src/api
+```
+
