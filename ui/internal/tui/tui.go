@@ -216,3 +216,16 @@ func (m *Model) call(method string, params map[string]any) tea.Cmd {
 	if params == nil {
 		params = map[string]any{}
 	}
+	if m.model != "" {
+		params["model"] = m.model
+	}
+	return tea.Batch(m.spin.Tick, func() tea.Msg {
+		raw, err := m.engine.Call(method, params, func(e engine.Event) {
+			if m.send != nil {
+				m.send(eventMsg(e))
+			}
+		})
+		return resultMsg{method, raw, err}
+	})
+}
+
