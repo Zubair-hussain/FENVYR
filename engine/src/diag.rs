@@ -160,3 +160,15 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
         }
     }
 
+    // ---- one report per problem: compilers explain better than our own checks
+    let compiler: HashSet<String> = r.diagnostics.iter().filter(|d| d.source != "fenvyr").map(|d| d.file.clone()).collect();
+    r.diagnostics.retain(|d| d.source != "fenvyr" || !compiler.contains(&d.file));
+    let mut seen = HashSet::new();
+    r.diagnostics.retain(|d| seen.insert((d.file.clone(), d.line, d.col, d.message.clone())));
+    r.diagnostics.sort_by(|a, b| (!a.is_error(), &a.file, a.line, a.col).cmp(&(!b.is_error(), &b.file, b.line, b.col)));
+    for d in r.diagnostics.iter_mut() {
+        if d.text.is_empty() { if let Ok(t) = read_text(&root.join(&d.file)) { d.text = clip(t.lines().nth(d.line.saturating_sub(1) as usize).unwrap_or("")); } }
+    }
+    r
+}
+
