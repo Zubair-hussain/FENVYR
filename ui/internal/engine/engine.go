@@ -131,3 +131,10 @@ func (c *Client) read(r io.Reader) {
 	}
 }
 
+func (c *Client) handle(line []byte) {
+	var m message
+	if json.Unmarshal(line, &m) != nil || m.ID == nil {
+		return
+	}
+	c.mu.Lock()
+	w := c.waiting[*m.ID]
