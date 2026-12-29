@@ -39,3 +39,14 @@ def write(d, name, text):
     p.write_text(text, encoding="utf-8", newline="\n")
 
 
+def hidden_passes(d, t):
+    name, text, cmd = test_file(t["lang"], t["visible"] + "\n" + t["hidden"])
+    write(d, name, text)
+    argv = cmd.split()
+    env = {**os.environ, "GOTOOLCHAIN": "local", "CARGO_TARGET_DIR": str(d / "target")}
+    try:
+        return subprocess.run([tool(argv[0]), *argv[1:]], cwd=d, capture_output=True, timeout=120, env=env).returncode == 0
+    except subprocess.TimeoutExpired:
+        return False
+
+
