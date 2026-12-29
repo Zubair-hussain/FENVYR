@@ -122,3 +122,13 @@ func TestFilesOutsideTheProjectAreRefused(t *testing.T) {
 	_ = os.WriteFile(filepath.Join(dir, "shop", "src", "a.go"), []byte("package a"), 0o644)
 	_ = os.WriteFile(filepath.Join(dir, "secret.txt"), []byte("private"), 0o644)
 	a := &App{engine: &fake{}, root: filepath.Join(dir, "shop")}
+	if w := ask(a, "GET", "/api/file?path=src/a.go", ""); w.Body.String() != "package a" {
+		t.Error("the file was not shown", w.Code, w.Body)
+	}
+	for _, p := range []string{"../secret.txt", "src/../../secret.txt", filepath.Join(dir, "secret.txt"), "src"} {
+		if w := ask(a, "GET", "/api/file?path="+url.QueryEscape(p), ""); w.Code == 200 {
+			t.Errorf("%s was shown", p)
+		}
+	}
+}
+
