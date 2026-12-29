@@ -366,3 +366,13 @@ mod tests {
         let d = parse_rustc(l, "", Path::new(".")).unwrap();
         assert_eq!((d.file.as_str(), d.code.as_str(), d.help.as_str()), ("src/main.rs", "E0308", "expected u32; try this"));
     }
+    #[test] fn stack_traces_map_to_project_files() {
+        let t = tempfile::tempdir().unwrap();
+        for f in ["src/app.rs", "other/app.rs", "web/a.js", "x.py"] { let p = t.path().join(f); std::fs::create_dir_all(p.parent().unwrap()).unwrap(); std::fs::write(p, "one\ntwo\nthree\n").unwrap(); }
+        let ix = Index::refresh(t.path(), None, &|_, _| {}).unwrap().0;
+        let f = trace(t.path(), &ix, "thread 'main' panicked at src\\app.rs:2:5:\n  File \"/home/me/x.py\", line 3, in f\n    at run (C:\\w\\web\\a.js:1:9)\n    at node:internal/x.js:4:1\n");
+        assert_eq!((f[0].file.as_str(), f[0].line, f[0].text.as_str()), ("src/app.rs", 2, "two"));
+        assert_eq!((f[1].file.as_str(), f[1].line), ("x.py", 3));
+        assert_eq!((f[2].file.as_str(), f[2].line), ("web/a.js", 1));
+        assert!(!f[3].in_project);
+    }
