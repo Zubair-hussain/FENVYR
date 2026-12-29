@@ -449,3 +449,12 @@ pub fn diff(file: &str, a: &str, b: &str) -> String {
     let pre = x.iter().zip(&y).take_while(|(p, q)| p == q).count();
     let post = x[pre..].iter().rev().zip(y[pre..].iter().rev()).take_while(|(p, q)| p == q).count();
     let (from, xe, ye) = (pre.saturating_sub(2), x.len() - post, y.len() - post);
+    let after = post.min(2);
+    let mut s = format!("--- a/{file}\n+++ b/{file}\n@@ -{},{} +{},{} @@\n", from + 1, xe + after - from, from + 1, ye + after - from);
+    for l in &x[from..pre] { s += &format!(" {l}\n"); }
+    for l in &x[pre..xe] { s += &format!("-{l}\n"); }
+    for l in &y[pre..ye] { s += &format!("+{l}\n"); }
+    for l in &x[xe..xe + after] { s += &format!(" {l}\n"); }
+    s
+}
+
