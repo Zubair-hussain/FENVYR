@@ -44,3 +44,15 @@ def collect(item, bag=[]):
     return bag
 """, "m.collect(1); assert m.collect(2) == [2]", "assert m.collect(3) == [3]; b = [1]; assert m.collect(2, b) == [1, 2]")
 add("average_empty", "python", "practice", "test", 2, """
+def average(numbers):
+    return sum(numbers) / len(numbers)
+""", "assert m.average([]) == 0", "assert m.average([2, 4]) == 3; assert m.average([]) == 0")
+add("missing_colon", "python", "practice", "check", 3, """
+def biggest(values):
+    best = values[0]
+    for v in values
+        if v > best:
+            best = v
+    return best
+""", "", "assert m.biggest([1, 9, 3]) == 9")
+add("moved_value", "rust", "practice", "check", 9, """
