@@ -276,3 +276,10 @@ fn regex_end(src: &[u8], i: usize) -> Option<usize> {
     None
 }
 
+fn memchr(b: u8, src: &[u8], from: usize) -> Option<usize> {
+    src.get(from..)?.iter().position(|&x| x == b).map(|p| p + from)
+}
+fn find(src: &[u8], pat: &[u8], from: usize) -> Option<usize> {
+    src.get(from..)?.windows(pat.len()).position(|w| w == pat).map(|p| p + from)
+}
+
