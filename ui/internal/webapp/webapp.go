@@ -52,3 +52,11 @@ func (a *App) now() (Engine, string) {
 	return a.engine, a.root
 }
 
+// Close ends the engine that is running.
+func (a *App) Close() {
+	e, _ := a.now()
+	if c, ok := e.(interface{ Close() }); ok {
+		c.Close()
+	}
+}
+
