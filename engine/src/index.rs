@@ -123,3 +123,8 @@ fn decode(b: &[u8]) -> impl Iterator<Item = (u32, u16)> + '_ {
     std::iter::from_fn(move || { id = id.wrapping_add(get(b, &mut i)?); Some((id, get(b, &mut i)? as u16)) })
 }
 
+// ------------------------------------------------------------------- symbols
+
+struct SymRule { langs: &'static [Lang], kind: &'static str, re: Regex }
+static SYMBOLS: LazyLock<Vec<SymRule>> = LazyLock::new(|| {
+    use Lang::*;
