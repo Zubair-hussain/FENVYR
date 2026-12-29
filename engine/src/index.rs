@@ -118,3 +118,8 @@ fn get(b: &[u8], i: &mut usize) -> Option<u32> {
     let (mut v, mut s) = (0u32, 0);
     loop { let x = *b.get(*i)?; *i += 1; v |= ((x & 127) as u32).checked_shl(s)?; if x < 128 { return Some(v); } s += 7; }
 }
+fn decode(b: &[u8]) -> impl Iterator<Item = (u32, u16)> + '_ {
+    let (mut i, mut id) = (0, 0u32);
+    std::iter::from_fn(move || { id = id.wrapping_add(get(b, &mut i)?); Some((id, get(b, &mut i)? as u16)) })
+}
+
