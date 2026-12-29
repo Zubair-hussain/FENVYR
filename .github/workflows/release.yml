@@ -18,7 +18,7 @@ jobs:
           - { name: linux-x64, os: ubuntu-latest, goos: linux, builds: "linux-x64:x86_64-unknown-linux-musl:amd64" }
           - { name: linux-arm64, os: ubuntu-24.04-arm, goos: linux, builds: "linux-arm64:aarch64-unknown-linux-musl:arm64" }
           # Mac machines are scarce, so one builds both.
-          - { name: macos, os: macos-latest, goos: darwin, builds: "macos-arm64:aarch64-apple-darwin:arm64 macos-x64:x86_64-apple-darwin:amd64" }
+          - { name: macos, os: macos-15, goos: darwin, builds: "macos-arm64:aarch64-apple-darwin:arm64 macos-x64:x86_64-apple-darwin:amd64" }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
