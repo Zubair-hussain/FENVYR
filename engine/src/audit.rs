@@ -151,3 +151,9 @@ mod tests {
         ids.sort(); ids.dedup();
         assert_eq!(ids.len(), all.len());
     }
+    #[test] fn comments_and_ignores_are_respected() {
+        assert!(scan("// eval(x)\n", JavaScript, "a.js").0.is_empty());
+        let (f, n) = scan("eval(x) // sightaud:ignore J001\neval(y) // sightaud:ignore J999\n", JavaScript, "a.js");
+        assert_eq!((f.len(), f[0].line, n), (1, 2, 1));
+        assert_eq!(scan("// sightaud:ignore\neval(x)\n", JavaScript, "a.js").1, 1);
+    }
