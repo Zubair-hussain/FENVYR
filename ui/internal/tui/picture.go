@@ -18,3 +18,8 @@ func picture(path string, cols, rows int) string {
 	}
 	defer f.Close()
 	img, _, err := image.Decode(f)
+	if err != nil {
+		return ""
+	}
+	b := img.Bounds()
+	w, h := cols, cols*b.Dy()/max(b.Dx(), 1)
