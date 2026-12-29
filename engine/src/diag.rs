@@ -75,3 +75,8 @@ pub fn set_trusted(root: &Path, yes: bool) -> Result<()> {
 /// belongs to. The result can still name other files of that build, so a fix
 /// that breaks a neighbour is noticed.
 pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progress: &dyn Fn(&str)) -> Report {
+    let mut r = Report::default();
+    let files: Vec<(&str, Lang)> = ix.files.iter().filter(|f| f.lang.is_code() && only.is_none_or(|o| o == f.path)).map(|f| (f.path.as_str(), f.lang)).collect();
+    let of = |ls: &[Lang]| -> Vec<&str> { files.iter().filter(|(_, l)| ls.contains(l)).map(|(p, _)| *p).collect() };
+    use Lang::*;
+
