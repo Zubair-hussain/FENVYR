@@ -71,3 +71,10 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
         }
     }
     if words.is_empty() { println!("{HELP}"); return Ok(0); }
+    let cmd = words.remove(0);
+    let mut text = words.join(" ");
+    if text == "-" { text.clear(); std::io::stdin().read_to_string(&mut text)?; }
+    p.insert("text".into(), text.into());
+    let mut engine = serve::Engine::new(&root, Arc::new(AtomicBool::new(false)))?;
+    if cmd == "serve" { return serve::serve(engine).map(|_| 0); }
+
