@@ -1,0 +1,47 @@
+1
+00:00:00,450 --> 00:00:04,418
+Setting up takes one command, on Windows, Mac or Linux.
+
+2
+00:00:04,418 --> 00:00:07,150
+You need about two gigabytes of disk space.
+
+3
+00:00:07,950 --> 00:00:12,809
+On Windows, open PowerShell and paste this line from the GitHub page.
+
+4
+00:00:12,809 --> 00:00:17,160
+It installs the program, and then downloads the model for code.
+
+5
+00:00:17,160 --> 00:00:22,519
+Each file is checked against a known fingerprint, so a damaged file is refused.
+
+6
+00:00:23,319 --> 00:00:27,669
+On a Mac or on Linux, open the terminal and paste the other line.
+
+7
+00:00:27,669 --> 00:00:31,015
+It does the same, and never asks for your password.
+
+8
+00:00:31,815 --> 00:00:36,018
+For pictures and videos too, run the setup once more with Create.
+
+9
+00:00:36,018 --> 00:00:38,192
+That needs five more gigabytes.
+
+10
+00:00:38,993 --> 00:00:41,084
+Then go to your project and start.
+
+11
+00:00:41,084 --> 00:00:46,210
+It reads the project once, and after that only reads the files you change.
+
+12
+00:00:47,010 --> 00:00:49,964
+From now on, you can switch the internet off.
