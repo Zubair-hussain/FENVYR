@@ -130,3 +130,11 @@ pub fn code_block(reply: &str) -> Option<String> {
     Some(body[..body.find("\n```").or_else(|| body.find("```"))?].to_string())
 }
 
+#[cfg(test)]
+mod tests {
+    use super::{code_block, pick_device};
+    #[test] fn the_separate_graphics_card_wins() {
+        let l = "Available devices:\n  Vulkan0: Intel(R) HD Graphics 630 (8117 MiB)\n  Vulkan1: NVIDIA GeForce GTX 1050 (4234 MiB)\n";
+        assert_eq!(pick_device(l).as_deref(), Some("Vulkan1"));
+        assert_eq!(pick_device("Available devices:\n  Vulkan0: Intel(R) HD Graphics\n"), None);
+    }
