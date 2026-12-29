@@ -90,3 +90,22 @@ model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05,
     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
 model.print_trainable_parameters()
 
+trainer = Trainer(model=model, train_dataset=train, eval_dataset=valid,
+    data_collator=DataCollatorForSeq2Seq(tok, padding=True, label_pad_token_id=-100),
+    args=TrainingArguments("out", num_train_epochs=1, per_device_train_batch_size=2, gradient_accumulation_steps=8,
+        gradient_checkpointing=True, learning_rate=1e-4, lr_scheduler_type="cosine", warmup_steps=30, fp16=True,
+        logging_steps=20, eval_strategy="steps", eval_steps=150, save_steps=150, save_total_limit=2, report_to="none"))
+print("before:", trainer.evaluate()["eval_loss"])
+trainer.train()
+print("after:", trainer.evaluate()["eval_loss"])
+trainer.save_model("adapter")
+"""),
+    md("## Merge into one model and convert it for Fenvyr"),
+    code("""
+import gc
+from peft import PeftModel
+del model, trainer; gc.collect(); torch.cuda.empty_cache()
+base = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float16, device_map="cpu")
+PeftModel.from_pretrained(base, "adapter").merge_and_unload().save_pretrained("merged", safe_serialization=True)
+tok.save_pretrained("merged")
+
