@@ -32,6 +32,13 @@ irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | i
 curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
 ```
 
+**With npm**, on any of them:
+
+```sh
+npm install -g fenvyr
+fenvyr setup
+```
+
 This installs the program in your user folder and downloads the model for code, 1.1 GB. Then open a new terminal and start it in your project:
 
 ```sh
