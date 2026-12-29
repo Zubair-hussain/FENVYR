@@ -291,3 +291,16 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		if errs > 0 {
 			p("%s", dim.Render("Type /fix to repair them, or /fix FILE:LINE for one."))
 		}
+	case "undo":
+		p("Restored %s", clean(strings.Join(r.Restored, ", ")))
+	case "sightaud":
+		for i, f := range r.Findings {
+			if i == 40 {
+				p("... and %d more. For all of them run: fenvyr sightaud --format md", len(r.Findings)-40)
+				break
+			}
+			p("%s %s  %s  %s", severity(f.Severity), dim.Render(f.Rule), f.place, clean(f.Title))
+			p("    %s", dim.Render(clean(f.Text)))
+			p("    fix: %s", clean(f.Fix))
+		}
+		p("%s, %d high, %d medium, %d low in %s (%s, %d rules)", bold.Render(fmt.Sprintf("%d critical", r.Counts["critical"])), r.Counts["high"], r.Counts["medium"], r.Counts["low"], plural(string(r.Files), "file"), plural(fmt.Sprint(r.Lines), "line"), r.Rules)
