@@ -240,3 +240,8 @@ func Sign(n int) int {
 add("unused_import", "go", "heldout", "check", 5, """
 package task
 
+import (
+	"fmt"
+	"os"
+)
+
