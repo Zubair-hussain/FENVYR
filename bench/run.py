@@ -23,3 +23,13 @@ def tool(name):
     return shutil.which(name) or name
 
 
+def test_file(lang, body):
+    if lang == "javascript":
+        return "task.test.js", "const assert = require('node:assert');\nconst m = require('./task.js');\n" + body + "\n", "node task.test.js"
+    if lang == "python":
+        return "test_task.py", "import sys\nsys.dont_write_bytecode = True\nimport task as m\n" + body.replace("; ", "\n") + "\n", "python test_task.py"
+    if lang == "rust":
+        return "tests/task_test.rs", "use task::*;\n#[test]\nfn works() {\n    " + body + "\n}\n", "cargo test -q --offline"
+    return "task_test.go", 'package task\n\nimport "testing"\n\nfunc TestTask(t *testing.T) {\n\t' + body + "\n}\n", "go test ./..."
+
+
