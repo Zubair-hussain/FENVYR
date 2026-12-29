@@ -16,3 +16,9 @@ The [install command](INSTALL.md) for Windows, macOS or Linux gets the programs 
 
 ## 3. Find errors
 
+```
+/errors
+```
+
+You get every error with its file, line, the code and a hint. Below that is a list of what was checked and, just as important, what was **not** checked.
+
