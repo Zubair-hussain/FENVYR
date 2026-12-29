@@ -446,3 +446,8 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 	return nil, false
 }
 
+var pastedError = regexp.MustCompile(`(?i)(traceback \(most recent|panicked at|goroutine \d+ \[|error\[E\d{4}\]|\b\w*(error|exception)\b.*:|\bTS\d{4}\b|segmentation fault|undefined reference|\.\w{1,4}:\d+:\d+)`)
+
+func (m *Model) submit(text string) tea.Cmd {
+	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang("❯ ", first(text, 12), m.w-2)))
+	defer m.layout(true)
