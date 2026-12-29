@@ -319,3 +319,11 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 	case "image":
 		p("%s %s", green.Render("Drawn"), clean(r.File))
 		p("%s", dim.Render(fmt.Sprintf("%d x %d pixels, %.0f seconds, on this computer. /edit changes it.", r.Width, r.Height, r.Seconds)))
+	case "video":
+		for _, s := range r.Shots {
+			if s.Caption != "" {
+				p("    %s", clean(s.Caption))
+			}
+		}
+		p("%s %s", green.Render("Filmed"), clean(r.File))
+		p("%s", dim.Render(fmt.Sprintf("%.0f seconds long, made in %.0f seconds, on this computer", r.Length, r.Seconds)))
