@@ -91,3 +91,22 @@ type Model struct {
 	plugins  []command
 }
 
+func New(e Engine, root string) *Model {
+	in := textarea.New()
+	in.Placeholder = "Ask anything, or describe a picture or a video"
+	in.ShowLineNumbers = false
+	in.SetPromptFunc(2, func(line int) string {
+		if line == 0 {
+			return "❯ "
+		}
+		return "  "
+	})
+	in.CharLimit = 0
+	in.SetHeight(1)
+	in.FocusedStyle.CursorLine = lipgloss.NewStyle()
+	in.FocusedStyle.Prompt = lipgloss.NewStyle().Foreground(accent)
+	in.KeyMap.InsertNewline.SetKeys("alt+enter", "ctrl+j")
+	in.Focus()
+	return &Model{engine: e, root: root, input: in, spin: spinner.New(spinner.WithSpinner(spinner.Spinner{Frames: []string{"·", "◇", "◈", "◆", "◈", "◇"}, FPS: time.Second / 7}), spinner.WithStyle(lipgloss.NewStyle().Foreground(accent)))}
+}
+
