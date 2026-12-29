@@ -1,0 +1,35 @@
+1
+00:00:00,450 --> 00:00:03,007
+Everything also works in an app window.
+
+2
+00:00:03,807 --> 00:00:05,626
+Start it with fenvyr app.
+
+3
+00:00:05,626 --> 00:00:08,360
+Your projects and past chats are on the left.
+
+4
+00:00:08,360 --> 00:00:11,430
+Type in the middle, just as you would in any chat.
+
+5
+00:00:12,230 --> 00:00:14,583
+Type a slash to see every command.
+
+6
+00:00:15,383 --> 00:00:21,038
+When it repairs code, the changes open on the right, line by line, with what proved them.
+
+7
+00:00:21,838 --> 00:00:24,882
+The audit lists what it found, and how to fix it.
+
+8
+00:00:25,682 --> 00:00:28,246
+And plugins can be switched on or off here.
+
+9
+00:00:29,046 --> 00:00:33,879
+The window can only be opened from your own computer, with the key in its link.
