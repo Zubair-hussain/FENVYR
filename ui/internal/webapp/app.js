@@ -222,3 +222,10 @@ function plan(t, picture) {
 }
 /** A chat is named after its first message; a bare command after what it does. */
 function title(t) { const n = /^\/([a-z0-9-]+)\s*([\s\S]*)$/.exec(t), about = n && ([...commands, ...Object.values(own).map(g => [g.command, g.about])].find(c => c[0] == n[1]) || [])[1]; return first(n ? n[2].replace(/\s*--.*/s, '') || about?.split(':')[0] || t : t).slice(0, 60) }
+async function send(text, label) {
+  text = text.trim(); if (!text || run) return; if (text == '/new') return fresh(); if (text == '/plugins') return plugins();
+  if (!chat) fresh();
+  const c = chat, picture = attached, [method, params] = plan(text, picture), it = { text: label || text, asked: text, picture, method, answer: '' }; if (model) params.model = model;
+  if (!c.items.length) c.title = title(it.text);
+  c.items.push(it); run = { chat: c, item: it, at: Date.now() }; attach(null); show();
+  try {
