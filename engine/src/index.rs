@@ -422,3 +422,8 @@ pub fn read_text(p: &Path) -> std::io::Result<String> {
     Ok(String::from_utf8_lossy(&std::fs::read(p)?).into_owned())
 }
 
+pub fn clip(l: &str) -> String {
+    let t = l.trim();
+    if t.chars().count() <= 200 { t.to_string() } else { t.chars().take(200).chain("…".chars()).collect() }
+}
+
