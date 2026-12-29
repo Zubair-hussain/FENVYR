@@ -48,3 +48,9 @@ jobs:
           cp "engine/target/$TARGET/release/fenvyr-engine$exe" dist/
           (cd ui && go build -trimpath -ldflags "-s -w" -o "../dist/fenvyr$exe" .)
           sh scripts/package.sh "$NAME"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: release-files/*
+          if-no-files-found: error
+
