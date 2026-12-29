@@ -20,3 +20,9 @@ Claude, Codex and Cursor are products of their owners. Fenvyr is not connected t
 ## In the intro film
 
 Music: ["Free Uplifting Music"](https://freesound.org/people/Seth_Makes_Sounds/sounds/670819) by Seth_Makes_Sounds, CC0. Sound effects: Pixabay Content License.
+
+## On the website
+
+Fonts: [Cormorant](https://github.com/CatharsisFonts/Cormorant), copyright 2015 The Cormorant Project Authors, and [Inter](https://github.com/rsms/inter), copyright 2016 The Inter Project Authors. Both under the SIL Open Font License 1.1, in [site/fonts/OFL.txt](site/fonts/OFL.txt).
+
+The painting at the top of the page was drawn with FLUX.2 klein 4B on a laptop. The clouds are painted by [site/clouds.py](site/clouds.py).
