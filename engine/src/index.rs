@@ -128,3 +128,26 @@ fn decode(b: &[u8]) -> impl Iterator<Item = (u32, u16)> + '_ {
 struct SymRule { langs: &'static [Lang], kind: &'static str, re: Regex }
 static SYMBOLS: LazyLock<Vec<SymRule>> = LazyLock::new(|| {
     use Lang::*;
+    const JS: &[Lang] = &[JavaScript, Jsx, TypeScript, Tsx];
+    let r = |langs, kind, re: &str| SymRule { langs, kind, re: Regex::new(&format!("(?m){re}")).unwrap() };
+    vec![
+        r(&[Rust], "function", r#"^[ \t]*(?:pub(?:\([^)]*\))?\s+)?(?:default\s+)?(?:const\s+)?(?:async\s+)?(?:unsafe\s+)?(?:extern\s+)?fn\s+(\w+)"#),
+        r(&[Rust], "type", r"^[ \t]*(?:pub(?:\([^)]*\))?\s+)?(?:struct|enum|trait|union|type|mod)\s+(\w+)"),
+        r(&[Go], "function", r"^func\s+(?:\([^)]*\)\s*)?(\w+)"),
+        r(&[Go], "type", r"^type\s+(\w+)"),
+        r(JS, "function", r"^[ \t]*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*(\w+)"),
+        r(JS, "function", r"^[ \t]*(?:export\s+)?(?:const|let|var)\s+(\w+)\s*(?::[^=\n]+)?=\s*(?:async\s*)?(?:function\b|\([^)\n]*\)\s*(?::[^=\n]+)?=>|\w+\s*=>)"),
+        r(JS, "type", r"^[ \t]*(?:export\s+)?(?:default\s+)?(?:abstract\s+)?(?:class|interface|enum|type)\s+(\w+)"),
+        r(&[Python], "function", r"^[ \t]*(?:async\s+)?def\s+(\w+)"),
+        r(&[Python, Ruby], "type", r"^[ \t]*class\s+(\w+)"),
+        r(&[Ruby], "function", r"^[ \t]*def\s+(?:self\.)?(\w+)"),
+        r(&[C, Cpp], "function", r"^(?:[A-Za-z_][\w:<>,*& \t]*[\s*&])(?:\w+::)*(~?\w+)\s*\([^;{}]*\)\s*(?:const\s*)?(?:noexcept\s*)?(?:override\s*)?\{"),
+        r(&[C, Cpp], "type", r"^[ \t]*(?:typedef\s+)?(?:struct|class|enum(?:\s+class)?|union|namespace)\s+(\w+)[^;()]*\{"),
+        r(&[C, Cpp], "macro", r"^[ \t]*#[ \t]*define\s+(\w+)"),
+        r(&[Java, CSharp, Kotlin, Swift, Php], "type", r"^[ \t]*(?:(?:public|private|protected|internal|abstract|final|static|sealed|data|open|partial)\s+)*(?:class|interface|enum|record|struct|object|protocol|trait)\s+(\w+)"),
+        r(&[Java, CSharp], "function", r"^[ \t]+(?:(?:public|private|protected|internal|static|final|abstract|virtual|override|async|synchronized)\s+)+[\w<>\[\],.? ]+\s+(\w+)\s*\([^;{}]*\)[^;{}]*\{"),
+        r(&[Kotlin, Swift, Php], "function", r"^[ \t]*(?:(?:public|private|protected|internal|static|final|override|open|suspend|mutating)\s+)*(?:fun|func|function)\s+(?:\w+\.)?(\w+)"),
+        r(&[Shell], "function", r"^(?:function\s+)?(\w+)\s*\(\)\s*\{"),
+    ]
+});
+
