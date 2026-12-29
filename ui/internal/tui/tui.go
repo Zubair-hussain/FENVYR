@@ -358,3 +358,12 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, c
 	}
 	before := m.input.Value()
+	var c tea.Cmd
+	m.input, c = m.input.Update(msg)
+	if m.input.Value() != before {
+		m.pick = 0
+		m.layout(m.view.AtBottom())
+	}
+	return m, c
+}
+
