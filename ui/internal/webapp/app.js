@@ -294,3 +294,11 @@ $('q').oninput = () => { pick = 0; grow(); state(); menu() };
 $('q').onpaste = e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); upload(f) } };
 $('box').ondragover = e => e.preventDefault(); $('box').ondrop = e => { e.preventDefault(); upload(e.dataTransfer.files[0]) };
 $('q').onkeydown = e => {
+  const o = options();
+  if (o.length && (e.key == 'ArrowDown' || e.key == 'ArrowUp')) { e.preventDefault(); pick = (pick + (e.key == 'ArrowDown' ? 1 : -1) + o.length) % o.length; menu() }
+  else if (o.length && e.key == 'Tab') { e.preventDefault(); put('/' + o[pick][0] + ' ', o[pick][3] || '') }
+  else if (e.key == 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); o.length ? choose(o[pick]) : $('box').requestSubmit() }
+};
+addEventListener('keydown', e => { if (e.ctrlKey && e.key == 'b') { e.preventDefault(); document.body.classList.toggle('closed') } else if (e.key == 'Escape' && !$('ask').open) { if (!$('pop').hidden) shut(); else if (!$('menu').hidden) { $('q').value = ''; menu(); state() } else if (run) $('stop').click(); else if (!$('panel').hidden) close() } });
+addEventListener('mousedown', e => { if (!$('pop').hidden && !$('pop').contains(e.target) && !$('pop').from.contains(e.target)) shut() });
+narrow(); (async () => { try { await again(); fresh(); await start() } catch (e) { $('note').textContent = 'Fenvyr is not answering: ' + e.message } })();
