@@ -39,3 +39,11 @@ pub struct Outcome {
     pub note: String,
 }
 
+/// What has to become true for a change to be kept.
+pub enum Goal {
+    Check(Report),
+    /// A command that must pass. `before` identifies the failure being worked
+    /// on: when a project has several bugs, fixing one makes the next appear.
+    Command { argv: Vec<String>, before: Failure },
+}
+
