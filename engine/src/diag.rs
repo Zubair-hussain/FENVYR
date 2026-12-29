@@ -318,3 +318,8 @@ fn relative(p: &str, root: &Path, prefix: &str) -> Option<String> {
         let (pl, rl) = if cfg!(windows) { (p.to_lowercase(), r.to_lowercase()) } else { (p.clone(), r.clone()) };
         return pl.strip_prefix(&rl).filter(|x| x.starts_with('/')).map(|x| p[p.len() - x.len() + 1..].to_string());
     }
+    let mut parts: Vec<&str> = prefix.split('/').filter(|s| !s.is_empty()).collect();
+    for s in p.split('/') { match s { "." | "" => {} ".." => { parts.pop()?; } s => parts.push(s) } }
+    Some(parts.join("/"))
+}
+
