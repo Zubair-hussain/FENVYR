@@ -109,3 +109,8 @@ mod tests {
         assert!(guide("Too many re-renders.", Some("tsx"))[0].source.contains("react"));
         assert!(guide("undefined: foo", Some("python")).is_empty());
     }
+    #[test] fn every_entry_is_complete() {
+        assert!(GUIDE.len() > 60);
+        for e in GUIDE.iter() { assert!(!e.body.is_empty() && e.keys.iter().all(|k| k.len() > 2), "{}", e.title); }
+    }
+}
