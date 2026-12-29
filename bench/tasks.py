@@ -8,3 +8,10 @@ Each task is (name, language, split, kind, code, visible, hidden, line).
 looked at while tuning, and only their score is reported as a result.
 """
 
+T = []
+
+
+def add(name, lang, split, kind, line, code, visible, hidden):
+    T.append(dict(name=name, lang=lang, split=split, kind=kind, line=line, code=code.strip("\n") + "\n", visible=visible.strip("\n"), hidden=hidden.strip("\n")))
+
+
