@@ -361,3 +361,8 @@ mod tests {
         assert_eq!((c.len(), c[0].code.as_str(), c[0].severity.as_str(), c[0].help.as_str()), (2, "-Wunused-variable", "warning", "here"));
         assert_eq!(parse_gnu("A.java:7: error: ';' expected\n", "javac", r, "")[0].line, 7);
     }
+    #[test] fn parses_rustc_json() {
+        let l = r#"{"message":{"level":"error","message":"mismatched types","code":{"code":"E0308"},"spans":[{"is_primary":true,"file_name":"src\\main.rs","line_start":2,"column_start":5,"label":"expected u32"}],"children":[{"level":"help","message":"try this","spans":[]}]}}"#;
+        let d = parse_rustc(l, "", Path::new(".")).unwrap();
+        assert_eq!((d.file.as_str(), d.code.as_str(), d.help.as_str()), ("src/main.rs", "E0308", "expected u32; try this"));
+    }
