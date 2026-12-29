@@ -234,3 +234,26 @@ impl Index {
         let done = std::sync::atomic::AtomicUsize::new(0);
         let total = found.len();
 
+        type Built = (FileRec, Vec<u8>, Vec<Symbol>, bool);
+        let built: Vec<Option<Built>> = found.into_par_iter().map(|f| {
+            let d = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if d % 2048 == 0 { progress(d, total); }
+            if let Some(&i) = old_pos.get(&f.path) {
+                let o = &old.files[i];
+                if o.size == f.size && o.mtime == f.mtime {
+                    return Some((o.clone(), old.fwd[i].clone(), old_syms.get(&(i as u32)).cloned().unwrap_or_default(), false));
+                }
+            }
+            let src = std::fs::read(root.join(&f.path)).ok()?;
+            if src[..src.len().min(8192)].contains(&0) { return None; }
+            let mut counts: HashMap<u32, u16> = HashMap::new();
+            let long_words = words(&src, true, |w| { let c = counts.entry(vocab.id(w)).or_default(); *c = c.saturating_add(1); });
+            let mut list: Vec<_> = counts.into_iter().collect();
+            list.sort_unstable();
+            let (mut enc, mut prev) = (Vec::with_capacity(list.len() * 3), 0);
+            for (id, c) in list { put(&mut enc, id - prev); put(&mut enc, c as u32); prev = id; }
+            let syms = symbols_of(&src, f.lang).into_iter().map(|(name, kind, line)| Symbol { name, kind: kind.into(), file: 0, line }).collect();
+            let lines = src.iter().filter(|&&b| b == b'\n').count() as u32 + (src.last().is_some_and(|&b| b != b'\n')) as u32;
+            Some((FileRec { path: f.path, lang: f.lang, size: f.size, mtime: f.mtime, lines, long_words }, enc, syms, true))
+        }).collect();
+
