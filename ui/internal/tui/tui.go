@@ -202,3 +202,10 @@ func (m *Model) did(ok bool, name, args, text string) {
 	m.log = append(m.log, b)
 }
 
+// names says what a method does, the way it is shown in the transcript.
+var names = map[string]string{"index": "Read project", "errors": "Check", "fix": "Fix", "undo": "Undo", "image": "Draw", "edit": "Edit picture", "video": "Film", "search": "Search", "find": "Find", "symbol": "Look up", "docs": "Read docs", "sightaud": "Audit", "plugins": "Plugins", "plugin": "Plugins", "models": "Models", "trust": "Allow builds", "untrust": "Ask before builds", "explain": "Explain", "new": "New conversation"}
+
+func (m *Model) call(method string, params map[string]any) tea.Cmd {
+	m.busy, m.step, m.started, m.streamed = method, "", time.Now(), false
+	m.facts = false
+	m.asked, _ = params["text"].(string)
