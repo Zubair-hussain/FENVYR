@@ -512,3 +512,12 @@ mod tests {
         assert!(guard(&old, &v("a();\nb();\nc() as any;\nd();\ne();")).is_err());
         assert!(guard(&old, &v("a();\nb(1);\nc();\nd();\ne();")).is_ok());
     }
+    #[test] fn lost_indentation_is_restored() {
+        assert_eq!(reindent(&["", "    a", "      b"], "a2\n  b"), ["", "    a2", "      b"]);
+        assert_eq!(reindent(&["  a", ""], "  a2"), ["  a2", ""]);
+    }
+    #[test] fn go_imports_are_added_once() {
+        assert_eq!(go_imports("package a\n\nfunc f() { fmt.Println(1) }\n", "\n"), "package a\n\nimport \"fmt\"\n\nfunc f() { fmt.Println(1) }\n");
+        assert_eq!(go_imports("package a\nimport (\n\t\"os\"\n)\nvar x = strconv.Itoa(1)\n", "\n"), "package a\nimport (\n\t\"strconv\"\n\t\"os\"\n)\nvar x = strconv.Itoa(1)\n");
+        for same in ["package a\nimport \"fmt\"\nvar x = fmt.Sprint(1)", "package a\n// fmt.Println\n", "package a\nfunc f(log Logger) { log.Info(1) }"] { assert_eq!(go_imports(same, "\n"), same); }
+    }
