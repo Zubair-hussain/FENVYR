@@ -39,3 +39,9 @@ Declare it with `let mut`, or take `&mut self` or `&mut T`.
 ## E0599; no method named | rust | This type has no such method
 Bring the trait into scope with `use`, check spelling, or unwrap the Option or Result first.
 
+## E0004; non-exhaustive patterns | rust | A match misses some cases
+Add the listed cases, or `_ =>` as the last arm.
+
+## E0597; does not live long enough | rust | A reference outlives its value
+Declare the value in an outer scope, or return the owned value.
+
