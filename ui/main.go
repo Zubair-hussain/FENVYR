@@ -12,3 +12,8 @@ import (
 	"regexp"
 	"runtime"
 
+	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+	"github.com/Zubair-hussain/fenvyr/ui/internal/tui"
+	"github.com/Zubair-hussain/fenvyr/ui/internal/webapp"
+)
+
