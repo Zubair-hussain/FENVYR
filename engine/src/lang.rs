@@ -14,3 +14,39 @@ pub enum Lang {
 }
 use Lang::*;
 
+impl Lang {
+    pub fn from_path(path: &str) -> Option<Lang> {
+        let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
+        if name == "Dockerfile" || name == "Makefile" {
+            return Some(Text);
+        }
+        let ext = name.rsplit_once('.')?.1.to_ascii_lowercase();
+        Some(match ext.as_str() {
+            "c" | "h" => C,
+            "cc" | "cpp" | "cxx" | "c++" | "hpp" | "hh" | "hxx" | "ipp" => Cpp,
+            "rs" => Rust,
+            "go" => Go,
+            "js" | "mjs" | "cjs" => JavaScript,
+            "jsx" => Jsx,
+            "ts" | "mts" | "cts" => TypeScript,
+            "tsx" => Tsx,
+            "py" | "pyi" => Python,
+            "java" => Java,
+            "cs" => CSharp,
+            "kt" | "kts" => Kotlin,
+            "swift" => Swift,
+            "php" => Php,
+            "rb" => Ruby,
+            "sh" | "bash" => Shell,
+            "sql" => Sql,
+            "html" | "htm" | "vue" | "svelte" => Html,
+            "css" | "scss" | "less" => Css,
+            "json" => Json,
+            "yml" | "yaml" => Yaml,
+            "toml" => Toml,
+            "md" | "mdx" => Markdown,
+            "txt" | "env" | "ini" | "cfg" | "conf" | "properties" => Text,
+            _ => return None,
+        })
+    }
+
