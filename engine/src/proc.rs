@@ -26,3 +26,12 @@ pub fn which(tool: &str) -> Option<PathBuf> {
     dirs.into_iter().filter(|d| d.is_absolute()).map(|d| d.join(&exe)).find(|p| p.is_file())
 }
 
+pub fn home() -> Option<PathBuf> {
+    std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" }).map(PathBuf::from)
+}
+
+/// Settings and models. FENVYR_HOME overrides the default ~/.fenvyr.
+pub fn app_dir() -> PathBuf {
+    std::env::var_os("FENVYR_HOME").map(PathBuf::from).or_else(|| home().map(|h| h.join(".fenvyr"))).unwrap_or_else(|| ".fenvyr-home".into())
+}
+
