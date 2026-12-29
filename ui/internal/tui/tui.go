@@ -196,3 +196,9 @@ func (m *Model) did(ok bool, name, args, text string) {
 		head += "(" + ansi.Truncate(strings.ReplaceAll(clean(args), "\n", " "), 70, "…") + ")"
 	}
 	b := hang(dot, head, m.w)
+	if text = strings.TrimRight(text, "\n"); text != "" {
+		b += "\n" + hang(dim.Render("  ⎿  "), text, m.w)
+	}
+	m.log = append(m.log, b)
+}
+
