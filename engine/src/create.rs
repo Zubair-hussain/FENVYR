@@ -131,3 +131,8 @@ fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn 
     Ok(())
 }
 
+pub struct Drawing<'a> { pub prompt: &'a str, pub size: (u32, u32), pub from: &'a [PathBuf], pub seed: i64, pub four_k: bool }
+
+/// Draws a new picture, or changes the ones in `from`.
+pub fn draw(k: &Kit, d: &Drawing, out: &Path, cancel: &AtomicBool, progress: Progress) -> Result<()> {
+    static STEP: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(\d+)/(\d+)\s+-\s+([\d.]+\s*(?:s/it|it/s))").unwrap());
