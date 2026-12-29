@@ -45,3 +45,8 @@ pre{margin:0;padding:12px 14px;overflow:auto;font:13px/1.6 var(--mono);tab-size:
 .k{color:light-dark(#a626a4,#d79bff)}.s{color:light-dark(#3d7a1c,#a5d68b)}.c{color:var(--mute)}.n{color:light-dark(#a05a00,#f2b26b)}
 a.f,button.f{color:var(--link);font:inherit;text-align:left}button.f:hover{text-decoration:underline}
 .good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}.card .r{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-top:1px solid var(--line)}.card .r:first-child{border-top:0}.card .r>div{flex:1;min-width:0;overflow-wrap:anywhere}.card .r p{margin:2px 0 0;color:var(--mute);font-size:13px}.card .r>svg{margin-top:2px;color:var(--mid)}
+.sev{font-size:12px;font-weight:500;min-width:56px;padding-top:2px}
+.btn{border:1px solid var(--edge);border-radius:9px;padding:4px 11px;font-size:13px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}.btn:hover:not(:disabled){background:var(--hover)}.btn svg{width:15px;height:15px}.btn:disabled{opacity:.45}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.solid{background:var(--ink);color:var(--bg);border-radius:9px;padding:6px 14px}
