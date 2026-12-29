@@ -1,0 +1,63 @@
+1
+00:00:00,450 --> 00:00:02,794
+Fenvyr is not only for code.
+
+2
+00:00:02,794 --> 00:00:06,359
+It can draw a picture, change it, and make a short video.
+
+3
+00:00:07,159 --> 00:00:11,257
+Describe what you want, and add 4K for a large picture.
+
+4
+00:00:11,257 --> 00:00:16,531
+This one was drawn on a laptop with a small graphics card, so it took a few minutes.
+
+5
+00:00:17,331 --> 00:00:19,084
+Then say what to change.
+
+6
+00:00:19,084 --> 00:00:21,441
+The fox and the lantern stay the same.
+
+7
+00:00:21,441 --> 00:00:23,283
+Only the light is different.
+
+8
+00:00:24,083 --> 00:00:29,116
+For a video, the chat model writes the scenes, and the picture model draws them.
+
+9
+00:00:29,116 --> 00:00:31,794
+You can also use pictures you already have.
+
+10
+00:00:31,794 --> 00:00:35,392
+This video was made that way, in 22 seconds.
+
+11
+00:00:36,192 --> 00:00:40,614
+Everything you make is saved on your computer, and you can find it here.
+
+12
+00:00:41,414 --> 00:00:42,864
+Two honest limits.
+
+13
+00:00:42,864 --> 00:00:46,767
+A 4K picture is drawn smaller, and then enlarged.
+
+14
+00:00:46,767 --> 00:00:48,979
+And the videos are moving pictures.
+
+15
+00:00:48,979 --> 00:00:50,726
+The fox does not walk.
+
+16
+00:00:51,526 --> 00:00:54,438
+Last, let's see how good it is at fixing code.
