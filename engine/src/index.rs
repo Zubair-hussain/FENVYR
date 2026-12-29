@@ -34,3 +34,11 @@ pub struct FileRec {
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Symbol { pub name: String, pub kind: String, pub file: u32, pub line: u32 }
 
+#[derive(Serialize, Deserialize, Default)]
+pub struct Index {
+    version: u32,
+    pub files: Vec<FileRec>,
+    terms: Vec<String>,
+    fwd: Vec<Vec<u8>>,
+    pub symbols: Vec<Symbol>,
+    pub skipped: u32,
