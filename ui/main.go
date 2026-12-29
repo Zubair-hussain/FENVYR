@@ -84,3 +84,10 @@ func run(args []string) error {
 	if err != nil {
 		return err
 	}
+	if st, err := os.Stat(root); err != nil || !st.IsDir() {
+		return fmt.Errorf("%s is not a folder or a command. Run fenvyr --help", root)
+	}
+	c, err := engine.Start(root)
+	if err != nil {
+		return err
+	}
