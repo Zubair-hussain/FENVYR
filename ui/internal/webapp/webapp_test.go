@@ -137,3 +137,9 @@ func TestAnotherProjectCanBeOpened(t *testing.T) {
 	dir, next := t.TempDir(), &fake{}
 	a := New(&fake{}, ".", func(string) (Engine, error) { return next, nil })
 	b, _ := json.Marshal(map[string]string{"path": dir})
+	if w := ask(a, "POST", "/api/open", string(b)); w.Code != 204 {
+		t.Fatal(w.Code, w.Body)
+	}
+	if e, root := a.now(); e != next || root != dir {
+		t.Error("the project did not change")
+	}
