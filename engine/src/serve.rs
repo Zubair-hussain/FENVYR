@@ -429,3 +429,8 @@ impl Engine {
     }
 }
 
+pub fn serve(mut engine: Engine) -> Result<()> {
+    let cancel = engine.cancel.clone();
+    let out = Arc::new(Mutex::new(std::io::stdout()));
+    let write = |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, "{v}"); let _ = o.flush(); };
+    let (tx, rx) = std::sync::mpsc::channel::<Value>();
