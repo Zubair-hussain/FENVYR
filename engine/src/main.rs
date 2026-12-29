@@ -167,3 +167,8 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
                 o += &format!("\n{} critical, {} high, {} medium, {} low in {} ({}, {} rules, {} ignored by comment)\n", c["critical"], c["high"], c["medium"], c["low"], many(&r["files"], "file"), many(&r["lines"], "line"), r["rules"], r["suppressed"]);
             }
         },
+        "docs" => {
+            if let Some(n) = r["added"].as_u64() { o += &format!("{n} documents added\n"); }
+            for d in list(&r["docs"]) { o += &format!("{} ({})\n{}\n\n", s(&d["title"]), s(&d["source"]), s(&d["body"])); }
+            if o.is_empty() { o += "Nothing found in the offline documentation.\n"; }
+        }
