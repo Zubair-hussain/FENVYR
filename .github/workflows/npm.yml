@@ -1,0 +1,104 @@
+# Installs the npm package on every system and lets it work. When started by hand or by
+# a release, it then publishes the package on GitHub Packages, on the release and on npm.
+name: npm
+on:
+  push:
+    branches: [main]
+    paths: ["npm/**", "install.*", "scripts/setup.*", ".github/workflows/npm.yml"]
+  pull_request:
+    paths: ["npm/**", "install.*", "scripts/setup.*", ".github/workflows/npm.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      FENVYR_GPU_LAYERS: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install as a user would
+        run: |
+          npm install -g --ignore-scripts "./$(npm pack --silent)"
+          want="fenvyr-engine $(node -p 'require("./package.json").version')"
+          got=$(fenvyr --version)
+          echo "$got"; test "$got" = "$want"
+      - name: Offers the model in a terminal, and takes no for an answer
+        if: runner.os == 'Linux'
+        run: |
+          echo n | script -qec "fenvyr explain README.md" /dev/null | tee said.txt || true
+          grep -q "Download it now?" said.txt
+          grep -q "fenvyr setup" said.txt
+      - name: Get the small model
+        run: fenvyr setup --small
+      - name: Find an error, fix it, and answer a question
+        run: sh scripts/try.sh "$HOME/.fenvyr/app"
+      - name: The command passes on what the program says
+        run: |
+          fenvyr --root examples/api sightaud
+          if fenvyr --root examples/api sightaud --fail-on high > /dev/null; then exit 1; fi
+
+  github:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+      - name: Add the package to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv "$(npm pack --silent)" fenvyr-npm.tgz
+          gh release upload "v$(node -p 'require("./package.json").version')" fenvyr-npm.tgz --clobber
+      - name: Publish on GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub wants the name of the owner in front.
+          npm pkg set "name=@${GITHUB_REPOSITORY_OWNER,,}/fenvyr"
+          spec=$(node -p 'const p = require("./package.json"); `${p.name}@${p.version}`')
+          if npm view "$spec" version 2>/dev/null; then echo "$spec is already there"; else npm publish; fi
+
+  npm:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusts this workflow, so no password is stored
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish on npm
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if ! npm view fenvyr name > /dev/null 2>&1; then echo "::notice::The owner publishes the first version by hand: see docs/INSTALL.md"
+          elif npm view "fenvyr@$version" version | grep .; then echo "Version $version is already there"
+          else npm publish --access public; fi
