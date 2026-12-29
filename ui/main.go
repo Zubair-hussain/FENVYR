@@ -55,3 +55,8 @@ func run(args []string) error {
 		return nil
 	}
 	// A word that is not a folder may be the command of a plugin.
+	if word.MatchString(first) && first != "app" {
+		if st, err := os.Stat(first); err != nil || !st.IsDir() {
+			direct[first] = true
+		}
+	}
