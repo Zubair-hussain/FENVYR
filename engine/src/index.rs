@@ -68,3 +68,8 @@ impl Vocab {
         }
         v
     }
+    fn id(&self, t: &str) -> u32 {
+        let s = &self.shards[shard(t)];
+        if let Some(&id) = s.read().unwrap().get(t) { return id; }
+        *s.write().unwrap().entry(t.into()).or_insert_with(|| self.next.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
+    }
