@@ -1,0 +1,15 @@
+target/
+dist/
+.fenvyr/
+__pycache__/
+*.gguf
+*.log
+.env
+videos/work/
+release-files/
+# Raw takes and working files of the videos
+videos/intro/
+videos/intro2/
+videos/**/.hyperframes/
+# Drafts
+release/LINKEDIN.md
