@@ -147,3 +147,24 @@ func (m *Model) findPlugins() tea.Msg {
 	return out
 }
 
+// welcome is the box at the top: who this is, where it works, and what to try.
+func (m *Model) welcome() string {
+	fox := title.Render("█▄     ▄█\n█████████\n██▄███▄██\n ▀▀█▄█▀▀ ")
+	about := m.about
+	if about == "" {
+		about = "reading the project"
+	}
+	w := min(m.w-2, 104)
+	left := lipgloss.JoinVertical(lipgloss.Center, "", bold.Render("Welcome to Fenvyr"), "", fox, "",
+		ansi.Truncate(clean(m.root), max(min(w-42, 44)-2, 24), "…"), dim.Render(about), "")
+	tips := []string{
+		title.Render("Try this"),
+		"/fix " + dim.Render("repairs the errors in this project"),
+		"/image " + dim.Render("a red fox in the snow, 4k"),
+		"/video " + dim.Render("30s the fox finds its way home"),
+		"/sightaud " + dim.Render("looks for security problems"),
+		"",
+		title.Render("Private"),
+		dim.Render("Everything runs on this computer."),
+	}
+	body := left
