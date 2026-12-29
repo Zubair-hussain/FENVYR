@@ -376,3 +376,14 @@ mod tests {
         assert_eq!((f[2].file.as_str(), f[2].line), ("web/a.js", 1));
         assert!(!f[3].in_project);
     }
+    #[test] fn untrusted_projects_never_run_a_build() {
+        let t = tempfile::tempdir().unwrap();
+        std::fs::write(t.path().join("Cargo.toml"), "[package]\nname=\"x\"\n").unwrap();
+        std::fs::write(t.path().join("main.rs"), "fn main() {").unwrap();
+        let ix = Index::refresh(t.path(), None, &|_, _| {}).unwrap().0;
+        let r = check(t.path(), &ix, None, false, &|_| {});
+        assert!(r.skipped.iter().any(|s| s.contains("not trusted")));
+        assert!(!r.ran.iter().any(|s| s.contains("cargo")));
+        assert_eq!(r.diagnostics.len(), 1, "the built-in check still finds the open brace");
+    }
+}
