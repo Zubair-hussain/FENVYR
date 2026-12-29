@@ -70,3 +70,12 @@ New here? Follow the [tutorial](docs/TUTORIAL.md), or watch the eleven short [vi
 
 ## Languages
 
+| | Find errors | Audit | Search and symbols |
+|---|---|---|---|
+| Rust, Go | Full, with cargo and go | Yes | Yes |
+| JavaScript, Python | Syntax, and anything your tests catch | Yes | Yes |
+| TypeScript, React (`.tsx`, `.jsx`) | Full, with `typescript` in the project | Yes | Yes |
+| C, C++ | Full, with clang or gcc | Yes | Yes |
+| Java | Full, with javac | Yes | Yes |
+| C#, Kotlin, PHP, Ruby, Swift, Shell | Basic or none | Some rules | Mostly |
+
