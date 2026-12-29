@@ -117,3 +117,17 @@ pub struct Job;
 #[cfg(not(windows))]
 pub fn tie_to_us(_: &Child) -> Option<Job> { None }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A stuck program that started another one must not hold everything up.
+    #[test] fn a_time_limit_also_ends_what_the_program_started() {
+        let mut c = if cfg!(windows) { let mut c = Command::new("cmd"); c.args(["/c", "ping -n 30 127.0.0.1"]); c }
+            else { let mut c = Command::new("sh"); c.args(["-c", "sleep 30; echo late"]); c };
+        let start = Instant::now();
+        let o = run(&mut c, Path::new("."), None, Duration::from_millis(500)).unwrap();
+        assert!(o.timed_out && !o.ok);
+        assert!(start.elapsed() < Duration::from_secs(10), "waited {:?}", start.elapsed());
+    }
+}
