@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenvyr: fixes code, draws pictures, makes films, on your own computer</title>
+<meta name="description" content="A free, open-source assistant that finds and fixes errors in code, draws pictures and makes short films. It runs on your own computer: no account, no key, no cloud.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Fenvyr fixes your code, draws your pictures and makes your films">
+<meta property="og:description" content="Free and open source. It runs on your own Windows, Mac or Linux computer, with no account and no cloud.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A painting of a red fox carrying a lantern through a stormy sea, with the word Fenvyr">
+<meta property="og:video" content="https://zubair-hussain.github.io/FENVYR/videos/intro.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fenvyr fixes your code, draws your pictures and makes your films">
+<meta name="twitter:description" content="Free and open source, on your own computer. No account, no cloud.">
+<meta name="twitter:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<meta name="theme-color" content="#2f0805">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fenvyr","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","codeRepository":"https://github.com/Zubair-hussain/FENVYR","image":"https://zubair-hussain.github.io/FENVYR/share.jpg"}
+</script>
+</head>
+<body>
+<a class="skip" href="#download">Skip to download</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Fenvyr, top of the page"><i>Fen</i><b>vyr</b></a>
+  <nav aria-label="Page">
+    <a href="#play">Play</a><a href="#films">Films</a><a href="#audit">Audit</a><a href="#talk">Talk</a><a href="#download" class="pill small">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Fenvyr">
+  <div class="stage">
+    <div class="painting"><img src="hero.jpg" alt="An oil painting of a red fox carrying a glowing lantern on a rock in a stormy green sea" width="2560" height="1440"></div>
+    <h1 class="title"><span>Meet</span><b>Fenvyr</b></h1>
+    <img class="cloud back" src="clouds.webp" alt="" width="1800" height="675">
+    <figure class="film" id="film">
+      <video id="intro" muted loop playsinline preload="metadata" poster="posters/intro.jpg" src="../videos/intro.mp4" aria-label="The introduction film, 30 seconds"></video>
+      <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch with sound</span></button>
+    </figure>
+    <img class="cloud front" src="clouds.webp" alt="" width="1800" height="675">
+  </div>
+</section>
+
+<section class="say">
+  <p class="lead"><b>Fenvyr</b>fixes your code, draws your pictures and makes your films. All of it on your own computer.</p>
+  <a class="pill" id="get" href="#download">Download it free</a>
+  <p class="small-print">Open source under the MIT license. No account, no key, no cloud.</p>
+</section>
+
+<section class="play" id="play">
+  <div class="words">
+    <h2><i>Pick one up</i> <b>and throw it</b></h2>
+    <div class="chips" role="tablist" aria-label="What Fenvyr does">
+      <button role="tab" type="button" data-toy="fox" aria-selected="true">Ask</button>
+      <button role="tab" type="button" data-toy="fix" aria-selected="false">Fix code</button>
+      <button role="tab" type="button" data-toy="image" aria-selected="false">Draw</button>
+      <button role="tab" type="button" data-toy="video" aria-selected="false">Make a film</button>
+      <button role="tab" type="button" data-toy="audit" aria-selected="false">Audit</button>
+      <button role="tab" type="button" data-toy="offline" aria-selected="false">Stay offline</button>
+    </div>
+    <div class="tell" role="tabpanel" aria-live="polite">
+      <h3 id="tell-title"></h3>
+      <p id="tell-text"></p>
+      <code id="tell-code"></code>
+    </div>
+  </div>
+  <canvas id="toys" aria-label="Six solid objects: a fox, a code sign, a picture, a film, a shield and a lantern. Drag to throw them."></canvas>
+</section>
+
+<section class="films" id="films">
+  <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
+  <h2><i>Eleven short</i> <b>films</b></h2>
+  <div class="cinema">
+    <video id="player" controls playsinline preload="none" width="1920" height="1080"></video>
+    <ol id="list"></ol>
+  </div>
+</section>
+
+<section class="audit" id="audit">
+  <div class="head">
+    <h2><i>Audit your code</i> <b>right here</b></h2>
+    <p>These are the 56 rules of <code>/sightaud</code>, the plugin that comes with Fenvyr. Paste some code. It is checked in this page and never leaves your browser.</p>
+  </div>
+  <div class="bench">
+    <div class="editor">
+      <div class="tools">
+        <label>Language <select id="lang"></select></label>
+        <span class="samples">Try: <button type="button" data-sample="python">Python</button><button type="button" data-sample="javascript">JavaScript</button><button type="button" data-sample="c">C</button></span>
+      </div>
+      <div class="code"><pre id="gutter" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code to audit"></textarea></div>
+    </div>
+    <div class="report">
+      <p id="count" aria-live="polite"></p>
+      <ul id="found"></ul>
+    </div>
+  </div>
+  <p class="small-print">The rules look for known patterns. They show you where to look; a clean result does not prove that code is safe. Fenvyr's own code goes through the same audit, a library check and a secret scan on every change. <a href="https://github.com/Zubair-hussain/FENVYR/actions/workflows/security.yml">See the results</a>, or <a href="https://github.com/Zubair-hussain/FENVYR/security/advisories/new">report a hole privately</a>.</p>
+</section>
+
+<section class="download" id="download">
+  <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
+  <h2><i>Take it</i> <b>home</b></h2>
+  <div class="systems" role="tablist" aria-label="Your system">
+    <button role="tab" type="button" data-system="windows">Windows</button>
+    <button role="tab" type="button" data-system="mac">macOS</button>
+    <button role="tab" type="button" data-system="linux">Linux</button>
+  </div>
+  <div class="install" role="tabpanel">
+    <p id="where"></p>
+    <div class="line"><code id="command"></code><button type="button" id="copy">Copy</button></div>
+    <p class="files">Or take the file from GitHub: <span id="files"></span></p>
+    <p class="small-print">This includes the model for code, 1.1 GB. Pictures, films and chat are 5.3 GB more, and optional.</p>
+  </div>
+  <a class="pill" href="https://github.com/Zubair-hussain/FENVYR">See it on GitHub</a>
+</section>
+
+<section class="talk" id="talk">
+  <h2><i>Tell us</i> <b>what you think</b></h2>
+  <div class="two">
+    <form id="feedback">
+      <h3>Report or suggest</h3>
+      <p>This opens an issue on GitHub with your text filled in. You can read it once more before you send it.</p>
+      <div class="pick"><label><input type="radio" name="kind" value="problem" checked> Something is broken</label><label><input type="radio" name="kind" value="idea"> I have an idea</label></div>
+      <label>Title <input name="title" required maxlength="120" autocomplete="off"></label>
+      <label>What happened, or what you would like <textarea name="text" required rows="5" maxlength="3000"></textarea></label>
+      <button class="pill" type="submit">Continue on GitHub</button>
+    </form>
+    <form id="comment">
+      <h3>Join the conversation</h3>
+      <p>Comments live in the project's GitHub Discussions, where everybody can answer.</p>
+      <label>Your comment <textarea name="text" required rows="5" maxlength="3000"></textarea></label>
+      <div class="row"><button class="pill" type="submit">Post on GitHub</button><a href="https://github.com/Zubair-hussain/FENVYR/discussions">Read what others wrote</a></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
+  <p class="share"><span>Know someone who would like this?</span>
+    <button type="button" id="share">Copy the link</button>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F" rel="noopener" target="_blank">LinkedIn</a>
+    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F&amp;text=Fenvyr%20fixes%20code%2C%20draws%20pictures%20and%20makes%20films%20on%20your%20own%20computer.%20Free%20and%20open%20source." rel="noopener" target="_blank">X</a></p>
+  <p class="small-print">The painting at the top was drawn on one laptop with the picture model that Fenvyr uses. Fenvyr runs open models by Qwen and Black Forest Labs. <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/THIRD_PARTY_NOTICES.md">Credits</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Tutorial</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="audit.js"></script>
+<script src="page.js"></script>
+<script src="toys.js"></script>
+</body>
+</html>
