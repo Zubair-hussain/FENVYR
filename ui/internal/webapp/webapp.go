@@ -78,3 +78,10 @@ func (a *App) open(root string) error {
 	a.engine, a.root = e, root
 	a.mu.Unlock()
 	old.Cancel()
+	if c, ok := old.(interface{ Close() }); ok {
+		c.Close()
+	}
+	remember(root)
+	return nil
+}
+
