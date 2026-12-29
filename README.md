@@ -14,3 +14,9 @@
 - **Talks about anything**, and answers code questions from documentation on your computer, not from the internet
 - **Free**: MIT license, no account, no key, no cloud service
 
+The engine is written in Rust. The interface, a terminal app and an app window, is written in Go.
+
+## Start
+
+**Windows**, in PowerShell:
+
