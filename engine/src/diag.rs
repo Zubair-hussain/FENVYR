@@ -25,3 +25,11 @@ pub struct Diagnostic {
     pub line: u32,
     pub col: u32,
     pub severity: String,
+    #[serde(default)] pub code: String,
+    pub message: String,
+    pub source: String,
+    #[serde(default)] pub help: String,
+    /// A fix the compiler itself says is safe to apply as is.
+    #[serde(default)] pub edits: Vec<Edit>,
+    #[serde(default)] pub text: String,
+}
