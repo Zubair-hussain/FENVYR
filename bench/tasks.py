@@ -15,3 +15,11 @@ def add(name, lang, split, kind, line, code, visible, hidden):
     T.append(dict(name=name, lang=lang, split=split, kind=kind, line=line, code=code.strip("\n") + "\n", visible=visible.strip("\n"), hidden=hidden.strip("\n")))
 
 
+# ------------------------------------------------------------------ practice
+add("discount", "javascript", "practice", "test", 2, """
+function applyDiscount(price, percent) {
+  return price - price * percent;
+}
+module.exports = { applyDiscount };
+""", "assert.strictEqual(m.applyDiscount(200, 10), 180);", "assert.strictEqual(m.applyDiscount(80, 25), 60); assert.strictEqual(m.applyDiscount(5, 0), 5);")
+add("sum_bounds", "javascript", "practice", "test", 3, """
