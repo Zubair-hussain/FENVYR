@@ -89,3 +89,17 @@ def validate():
     return bool(bad)
 
 
+def main():
+    a = argparse.ArgumentParser()
+    a.add_argument("--split", default="practice")
+    a.add_argument("--model", default="")
+    a.add_argument("--methods", default="")
+    a.add_argument("--only", default="", help="part of a task name, or a language")
+    a.add_argument("--out", default="")
+    a.add_argument("--validate", action="store_true", help="only prove that every task starts out broken")
+    a = a.parse_args()
+    if a.validate:
+        sys.exit(validate())
+    tasks = [t for t in T if t["split"] == a.split and (a.only in t["name"] or a.only == t["lang"])]
+    real = pathlib.Path(os.environ.get("FENVYR_HOME") or pathlib.Path.home() / ".fenvyr")
+    work = pathlib.Path(tempfile.mkdtemp(prefix="fenvyrbench-"))
