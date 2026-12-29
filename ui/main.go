@@ -77,3 +77,10 @@ func run(args []string) error {
 		return fmt.Errorf("unknown command %q. Run fenvyr --help", args[0])
 	}
 	root := "."
+	if len(args) == 1 {
+		root = args[0]
+	}
+	root, err := filepath.Abs(root)
+	if err != nil {
+		return err
+	}
