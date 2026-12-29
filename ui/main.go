@@ -50,3 +50,8 @@ func run(args []string) error {
 	if len(args) > 0 {
 		first = args[0]
 	}
+	if first == "-h" || first == "--help" || first == "help" {
+		fmt.Println(usage)
+		return nil
+	}
+	// A word that is not a folder may be the command of a plugin.
