@@ -340,3 +340,10 @@ mod tests {
         assert!(!card_stopped("stopped"));
     }
 
+    #[test]
+    fn a_video_can_name_its_pictures() {
+        assert_eq!(pictures_in("20s the way home --pictures a.png, b.png"), ("20s the way home", Some("a.png, b.png")));
+        assert_eq!(pictures_in("--pictures a.png"), ("my video", Some("a.png")));
+        assert_eq!(pictures_in("the way home"), ("the way home", None));
+    }
+
