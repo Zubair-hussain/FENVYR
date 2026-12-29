@@ -156,3 +156,11 @@ function clamp(n, lo, hi) {
 module.exports = { clamp };
 """, "", "assert.strictEqual(m.clamp(5, 0, 3), 3); assert.strictEqual(m.clamp(-1, 0, 3), 0); assert.strictEqual(m.clamp(2, 0, 3), 2);")
 add("last_item", "python", "heldout", "test", 2, """
+def last(items):
+    return items[len(items)]
+""", "assert m.last([1, 2, 3]) == 3", "assert m.last(['x']) == 'x'")
+add("palindrome", "python", "heldout", "test", 2, """
+def is_palindrome(text):
+    return text == text[::-1]
+""", "assert m.is_palindrome('Level')", "assert m.is_palindrome('noon'); assert not m.is_palindrome('Noob'); assert m.is_palindrome('Abba')")
+add("text_plus_number", "python", "heldout", "test", 2, """
