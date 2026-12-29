@@ -510,3 +510,12 @@ func (m *Model) matches() []command {
 	if !strings.HasPrefix(v, "/") || strings.ContainsAny(v, " \n") {
 		return nil
 	}
+	var out []command
+	for _, c := range m.commands() {
+		if strings.HasPrefix(c.name, v) {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
