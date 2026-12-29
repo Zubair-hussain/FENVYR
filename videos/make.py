@@ -167,3 +167,43 @@ def stamp(t):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
+def render(num):
+    from playwright.sync_api import sync_playwright
+    slug, scenes = lessons()[num]
+    assert "Users" not in json.dumps(scenes), "a private folder name is in the recording"
+    wav = voices(num, scenes)
+    out = HERE / f"{num:02d}-{slug}.mp4"
+    srt, i = [], 0
+    for s in scenes:
+        prev = 0.45
+        for cap in s["caps"]:
+            i += 1
+            srt.append(f"{i}\n{stamp(s['start'] + prev)} --> {stamp(s['start'] + cap['end'])}\n{cap['text']}\n")
+            prev = cap["end"]
+    out.with_suffix(".srt").write_text("\n".join(srt), encoding="utf-8")
+    total, shots = round(scenes[-1]["end"] * FPS), 0
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1920, "height": 1080})
+        errors = []
+        pg.on("pageerror", lambda e: errors.append(str(e)))
+        pg.goto((HERE / "stage.html").as_uri())
+        pg.evaluate("v => { V = v }", scenes)
+        for s in scenes:
+            if s["type"] == "image":
+                pg.evaluate("src => new Promise((ok, bad) => { const i = new Image(); i.onload = ok; i.onerror = () => bad('missing ' + src); i.src = src })", s["src"])
+        ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-", "-i", str(wav),
+                               "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-tune", "animation", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
+        last, frame = None, b""
+        for f in range(total):
+            key = pg.evaluate(f"seek({(f + 0.5) / FPS})")
+            if key != last:
+                frame, last = pg.screenshot(type="jpeg", quality=93), key
+                shots += 1
+            ff.stdin.write(frame)
+        ff.stdin.close()
+        ff.wait()
+        b.close()
+    return f"{out.name}: {total / FPS:.0f}s, {total} frames, {shots} drawn, ffmpeg {ff.returncode}" + (f" PAGE ERRORS {errors[:2]}" if errors else "")
+
+
