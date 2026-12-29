@@ -261,3 +261,8 @@ fn parse_rustc(line: &str, prefix: &str, dir: &Path) -> Option<Diagnostic> {
     Some(d)
 }
 
+fn go(exe: &Path, dir: &Path, root: &Path, prefix: &str) -> Result<Vec<Diagnostic>> {
+    let go = |args: &[&str]| { let mut c = Command::new(exe); c.args(args).env("GOTOOLCHAIN", "local"); run(&mut c, dir, None, Duration::from_secs(300)) };
+    let null = if cfg!(windows) { "NUL" } else { "/dev/null" };
+    let b = go(&["build", "-gcflags=-e", "-o", null, "./..."])?;
+    if b.timed_out { anyhow::bail!("took longer than 5 minutes"); }
