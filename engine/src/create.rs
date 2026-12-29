@@ -209,3 +209,9 @@ fn pick(list: &str) -> Option<String> {
 
 fn ffmpeg() -> Result<PathBuf> { which("ffmpeg").context("videos and 4K need ffmpeg, which is not installed. Get it from https://ffmpeg.org") }
 
+fn font() -> Option<PathBuf> {
+    ["C:/Windows/Fonts/seguisb.ttf", "C:/Windows/Fonts/arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf"].iter().map(PathBuf::from).find(|p| p.is_file())
+}
+
+pub struct Shot { pub picture: PathBuf, pub caption: String }
+
