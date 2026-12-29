@@ -59,3 +59,11 @@ sightaud is a plugin that comes with Fenvyr.
 /sightaud src/api
 ```
 
+From a script, with a report or for GitHub code scanning:
+
+```powershell
+fenvyr sightaud --format md > audit.md
+fenvyr sightaud --format sarif > audit.sarif
+fenvyr sightaud --fail-on high
+```
+
