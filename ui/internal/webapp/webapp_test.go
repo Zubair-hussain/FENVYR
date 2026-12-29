@@ -143,3 +143,11 @@ func TestAnotherProjectCanBeOpened(t *testing.T) {
 	if e, root := a.now(); e != next || root != dir {
 		t.Error("the project did not change")
 	}
+	for _, p := range []string{"shop", filepath.Join(dir, "missing")} {
+		b, _ := json.Marshal(map[string]string{"path": p})
+		if w := ask(a, "POST", "/api/open", string(b)); w.Code == 204 {
+			t.Errorf("%s was opened", p)
+		}
+	}
+}
+
