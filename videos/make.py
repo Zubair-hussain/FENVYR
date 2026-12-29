@@ -119,3 +119,9 @@ def lessons():
     }
 
 
+def spoken(s):
+    for a, b in (("Fenvyr", "Fen veer"), ("fenvyr", "fen veer"), ("/sightaud", "sight aud"), ("SQL", "S Q L"), ("4K", "four K"), ("Math.random", "Math dot random"), ("/", " ")):
+        s = s.replace(a, b)
+    return s
+
+
