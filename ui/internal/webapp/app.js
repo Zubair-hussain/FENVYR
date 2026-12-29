@@ -99,3 +99,9 @@ const sev = s => el('span', 'sev ' + ({ critical: 'bad', high: 'bad', error: 'ba
 const hits = (list, text) => list.length ? el('div', 'card', ...list.slice(0, 60).map(h => el('div', 'r', el('div', '', link(h.file, h.line), el('p', 'cut', text(h)))))) : md('Nothing found.');
 /** Shows a few rows and keeps the rest behind a button. */
 function rows(all, n) { const c = el('div', 'card', ...all.slice(0, n)); if (all.length > n) { const m = el('div', 'r', press('btn', () => m.replaceWith(...all.slice(n)), `Show ${all.length - n} more`)); c.append(m) } return c }
+const frames = f => [...(f.frames || []).map(x => el('p', '', link(x.file, x.line), ' ', el('code', '', first(x.text)))), ...(f.docs || []).map(d => el('details', '', el('summary', '', d.title, ' ', el('span', 'mute', d.source)), el('pre', '', d.body)))];
+const draw = {
+  index: r => [md(`Read ${many(r.files, 'file')}: ${r.lines.toLocaleString()} lines and ${r.symbols.toLocaleString()} names, in ${r.seconds.toFixed(2)} seconds.`)],
+  search: r => [act('Searched', 'the project'), hits(r.hits, h => h.text)],
+  symbol: r => [act('Looked up', 'where it is defined'), hits(r.symbols, h => h.kind + ' ' + h.name)],
+  errors(r) {
