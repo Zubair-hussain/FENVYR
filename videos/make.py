@@ -125,3 +125,40 @@ def spoken(s):
     return s
 
 
+def voices(num, scenes):
+    import numpy as np, soundfile as sf
+    from kokoro_onnx import Kokoro
+    d = pathlib.Path(os.environ["KOKORO_DIR"])
+    k = Kokoro(str(d / "kokoro-v1.0.int8.onnx"), str(d / "voices-v1.0.bin"))
+    t, audio, sr = 0.0, [], 24000
+    for s in scenes:
+        s["start"], s["caps"], u = t, [], 0.45
+        chunks = [np.zeros(int(u * sr), dtype="float32")]
+        for sentence in re.split(r"(?<=[.?!]) +", s["say"]):
+            a, sr = k.create(spoken(sentence), voice=VOICE, speed=1.0, lang="en-us")
+            loud = np.flatnonzero(np.abs(a) > 0.01)
+            a = a[max(0, loud[0] - 400):loud[-1] + 1500].astype("float32")
+            # Long sentences become two captions, split by how much was said.
+            bits = [sentence]
+            if len(sentence) > 95:
+                mid = min((m.start() for m in re.finditer(r" ", sentence)), key=lambda i: abs(i - len(sentence) / 2) - (18 if sentence[i - 1] == "," else 0))
+                bits = [sentence[:mid], sentence[mid + 1:]]
+            for bit in bits:
+                u += len(a) / sr * len(bit) / sum(map(len, bits))
+                s["caps"].append({"text": bit, "end": u})
+            gap = np.zeros(int(0.28 * sr), dtype="float32")
+            chunks += [a, gap]
+            u += 0.28
+            s["caps"][-1]["end"] = u
+        need = 3.4 + 0.11 * min(len(s.get("lines", [])), 22) if s["type"] == "term" else 2.6
+        tail = max(0.35, need - u)
+        chunks.append(np.zeros(int(tail * sr), dtype="float32"))
+        scene = np.concatenate(chunks)
+        audio.append(scene)
+        t += len(scene) / sr
+        s["end"] = t
+    wav = WORK / f"{num:02d}.wav"
+    sf.write(wav, np.concatenate(audio), sr)
+    return wav
+
+
