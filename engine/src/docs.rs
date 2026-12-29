@@ -17,3 +17,8 @@ pub struct Doc { pub title: String, pub source: String, pub body: String }
 struct Entry { keys: Vec<String>, lang: String, title: String, body: String }
 static GUIDE: LazyLock<Vec<Entry>> = LazyLock::new(|| include_str!("../../knowledge/errors.md").split("\n## ").skip(1).filter_map(|s| {
     let (head, body) = s.split_once('\n')?;
+    let mut p = head.split(" | ");
+    Some(Entry { keys: p.next()?.split("; ").map(|k| k.trim().to_lowercase()).collect(), lang: p.next()?.into(), title: p.next()?.into(), body: body.trim().into() })
+}).collect());
+
+fn related(a: &str, b: &str) -> bool {
