@@ -290,3 +290,13 @@ func readIn(dir, name string, limit int64) ([]byte, error) {
 	}
 	defer d.Close()
 	f, err := d.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	if st, err := f.Stat(); err != nil || !st.Mode().IsRegular() || st.Size() > limit {
+		return nil, errors.New("not a readable file")
+	}
+	return io.ReadAll(f)
+}
+
