@@ -38,3 +38,8 @@ function build(s,i){const o=$('s');parts=[];$('bg').style.backgroundImage=`url(w
  if(s.type=='points'){o.innerHTML=`<div class=p>${s.points.map(p=>`<div class=glass>${esc(p[0])}${p[1]?`<small>${esc(p[1])}</small>`:''}</div>`).join('')}</div>`;parts=[...o.querySelectorAll('.p>div')]}
  if(s.type=='image')o.innerHTML=`<div class=i><img src="${s.src}"></div>`;
  if(s.type=='bars')o.innerHTML=`<div class=t><div class="glass wide"><h2>${esc(s.title)}</h2><div class=b>${s.bars.map(b=>`<div>${esc(b[0])}</div><span><i style="width:${Math.round(b[1]*760)}px"></i>${esc(b[2])}</span>`).join('')}</div><p style="font-size:32px">${esc(s.note)}</p></div></div>`}
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+// Draws time t. Returns a key: when it is the same as before, nothing moved.
+function seek(t){const i=Math.max(0,V.findIndex((s,k)=>t<s.end||k==V.length-1)),s=V[i],u=t-s.start;let k=i+':';
+ if(i!=cur){build(s,i);cur=i}
+ const f=ease(u/.35);$('s').style.opacity=f;$('s').style.transform=f<1?`translateY(${(1-f)*60}px) scale(${.94+.06*f})`:'';k+=f.toFixed(3);
