@@ -45,3 +45,9 @@ Add the listed cases, or `_ =>` as the last arm.
 ## E0597; does not live long enough | rust | A reference outlives its value
 Declare the value in an outer scope, or return the owned value.
 
+## index out of bounds | rust | Index past the end
+Use `.get(i)`, which returns an Option, and check loop bounds: `0..v.len()`, not `0..=v.len()`.
+
+## called `Option::unwrap()`; called `Result::unwrap()` | rust | unwrap on None or Err
+Handle the empty case with `match`, `if let`, `?` or `unwrap_or`.
+
