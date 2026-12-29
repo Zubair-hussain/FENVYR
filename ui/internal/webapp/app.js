@@ -256,3 +256,9 @@ const options = () => { const m = /^\/([a-z0-9-]*)$/.exec($('q').value); return 
 function menu() { const o = options(); $('menu').hidden = !o.length; pick = Math.min(pick, Math.max(o.length - 1, 0)); $('menu').replaceChildren(...o.map((c, i) => { const b = press('opt' + (i == pick ? ' on' : ''), () => choose(c), icon(c[2]), el('b', '', '/' + c[0]), el('span', '', c[1])); b.setAttribute('role', 'option'); b.setAttribute('aria-selected', i == pick); return b })); $('menu').children[pick]?.scrollIntoView({ block: 'nearest' }) }
 function choose(c) { if (c[3]) put('/' + c[0] + ' ', c[3]); else { $('q').value = ''; grow(); menu(); send('/' + c[0], c[1].split(':')[0]) } }
 
+function pop(at, up, ...k) { const p = $('pop'), shown = !p.hidden && p.from == at; shut(); if (shown) return; p.replaceChildren(...k); p.from = at; p.hidden = false; at.classList.add('open'); const r = at.getBoundingClientRect(); p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + 'px'; p.style.top = Math.max(8, up && r.top > p.offsetHeight + 8 ? r.top - p.offsetHeight - 6 : r.bottom + 6) + 'px'; p.querySelector('button')?.focus({ preventScroll: true }) }
+function shut() { $('pop').hidden = true; $('pop').from?.classList.remove('open') }
+const opt = (n, title, about, f, on) => press('opt', () => { shut(); f() }, icon(n), el('div', '', el('b', '', title), about ? el('span', '', about) : null), on ? icon('check') : null);
+
+/** Asks in a window of its own. With `field`, returns the text that was typed. */
+function question(title, text, yes, field, test) {
