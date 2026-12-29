@@ -109,3 +109,146 @@ pub fn lex(src: &[u8], lang: Lang) -> Lexed {
     let mut templates: Vec<usize> = Vec::new();
     let mut i = 0;
 
+    macro_rules! fill { ($a:expr, $b:expr, $k:expr) => {{ let e = ($b).min(n); kinds[$a..e].fill($k); e }}; }
+
+    while i < n {
+        let c = src[i];
+        let rest = &src[i..];
+        // ---- comments
+        if (slash && lang != Css && rest.starts_with(b"//"))
+            || (hash && c == b'#' && !(lang == Shell && i > 0 && !src[i - 1].is_ascii_whitespace()) && !(lang == Php && rest.starts_with(b"#[")))
+            || (lang == Sql && rest.starts_with(b"--"))
+        {
+            let end = memchr(b'\n', src, i).unwrap_or(n);
+            i = fill!(i, end, Kind::Comment);
+            continue;
+        }
+        if (slash || lang == Sql) && rest.starts_with(b"/*") {
+            let nested = matches!(lang, Rust | Swift | Kotlin);
+            let (mut j, mut depth) = (i + 2, 1);
+            while j < n && depth > 0 {
+                if src[j..].starts_with(b"*/") { depth -= 1; j += 2; }
+                else if nested && src[j..].starts_with(b"/*") { depth += 1; j += 2; }
+                else { j += 1; }
+            }
+            if depth > 0 { unterminated.get_or_insert((i, "block comment is never closed")); }
+            i = fill!(i, j, Kind::Comment);
+            continue;
+        }
+        if !quotes { i += 1; continue; }
+        // ---- raw and multi-line strings
+        if lang == Python || lang == Kotlin || lang == Swift || lang == Java || lang == Toml {
+            let q: Option<&[u8]> = if rest.starts_with(b"\"\"\"") { Some(b"\"\"\"") }
+                else if (lang == Python || lang == Toml) && rest.starts_with(b"'''") { Some(b"'''") } else { None };
+            if let Some(q) = q {
+                let mut j = i + 3;
+                while j < n && !src[j..].starts_with(q) { j += if src[j] == b'\\' { 2 } else { 1 }; }
+                if j >= n { unterminated.get_or_insert((i, "triple-quoted string is never closed")); }
+                i = fill!(i, j + 3, Kind::Str);
+                continue;
+            }
+        }
+        let prev_ident = i > 0 && (src[i - 1].is_ascii_alphanumeric() || src[i - 1] == b'_');
+        if lang == Rust && (c == b'r' || rest.starts_with(b"br")) && !prev_ident {
+            let mut j = i + if c == b'b' { 2 } else { 1 };
+            let h0 = j;
+            while j < n && src[j] == b'#' { j += 1; }
+            let hashes = j - h0;
+            if j < n && src[j] == b'"' {
+                let mut close = vec![b'"'];
+                close.resize(1 + hashes, b'#');
+                let end = find(src, &close, j + 1);
+                if end.is_none() { unterminated.get_or_insert((i, "raw string is never closed")); }
+                i = fill!(i, end.map_or(n, |e| e + close.len()), Kind::Str);
+                continue;
+            }
+        }
+        if lang == Cpp && rest.starts_with(b"R\"") {
+            if let Some(p) = memchr(b'(', src, i + 2).filter(|p| p - i <= 18) {
+                let mut close = vec![b')'];
+                close.extend_from_slice(&src[i + 2..p]);
+                close.push(b'"');
+                let end = find(src, &close, p);
+                if end.is_none() { unterminated.get_or_insert((i, "raw string is never closed")); }
+                i = fill!(i, end.map_or(n, |e| e + close.len()), Kind::Str);
+                continue;
+            }
+        }
+        if lang == Go && c == b'`' {
+            let end = memchr(b'`', src, i + 1);
+            if end.is_none() { unterminated.get_or_insert((i, "raw string is never closed")); }
+            i = fill!(i, end.map_or(n, |e| e + 1), Kind::Str);
+            continue;
+        }
+        // ---- JavaScript template literals, with real code inside ${ }
+        if lang.is_js() {
+            let resumes = if c == b'{' {
+                if let Some(d) = templates.last_mut() { *d += 1; }
+                false
+            } else if c == b'}' {
+                match templates.last_mut() {
+                    Some(0) => { templates.pop(); true }
+                    Some(d) => { *d -= 1; false }
+                    None => false,
+                }
+            } else { false };
+            if c == b'`' || resumes {
+                let mut j = i + 1;
+                let mut closed = false;
+                while j < n {
+                    match src[j] {
+                        b'\\' => j += 2,
+                        b'`' => { j += 1; closed = true; break; }
+                        b'$' if src.get(j + 1) == Some(&b'{') => { templates.push(0); j += 2; closed = true; break; }
+                        _ => j += 1,
+                    }
+                }
+                if !closed { unterminated.get_or_insert((i, "template literal is never closed")); }
+                i = fill!(i, j, Kind::Str);
+                continue;
+            }
+            if c == b'/' && regex_may_start(src, i) {
+                if let Some(e) = regex_end(src, i) { i = fill!(i, e, Kind::Str); continue; }
+            }
+        }
+        // ---- ordinary quotes
+        if c == b'"' || c == b'\'' {
+            if c == b'\'' && lang == Rust {
+                // 'a' is a char, 'a is a lifetime.
+                let end = if src.get(i + 1) == Some(&b'\\') { memchr(b'\'', src, i + 3) }
+                    else { (i + 2..(i + 6).min(n)).find(|&j| src[j] == b'\'').filter(|&j| j == i + 2 || src[i + 1] >= 128) };
+                match end { Some(e) => { i = fill!(i, e + 1, Kind::Str); } None => i += 1 }
+                continue;
+            }
+            // C++14 digit separators: 1'000'000
+            if c == b'\'' && matches!(lang, C | Cpp) && i > 0 && src[i - 1].is_ascii_hexdigit()
+                && src.get(i + 1).is_some_and(|b| b.is_ascii_hexdigit()) { i += 1; continue; }
+            let multiline = matches!(lang, Rust | Php | Ruby | Shell | Sql | Yaml);
+            let mut j = i + 1;
+            let mut closed = false;
+            while j < n {
+                match src[j] {
+                    b'\\' if !(lang == Shell && c == b'\'') && lang != Sql => {
+                        j += if src[j + 1..].starts_with(b"\r\n") { 3 } else { 2 };
+                    }
+                    b'\n' if !multiline => break,
+                    b if b == c => { j += 1; closed = true; break; }
+                    _ => j += 1,
+                }
+            }
+            if closed { i = fill!(i, j, Kind::Str); continue; }
+            // An apostrophe in JSX text, prose or a preprocessor line is not an error.
+            let line_start = src[..i].iter().rposition(|&b| b == b'\n').map_or(0, |p| p + 1);
+            let preprocessor = matches!(lang, C | Cpp | CSharp) && src[line_start..i].iter().find(|b| !b.is_ascii_whitespace()) == Some(&b'#');
+            if !preprocessor && matches!(lang, C | Cpp | Go | Rust | JavaScript | TypeScript | Python | Java | CSharp) {
+                unterminated.get_or_insert((i, "string is never closed"));
+            }
+            i = if multiline { i + 1 } else { fill!(i, j.min(n), Kind::Str) };
+            if matches!(lang, Jsx | Tsx) { kinds[i.min(n).saturating_sub(1)] = Kind::Code; }
+            continue;
+        }
+        i += 1;
+    }
+    Lexed { kinds, unterminated }
+}
+
