@@ -35,3 +35,8 @@ func TestMain(m *testing.M) {
 	os.Exit(0)
 }
 
+func fake(t *testing.T) *Client {
+	t.Helper()
+	cmd := exec.Command(os.Args[0])
+	cmd.Env = append(os.Environ(), "FAKE_ENGINE=1")
+	c, err := startCommand(cmd)
