@@ -232,3 +232,8 @@ fn prepend_path(cmd: &mut Command, dir: &Path) {
     if let Ok(j) = std::env::join_paths(v) { cmd.env("PATH", j); }
 }
 
+fn parse_rustc(line: &str, prefix: &str, dir: &Path) -> Option<Diagnostic> {
+    let v: Value = serde_json::from_str(line).ok()?;
+    let m = &v["message"];
+    let level = m["level"].as_str()?;
+    if !matches!(level, "error" | "warning") { return None; }
