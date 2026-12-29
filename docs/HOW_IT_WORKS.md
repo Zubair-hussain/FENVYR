@@ -8,3 +8,9 @@
                                                            └──► your files
 ```
 
+Two programs, so that a crash in one never freezes the other. They talk in JSON lines: see `engine/src/serve.rs`.
+
+## Reading millions of lines
+
+`engine/src/index.rs`
+
