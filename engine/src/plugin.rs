@@ -1,0 +1,11 @@
+//! Plugins: a folder with a `plugin.json`. Three kinds:
+//!
+//!   audit   adds rules to /sightaud (a rules.json file, no code)
+//!   prompt  adds a command that asks the local model a prepared question
+//!   run     adds a command that starts a program from the plugin's folder
+//!
+//! Bundled plugins are built into the program. Others live in
+//! ~/.fenvyr/plugins and are only ever added by the user, from the terminal.
+//! A plugin inside a project folder is never loaded: opening someone's code
+//! must not run it.
+
