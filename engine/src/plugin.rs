@@ -109,3 +109,10 @@ pub fn add(from: &Path) -> Result<Plugin> {
     read(&to)
 }
 
+pub fn remove(name: &str) -> Result<()> {
+    let p = all().into_iter().find(|p| p.about.name == name).with_context(|| format!("no plugin is called {name}"))?;
+    if p.bundled { bail!("{name} comes with Fenvyr. Switch it off with: plugin off {name}"); }
+    std::fs::remove_dir_all(dir().join(&p.about.name))?;
+    Ok(())
+}
+
