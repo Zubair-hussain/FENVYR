@@ -43,3 +43,13 @@ func picture(path string, cols, rows int) string {
 		}
 		return [3]uint32{c[0] / 16, c[1] / 16, c[2] / 16}
 	}
+	var s strings.Builder
+	for y := 0; y < h; y += 2 {
+		for x := range w {
+			u, d := at(x, y), at(x, y+1)
+			fmt.Fprintf(&s, "\x1b[38;2;%d;%d;%dm\x1b[48;2;%d;%d;%dm▀", u[0], u[1], u[2], d[0], d[1], d[2])
+		}
+		s.WriteString("\x1b[0m\n")
+	}
+	return s.String()
+}
