@@ -391,3 +391,16 @@ fn go_imports(src: &str, eol: &str) -> String {
     format!("{}{add}{}", &src[..m.end()], &src[m.end()..])
 }
 
+/// Turns down answers that make an error disappear without fixing it.
+fn guard(old: &[&str], new: &[String]) -> Result<()> {
+    let count = |it: &mut dyn Iterator<Item = &str>| it.filter(|l| !l.trim().is_empty()).count();
+    let (a, b) = (count(&mut old.iter().copied()), count(&mut new.iter().map(|s| s.as_str())));
+    if b == 0 || (a > 3 && b * 10 < a * 6) { bail!("the answer deleted working code"); }
+    if b > a * 3 + 12 { bail!("the answer rewrote far more than the problem needs"); }
+    let (o, n) = (old.join("\n"), new.join("\n"));
+    for s in ["todo!(", "unimplemented!(", "@ts-ignore", "@ts-expect-error", "@ts-nocheck", "as any", "#[allow(", "# type: ignore", "# noqa", "//nolint", "eslint-disable", "#pragma GCC diagnostic", "// ...", "# ...", "rest of the code", "existing code"] {
+        if n.matches(s).count() > o.matches(s).count() { bail!("the answer hides the problem with `{s}`"); }
+    }
+    Ok(())
+}
+
