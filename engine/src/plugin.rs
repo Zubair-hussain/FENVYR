@@ -9,3 +9,8 @@
 //! A plugin inside a project folder is never loaded: opening someone's code
 //! must not run it.
 
+use crate::proc::app_dir;
+use anyhow::{bail, Context, Result};
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+
