@@ -237,3 +237,21 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
     let each = (seconds + fade * (n as f64 - 1.0)) / n as f64;
     if each < fade * 2.0 + 0.5 { bail!("{seconds:.0} seconds is too short for {n} pictures"); }
     let frames = (each * FPS).round() as u32;
+    let each = frames as f64 / FPS;
+    // Caption text goes through files, so no character in it can end the filter early.
+    let tmp = out.with_extension("parts");
+    std::fs::create_dir_all(&tmp)?;
+    let esc = |p: &Path| p.to_string_lossy().replace('\\', "/").replace(':', "\\:").replace('\'', "\\'");
+    let (mut c, mut g) = (Command::new(ffmpeg()?), String::new());
+    c.args(["-y", "-loglevel", "error", "-stats", "-nostdin"]);
+    for (i, s) in shots.iter().enumerate() {
+        c.arg("-i").arg(&s.picture);
+        // Moving across a picture twice as large keeps slow moves free of shaking.
+        g += &format!("[{i}:v]scale={}:{}:force_original_aspect_ratio=increase:flags=lanczos,crop={}:{},{}:s={w}x{h}:fps=30,setsar=1", w * 2, h * 2, w * 2, h * 2, camera(i, frames));
+        if let (false, Some(f)) = (s.caption.trim().is_empty(), font()) {
+            let t = tmp.join(format!("{i}.txt"));
+            std::fs::write(&t, wrap(s.caption.trim(), if w > h { 44 } else { 24 }))?;
+            g += &format!(",drawtext=fontfile='{}':textfile='{}':expansion=none:fontsize={}:fontcolor=white:line_spacing=12:shadowcolor=black@0.55:shadowx=0:shadowy=3:x={}:y=h-text_h-{}:alpha='min(1\\,max(0\\,(t-0.5)*2.5))'", esc(&f), esc(&t), 60, w / 16, h / 11);
+        }
+        g += &format!(",format=yuv420p[v{i}];");
+    }
