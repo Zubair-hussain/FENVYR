@@ -28,3 +28,14 @@ def lessons():
             ls = ls[:j]
         return [l for l in ls[:count]]
 
+    wrap = lambda ls: [w for l in ls for w in (textwrap.wrap(l, 90, subsequent_indent=" " * (len(l) - len(l.lstrip()))) or [""])]
+    title = lambda k, t, s, say: dict(type="title", kicker=f"Fenvyr   ·   Lesson {k} of 11", title=t, sub=s, say=say)
+    term = lambda cmd, lines, say: dict(type="term", cmd=cmd, lines=lines, say=say)
+    pts = lambda say, *p: dict(type="points", points=p, say=say)
+    img = lambda f, say: dict(type="image", src=f"work/app_{f}.png", say=say)
+    done = lambda say: dict(type="title", kicker="Fenvyr", title="Free, open source, on your computer", sub="MIT license", say=say)
+    files, lines, _, secs = re.match(r"(\d+) files, (\d+) lines, (\d+) symbols.* in ([\d.]+)s", c["big_index"][0]).groups()
+    fixed = re.match(r"(\d+) of (\d+) fixed", c["fix_all"][-1]).groups()
+    run_fixed = re.match(r"(\d+) of (\d+) fixed", c["fix_run"][-1]).groups()
+    assert run_fixed[0] == run_fixed[1], "lesson 5 shows a repair that works; record it again"
+
