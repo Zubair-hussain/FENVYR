@@ -70,3 +70,12 @@ pub fn both(s: String) -> (String, usize) {
 }
 """, "", 'assert_eq!(both("ab".to_string()), ("AB".to_string(), 2));')
 add("not_mut", "rust", "practice", "check", 4, """
+pub fn squares(n: u32) -> Vec<u32> {
+    let out = Vec::new();
+    for i in 1..=n {
+        out.push(i * i);
+    }
+    out
+}
+""", "", "assert_eq!(squares(3), vec![1, 4, 9]);")
+add("underflow", "rust", "practice", "test", 2, """
