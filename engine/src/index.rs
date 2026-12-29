@@ -257,3 +257,19 @@ impl Index {
             Some((FileRec { path: f.path, lang: f.lang, size: f.size, mtime: f.mtime, lines, long_words }, enc, syms, true))
         }).collect();
 
+        let mut ix = Index { version: VERSION, skipped, ..Default::default() };
+        let mut updated = 0;
+        for (rec, enc, syms, fresh) in built.into_iter().flatten() {
+            let id = ix.files.len() as u32;
+            updated += fresh as usize;
+            ix.files.push(rec);
+            ix.fwd.push(enc);
+            ix.symbols.extend(syms.into_iter().map(|s| Symbol { file: id, ..s }));
+        }
+        ix.terms = vocab.into_terms();
+        ix.build_postings();
+        if updated > 0 || removed > 0 || !index_path(root).exists() { ix.save(root)?; }
+        let stats = ix.stats(updated, removed);
+        Ok((ix, stats))
+    }
+
