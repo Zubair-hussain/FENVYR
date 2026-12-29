@@ -102,3 +102,11 @@ impl Model {
     }
 }
 
+/// Laptops often list a slow built-in graphics chip first. On the machine this
+/// was written on, the separate card was five times faster at writing text.
+fn device(exe: &std::path::Path) -> Option<String> {
+    if let Ok(d) = std::env::var("FENVYR_DEVICE") { return Some(d); }
+    let o = run(Command::new(exe).arg("--list-devices"), std::path::Path::new("."), None, Duration::from_secs(20)).ok()?;
+    pick_device(&format!("{}\n{}", o.stdout, o.stderr))
+}
+
