@@ -323,3 +323,8 @@ fn relative(p: &str, root: &Path, prefix: &str) -> Option<String> {
     Some(parts.join("/"))
 }
 
+// -------------------------------------------------------------- pasted errors
+
+#[derive(Serialize, Debug, Clone, PartialEq)]
+pub struct Frame { pub file: String, pub line: u32, pub in_project: bool, pub text: String }
+
