@@ -64,3 +64,9 @@ Pictures, videos and chat are 5.3 GB more: see [docs/INSTALL.md](docs/INSTALL.md
 | `/docs E0382` | read offline documentation |
 | `/plugins` | see your plugins |
 
+`fenvyr app` opens the same thing in a window. Every command also works in scripts: `fenvyr sightaud --fail-on high`.
+
+New here? Follow the [tutorial](docs/TUTORIAL.md), or watch the eleven short [videos](videos). They were recorded from real runs on the projects in [`examples`](examples).
+
+## Languages
+
