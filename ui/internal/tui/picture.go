@@ -31,3 +31,15 @@ func picture(path string, cols, rows int) string {
 		return ""
 	}
 	at := func(x, y int) [3]uint32 {
+		// The average of a few points in the square: enough to stop shimmer.
+		var c [3]uint32
+		for i := range 4 {
+			for j := range 4 {
+				px := b.Min.X + (x*8+i*2+1)*b.Dx()/(w*8)
+				py := b.Min.Y + (y*8+j*2+1)*b.Dy()/(h*8)
+				r, g, bl, _ := img.At(px, py).RGBA()
+				c[0], c[1], c[2] = c[0]+r>>8, c[1]+g>>8, c[2]+bl>>8
+			}
+		}
+		return [3]uint32{c[0] / 16, c[1] / 16, c[2] / 16}
+	}
