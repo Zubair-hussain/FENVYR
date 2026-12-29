@@ -35,3 +35,8 @@ pub fn app_dir() -> PathBuf {
     std::env::var_os("FENVYR_HOME").map(PathBuf::from).or_else(|| home().map(|h| h.join(".fenvyr"))).unwrap_or_else(|| ".fenvyr-home".into())
 }
 
+pub fn run(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) -> Result<Output> {
+    let name = cmd.get_program().to_string_lossy().into_owned();
+    cmd.current_dir(dir).stdin(if input.is_some() { Stdio::piped() } else { Stdio::null() }).stdout(Stdio::piped()).stderr(Stdio::piped());
+    no_window(cmd);
+    own_group(cmd);
