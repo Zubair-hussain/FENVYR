@@ -93,3 +93,9 @@ The thing before the dot is missing. Use `a?.b`, give a default, or wait for the
 ## is not a function | javascript | Something that is not a function was called
 Check the import (default or named), the spelling, and whether a variable has the same name.
 
+## is not defined | javascript | A name does not exist
+Declare or import it. `window` and `document` do not exist in Node.
+
+## Unexpected token; Unexpected end of input; missing ) | javascript | Syntax error
+Look just before the marked spot for a missing bracket, comma or quote. "Unexpected end" means a `{` or `(` was never closed. `Unexpected token '<'` in JSON means the server sent HTML.
+
