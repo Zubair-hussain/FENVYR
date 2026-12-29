@@ -88,3 +88,10 @@ func projects() []string {
 	return slices.DeleteFunc(all, func(p string) bool { st, err := os.Stat(p); return err != nil || !st.IsDir() })
 }
 
+// remember puts a project at the top of the list.
+func remember(root string) {
+	all := slices.DeleteFunc(projects(), func(p string) bool { return strings.EqualFold(p, root) })
+	all = append([]string{root}, all...)
+	_ = write(filepath.Join(dataDir(), "projects.json"), all[:min(len(all), 12)])
+}
+
