@@ -47,3 +47,10 @@ const link = (file, line) => press('f', () => showFile(file, line), file + (line
 function act(verb, rest, inside, open) {
   const top = [el('b', '', verb), ...[].concat(rest)];
   if (!inside) return el('div', 'act', el('div', '', ...top));
+  const d = el('details', 'act', el('summary', '', ...top, icon('right')), el('div', 'in', ...[].concat(inside))); d.open = !!open; return d;
+}
+
+/* ---------- Pictures and videos ---------- */
+const cache = new Map();
+/** The key travels in a header, so a file is fetched first and shown from memory. */
+const url = name => { if (!cache.has(name)) { const p = api('media?name=' + encodeURIComponent(name)).then(r => r.blob()).then(b => URL.createObjectURL(b)); p.catch(() => cache.delete(name)); cache.set(name, p) } return cache.get(name) };
