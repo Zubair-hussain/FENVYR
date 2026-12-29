@@ -96,3 +96,6 @@ if [ "$create" = 1 ]; then
     get "$hub/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors" "$models/image/flux2-vae.safetensors" ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04
     get "$hub/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf" "$models/qwen3-4b-q4_k_m.gguf" 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
     has ffmpeg || echo "Videos and 4K pictures also need ffmpeg, which was not found. Install it with your package manager (on a Mac: brew install ffmpeg)."
+fi
+echo
+echo "Ready. From now on Fenvyr works without the internet."
