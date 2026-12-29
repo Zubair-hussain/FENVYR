@@ -48,3 +48,11 @@ type reply struct {
 	err    error
 }
 
+type message struct {
+	ID     *int            `json:"id"`
+	Event  string          `json:"event"`
+	Data   json.RawMessage `json:"data"`
+	Result json.RawMessage `json:"result"`
+	Error  string          `json:"error"`
+}
+
