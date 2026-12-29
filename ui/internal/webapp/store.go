@@ -43,3 +43,12 @@ func gallery() string {
 	return filepath.Join(home, "Fenvyr")
 }
 
+var chatID = regexp.MustCompile(`^[a-z0-9]{8,40}$`)
+
+func chatPath(id string) (string, error) {
+	if !chatID.MatchString(id) {
+		return "", errors.New("unknown chat")
+	}
+	return filepath.Join(dataDir(), "chats", id+".json"), nil
+}
+
