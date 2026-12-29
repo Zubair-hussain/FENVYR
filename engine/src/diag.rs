@@ -172,3 +172,9 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
     r
 }
 
+fn diag(file: &str, line: u32, col: u32, severity: &str, message: impl Into<String>, source: &str) -> Diagnostic {
+    Diagnostic { file: file.into(), line, col, severity: severity.into(), code: String::new(), message: message.into(), source: source.into(), help: String::new(), edits: vec![], text: String::new() }
+}
+
+/// Unclosed strings, comments and brackets. Needs no toolchain at all.
+pub fn builtin(root: &Path, path: &str, lang: Lang) -> Option<Diagnostic> {
