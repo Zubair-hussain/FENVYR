@@ -519,3 +519,9 @@ func (m *Model) matches() []command {
 	return out
 }
 
+func (m *Model) menuView() string {
+	ms := m.matches()
+	if len(ms) == 0 {
+		return ""
+	}
+	m.pick = min(m.pick, len(ms)-1)
