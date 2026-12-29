@@ -316,3 +316,10 @@ func Serve(ctx context.Context, a *App, port string, ready func(url string)) err
 		<-ctx.Done()
 		_ = srv.Close()
 	}()
+	// After the #, so the key is never part of a request or a log.
+	ready("http://" + host + "/#" + key)
+	if err := srv.Serve(l); !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}
