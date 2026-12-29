@@ -358,3 +358,11 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		if len(r.Models) == 0 {
 			p("No models are installed. Put a .gguf file in ~/.fenvyr/models")
 		}
+	case "trust":
+		p("%s Builds may now run in %s", green.Render("Trusted."), clean(r.Root))
+	case "untrust":
+		p("Builds will no longer run in %s", clean(r.Root))
+	}
+	return strings.TrimRight(b.String(), "\n")
+}
+
