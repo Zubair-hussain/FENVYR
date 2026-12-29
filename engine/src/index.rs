@@ -401,3 +401,10 @@ impl Index {
         Some(result?.iter().enumerate().filter(|(_, &m)| m).map(|(i, _)| i as u32).collect())
     }
 
+    pub fn symbol(&self, name: &str, limit: usize) -> Vec<(&Symbol, &str)> {
+        let ids = self.postings.symbols.get(&name.to_lowercase()).cloned().unwrap_or_default();
+        let mut v: Vec<_> = ids.iter().map(|&i| &self.symbols[i as usize]).collect();
+        v.sort_by_key(|s| s.name != name);
+        v.into_iter().take(limit).map(|s| (s, self.files[s.file as usize].path.as_str())).collect()
+    }
+
