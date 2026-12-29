@@ -15,3 +15,13 @@ $go = Find-Tool 'go.exe' @("$HOME\sdk\go*\bin\go.exe", 'C:\Program Files\Go\bin\
 $dist = Join-Path $root 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
 
+Push-Location (Join-Path $root 'engine')
+$oldFlags = $env:CARGO_ENCODED_RUSTFLAGS
+# Keeps your user name, which is part of folder names, out of the program.
+$env:CARGO_ENCODED_RUSTFLAGS = "--remap-path-prefix=$HOME=~"
+try {
+    & $cargo build --release --locked
+    if ($LASTEXITCODE -ne 0) { throw 'The Rust build failed.' }
+    Copy-Item 'target\release\fenvyr-engine.exe' $dist -Force
+} finally { $env:CARGO_ENCODED_RUSTFLAGS = $oldFlags; Pop-Location }
+
