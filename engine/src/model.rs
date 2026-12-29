@@ -11,3 +11,8 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
+#[derive(Serialize, Clone, Debug)]
+pub struct ModelFile { pub name: String, pub path: PathBuf, pub bytes: u64 }
+
+/// Installed models, smallest first.
+pub fn installed() -> Vec<ModelFile> {
