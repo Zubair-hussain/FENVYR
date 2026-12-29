@@ -33,3 +33,9 @@ def test_file(lang, body):
     return "task_test.go", 'package task\n\nimport "testing"\n\nfunc TestTask(t *testing.T) {\n\t' + body + "\n}\n", "go test ./..."
 
 
+def write(d, name, text):
+    p = d / name
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8", newline="\n")
+
+
