@@ -162,3 +162,8 @@ def voices(num, scenes):
     return wav
 
 
+def stamp(t):
+    ms = round(t * 1000)
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
