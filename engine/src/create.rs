@@ -325,3 +325,9 @@ mod tests {
         std::fs::write(&p, "hello").unwrap();
         assert!(dimensions(&p).is_err());
     }
+    #[test] fn long_captions_wrap() { assert_eq!(wrap("one two three four", 9), "one two\nthree\nfour"); }
+    #[test]
+    fn the_shape_can_be_said_at_the_end() {
+        for (t, want) in [("a lighthouse, tall", "tall"), ("a cat, 4k, square", "square"), ("a cat, Wide, 4K", "wide"), ("a tall tree", ""), ("a tall, square tower at night", "")] { assert_eq!(shape_in(t), want, "{t}"); }
+    }
+
