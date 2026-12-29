@@ -367,3 +367,18 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, c
 }
 
+func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
+	menu := m.matches()
+	switch k.String() {
+	case "ctrl+c", "esc":
+		if m.busy != "" {
+			m.engine.Cancel()
+			m.step = "stopping"
+			return nil, true
+		}
+		if k.String() == "ctrl+c" {
+			return tea.Quit, true
+		}
+		m.input.Reset()
+		m.layout(false)
+		return nil, true
