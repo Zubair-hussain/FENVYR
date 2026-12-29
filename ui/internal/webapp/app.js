@@ -114,3 +114,15 @@ const draw = {
     return out;
   },
   fix(r) {
+    const out = [], tries = [], done = r.results.filter(x => x.fixed);
+    for (const x of r.results) {
+      for (const t of x.attempts) tries.push(el('p', '', el('span', t.ok ? 'good' : 'bad', t.ok ? 'Worked' : 'Failed'), ` ${x.target.file}:${x.target.line}, ${t.method}, ${t.seconds.toFixed(1)}s  `, first(t.reason)));
+      if (x.fixed) { const d = lines(x.diff); out.push(el('div', 'act', el('div', '', el('b', '', 'Edited'), press('f', () => showChanges([x]), x.target.file), count(d.plus, d.minus)))) }
+    }
+    if (tries.length) out.push(act('Checked', many(tries.length, 'attempt') + ' with the compiler', tries));
+    out.push(md(r.message || (!r.total ? 'There are no errors to fix.' : done.length == r.total ? `I fixed ${r.total == 1 ? 'the error' : `all ${r.total} errors`}. The check passes now.` : done.length ? `I fixed **${done.length} of ${r.total}** errors.` : 'I could not fix this one. Your files are unchanged.')));
+    if (r.results.length) out.push(rows(r.results.map(x => el('div', 'r', el('span', 'sev ' + (x.fixed ? 'good' : 'bad'), x.fixed ? 'Fixed' : 'Not fixed'), el('div', '', inline(first(x.target.message), el('span')), el('p', '', link(x.target.file, x.target.line), x.fixed ? '  Proved by ' + tidy(x.verified_by) : '  ' + (first(x.note) || 'Your file is unchanged here'))))), 8));
+    if (done.length) out.push(el('div', 'btns', press('btn', () => showChanges(done), 'Review changes'), press('btn', () => send('/undo', 'Undo the newest fix'), icon('undo'), 'Undo')), el('p', 'mute', 'A change can pass the check and still be wrong. Read it before you keep it.'));
+    return out;
+  },
+  sightaud(r) {
