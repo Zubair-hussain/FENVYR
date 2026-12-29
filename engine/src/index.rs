@@ -221,3 +221,16 @@ impl Index {
         Some(ix)
     }
 
+    /// Brings the index up to date. Only new and changed files are read.
+    pub fn refresh(root: &Path, old: Option<Index>, progress: &(dyn Fn(usize, usize) + Sync)) -> Result<(Index, Stats)> {
+        let mut old = old.or_else(|| Index::load(root)).unwrap_or_default();
+        let (found, skipped) = walk(root);
+        let old_pos: HashMap<String, usize> = old.files.iter().enumerate().map(|(i, f)| (f.path.clone(), i)).collect();
+        let mut old_syms: HashMap<u32, Vec<Symbol>> = HashMap::new();
+        for s in std::mem::take(&mut old.symbols) { old_syms.entry(s.file).or_default().push(s); }
+        let kept = found.iter().filter(|f| old_pos.contains_key(&f.path)).count();
+        let removed = old.files.len() - kept;
+        let vocab = Vocab::new(std::mem::take(&mut old.terms));
+        let done = std::sync::atomic::AtomicUsize::new(0);
+        let total = found.len();
+
