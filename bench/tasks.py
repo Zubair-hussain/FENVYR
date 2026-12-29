@@ -265,3 +265,14 @@ func Max(nums []int) int {
 add("divide_zero", "go", "heldout", "test", 8, """
 package task
 
+func Average(nums []int) int {
+	sum := 0
+	for _, n := range nums {
+		sum += n
+	}
+	return sum / len(nums)
+}
+""", 'if Average(nil) != 0 { t.Fatal("want 0") }', "if Average([]int{2, 4}) != 3 || Average([]int{}) != 0 { t.Fatal() }")
+add("reverse_text", "go", "heldout", "test", 5, """
+package task
+
