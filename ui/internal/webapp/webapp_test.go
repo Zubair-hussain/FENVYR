@@ -157,3 +157,7 @@ func TestOnlyPicturesCanBeAdded(t *testing.T) {
 	if w := ask(a, "POST", "/api/upload", "\x89PNG\r\n\x1a\nrest"); w.Code != 200 || !strings.Contains(w.Body.String(), ".png") {
 		t.Error(w.Code, w.Body)
 	}
+	if w := ask(a, "POST", "/api/upload", "<script>"); w.Code != 400 {
+		t.Error("a file that is not a picture was accepted")
+	}
+}
