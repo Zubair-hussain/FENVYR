@@ -3,3 +3,8 @@ mod create;
 mod diag;
 mod docs;
 mod fix;
+mod index;
+mod lang;
+mod model;
+mod plugin;
+mod proc;
