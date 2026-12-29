@@ -207,3 +207,8 @@ fn walk(root: &Path) -> (Vec<Found>, u32) {
             })
         });
     drop(tx);
+    let mut v: Vec<_> = rx.into_iter().collect();
+    v.sort_by(|a, b| a.path.cmp(&b.path));
+    (v, skipped.into_inner())
+}
+
