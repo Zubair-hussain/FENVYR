@@ -122,3 +122,11 @@ fn random_key() -> String {
     (0..4).map(|i| { let mut h = std::collections::hash_map::RandomState::new().build_hasher(); h.write_u32(i); format!("{:016x}", h.finish()) }).collect()
 }
 
+/// The code from a reply: the first fenced block, or everything if unfenced.
+pub fn code_block(reply: &str) -> Option<String> {
+    let Some(a) = reply.find("```") else { return (!reply.trim().is_empty()).then(|| reply.trim_end().to_string()) };
+    let body = &reply[a + 3..];
+    let body = &body[body.find('\n')? + 1..];
+    Some(body[..body.find("\n```").or_else(|| body.find("```"))?].to_string())
+}
+
