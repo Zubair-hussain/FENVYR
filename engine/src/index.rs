@@ -408,3 +408,11 @@ impl Index {
         v.into_iter().take(limit).map(|s| (s, self.files[s.file as usize].path.as_str())).collect()
     }
 
+    /// The symbol whose body most likely contains this line.
+    pub fn enclosing(&self, path: &str, line: u32) -> Option<&Symbol> {
+        let f = self.files.binary_search_by(|r| r.path.as_str().cmp(path)).ok()? as u32;
+        let i = self.symbols.partition_point(|s| (s.file, s.line) <= (f, line));
+        i.checked_sub(1).map(|i| &self.symbols[i]).filter(|s| s.file == f)
+    }
+}
+
