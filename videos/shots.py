@@ -13,3 +13,21 @@ tmp = pathlib.Path(tempfile.mkdtemp(prefix="fenvyr-shots-"))
 shutil.copytree(ROOT / "examples" / "shop", tmp / "shop", ignore=shutil.ignore_patterns("target"))
 shutil.copytree(ROOT / "examples" / "api", tmp / "shop" / "web")
 shutil.copytree(ROOT / "examples" / "price", tmp / "price")
+# A settings folder of its own, so your chats are not touched. Models are hard links: no copy.
+real, home = pathlib.Path.home() / ".fenvyr", tmp / "home"
+(home / "models").mkdir(parents=True)
+for m in (real / "models").glob("*.gguf"):
+    os.link(m, home / "models" / m.name)
+shutil.copytree(real / "runtime", home / "runtime")
+env = {**os.environ, "FENVYR_NO_BROWSER": "1", "FENVYR_HOME": str(home), "FENVYR_GALLERY": GALLERY or str(tmp / "gallery")}
+p = subprocess.Popen([str(BIN / "fenvyr.exe"), "app", str(tmp / "shop")], stdout=subprocess.PIPE, encoding="utf-8", env=env)
+atexit.register(shutil.rmtree, tmp, True)
+atexit.register(p.kill)
+url = next(m.group(0) for m in (re.search(r"http://\S+", l) for l in p.stdout) if m)
+problems = []
+with sync_playwright() as w:
+    b = w.chromium.launch()
+    pg = b.new_page(viewport={"width": 1360, "height": 850}, device_scale_factor=1.5, color_scheme="dark")
+    pg.on("pageerror", lambda e: problems.append(str(e)))
+    pg.on("console", lambda m: problems.append(m.text) if m.type == "error" and "400" not in m.text else None)
+
