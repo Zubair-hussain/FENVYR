@@ -90,3 +90,9 @@ On 24 small mistakes in JavaScript, Python, Rust and Go that were not used for t
 | 1.5B model (the default) | 24 | **20** | 2 |
 | 0.5B model | 24 | **14** | 4 |
 
+Trying more methods did not raise this score: the first method alone repaired 21. The tasks are only a few lines long, and there are few of them.
+
+It has **not** been compared with Claude, Codex or Cursor. They use far larger models and will solve much harder problems. Fenvyr's strengths are that it is private, free and offline, and that it checks its own work. Full results and the failures are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+**Know its limits**
+
