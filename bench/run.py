@@ -15,3 +15,11 @@ EXE = ".exe" if os.name == "nt" else ""
 FILES = {"javascript": "task.js", "python": "task.py", "rust": "src/lib.rs", "go": "task.go"}
 
 
+def tool(name):
+    home = pathlib.Path.home()
+    for d in [*home.glob("sdk/go*/bin"), home / ".cargo/bin"]:
+        if (d / (name + EXE)).is_file():
+            return str(d / (name + EXE))
+    return shutil.which(name) or name
+
+
