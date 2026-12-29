@@ -21,3 +21,8 @@ type chatInfo struct {
 	Updated time.Time `json:"updated"`
 }
 
+type chat struct {
+	chatInfo
+	Items json.RawMessage `json:"items"`
+}
+
