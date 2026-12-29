@@ -416,3 +416,9 @@ impl Index {
     }
 }
 
+const STOP: &[&str] = &["the", "is", "in", "of", "to", "and", "or", "for", "how", "does", "do", "what", "where", "which", "this", "that", "it", "an", "are", "we", "with", "when", "why", "on", "by", "be", "can"];
+
+pub fn read_text(p: &Path) -> std::io::Result<String> {
+    Ok(String::from_utf8_lossy(&std::fs::read(p)?).into_owned())
+}
+
