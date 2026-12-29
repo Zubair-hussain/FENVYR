@@ -54,3 +54,9 @@ pub struct Stats { pub files: usize, pub lines: u64, pub bytes: u64, pub symbols
 #[derive(Serialize, Debug, Clone)]
 pub struct Hit { pub file: String, pub line: u32, pub text: String, pub score: f32 }
 
+// ---------------------------------------------------------------- vocabulary
+
+/// Words are interned from many threads at once; sharding keeps them from
+/// queuing on a single lock.
+struct Vocab { shards: Vec<RwLock<HashMap<Box<str>, u32>>>, next: std::sync::atomic::AtomicU32 }
+
