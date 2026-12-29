@@ -473,3 +473,9 @@ mod tests {
         let d = project(&[("a.js", &format!("x = '{w}'"))]);
         assert_eq!(build(d.path()).0.find(d.path(), "aaaa", false, 5).unwrap().len(), 1);
     }
+    #[test] fn a_damaged_index_is_rebuilt() {
+        let d = project(&[("a.py", "def alpha(): pass\n")]);
+        build(d.path());
+        std::fs::write(index_path(d.path()), b"garbage").unwrap();
+        assert_eq!(build(d.path()).0.symbol("alpha", 1).len(), 1);
+    }
