@@ -382,3 +382,15 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 		m.input.Reset()
 		m.layout(false)
 		return nil, true
+	case "pgup", "pgdown", "ctrl+home", "ctrl+end":
+		switch k.String() {
+		case "pgup":
+			m.view.PageUp()
+		case "pgdown":
+			m.view.PageDown()
+		case "ctrl+home":
+			m.view.GotoTop()
+		default:
+			m.view.GotoBottom()
+		}
+		return nil, true
