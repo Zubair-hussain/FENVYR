@@ -38,3 +38,13 @@ pub fn guide(text: &str, lang: Option<&str>) -> Vec<Doc> {
     v.into_iter().take(3).map(|(_, e)| Doc { title: e.title.clone(), source: format!("Fenvyr guide ({})", e.lang), body: e.body.clone() }).collect()
 }
 
+/// Everything known about an error or a name such as `E0382` or `fmt.Println`.
+pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
+    static CODE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\bE\d{4}\b").unwrap());
+    static GO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?:[a-z]\w*/)*[a-z]\w*(?:\.[A-Z]\w*){1,2}$").unwrap());
+    let mut out = guide(query, lang);
+    if let (Some(c), Some(exe)) = (CODE.find(query), which("rustc")) {
+        if let Ok(o) = run(Command::new(exe).args(["--explain", c.as_str()]), Path::new("."), None, Duration::from_secs(20)) {
+            if o.ok { out.push(Doc { title: format!("{}: the Rust compiler's explanation", c.as_str()), source: "rustc --explain".into(), body: o.stdout.trim().into() }); }
+        }
+    }
