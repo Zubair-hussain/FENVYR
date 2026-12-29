@@ -11,3 +11,5 @@ body:
   - type: input
     attributes: { label: Version, description: "The output of: fenvyr --version" }
     validations: { required: true }
+  - type: input
+    attributes: { label: Graphics card and memory, placeholder: "GTX 1050 4 GB, 16 GB of memory" }
