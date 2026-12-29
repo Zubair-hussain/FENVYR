@@ -15,7 +15,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A painting of a red fox carrying a lantern through a stormy sea, with the word Fenvyr">
+<meta property="og:image:alt" content="An oil painting of a red fox holding a lantern, with the words Meet Fenvyr">
 <meta property="og:video" content="https://zubair-hussain.github.io/FENVYR/videos/intro.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
@@ -38,14 +38,14 @@
 <header class="bar">
   <a class="mark" href="#top" aria-label="Fenvyr, top of the page"><i>Fen</i><b>vyr</b></a>
   <nav aria-label="Page">
-    <a href="#play">Play</a><a href="#films">Films</a><a href="#audit">Audit</a><a href="#talk">Talk</a><a href="#download" class="pill small">Download</a>
+    <a href="#does">What it does</a><a href="#films">Videos</a><a href="#cases">Case studies</a><a href="#blog">Blog</a><a href="#audit">Audit</a><a href="#feedback">Feedback</a><a href="#download" class="pill small">Download</a>
   </nav>
 </header>
 
 <main id="top">
 <section class="hero" aria-label="Fenvyr">
   <div class="stage">
-    <div class="painting"><img src="hero.jpg" alt="An oil painting of a red fox carrying a glowing lantern on a rock in a stormy green sea" width="2560" height="1440"></div>
+    <div class="painting"><img src="hero.jpg" alt="An oil painting of a red fox holding a glowing lantern in a snowy forest" width="1920" height="1080"></div>
     <h1 class="title"><span>Meet</span><b>Fenvyr</b></h1>
     <img class="cloud back" src="clouds.webp" alt="" width="1800" height="675">
     <figure class="film" id="film">
@@ -62,6 +62,27 @@
   <p class="small-print">Open source under the MIT license. No account, no key, no cloud.</p>
 </section>
 
+<section class="does" id="does">
+  <h2><i>What it</i> <b>can do</b></h2>
+  <article class="feat wide">
+    <img src="art/terminal.png" alt="The terminal after /fix: three errors repaired and proved by cargo, one left alone with the reason" width="1418" height="1282" loading="lazy">
+    <div><h3>Fix your code, and prove it</h3><p>Compilers and tests find the errors. Three methods try to repair each one, and only a change that passes the check stays. If nothing works, it says so and leaves your file alone.</p><code>/fix</code></div>
+  </article>
+  <article class="feat flip">
+    <div class="compare" id="compare" style="--cut:50%"><img src="art/after.jpg" alt="The same fox and lantern at a golden sunrise" width="1280" height="720" loading="lazy"><img class="top" src="art/before.jpg" alt="A small red fox beside a glowing lantern in a snowy forest at night" width="1280" height="720" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare the drawing with the edited one"></div>
+    <div><h3>Draw a picture, then change it</h3><p>Describe what you want, up to 4K. Then change it with one more sentence. The night became a morning, and the fox stayed where it was. Pull the line to see both.</p><code>/image a small red fox beside a glowing lantern</code><code>/edit make it a golden sunrise</code></div>
+  </article>
+  <article class="feat">
+    <video class="loop" muted loop playsinline preload="none" poster="art/film.jpg" src="art/film.mp4" width="960" height="540" aria-label="A short film of a fox with a lantern, made by Fenvyr"></video>
+    <div><h3>Turn pictures into a film</h3><p>Give it a title and a length. It moves the camera through your pictures, blends the scenes and adds captions and music. This one was put together in 22 seconds.</p><code>/video 20s the fox finds its way home</code></div>
+  </article>
+  <div class="trio">
+    <article><img src="art/library.jpg" alt="An oil painting of a fox with a lantern in a huge dark library" width="1100" height="619" loading="lazy"><h3>Search millions of lines</h3><p>It read 11.26 million lines and answers a search in 1.4 seconds, on a laptop from 2017.</p><code>/search parse header</code></article>
+    <article><img src="art/guard.jpg" alt="An oil painting of a fox in golden armor guarding a gate" width="1100" height="619" loading="lazy"><h3>Audit for risky code</h3><p>56 rules look for leaked keys, unsafe commands and weak encryption. Each finding comes with a way to fix it.</p><code>/sightaud</code></article>
+    <article><img src="art/app.png" alt="The app window of Fenvyr" width="1418" height="886" loading="lazy"><h3>Use a window or a terminal</h3><p>Ask about your project or about anything else. Both work the same way, and both work without the internet.</p><code>fenvyr app</code></article>
+  </div>
+</section>
+
 <section class="play" id="play">
   <div class="words">
     <h2><i>Pick one up</i> <b>and throw it</b></h2>
@@ -74,7 +95,7 @@
       <button role="tab" type="button" data-toy="offline" aria-selected="false">Stay offline</button>
     </div>
     <div class="tell" role="tabpanel" aria-live="polite">
-      <h3 id="tell-title"></h3>
+      <h3 id="tell-title">Ask about anything</h3>
       <p id="tell-text"></p>
       <code id="tell-code"></code>
     </div>
@@ -84,11 +105,41 @@
 
 <section class="films" id="films">
   <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
-  <h2><i>Eleven short</i> <b>films</b></h2>
-  <div class="cinema">
-    <video id="player" controls playsinline preload="none" width="1920" height="1080"></video>
-    <ol id="list"></ol>
-  </div>
+  <h2><i>Eleven short</i> <b>videos</b></h2>
+  <p class="under">Each one shows one thing, recorded from real runs. The longest takes 55 seconds.</p>
+  <div class="grid"><!-- films -->
+<a class="film-card" href="../videos/01-what-it-is.mp4" data-film><span><img src="posters/01-what-it-is.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:36</time></span><strong>What it is</strong></a>
+<a class="film-card" href="../videos/02-set-up.mp4" data-film><span><img src="posters/02-set-up.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:50</time></span><strong>Set it up</strong></a>
+<a class="film-card" href="../videos/03-find-errors.mp4" data-film><span><img src="posters/03-find-errors.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:35</time></span><strong>Find errors</strong></a>
+<a class="film-card" href="../videos/04-fix-errors.mp4" data-film><span><img src="posters/04-fix-errors.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:40</time></span><strong>Fix errors</strong></a>
+<a class="film-card" href="../videos/05-three-methods.mp4" data-film><span><img src="posters/05-three-methods.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:46</time></span><strong>Three methods</strong></a>
+<a class="film-card" href="../videos/06-audit.mp4" data-film><span><img src="posters/06-audit.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:28</time></span><strong>Audit a project</strong></a>
+<a class="film-card" href="../videos/07-millions-of-lines.mp4" data-film><span><img src="posters/07-millions-of-lines.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:47</time></span><strong>Search millions of lines</strong></a>
+<a class="film-card" href="../videos/08-explain.mp4" data-film><span><img src="posters/08-explain.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:30</time></span><strong>Explain code</strong></a>
+<a class="film-card" href="../videos/09-app-window.mp4" data-film><span><img src="posters/09-app-window.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:34</time></span><strong>The app window</strong></a>
+<a class="film-card" href="../videos/10-pictures-and-videos.mp4" data-film><span><img src="posters/10-pictures-and-videos.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:55</time></span><strong>Pictures and films</strong></a>
+<a class="film-card" href="../videos/11-how-good-is-it.mp4" data-film><span><img src="posters/11-how-good-is-it.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:40</time></span><strong>How good is it?</strong></a>
+<!-- /films --></div>
+  <dialog id="cinema" aria-label="Video"><video id="player" controls playsinline preload="none" width="1920" height="1080"></video><div><button type="button" id="prev">Previous</button><strong id="now"></strong><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
+</section>
+
+<section class="cases" id="cases">
+  <h2><i>Case</i> <b>studies</b></h2>
+  <!-- cases -->
+<a class="case" href="stories/shop.html"><img src="art/lantern.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>Three of four errors fixed, and one honest no</h3><p>A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.</p><u>Read the case study</u></div></a>
+<a class="case" href="stories/eleven-million-lines.html"><img src="art/library.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>Searching eleven million lines on an old laptop</h3><p>35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.</p><u>Read the case study</u></div></a>
+<a class="case" href="stories/the-audit-stopped-us.html"><img src="art/guard.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>The day our own audit stopped this website</h3><p>Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.</p><u>Read the case study</u></div></a>
+<!-- /cases -->
+</section>
+
+<section class="blog" id="blog">
+  <h2><i>From the</i> <b>blog</b></h2>
+  <div class="posts"><!-- posts -->
+<a class="post" href="stories/compiles-but-wrong.html"><img src="art/sunrise.jpg" alt="" width="1100" height="619" loading="lazy"><h3>A fix that compiles can still be wrong</h3><p>We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.</p></a>
+<a class="post" href="stories/make-a-film.html"><img src="art/home.jpg" alt="" width="1100" height="619" loading="lazy"><h3>Make a short film from four pictures</h3><p>You need four pictures and one line. On our laptop the film was ready in 22 seconds.</p></a>
+<a class="post" href="stories/before-you-publish.html"><img src="art/night.jpg" alt="" width="1100" height="619" loading="lazy"><h3>Six things to check before you publish your code</h3><p>The moment a repository becomes public, everything in its history does too. Here is what we look for first.</p></a>
+<a class="post" href="stories/why-offline.html"><img src="art/meadow.jpg" alt="" width="1100" height="619" loading="lazy"><h3>Why your assistant should work without the internet</h3><p>A small model on your own computer cannot do everything. It can do more than you may think, and nobody else reads along.</p></a>
+<!-- /posts --></div>
 </section>
 
 <section class="audit" id="audit">
@@ -129,11 +180,11 @@
   <a class="pill" href="https://github.com/Zubair-hussain/FENVYR">See it on GitHub</a>
 </section>
 
-<section class="talk" id="talk">
-  <h2><i>Tell us</i> <b>what you think</b></h2>
+<section class="talk" id="feedback">
+  <div class="banner"><img src="art/painter.jpg" alt="An oil painting of a fox at an easel above the sea" width="1100" height="619" loading="lazy"><h2><i>Your</i> <b>feedback</b></h2></div>
   <div class="two">
-    <form id="feedback">
-      <h3>Report or suggest</h3>
+    <form id="report">
+      <h3>Report a problem or suggest an idea</h3>
       <p>This opens an issue on GitHub with your text filled in. You can read it once more before you send it.</p>
       <div class="pick"><label><input type="radio" name="kind" value="problem" checked> Something is broken</label><label><input type="radio" name="kind" value="idea"> I have an idea</label></div>
       <label>Title <input name="title" required maxlength="120" autocomplete="off"></label>
@@ -141,7 +192,7 @@
       <button class="pill" type="submit">Continue on GitHub</button>
     </form>
     <form id="comment">
-      <h3>Join the conversation</h3>
+      <h3>Leave a comment</h3>
       <p>Comments live in the project's GitHub Discussions, where everybody can answer.</p>
       <label>Your comment <textarea name="text" required rows="5" maxlength="3000"></textarea></label>
       <div class="row"><button class="pill" type="submit">Post on GitHub</button><a href="https://github.com/Zubair-hussain/FENVYR/discussions">Read what others wrote</a></div>
@@ -149,6 +200,7 @@
   </div>
 </section>
 </main>
+<a class="float" href="#feedback">Feedback</a>
 
 <footer>
   <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
@@ -156,9 +208,10 @@
     <button type="button" id="share">Copy the link</button>
     <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F" rel="noopener" target="_blank">LinkedIn</a>
     <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F&amp;text=Fenvyr%20fixes%20code%2C%20draws%20pictures%20and%20makes%20films%20on%20your%20own%20computer.%20Free%20and%20open%20source." rel="noopener" target="_blank">X</a></p>
-  <p class="small-print">The painting at the top was drawn on one laptop with the picture model that Fenvyr uses. Fenvyr runs open models by Qwen and Black Forest Labs. <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/THIRD_PARTY_NOTICES.md">Credits</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Tutorial</a></p>
+  <p class="small-print">The pictures were drawn on one laptop with the picture model that Fenvyr uses, and painted over by <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/site/paint.py">a small script</a>. Fenvyr runs open models by Qwen and Black Forest Labs. <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/THIRD_PARTY_NOTICES.md">Credits</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Tutorial</a></p>
 </footer>
 
+<script>document.documentElement.classList.add("js")</script>
 <script src="data.js"></script>
 <script src="audit.js"></script>
 <script src="examples/bad-code.js"></script>
