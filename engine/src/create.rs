@@ -192,3 +192,8 @@ pub fn pictures_in(text: &str) -> (&str, Option<&str>) {
     }
 }
 
+/// The driver was reset, or the card ran out of memory. Another try can work.
+fn card_stopped(why: &str) -> bool {
+    ["DeviceLost", "device lost", "deadlock would occur", "OutOfDeviceMemory", "graph execution failed", "compute failed", "failed to allocate"].iter().any(|w| why.contains(w))
+}
+
