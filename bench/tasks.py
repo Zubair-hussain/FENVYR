@@ -56,3 +56,8 @@ def biggest(values):
     return best
 """, "", "assert m.biggest([1, 9, 3]) == 9")
 add("moved_value", "rust", "practice", "check", 9, """
+pub fn shout(s: String) -> String {
+    s.to_uppercase()
+}
+
+pub fn both(s: String) -> (String, usize) {
