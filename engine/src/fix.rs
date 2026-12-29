@@ -404,3 +404,9 @@ fn guard(old: &[&str], new: &[String]) -> Result<()> {
     Ok(())
 }
 
+// --------------------------------------------------------------------- undo
+
+#[derive(Serialize, Deserialize)]
+struct Saved { file: String, after: u64 }
+struct Backup { dir: std::path::PathBuf }
+
