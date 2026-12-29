@@ -71,3 +71,8 @@ if [ -x "$base/runtime/llama-server" ]; then echo "Already here: $base/runtime/l
 elif [ -n "$runner" ]; then
     get "https://github.com/ggml-org/llama.cpp/releases/download/b13751/llama-b13751-bin-$runner.tar.gz" "$base/llama.tar.gz" "$run_hash"
     unpack "$base/llama.tar.gz" llama-server "$base/runtime"
+elif has llama-server; then echo "Using $(command -v llama-server)"
+else fail "llama.cpp has no ready-made program for Macs with an Intel chip. Run 'brew install llama.cpp', then this script again."; fi
+if [ -x "$base/runtime/llama-server" ] && ! "$base/runtime/llama-server" --version >/dev/null 2>&1; then
+    "$base/runtime/llama-server" --version >&2 || true
+    fail "the model runner does not start on this system (reason above). It is built for Ubuntu 22.04 or newer. Build llama.cpp yourself and put llama-server on your PATH, then delete $base/runtime."
