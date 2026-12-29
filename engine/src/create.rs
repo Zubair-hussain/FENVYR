@@ -197,3 +197,9 @@ fn card_stopped(why: &str) -> bool {
     ["DeviceLost", "device lost", "deadlock would occur", "OutOfDeviceMemory", "graph execution failed", "compute failed", "failed to allocate"].iter().any(|w| why.contains(w))
 }
 
+/// The separate graphics card, when there is one.
+fn backend(exe: &Path) -> Option<String> {
+    if let Ok(d) = std::env::var("FENVYR_IMAGE_DEVICE") { return Some(d); }
+    let o = crate::proc::run(Command::new(exe).arg("--list-devices"), Path::new("."), None, Duration::from_secs(20)).ok()?;
+    pick(&o.stdout)
+}
