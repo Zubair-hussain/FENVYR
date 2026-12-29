@@ -86,3 +86,25 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
 
     let js = of(&[JavaScript, TypeScript]);
     if !js.is_empty() { syntax(root, &js, "node", &["--no-warnings", "--experimental-vm-modules", "-e", include_str!("check_js.cjs")], progress, &mut r); }
+    let py = of(&[Python]);
+    if !py.is_empty() { syntax(root, &py, "python", &["-I", "-S", "-c", include_str!("check_py.py")], progress, &mut r); }
+
+    let c = of(&[C, Cpp]);
+    let c: Vec<&str> = c.into_iter().filter(|p| !p.ends_with(".h") && !p.ends_with(".hpp") && !p.ends_with(".hh") && !p.ends_with(".hxx")).collect();
+    if !c.is_empty() {
+        match ["clang", "gcc"].iter().find_map(|t| which(t).map(|p| (*t, p))) {
+            Some((name, exe)) => {
+                progress(&format!("checking {} with {name}", count(c.len(), "C and C++ ")));
+                let found: Vec<_> = c.par_iter().flat_map_iter(|p| {
+                    let mut cmd = Command::new(&exe);
+                    cmd.args(["-fsyntax-only", "-Wall", "-Wextra", "-fno-color-diagnostics"].iter().filter(|a| name == "clang" || !a.contains("color")));
+                    if root.join("include").is_dir() { cmd.arg("-Iinclude"); }
+                    cmd.arg(p);
+                    run(&mut cmd, root, None, Duration::from_secs(60)).map(|o| parse_gnu(&o.stderr, name, root, "")).unwrap_or_default()
+                }).collect();
+                r.diagnostics.extend(found);
+                r.ran.push(format!("{name} on {}", count(c.len(), "")));
+            }
+            None => r.skipped.push("C and C++ compiler checks: neither clang nor gcc is installed, so only built-in checks ran".into()),
+        }
+    }
