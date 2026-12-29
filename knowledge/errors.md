@@ -165,3 +165,9 @@ Include the header, add `std::`, or fix the spelling.
 ## incompatible pointer; invalid conversion | cpp | The pointer type is wrong
 Check `*` and `&`. C++ needs a cast from `void*`: `static_cast<int*>(malloc(n))`.
 
+## no matching function for call | cpp | No version of the function accepts these arguments
+Compare the argument types and `const` with the listed candidates.
+
+## IndentationError; unexpected indent; expected an indented block | python | Indentation is wrong
+Use four spaces everywhere, never tabs. Every line that ends in `:` needs an indented line after it.
+
