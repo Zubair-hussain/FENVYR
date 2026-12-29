@@ -180,3 +180,11 @@ func (c *Client) Call(method string, params map[string]any, onEvent func(Event))
 	return r.result, r.err
 }
 
+// Cancel stops the running call.
+func (c *Client) Cancel() { _ = c.send(map[string]any{"id": 0, "method": "cancel"}) }
+
+// Close ends the engine and, with it, the model server.
+func (c *Client) Close() {
+	_ = c.in.Close()
+}
+
