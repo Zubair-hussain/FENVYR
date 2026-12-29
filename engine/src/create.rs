@@ -90,3 +90,9 @@ fn fit(w: u32, h: u32) -> (u32, u32) {
     (r(w), r(h))
 }
 
+/// Runs a program, passing on each line it prints. Stops when asked to.
+fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()> {
+    let name = Path::new(cmd.get_program()).file_stem().unwrap_or_default().to_string_lossy().into_owned();
+    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    no_window(cmd);
+    own_group(cmd);
