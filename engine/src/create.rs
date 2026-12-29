@@ -266,3 +266,10 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
     c.args(["-filter_complex", g.trim_end_matches(';'), "-map", &format!("[{last}]")]);
     if music.is_some() { c.args(["-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]); }
     c.args(["-t", &format!("{total:.3}"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]).arg(&part);
+    let all = (total * FPS) as u32;
+    static FRAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"frame=\s*(\d+)").unwrap());
+    let mut shown = 0;
+    let r = follow(&mut c, Duration::from_secs(1800), cancel, &mut |l| if let Some(m) = FRAME.captures(l) {
+        let done = (m[1].parse::<u32>().unwrap_or(0) * 100 / all.max(1)).min(100);
+        if done >= shown + 20 { shown = done; progress(&format!("filming, {done}%")); }
+    });
