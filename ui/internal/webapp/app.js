@@ -78,3 +78,10 @@ function lines(diff) {
   }
   return { g, plus, minus };
 }
+const count = (p, m) => el('span', '', el('span', 'good', '+' + p), ' ', el('span', 'bad', '-' + m));
+function showChanges(fixes) {
+  $('ptitle').textContent = 'Changes';
+  $('pact').replaceChildren(press('btn', () => send('/undo', 'Undo the newest fix'), icon('undo'), 'Undo'));
+  $('pbody').replaceChildren(...fixes.map(x => { const d = lines(x.diff); return el('section', '', el('div', 'fname', link(x.target.file, x.target.line), count(d.plus, d.minus)), d.g) }));
+  $('pbody').scrollTop = 0; panel(true);
+}
