@@ -104,3 +104,18 @@ It has **not** been compared with Claude, Codex or Cursor. They use far larger m
 - Explanations come from a small model and can be wrong. They are marked.
 - The audit shows where to look. A clean result does not prove a project is safe.
 
+## How it works
+
+Compilers find the error, the index finds the related code, the model suggests a change, and the compiler decides whether to keep it. The details are in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+
+```
+engine/      Rust: index, errors, fixes, plugins, documentation, pictures, videos
+ui/          Go: terminal app and app window
+plugins/     sightaud and review. Yours go in ~/.fenvyr/plugins
+knowledge/   the offline error guide
+bench/       the benchmark, with every task and result
+examples/    small projects with mistakes, to try it on
+videos/      the intro film, eleven lessons, and the scripts that make them
+release/     the Hugging Face dataset and the Kaggle training notebook
+```
+
