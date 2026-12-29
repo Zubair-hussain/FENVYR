@@ -479,3 +479,14 @@ mod tests {
         std::fs::write(index_path(d.path()), b"garbage").unwrap();
         assert_eq!(build(d.path()).0.symbol("alpha", 1).len(), 1);
     }
+    #[test] fn symbols_in_many_languages() {
+        let has = |s: &str, l, n: &str| assert!(symbols_of(s.as_bytes(), l).iter().any(|x| x.0 == n), "{n} in {s}");
+        has("static int add(int a, int b) {\n return a+b; }", Lang::C, "add");
+        has("void Foo::bar(int x) const {\n}", Lang::Cpp, "bar");
+        has("#define MAX 3", Lang::C, "MAX");
+        has("export const useThing = (a: string): number => 1", Lang::Tsx, "useThing");
+        has("public class A {\n  public static void main(String[] a) {\n }}", Lang::Java, "main");
+        has("async def go(): pass", Lang::Python, "go");
+        assert!(symbols_of(b"// fn nope() {}", Lang::Rust).is_empty());
+    }
+}
