@@ -48,3 +48,9 @@ pub struct Index {
 #[derive(Default)]
 struct Postings { offsets: Vec<u32>, entries: Vec<(u32, u16)>, by_name: HashMap<String, u32>, avg_len: f32, lens: Vec<u32>, symbols: HashMap<String, Vec<u32>> }
 
+#[derive(Serialize, Debug, Clone)]
+pub struct Stats { pub files: usize, pub lines: u64, pub bytes: u64, pub symbols: usize, pub terms: usize, pub skipped: u32, pub updated: usize, pub removed: usize, pub languages: Vec<(String, u64)> }
+
+#[derive(Serialize, Debug, Clone)]
+pub struct Hit { pub file: String, pub line: u32, pub text: String, pub score: f32 }
+
