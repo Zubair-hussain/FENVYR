@@ -12,3 +12,9 @@ import (
 	"strings"
 	"testing"
 
+	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/x/ansi"
+
+	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+)
+
