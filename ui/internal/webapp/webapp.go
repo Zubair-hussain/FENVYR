@@ -109,3 +109,28 @@ func send(w http.ResponseWriter, v any) {
 // its own name at this address.
 func Handler(a *App, host, key string) http.Handler {
 	mux := http.NewServeMux()
+	for path, kind := range map[string]string{"index.html": "text/html", "app.css": "text/css", "app.js": "text/javascript"} {
+		body, _ := files.ReadFile(path)
+		at := "GET /" + path
+		if path == "index.html" {
+			at = "GET /{$}"
+		}
+		mux.HandleFunc(at, func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", kind+"; charset=utf-8")
+			_, _ = w.Write(body)
+		})
+	}
+	handle := func(at string, h http.HandlerFunc) {
+		mux.HandleFunc(at, func(w http.ResponseWriter, r *http.Request) {
+			if subtle.ConstantTimeCompare([]byte(r.Header.Get("X-Fenvyr-Key")), []byte(key)) != 1 {
+				http.Error(w, "open the app from the link Fenvyr printed", http.StatusForbidden)
+				return
+			}
+			h(w, r)
+		})
+	}
+	handle("GET /api/home", func(w http.ResponseWriter, _ *http.Request) {
+		_, root := a.now()
+		send(w, map[string]any{"root": root, "projects": projects(), "chats": chats(), "gallery": gallery()})
+	})
+	handle("POST /api/open", func(w http.ResponseWriter, r *http.Request) {
