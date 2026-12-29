@@ -505,3 +505,8 @@ func (m *Model) commands() []command {
 	return append(commands[:len(commands):len(commands)], m.plugins...)
 }
 
+func (m *Model) matches() []command {
+	v := m.input.Value()
+	if !strings.HasPrefix(v, "/") || strings.ContainsAny(v, " \n") {
+		return nil
+	}
