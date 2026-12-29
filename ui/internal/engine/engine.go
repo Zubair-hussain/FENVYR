@@ -167,3 +167,16 @@ func (c *Client) Call(method string, params map[string]any, onEvent func(Event))
 	w := &call{onEvent: onEvent, done: make(chan reply, 1)}
 	c.waiting[id] = w
 	c.mu.Unlock()
+	if params == nil {
+		params = map[string]any{}
+	}
+	if err := c.send(map[string]any{"id": id, "method": method, "params": params}); err != nil {
+		c.mu.Lock()
+		delete(c.waiting, id)
+		c.mu.Unlock()
+		return nil, fmt.Errorf("the engine is not answering: %w", err)
+	}
+	r := <-w.done
+	return r.result, r.err
+}
+
