@@ -467,3 +467,22 @@ mod tests {
         let ix = Index::refresh(d.path(), None, &|_, _| {}).unwrap().0;
         (d, ix)
     }
+    const STOP: AtomicBool = AtomicBool::new(false);
+    fn fixer<'a>(root: &'a Path, ix: &'a Index, stop: &'a AtomicBool) -> Fixer<'a> { Fixer { root, ix, model: None, trusted: false, cancel: stop, progress: &|_| {}, methods: vec![] } }
+
+    #[test] fn a_good_change_is_kept_and_can_be_undone() {
+        let bad = "int main() {\r\n  f(1;\r\n}\r\n";
+        let (d, ix) = setup(&[("a.c", bad)]);
+        let before = check(d.path(), &ix, Some("a.c"), false, &|_| {});
+        let mut t = before.diagnostics[0].clone();
+        let at = bad.find(";\r").unwrap();
+        t.edits = vec![Edit { file: "a.c".into(), start: at, end: at, text: ")".into() }];
+        let stop = STOP;
+        let o = fixer(d.path(), &ix, &stop).fix(&t, &Goal::Check(before)).unwrap();
+        assert!(o.fixed, "{:?}", o.attempts);
+        assert!(o.diff.contains("+  f(1);"));
+        assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), bad.replace("1;", "1);"));
+        undo(d.path()).unwrap();
+        assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), bad);
+        assert!(undo(d.path()).is_err());
+    }
