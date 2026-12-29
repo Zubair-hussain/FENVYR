@@ -273,3 +273,19 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case pluginsMsg:
 		m.plugins = msg
 		return m, nil
+	case resultMsg:
+		stick := m.view.AtBottom()
+		if m.stream.Len() > 0 {
+			m.say(clean(m.stream.String()))
+			m.stream.Reset()
+		}
+		switch {
+		case msg.err != nil && msg.err.Error() == "stopped":
+			m.log = append(m.log, hang(dim.Render("  ⎿  "), red.Render("Stopped. What should I do instead?"), m.w))
+		case msg.err != nil:
+			name := names[msg.method]
+			if name == "" {
+				name = "Answer"
+			}
+			m.did(false, name, m.asked, red.Render("Error: "+clean(msg.err.Error())))
+		default:
