@@ -175,3 +175,11 @@ def tally(words):
     return counts
 """, "assert m.tally(['a', 'b', 'a']) == {'a': 2, 'b': 1}", "assert m.tally([]) == {}; assert m.tally(['z', 'z', 'z']) == {'z': 3}")
 add("bad_indent", "python", "heldout", "check", 4, """
+def positive(values):
+    out = []
+    for v in values:
+    if v > 0:
+        out.append(v)
+    return out
+""", "", "assert m.positive([1, -2, 3]) == [1, 3]")
+add("open_string", "python", "heldout", "check", 2, """
