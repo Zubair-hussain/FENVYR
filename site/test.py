@@ -1,7 +1,7 @@
 """Uses every control of the landing page in a real browser: python site/test.py"""
 import pathlib
 import sys
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
 here, bad = pathlib.Path(__file__).parent, []
@@ -26,9 +26,11 @@ with sync_playwright() as p:
     x, y = box["x"] + box["width"] * .21, box["y"] + box["height"] * .18; page.mouse.move(x, y); page.mouse.down()
     held = page.evaluate("toys.classList.contains('holding')"); page.mouse.move(x + 260, y + 160, steps=5); page.mouse.up(); page.wait_for_timeout(250)
     check("an object can be held and thrown", held and page.locator("#toys").screenshot() != before)
-    check("eleven lessons are listed", page.locator("#list button").count() == 11)
-    page.click("#list li:nth-child(10) button"); page.wait_for_timeout(700)
-    check("a lesson plays", page.evaluate("player.src.includes('10-pictures') && !player.paused && player.videoWidth === 1920"), page.evaluate("[player.src, player.paused, player.videoWidth]"))
+    check("eleven videos are shown", page.locator("[data-film] img").count() == 11)
+    page.click("[data-film] >> nth=9"); page.wait_for_timeout(700)
+    check("a video plays", page.evaluate("cinema.open && player.src.includes('10-pictures') && !player.paused && player.videoWidth === 1920"), page.evaluate("[player.src, player.paused, player.videoWidth]"))
+    page.click("#next"); check("the next video follows", "11-how" in page.evaluate("player.src")); page.click("#shut"); check("the player closes", not page.evaluate("cinema.open"))
+    page.locator("#compare input").fill("20"); check("before and after can be compared", page.evaluate("compare.style.getPropertyValue('--cut')") == "20%")
     page.evaluate("player.pause()")
     for lang, n in (("javascript", 3), ("c", 3), ("python", 4)):
         page.click(f"[data-sample={lang}]"); check(f"the audit finds problems in {lang}", page.locator("#found li").count() >= n, page.locator("#found li").count())
@@ -36,8 +38,8 @@ with sync_playwright() as p:
     for system, word in (("mac", "macos-arm64.tar.gz"), ("linux", "linux-x64.tar.gz"), ("windows", "windows-x64.zip")):
         page.click(f"[data-system={system}]"); check(f"the {system} file is offered", word in page.locator("#files a").first.get_attribute("href"))
     page.click("#copy"); check("the install line is copied", "install.ps1" in (page.evaluate("window.copied") or ""))
-    page.fill("#feedback [name=title]", "It stops & waits"); page.fill("#feedback [name=text]", "Line one\nLine two"); page.click("#feedback button")
-    page.check("#feedback [value=idea]"); page.click("#feedback button"); page.fill("#comment textarea", "Great work"); page.click("#comment button")
+    page.fill("#report [name=title]", "It stops & waits"); page.fill("#report [name=text]", "Line one\nLine two"); page.click("#report button")
+    page.check("#report [value=idea]"); page.click("#report button"); page.fill("#comment textarea", "Great work"); page.click("#comment button")
     urls = page.evaluate("opened"); q = [parse_qs(urlsplit(u).query) for u in urls]
     check("a problem becomes an issue", "/issues/new" in urls[0] and q[0]["template"] == ["problem.yml"] and q[0]["what"] == ["Line one\nLine two"] and q[0]["title"] == ["It stops & waits"], urls[0])
     check("an idea becomes an issue", q[1]["template"] == ["idea.yml"] and "wish" in q[1], urls[1])
@@ -45,5 +47,15 @@ with sync_playwright() as p:
     check("nothing failed to load", not errors, errors)
     for size in ((390, 844), (820, 1180), (1920, 1080)):
         page.set_viewport_size({"width": size[0], "height": size[1]}); check(f"no sideways scrolling at {size[0]}", page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+    page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); page.wait_for_timeout(500)
+    check("every picture is there", page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)") == [], page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"))
+    names = page.evaluate("[...document.querySelectorAll('.case, .post')].map(a => a.getAttribute('href'))"); check("three case studies and four articles", len(names) == 7, names)
+    for name in names:
+        page.goto((here / name).as_uri()); page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); page.wait_for_timeout(150)
+        links = page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith('file:'))")
+        gone = [l for l in links if not pathlib.Path(unquote(urlsplit(l).path).lstrip("/")).exists()] + page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
+        check(f"{name} reads well", page.locator("article p").count() >= 5 and not gone, gone)
+    plain = browser.new_context(java_script_enabled=False).new_page(); plain.goto((here / "index.html").as_uri())
+    check("the page also shows without scripts", all(plain.locator(q).count() == n and plain.locator(q).first.is_visible() for q, n in ((".film-card", 11), (".case", 3), (".post", 4), (".feat", 3), ("#report", 1))))
     browser.close()
 sys.exit(1 if bad else 0)
