@@ -541,3 +541,8 @@ func (m *Model) menuView() string {
 	return b.String()
 }
 
+// foot is the part below the conversation: the work line, the input between
+// two lines, and the command menu or the status under it.
+func (m *Model) foot() string {
+	rule := dim.Render(strings.Repeat("─", max(m.w, 1)))
+	work := ""
