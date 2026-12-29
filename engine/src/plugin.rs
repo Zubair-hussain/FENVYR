@@ -30,3 +30,10 @@ pub struct Plugin {
     #[serde(flatten)] pub about: Manifest,
     pub bundled: bool,
     pub on: bool,
+    #[serde(skip)] pub dir: PathBuf,
+    #[serde(skip)] pub rules_json: String,
+}
+
+/// Names a plugin may not take, because the program already uses them.
+pub const TAKEN: &[&str] = &["index", "search", "find", "symbol", "errors", "fix", "undo", "explain", "ask", "chat", "docs", "trust", "untrust", "models", "model", "status", "serve", "image", "edit", "video", "plugin", "plugins", "clear", "help", "quit", "exit", "app", "cancel"];
+
