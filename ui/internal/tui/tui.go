@@ -460,3 +460,8 @@ func (m *Model) submit(text string) tea.Cmd {
 	name, rest, _ := strings.Cut(text, " ")
 	rest = strings.TrimSpace(rest)
 	args := map[string]any{"text": rest}
+	switch name {
+	case "/quit", "/exit":
+		return tea.Quit
+	case "/clear":
+		m.log = nil
