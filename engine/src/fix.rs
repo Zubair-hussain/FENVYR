@@ -458,3 +458,12 @@ pub fn diff(file: &str, a: &str, b: &str) -> String {
     s
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn setup(files: &[(&str, &str)]) -> (tempfile::TempDir, Index) {
+        let d = tempfile::tempdir().unwrap();
+        for (p, s) in files { std::fs::write(d.path().join(p), s).unwrap(); }
+        let ix = Index::refresh(d.path(), None, &|_, _| {}).unwrap().0;
+        (d, ix)
+    }
