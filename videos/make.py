@@ -1,0 +1,9 @@
+"""Makes the tutorial videos: python videos/make.py [NUMBER ...]
+
+Needs: pip install kokoro-onnx soundfile playwright, ffmpeg on PATH, and
+KOKORO_DIR pointing at the folder with the Kokoro model files. Run capture.py,
+shots.py and studio.py first. The voice is computer generated (Kokoro, Apache-2.0).
+"""
+import json, os, pathlib, re, subprocess, sys, textwrap
+from concurrent.futures import ProcessPoolExecutor
+
