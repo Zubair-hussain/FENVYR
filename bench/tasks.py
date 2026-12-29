@@ -33,3 +33,9 @@ function total(items) {
 module.exports = { total };
 """, "assert.strictEqual(m.total([{ price: 2 }, { price: 3 }]), 5);", "assert.strictEqual(m.total([]), 0); assert.strictEqual(m.total([{ price: 7 }]), 7);")
 add("missing_paren", "javascript", "practice", "check", 2, """
+function area(w, h) {
+  return Math.max(0, w * h;
+}
+module.exports = { area };
+""", "", "assert.strictEqual(m.area(2, 3), 6); assert.strictEqual(m.area(-2, 3), 0);")
+add("mutable_default", "python", "practice", "test", 1, """
