@@ -20,3 +20,8 @@ type Progress<'a> = &'a (dyn Fn(&str) + Sync);
 pub struct Kit { exe: PathBuf, draw: PathBuf, vae: PathBuf, text: PathBuf }
 
 fn first(dir: &Path, wanted: impl Fn(&str) -> bool) -> Option<PathBuf> {
+    let mut v: Vec<PathBuf> = std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.is_file() && wanted(&p.file_name().unwrap_or_default().to_string_lossy().to_lowercase())).collect();
+    v.sort();
+    v.pop()
+}
+
