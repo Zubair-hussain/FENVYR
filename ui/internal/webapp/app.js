@@ -185,3 +185,9 @@ function side() {
   $('chats').replaceChildren(...list.length ? list.map(c => entry(c.title, () => load(c.id), c.id == chat?.id, el('span', 't', c.title), el('time', '', run?.chat.id == c.id ? '●' : ago(c.updated)), tool('trash', 'Delete this chat', async e => { e.stopPropagation(); if (run?.chat.id == c.id || !await question('Delete this chat?', `“${c.title}” will be removed from this computer. Pictures, videos and code changes stay.`, 'Delete')) return; await api('chat/' + c.id, { method: 'DELETE' }); if (chat?.id == c.id) fresh(); await again() }))) : [el('div', 'none', 'Chats about this project appear here')]);
   $('where').children[1].textContent = home.root ? base(home.root) : '';
 }
+async function again() { home = await (await api('home')).json(); side() }
+function fresh() { chat = { id: [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, '0')).join(''), title: '', project: home.root, items: [] }; close(); $('toggle').hidden = true; attach(null); show(); narrow(); $('q').focus() }
+async function load(id) { if (run?.chat.id == id) chat = run.chat; else try { chat = await (await api('chat/' + id)).json() } catch { return again() } close(); show(); narrow(); $('q').focus() }
+async function save(c) { await api('chat/' + c.id, { method: 'PUT', body: JSON.stringify({ title: c.title, project: c.project, items: c.items }) }); await again() }
+const narrow = () => { if (innerWidth <= 760) document.body.classList.add('closed') };
+
