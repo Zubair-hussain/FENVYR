@@ -252,3 +252,11 @@ pub fn lex(src: &[u8], lang: Lang) -> Lexed {
     Lexed { kinds, unterminated }
 }
 
+fn regex_may_start(src: &[u8], i: usize) -> bool {
+    let Some(p) = src[..i].iter().rposition(|b| !b.is_ascii_whitespace()) else { return true };
+    if b"(,=:[!&|?;+-*%~^".contains(&src[p]) { return true; }
+    if !src[p].is_ascii_alphabetic() { return false; }
+    let s = src[..=p].iter().rposition(|b| !b.is_ascii_alphanumeric() && *b != b'_').map_or(0, |q| q + 1);
+    matches!(&src[s..=p], b"return" | b"typeof" | b"case" | b"in" | b"of" | b"delete" | b"void")
+}
+
