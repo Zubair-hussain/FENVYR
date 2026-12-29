@@ -67,3 +67,8 @@ function panel(on) { $('panel').hidden = !on; $('toggle').hidden = false; $('tog
 const close = () => panel(false);
 /** Turns a unified diff into numbered lines. */
 function lines(diff) {
+  const g = el('div', 'src'); let n = 0, o = 0, plus = 0, minus = 0, seen = false;
+  for (const l of diff.replace(/\n$/, '').split('\n')) {
+    const h = /^@@ -(\d+)(?:,\d+)? \+(\d+)/.exec(l);
+    if (h) { o = +h[1]; n = +h[2]; if (seen) g.append(el('div', 'gap', '⋯')); seen = true; continue }
+    if (!seen || l[0] == '\\') continue;
