@@ -54,3 +54,11 @@ function act(verb, rest, inside, open) {
 const cache = new Map();
 /** The key travels in a header, so a file is fetched first and shown from memory. */
 const url = name => { if (!cache.has(name)) { const p = api('media?name=' + encodeURIComponent(name)).then(r => r.blob()).then(b => URL.createObjectURL(b)); p.catch(() => cache.delete(name)); cache.set(name, p) } return cache.get(name) };
+const isFilm = n => /\.mp4$/i.test(n);
+function media(name, play) { const e = el(isFilm(name) ? 'video' : 'img'); if (isFilm(name)) { e.controls = !!play; e.loop = true; e.preload = 'metadata' } e.classList.add('coming'); e.onload = e.onloadedmetadata = () => { e.classList.remove('coming'); if (!isFilm(name)) e.alt = name }; url(name).then(u => { e.src = u }, x => e.replaceWith(el('p', 'bad', x.message))); return e }
+function showMedia(name) {
+  $('ptitle').textContent = name;
+  $('pact').replaceChildren(...isFilm(name) ? [] : [press('btn', () => { attach(name); if (innerWidth <= 1000) close() }, icon('wrench'), 'Edit')]);
+  $('pbody').replaceChildren(media(name, true)); panel(true);
+}
+
