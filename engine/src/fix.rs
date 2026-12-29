@@ -486,3 +486,14 @@ mod tests {
         assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), bad);
         assert!(undo(d.path()).is_err());
     }
+    #[test] fn a_bad_change_is_taken_back() {
+        let bad = "int main() {\n  f(1;\n}\n";
+        let (d, ix) = setup(&[("a.c", bad)]);
+        let before = check(d.path(), &ix, Some("a.c"), false, &|_| {});
+        let mut t = before.diagnostics[0].clone();
+        t.edits = vec![Edit { file: "a.c".into(), start: 0, end: 0, text: "/* no help */ ".into() }];
+        let stop = STOP;
+        let o = fixer(d.path(), &ix, &stop).fix(&t, &Goal::Check(before)).unwrap();
+        assert!(!o.fixed && o.attempts[0].reason.contains("still there"));
+        assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), bad);
+    }
