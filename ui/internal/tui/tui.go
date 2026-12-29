@@ -168,3 +168,11 @@ func (m *Model) welcome() string {
 		dim.Render("Everything runs on this computer."),
 	}
 	body := left
+	if w >= 76 {
+		side := min(w-42, 44)
+		line := dim.Render(strings.TrimSuffix(strings.Repeat("│\n", 9), "\n"))
+		body = lipgloss.JoinHorizontal(lipgloss.Center, lipgloss.PlaceHorizontal(side, lipgloss.Center, left), line, "  ", strings.Join(tips, "\n"))
+	}
+	return lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(accent).Width(max(w, 1)).MaxWidth(max(m.w, 1)).Render(body)
+}
+
