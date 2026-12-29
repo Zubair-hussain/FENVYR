@@ -20,3 +20,10 @@ const MAX_FILE: u64 = 2 * 1024 * 1024;
 const MAX_TERM: usize = 96;
 const SKIP_DIRS: &[&str] = &["node_modules", "target", "__pycache__", ".git", ".fenvyr", ".venv", "venv", "dist", ".next", "vendor"];
 
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct FileRec {
+    pub path: String,
+    pub lang: Lang,
+    pub size: u64,
+    pub mtime: u64,
+    pub lines: u32,
