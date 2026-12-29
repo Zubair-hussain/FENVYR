@@ -16,3 +16,8 @@ python bench/run.py --validate
 - A task in `bench/tasks.py`. Run `--validate` to prove it starts out broken.
 - Using it on Linux or macOS, and reporting what breaks. `sh scripts/try.sh ~/.fenvyr/app` checks an installed copy.
 
+**Rules**
+
+- Do not tune prompts on the `heldout` tasks. Use `practice`.
+- Never report a benchmark number that nobody measured.
+- Nothing may send a user's code to the internet.
