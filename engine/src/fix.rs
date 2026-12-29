@@ -307,3 +307,9 @@ pub fn merge_backups(root: &Path, originals: &[(String, Vec<u8>)], since: &[std:
     Ok(())
 }
 
+pub fn backups(root: &Path) -> Vec<std::path::PathBuf> {
+    let mut v: Vec<_> = std::fs::read_dir(root.join(".fenvyr/backups")).into_iter().flatten().flatten().map(|e| e.path()).collect();
+    v.sort();
+    v
+}
+
