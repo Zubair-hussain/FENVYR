@@ -55,3 +55,9 @@ Every task is in [`bench/tasks.py`](../bench/tasks.py), and every answer's outco
 | Find a definition | 1.4 s |
 | Audit of everything | 4.9 s |
 
+Memory: 570 MB at most. The index file is 43 MB. These times are for files that Windows had read before. With files that were brand new, the first read had not finished after 110 seconds, when it was stopped. Most of that is the disk and the virus scanner, which checks each new file.
+
+```powershell
+python bench/scale.py C:\path\to\a\large\project
+```
+
