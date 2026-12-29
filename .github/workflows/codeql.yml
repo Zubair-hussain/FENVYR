@@ -1,0 +1,6 @@
+# GitHub's own code scanner. It needs a public repository, or a paid plan, and
+# skips itself until then.
+name: codeql
+on:
+  push:
+    branches: [main]
