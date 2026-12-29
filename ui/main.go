@@ -70,3 +70,10 @@ func run(args []string) error {
 		return cmd.Run()
 	}
 	app := first == "app"
+	if app {
+		args = args[1:]
+	}
+	if len(args) > 1 {
+		return fmt.Errorf("unknown command %q. Run fenvyr --help", args[0])
+	}
+	root := "."
