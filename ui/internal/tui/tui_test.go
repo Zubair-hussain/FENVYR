@@ -160,3 +160,9 @@ func TestPicturesAreDrawnWithBlocks(t *testing.T) {
 	draw.Draw(img, img.Bounds(), image.NewUniform(color.RGBA{200, 30, 40, 255}), image.Point{}, draw.Src)
 	path := filepath.Join(t.TempDir(), "a.png")
 	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = png.Encode(f, img)
+	_ = f.Close()
+	got := picture(path, 20, 30)
