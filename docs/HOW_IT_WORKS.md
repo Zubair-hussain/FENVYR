@@ -55,3 +55,9 @@ After **every** attempt the change is written to disk and checked by the same to
 - it deletes working code, or rewrites far more than needed
 - it hides the problem, with `@ts-ignore`, `as any`, `#[allow]`, `todo!()` and similar
 
+The old version is saved first, so `/undo` works even after a crash. It refuses to overwrite a file you have edited since.
+
+## Answering from documentation, not the internet
+
+`engine/src/docs.rs` looks in four places: the built-in guide (`knowledge/errors.md`), `rustc --explain`, `go doc`, and any folder you add.
+
