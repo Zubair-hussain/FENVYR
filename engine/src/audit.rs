@@ -59,3 +59,8 @@ pub fn compile(rules: &[Rule]) -> Result<Vec<Compiled>> {
     }).collect()
 }
 
+fn scan(rules: &[Compiled], src: &str, lang: Lang, path: &str) -> (Vec<Finding>, usize) {
+    let x = lex(src.as_bytes(), lang);
+    let code = x.mask(src.as_bytes(), &[Kind::Code]);
+    let text = x.mask(src.as_bytes(), &[Kind::Code, Kind::Str]);
+    let lines: Vec<&str> = src.split('\n').collect();
