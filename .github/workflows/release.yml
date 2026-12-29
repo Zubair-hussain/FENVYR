@@ -76,6 +76,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
       id-token: write
       attestations: write
@@ -99,3 +100,5 @@ jobs:
           sha256sum fenvyr-* > SHA256SUMS
           cat SHA256SUMS
           gh release create "$TAG" --repo "$REPO" --verify-tag --title "Fenvyr $TAG" --generate-notes fenvyr-* SHA256SUMS
+          # The npm package gets its programs from this release.
+          gh workflow run npm.yml --repo "$REPO" --ref "$TAG"
