@@ -81,3 +81,9 @@ Check `len(s)` first. Loops should use `i < len(s)`.
 ## all goroutines are asleep; deadlock | go | Every goroutine is waiting
 A channel has no reader or writer. Close channels when done, receive in another goroutine, and match every `wg.Add` with `Done`.
 
+## concurrent map | go | A map is used by several goroutines
+Protect it with a `sync.Mutex` or use `sync.Map`. Run `go test -race`.
+
+## no required module provides package | go | A dependency is missing
+Run `go mod tidy`.
+
