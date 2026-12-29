@@ -40,3 +40,10 @@ The model is **not** asked to find errors. Small models report problems that are
 
 `engine/src/fix.rs`
 
+| Method | What it does | Similar in spirit to |
+|---|---|---|
+| `compiler` | Applies the fix the compiler marked as safe. No model | IDE quick fixes |
+| `patch` | Shows the model the error and a few lines around it | Small patch edits |
+| `context` | Adds the whole function, related definitions from the index, and the offline guide | Editors that search the codebase first |
+| `loop` | The model explains the cause, tries, reads why the try failed, and tries again, three times | Agents that work in a loop |
+
