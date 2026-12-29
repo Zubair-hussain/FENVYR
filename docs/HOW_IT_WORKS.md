@@ -34,3 +34,9 @@ An exact search uses the word list to rule out files, then reads the remaining o
 | 3 | Full builds: `cargo check`, `go build` and `go vet`, `tsc` | If installed, and you trusted the folder |
 | 4 | A command of yours, such as your tests | When you ask with `/fix run` |
 
+The model is **not** asked to find errors. Small models report problems that are not there, and a compiler does not.
+
+## Fixing errors: one method, then the next
+
+`engine/src/fix.rs`
+
