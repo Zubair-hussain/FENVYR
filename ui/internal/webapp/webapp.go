@@ -46,3 +46,9 @@ func New(e Engine, root string, start func(string) (Engine, error)) *App {
 	return &App{engine: e, root: root, start: start}
 }
 
+func (a *App) now() (Engine, string) {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.engine, a.root
+}
+
