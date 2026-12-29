@@ -38,3 +38,11 @@ pub struct Edit { pub file: String, pub start: usize, pub end: usize, pub text: 
 
 impl Diagnostic {
     pub fn is_error(&self) -> bool { self.severity == "error" }
+    /// Identity that survives lines moving around it.
+    pub fn key(&self) -> (String, String, String) { (self.file.clone(), self.code.clone(), self.message.clone()) }
+}
+
+#[derive(Serialize, Default, Debug)]
+pub struct Report {
+    pub diagnostics: Vec<Diagnostic>,
+    pub ran: Vec<String>,
