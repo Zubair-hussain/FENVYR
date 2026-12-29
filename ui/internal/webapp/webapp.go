@@ -307,3 +307,12 @@ func Serve(ctx context.Context, a *App, port string, ready func(url string)) err
 		return err
 	}
 	b := make([]byte, 24)
+	if _, err := rand.Read(b); err != nil {
+		return err
+	}
+	key, host := hex.EncodeToString(b), l.Addr().String()
+	srv := &http.Server{Handler: Handler(a, host, key), ReadHeaderTimeout: 5 * time.Second}
+	go func() {
+		<-ctx.Done()
+		_ = srv.Close()
+	}()
