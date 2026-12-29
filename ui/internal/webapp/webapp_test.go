@@ -132,3 +132,8 @@ func TestFilesOutsideTheProjectAreRefused(t *testing.T) {
 	}
 }
 
+func TestAnotherProjectCanBeOpened(t *testing.T) {
+	t.Setenv("FENVYR_HOME", t.TempDir())
+	dir, next := t.TempDir(), &fake{}
+	a := New(&fake{}, ".", func(string) (Engine, error) { return next, nil })
+	b, _ := json.Marshal(map[string]string{"path": dir})
