@@ -75,3 +75,11 @@ func Path() (string, error) {
 		self = real
 	}
 	dir := filepath.Dir(self)
+	for _, p := range []string{filepath.Join(dir, name), filepath.Join(dir, "..", "engine", "target", "release", name)} {
+		if st, err := os.Stat(p); err == nil && !st.IsDir() {
+			return p, nil
+		}
+	}
+	return "", fmt.Errorf("%s was not found next to %s", name, self)
+}
+
