@@ -29,3 +29,18 @@ get() { # address, file, hash
     mv -f "$2.part" "$2"
 }
 
+# Unpacks an archive and puts the folder that holds the program in place.
+unpack() { # archive, program, folder
+    tmp="$base/unpack.$$"
+    rm -rf "$tmp"; mkdir -p "$tmp" "$3"
+    case "$1" in
+        *.zip) if has unzip; then unzip -q "$1" -d "$tmp"; elif [ "$(uname -s)" = Darwin ]; then tar -xf "$1" -C "$tmp"; else rm -rf "$tmp"; fail "unzip is needed. Install it with your package manager."; fi ;;
+        *) tar -xzf "$1" -C "$tmp" ;;
+    esac
+    found=$(find "$tmp" -name "$2" | head -n 1)
+    [ -n "$found" ] || { rm -rf "$tmp"; fail "$2 is not in $1"; }
+    cp -R "$(dirname "$found")/." "$3/"
+    chmod +x "$3/$2"
+    rm -rf "$tmp" "$1"
+}
+
