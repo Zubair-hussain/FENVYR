@@ -322,3 +322,8 @@ mod tests {
         assert!(!code("# eval(\nx = '''eval('''", Python).contains("eval"));
         assert!(code("a /* x */ eval(b)", C).contains("eval"));
     }
+    #[test] fn rust_lifetimes_chars_and_raw_strings() {
+        ok("fn f<'a>(x: &'a str) -> char { let q = '\"'; let e = '\\''; let r = r#\"a \" { \"#; '{' }", Rust);
+        ok("/* outer /* inner */ still */ fn f() {}", Rust);
+        ok("let c = 'é';", Rust);
+    }
