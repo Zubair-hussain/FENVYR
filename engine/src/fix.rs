@@ -301,3 +301,9 @@ fn summary(out: &str) -> String {
 
 /// Makes several steps one undoable change.
 pub fn merge_backups(root: &Path, originals: &[(String, Vec<u8>)], since: &[std::path::PathBuf]) -> Result<()> {
+    let changes = originals.iter().map(|(f, old)| Ok((f.clone(), old.clone(), std::fs::read(root.join(f))?))).collect::<Result<Vec<_>>>()?;
+    Backup::save(root, &changes)?;
+    for d in since { let _ = std::fs::remove_dir_all(d); }
+    Ok(())
+}
+
