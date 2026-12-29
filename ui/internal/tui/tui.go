@@ -573,3 +573,12 @@ func (m *Model) foot() string {
 	return ansi.Truncate(work, m.w, "…") + "\n" + rule + "\n" + m.input.View() + "\n" + rule + "\n" + strings.TrimRight(under, "\n")
 }
 
+func (m *Model) layout(bottom bool) {
+	if !m.ready {
+		return
+	}
+	// The input grows with what is typed, up to eight lines.
+	m.input.SetHeight(min(max(strings.Count(ansi.Wrap(m.input.Value(), max(m.w-4, 1), " "), "\n")+1, 1), min(8, max(m.h/3, 1))))
+	m.view.Width = m.w
+	m.view.Height = max(m.h-strings.Count(m.foot(), "\n")-1, 1)
+	parts := append([]string{m.welcome()}, m.log...)
