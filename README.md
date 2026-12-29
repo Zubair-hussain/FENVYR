@@ -20,3 +20,9 @@ The engine is written in Rust. The interface, a terminal app and an app window, 
 
 **Windows**, in PowerShell:
 
+```powershell
+irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
+```
+
+**macOS and Linux**, in a terminal:
+
