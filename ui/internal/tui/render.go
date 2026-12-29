@@ -256,3 +256,27 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		if len(s) == 0 {
 			p("Nothing found.")
 		}
+	case "errors":
+		errs := 0
+		for i, d := range r.Diagnostics {
+			if d.Severity == "error" {
+				errs++
+			}
+			if i >= 40 {
+				continue
+			}
+			p("%s  %s: %s %s", d.place, severity(d.Severity), clean(d.Message), dim.Render(clean(d.Code)))
+			if d.Text != "" {
+				p("    %s", dim.Render(clean(d.Text)))
+			}
+			if d.Help != "" {
+				p("    help: %s", first(d.Help, 2))
+			}
+		}
+		if n := len(r.Diagnostics) - 40; n > 0 {
+			p("... and %d more", n)
+		}
+		p("%s, %s", bold.Render(many(errs, "error")), many(len(r.Diagnostics)-errs, "warning"))
+		for _, s := range r.Ran {
+			p("    %s %s", green.Render("checked"), clean(s))
+		}
