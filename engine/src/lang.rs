@@ -332,3 +332,10 @@ mod tests {
         ok("const r = /[/{(]\\/\"/g; const d = a / b / c;", JavaScript);
         assert!(code("`a ${ eval(x) }`", JavaScript).contains("eval(x)"));
     }
+    #[test] fn jsx_apostrophe_is_not_an_error() {
+        let s = "const A = () => <p>Don't panic</p>;\nconst b = 1;";
+        assert_eq!(lex(s.as_bytes(), Tsx).unterminated, None);
+    }
+    #[test] fn cpp_raw_strings_and_separators() {
+        ok("auto s = R\"x(a \" ) { )x\"; int n = 1'000'000;", Cpp);
+    }
