@@ -465,3 +465,10 @@ func (m *Model) submit(text string) tea.Cmd {
 		return tea.Quit
 	case "/clear":
 		m.log = nil
+	case "/help":
+		var b strings.Builder
+		for _, c := range m.commands() {
+			fmt.Fprintf(&b, "  %s %s\n", title.Render(fmt.Sprintf("%-10s", c.name)), fmt.Sprintf("%-28s %s", c.args, dim.Render(c.about)))
+		}
+		b.WriteString(dim.Render("\n  Enter sends, Alt+Enter adds a line, Page Up scrolls, Esc stops, Ctrl+C leaves."))
+		m.log = append(m.log, b.String())
