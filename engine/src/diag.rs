@@ -226,3 +226,9 @@ fn cargo(exe: &Path, dir: &Path, prefix: &str) -> Result<Vec<Diagnostic>> {
     Ok(v)
 }
 
+fn prepend_path(cmd: &mut Command, dir: &Path) {
+    let mut v = vec![dir.to_path_buf()];
+    if let Some(p) = std::env::var_os("PATH") { v.extend(std::env::split_paths(&p)); }
+    if let Ok(j) = std::env::join_paths(v) { cmd.env("PATH", j); }
+}
+
