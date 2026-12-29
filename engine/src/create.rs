@@ -347,3 +347,8 @@ mod tests {
         assert_eq!(pictures_in("the way home"), ("the way home", None));
     }
 
+    #[test] fn the_separate_card_draws() {
+        assert_eq!(pick("Vulkan0\tIntel(R) HD Graphics 630\nVulkan1\tNVIDIA GeForce GTX 1050\nCPU\tIntel\n").as_deref(), Some("Vulkan1"));
+        assert_eq!(pick("CPU\tIntel\n"), None);
+    }
+}
