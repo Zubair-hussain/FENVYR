@@ -171,3 +171,9 @@ Compare the argument types and `const` with the listed candidates.
 ## IndentationError; unexpected indent; expected an indented block | python | Indentation is wrong
 Use four spaces everywhere, never tabs. Every line that ends in `:` needs an indented line after it.
 
+## NameError | python | A name does not exist
+Define or import it before this line, and check spelling.
+
+## AttributeError; 'NoneType' object | python | The object has no such attribute
+If it says NoneType, an earlier call returned None. Methods such as `list.sort()` return None.
+
