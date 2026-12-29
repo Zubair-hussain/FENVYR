@@ -215,3 +215,10 @@ const known = /^\/(errors|fix|undo|image|edit|video|chat|explain|search|find|sym
 /** Turns what was typed into an engine method and its settings. */
 function plan(t, picture) {
   if (picture && !t.startsWith('/')) return ['edit', { text: `"${picture}" ${t}` }];
+  let c = known.exec(t);
+  if (c) { const [, m, rest = ''] = c; if (m == 'fix') return [m, !rest || rest == 'all' ? { all: true } : rest.startsWith('run ') ? { run: rest.slice(4).replace(/^"|"$/g, '') } : { text: rest }]; const v = m == 'video' && /^([\s\S]*?)\s*--pictures\s+(\S+)\s*$/.exec(rest); return v ? [m, { text: v[1] || 'My video', pictures: v[2] }] : [m, { text: rest }] }
+  c = /^\/([a-z0-9-]+)\s*([\s\S]*)$/.exec(t); if (c) return ['plugin_run', { command: c[1], text: c[2] }];
+  return [/traceback|panicked at|error\[E|\w*(error|exception)\b.*:|TS\d{4}|\.\w{1,4}:\d+:\d+/i.test(t) ? 'explain' : 'talk', { text: t }];
+}
+/** A chat is named after its first message; a bare command after what it does. */
+function title(t) { const n = /^\/([a-z0-9-]+)\s*([\s\S]*)$/.exec(t), about = n && ([...commands, ...Object.values(own).map(g => [g.command, g.about])].find(c => c[0] == n[1]) || [])[1]; return first(n ? n[2].replace(/\s*--.*/s, '') || about?.split(':')[0] || t : t).slice(0, 60) }
