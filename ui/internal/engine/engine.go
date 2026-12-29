@@ -68,3 +68,10 @@ func Path() (string, error) {
 		return p, nil
 	}
 	self, err := os.Executable()
+	if err != nil {
+		return "", err
+	}
+	if real, err := filepath.EvalSymlinks(self); err == nil {
+		self = real
+	}
+	dir := filepath.Dir(self)
