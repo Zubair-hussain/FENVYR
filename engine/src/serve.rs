@@ -19,3 +19,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
+pub struct Engine { root: PathBuf, ix: Option<Index>, stats: Option<Stats>, model: Option<Model>, cancel: Arc<AtomicBool>, talk: Vec<(bool, String)> }
+
+type Emit<'a> = &'a (dyn Fn(&str, Value) + Sync);
+
+impl Engine {
