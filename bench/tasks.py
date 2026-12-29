@@ -140,3 +140,10 @@ function countVowels(text) {
 module.exports = { countVowels };
 """, "assert.strictEqual(m.countVowels('hello'), 2);", "assert.strictEqual(m.countVowels('xyz'), 0); assert.strictEqual(m.countVowels('aeiou'), 5);")
 add("await_plain", "javascript", "heldout", "check", 2, """
+function load(read) {
+  const text = await read();
+  return JSON.parse(text);
+}
+module.exports = { load };
+""", "", "m.load(async () => '{\"a\":1}').then(v => assert.deepStrictEqual(v, { a: 1 }));")
+add("extra_brace", "javascript", "heldout", "check", 6, """
