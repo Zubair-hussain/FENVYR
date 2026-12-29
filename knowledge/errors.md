@@ -159,3 +159,9 @@ Include its header, or write a prototype above.
 ## expected ';' | c | A semicolon is missing
 It is usually missing at the end of the line above. Structs and classes need `;` after `}`.
 
+## was not declared in this scope; use of undeclared identifier | cpp | A name does not exist here
+Include the header, add `std::`, or fix the spelling.
+
+## incompatible pointer; invalid conversion | cpp | The pointer type is wrong
+Check `*` and `&`. C++ needs a cast from `void*`: `static_cast<int*>(malloc(n))`.
+
