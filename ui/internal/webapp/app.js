@@ -72,3 +72,9 @@ function lines(diff) {
     const h = /^@@ -(\d+)(?:,\d+)? \+(\d+)/.exec(l);
     if (h) { o = +h[1]; n = +h[2]; if (seen) g.append(el('div', 'gap', '⋯')); seen = true; continue }
     if (!seen || l[0] == '\\') continue;
+    const k = l[0] == '+' ? 'plus' : l[0] == '-' ? 'minus' : '';
+    g.append(el('i', k, String(k == 'minus' ? o : n)), code(l.slice(1) || ' ', el('span', k)));
+    if (k == 'plus') { n++; plus++ } else if (k == 'minus') { o++; minus++ } else { n++; o++ }
+  }
+  return { g, plus, minus };
+}
