@@ -13,3 +13,9 @@ FPS = 30
 VOICE = "am_michael"
 
 
+def lessons():
+    c = json.loads((WORK / "captures.json").read_text(encoding="utf-8"))
+    b = {k: json.loads((HERE.parent / "bench" / "results" / f"heldout-{k}.json").read_text(encoding="utf-8"))["summary"] for k in ("1.5b-chain", "1.5b-patch-only", "0.5b-chain")}
+    full = b["1.5b-chain"]
+    n = full["tasks"]
+
