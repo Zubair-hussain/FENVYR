@@ -60,3 +60,13 @@ func run(args []string) error {
 			direct[first] = true
 		}
 	}
+	if direct[first] || first == "--root" || first == "--json" {
+		path, err := engine.Path()
+		if err != nil {
+			return err
+		}
+		cmd := exec.Command(path, args...)
+		cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+		return cmd.Run()
+	}
+	app := first == "app"
