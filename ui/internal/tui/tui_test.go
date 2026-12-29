@@ -155,3 +155,8 @@ func TestPluginCommandsAppearAndRun(t *testing.T) {
 	}
 }
 
+func TestPicturesAreDrawnWithBlocks(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 64, 32))
+	draw.Draw(img, img.Bounds(), image.NewUniform(color.RGBA{200, 30, 40, 255}), image.Point{}, draw.Src)
+	path := filepath.Join(t.TempDir(), "a.png")
+	f, err := os.Create(path)
