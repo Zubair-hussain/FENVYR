@@ -42,3 +42,9 @@ pub struct Index {
     fwd: Vec<Vec<u8>>,
     pub symbols: Vec<Symbol>,
     pub skipped: u32,
+    #[serde(skip)] postings: Postings,
+}
+
+#[derive(Default)]
+struct Postings { offsets: Vec<u32>, entries: Vec<(u32, u16)>, by_name: HashMap<String, u32>, avg_len: f32, lens: Vec<u32>, symbols: HashMap<String, Vec<u32>> }
+
