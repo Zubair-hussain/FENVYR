@@ -18,3 +18,8 @@ fail() { echo "FAILED: $*" >&2; exit 1; }
 "$engine" --root "$tmp/lantern" errors > "$tmp/errors.txt" 2>/dev/null && fail "the error was not found"
 cat "$tmp/errors.txt"
 grep -q '^1 error,' "$tmp/errors.txt" || fail "expected 1 error"
+"$engine" --root "$tmp/lantern" fix --all || fail "the error was not fixed"
+(cd "$tmp/lantern" && cargo run --quiet) | grep "The lantern is lit: true" || fail "the fixed program does not work"
+"$engine" --root "$tmp/api" sightaud > "$tmp/audit.txt"
+grep -qi 'critical\|high' "$tmp/audit.txt" || fail "the audit found nothing"
+echo "The model answers:"
