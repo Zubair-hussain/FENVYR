@@ -10,3 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+)
+
+type fake struct{ called string }
+
