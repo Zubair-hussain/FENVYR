@@ -95,3 +95,8 @@ func remember(root string) {
 	_ = write(filepath.Join(dataDir(), "projects.json"), all[:min(len(all), 12)])
 }
 
+type made struct {
+	Name string    `json:"name"`
+	At   time.Time `json:"at"`
+}
+
