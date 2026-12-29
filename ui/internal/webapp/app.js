@@ -105,3 +105,12 @@ const draw = {
   search: r => [act('Searched', 'the project'), hits(r.hits, h => h.text)],
   symbol: r => [act('Looked up', 'where it is defined'), hits(r.symbols, h => h.kind + ' ' + h.name)],
   errors(r) {
+    const bad = r.diagnostics.filter(d => d.severity == 'error').length, rest = r.diagnostics.length - bad, out = [];
+    out.push(act(r.ran.length ? 'Ran' : 'Checked', r.ran.map(tidy).join(', ') || 'nothing', r.skipped.length ? r.skipped.map(s => el('p', '', 'Not checked: ' + s)) : null, !r.ran.length));
+    out.push(md(bad ? `I found **${many(bad, 'error')}**${rest ? ` and ${many(rest, 'warning')}` : ''}.` : rest ? `There are no errors, and ${many(rest, 'warning')}.` : r.ran.length ? 'There are no errors.' : 'I could not check this project.'));
+    if (r.diagnostics.length) out.push(rows(r.diagnostics.map(d => el('div', 'r', sev(d.severity), el('div', '', inline(first(d.message), el('span')), inline(d.help ? '  ' + first(d.help) : '', el('p', '', link(d.file, d.line)))), d.severity == 'error' ? press('btn', () => send('/fix ' + d.file + ':' + d.line, 'Fix ' + d.file + ':' + d.line), 'Fix') : null)), 8));
+    if (bad > 1) out.push(el('div', 'btns', press('btn', () => send('/fix', 'Fix all of them'), icon('wrench'), 'Fix all of them')));
+    if (r.skipped.length && !r.trusted) out.push(el('div', 'btns', press('btn', access, icon('shield'), 'Allow builds for a full check')));
+    return out;
+  },
+  fix(r) {
