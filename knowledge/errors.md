@@ -105,3 +105,9 @@ Use `let` if the value must change.
 ## await is only valid | javascript | await outside an async function
 Mark the function `async`, or use a module (`.mjs` or `"type": "module"`).
 
+## Cannot use import statement; require is not defined | javascript | Two module systems are mixed
+Set `"type": "module"` in package.json for import, or use `.cjs` for require.
+
+## Cannot find module; ERR_MODULE_NOT_FOUND | javascript | A module cannot be found
+Run `npm install`, check the relative path, and include the file extension in ES modules.
+
