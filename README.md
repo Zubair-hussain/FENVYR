@@ -119,3 +119,10 @@ videos/      the intro film, eleven lessons, and the scripts that make them
 release/     the Hugging Face dataset and the Kaggle training notebook
 ```
 
+## Contribute
+
+Adding an audit rule takes one line and is tested for you. A plugin is a folder with one small file: see [the tutorial](docs/TUTORIAL.md#11-add-a-plugin). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). Code uses [Qwen2.5-Coder 1.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) and chat uses [Qwen3 4B](https://huggingface.co/Qwen/Qwen3-4B-GGUF), both by the Qwen team. Pictures use [FLUX.2 klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) by Black Forest Labs. All three are under Apache-2.0. They run with [llama.cpp](https://github.com/ggml-org/llama.cpp) and [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
