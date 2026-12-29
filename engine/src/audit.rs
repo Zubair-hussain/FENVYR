@@ -29,3 +29,9 @@ pub struct Rule {
     /// "code", or "text" to look inside strings too: for SQL, keys and URLs.
     #[serde(rename = "match")] pub on: String,
     pub pattern: String,
+    /// Skip the match when its line also matches this.
+    #[serde(default)] pub unless: String,
+    #[serde(default)] #[cfg_attr(not(test), allow(dead_code))] pub bad: String,
+    #[serde(default)] #[cfg_attr(not(test), allow(dead_code))] pub good: String,
+}
+
