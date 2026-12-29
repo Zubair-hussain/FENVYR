@@ -240,3 +240,10 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.input.SetWidth(max(m.w-1, 10))
 		m.layout(true)
 		return m, nil
+	case spinner.TickMsg:
+		if m.busy == "" {
+			return m, nil
+		}
+		var c tea.Cmd
+		m.spin, c = m.spin.Update(msg)
+		return m, c
