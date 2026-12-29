@@ -9,3 +9,21 @@ on:
     - cron: "41 4 * * 3"
   workflow_dispatch:
 permissions:
+  contents: read
+jobs:
+  scan:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { language: rust, build: none }
+          - { language: go, build: autobuild }
+          - { language: javascript-typescript, build: none }
+          - { language: python, build: none }
+          - { language: actions, build: none }
+    steps:
