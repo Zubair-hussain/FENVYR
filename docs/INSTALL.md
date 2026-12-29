@@ -34,3 +34,9 @@ The script puts the programs in `~/.fenvyr/app` and downloads the model runner a
 | Smaller model, 0.5 GB, for slow computers. It makes [more mistakes](BENCHMARKS.md) | `~\.fenvyr\app\scripts\setup.ps1 -Small` | `~/.fenvyr/app/scripts/setup.sh --small` |
 | Also pictures, videos and chat, 5.3 GB more | `~\.fenvyr\app\scripts\setup.ps1 -Create` | `~/.fenvyr/app/scripts/setup.sh --create` |
 
+If Windows says that running scripts is disabled, use `powershell -ExecutionPolicy Bypass -File` in front of the script.
+
+Videos and 4K also need [ffmpeg](https://ffmpeg.org) on your PATH: `winget install ffmpeg`, `brew install ffmpeg` or `sudo apt install ffmpeg`.
+
+### Good to know
+
