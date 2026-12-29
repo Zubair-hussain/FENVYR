@@ -421,3 +421,28 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 			return m.submit("/help"), true
 		}
 	case "enter":
+		// Text pasted with line breaks arrives as one paste, not as Enter.
+		if k.Paste {
+			return nil, false
+		}
+		text := strings.TrimSpace(m.input.Value())
+		if len(menu) > 0 && text != menu[m.pick].name {
+			text = menu[m.pick].name
+			if menu[m.pick].args != "" && !strings.HasPrefix(menu[m.pick].args, "[") {
+				m.input.SetValue(text + " ")
+				m.input.CursorEnd()
+				m.layout(false)
+				return nil, true
+			}
+		}
+		if text == "" || m.busy != "" {
+			return nil, true
+		}
+		m.history = append(m.history, text)
+		m.hpos = len(m.history)
+		m.input.Reset()
+		return m.submit(text), true
+	}
+	return nil, false
+}
+
