@@ -358,3 +358,8 @@ impl Index {
         }).collect()
     }
 
+    fn defines(&self, file: u32, line: u32) -> bool {
+        let i = self.symbols.partition_point(|s| (s.file, s.line) < (file, line));
+        self.symbols.get(i).is_some_and(|s| s.file == file && s.line == line)
+    }
+
