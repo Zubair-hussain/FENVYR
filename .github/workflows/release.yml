@@ -1,0 +1,6 @@
+# Builds the programs for every system, installs each one the way a user would,
+# and lets it work with a real model. A tag such as v0.1.0 also publishes them.
+name: release
+on:
+  push:
+    tags: ["v*"]
