@@ -54,3 +54,12 @@ impl Engine {
         Ok(())
     }
 
+    /// `file.rs:12`, checked to be a real file inside the project.
+    fn place(&self, s: &str) -> Option<(String, u32)> {
+        let (f, l) = s.trim().rsplit_once(':')?;
+        let f = f.replace('\\', "/");
+        let f = f.trim_start_matches("./");
+        let ix = self.ix.as_ref()?;
+        ix.files.iter().find(|r| r.path == f).map(|r| r.path.clone()).zip(l.parse().ok())
+    }
+
