@@ -78,3 +78,9 @@ pub fn no_window(_: &mut Command) {}
 /// Outside Windows a program and all it starts share a group that can be ended at once.
 #[cfg(unix)]
 pub fn own_group(cmd: &mut Command) { std::os::unix::process::CommandExt::process_group(cmd, 0); }
+#[cfg(unix)]
+pub fn end_group(child: &Child) {
+    let _ = Command::new("kill").args(["-9", "--", &format!("-{}", child.id())]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
+}
+#[cfg(not(unix))]
+pub fn own_group(_: &mut Command) {}
