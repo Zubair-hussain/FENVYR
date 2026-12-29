@@ -141,3 +141,9 @@ Write its type.
 ## TS2304; Cannot find name | typescript | A name does not exist
 Import it, or install its types: `npm i -D @types/node`.
 
+## segmentation fault; SIGSEGV; access violation | c | Memory was used that is not yours
+Usual causes: a NULL or freed pointer, an index past the end, or a pointer to a finished function's local. Build with `-g -fsanitize=address` to get the exact line.
+
+## double free; use-after-free; free(): invalid pointer | c | Memory was freed wrongly
+Free each block once, then set the pointer to NULL. Only free what malloc returned.
+
