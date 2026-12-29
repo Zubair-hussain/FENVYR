@@ -118,3 +118,9 @@ function toFahrenheit(c) {
 module.exports = { toFahrenheit };
 """, "assert.strictEqual(m.toFahrenheit(100), 212);", "assert.strictEqual(m.toFahrenheit(0), 32); assert.strictEqual(m.toFahrenheit(-40), -40);")
 add("sort_numbers", "javascript", "heldout", "test", 2, """
+function sorted(numbers) {
+  return [...numbers].sort();
+}
+module.exports = { sorted };
+""", "assert.deepStrictEqual(m.sorted([10, 9, 1]), [1, 9, 10]);", "assert.deepStrictEqual(m.sorted([-1, -10, 5, 100]), [-10, -1, 5, 100]);")
+add("deep_name", "javascript", "heldout", "test", 2, """
