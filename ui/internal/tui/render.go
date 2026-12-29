@@ -180,3 +180,9 @@ func plural(n, word string) string {
 	return n + " " + word
 }
 
+// fixes shows each repair as a step of its own, with the change below it.
+func (m *Model) fixes(raw json.RawMessage) {
+	var r result
+	if json.Unmarshal(raw, &r) != nil {
+		return
+	}
