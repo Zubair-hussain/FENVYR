@@ -23,3 +23,13 @@ function applyDiscount(price, percent) {
 module.exports = { applyDiscount };
 """, "assert.strictEqual(m.applyDiscount(200, 10), 180);", "assert.strictEqual(m.applyDiscount(80, 25), 60); assert.strictEqual(m.applyDiscount(5, 0), 5);")
 add("sum_bounds", "javascript", "practice", "test", 3, """
+function total(items) {
+  let sum = 0;
+  for (let i = 0; i <= items.length; i++) {
+    sum += items[i].price;
+  }
+  return sum;
+}
+module.exports = { total };
+""", "assert.strictEqual(m.total([{ price: 2 }, { price: 3 }]), 5);", "assert.strictEqual(m.total([]), 0); assert.strictEqual(m.total([{ price: 7 }]), 7);")
+add("missing_paren", "javascript", "practice", "check", 2, """
