@@ -46,3 +46,12 @@ Every task is in [`bench/tasks.py`](../bench/tasks.py), and every answer's outco
 
 35,605 files, 11,257,815 lines, 338 MB: five copies of the Go source code, with the functions and types renamed in each copy.
 
+| | Time |
+|---|---|
+| First read | 7.3 s |
+| Read again, nothing changed | 1.4 s |
+| Ranked search | 1.4 s |
+| Exact search | 1.5 s |
+| Find a definition | 1.4 s |
+| Audit of everything | 4.9 s |
+
