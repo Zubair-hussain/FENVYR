@@ -75,3 +75,8 @@ func TestManyCallsAtOnceGetTheirOwnAnswers(t *testing.T) {
 	wg.Wait()
 }
 
+func TestACrashedEngineDoesNotHangTheInterface(t *testing.T) {
+	c := fake(t)
+	if _, err := c.Call("die", nil, nil); err == nil {
+		t.Fatal("expected an error")
+	}
