@@ -21,3 +21,9 @@ Read "expected X, found Y". Convert numbers with `as` or `try_into()`, `&str` to
 ## E0425; cannot find value; cannot find function | rust | This name does not exist here
 Check spelling, add a `use` line, or prefix it with its module or `self.`.
 
+## E0433; unresolved import; E0432 | rust | A path or crate cannot be found
+Add the crate to Cargo.toml, declare the file with `mod name;`, or fix the `use` path.
+
+## E0277; is not satisfied | rust | A type lacks a required trait
+Derive or implement the trait. For `?`, the function's error type must convert from the inner one. Index with `usize`.
+
