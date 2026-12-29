@@ -591,3 +591,9 @@ func (m *Model) layout(bottom bool) {
 	}
 }
 
+func (m *Model) View() string {
+	if !m.ready {
+		return ""
+	}
+	return m.view.View() + "\n" + m.foot()
+}
