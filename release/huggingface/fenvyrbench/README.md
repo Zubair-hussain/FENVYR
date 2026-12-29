@@ -24,3 +24,14 @@ configs:
 | `visible` | A failing test that the tool may see. Empty for `check` tasks |
 | `hidden` | More tests, used only to judge the repair. Run them together with `visible` |
 
+Every task was checked to fail before repair. Tune on `practice` and report `heldout`.
+
+## Results so far
+
+| Setup, 24 held-out tasks | Repaired | Looked right but wrong |
+|---|---|---|
+| Qwen2.5-Coder 1.5B Q4_K_M with Fenvyr, all methods | 20 | 2 |
+| Qwen2.5-Coder 1.5B Q4_K_M with Fenvyr, `patch` only | 21 | 0 |
+| Qwen2.5-Coder 0.5B Q4_K_M with Fenvyr, all methods | 14 | 4 |
+
+The tasks are short, so this measures small repairs and not large changes. No results for commercial tools are given, because none were measured.
