@@ -43,3 +43,8 @@ type call struct {
 	done    chan reply
 }
 
+type reply struct {
+	result json.RawMessage
+	err    error
+}
+
