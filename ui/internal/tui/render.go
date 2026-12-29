@@ -314,3 +314,8 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		if b.Len() == 0 && method == "docs" {
 			p("Nothing found in the offline documentation.")
 		}
+	case "new":
+		p("A new conversation. What was said before is forgotten.")
+	case "image":
+		p("%s %s", green.Render("Drawn"), clean(r.File))
+		p("%s", dim.Render(fmt.Sprintf("%d x %d pixels, %.0f seconds, on this computer. /edit changes it.", r.Width, r.Height, r.Seconds)))
