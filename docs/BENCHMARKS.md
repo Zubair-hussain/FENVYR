@@ -32,3 +32,11 @@ A repair counts only if it passes a hidden test that Fenvyr never sees.
 - One task was replaced after a trial run, because it turned out to be valid Rust with nothing to fix. `--validate` now proves that every task starts out broken. The trial run used an earlier build, and one general change was made between the two runs (short files are shown whole to the `loop` method), prompted by the `shop` example and not by these tasks.
 - **There is no comparison with Claude, Codex or Cursor.** They were not run, so there is no number to give. To compare one yourself, let it repair each task and check the answer with the hidden test.
 
+### Run it yourself
+
+```powershell
+python bench/run.py --validate
+python bench/run.py --split heldout
+python bench/run.py --split heldout --methods patch
+```
+
