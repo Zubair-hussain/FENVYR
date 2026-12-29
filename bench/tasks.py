@@ -219,3 +219,8 @@ pub fn longer(a: &str, b: &str) -> &str {
 }
 """, "", 'assert_eq!(longer("abc", "de"), "abc"); assert_eq!(longer("a", "de"), "de");')
 add("inclusive_range", "rust", "heldout", "test", 2, """
+pub fn factorial(n: u64) -> u64 {
+    (1..n).product()
+}
+""", "assert_eq!(factorial(5), 120);", "assert_eq!(factorial(0), 1); assert_eq!(factorial(1), 1); assert_eq!(factorial(6), 720);")
+add("char_index", "rust", "heldout", "test", 2, """
