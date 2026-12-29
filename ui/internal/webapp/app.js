@@ -29,3 +29,16 @@ function inline(s, to) {
 }
 /** The small part of Markdown that models use. */
 function md(text) {
+  const out = el('div', 'md'); let list = null, para = null;
+  const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i], fence = /^\s*```(\w*)/.exec(l), head = /^#{1,6}\s+(.*)/.exec(l), item = /^\s*(?:([-*•])|(\d+)[.)])\s+(.*)/.exec(l);
+    if (fence) { const c = []; while (++i < lines.length && !/^\s*```/.test(lines[i])) c.push(lines[i]); out.append(block(c.join('\n'), fence[1])); list = para = null }
+    else if (head) { out.append(inline(head[1], el('h3'))); list = para = null }
+    else if (item) { const t = item[2] ? 'OL' : 'UL'; if (list?.tagName != t) { out.append(list = el(t)); if (item[2]) list.start = +item[2] } list.append(inline(item[3], el('li'))); para = null }
+    else if (!l.trim()) para = null;
+    else if (list && /^\s{2,}/.test(l)) inline(' ' + l.trim(), list.lastChild);
+    else { if (para) para.append(el('br')); else out.append(para = el('p')); inline(l, para); list = null }
+  }
+  return out;
+}
