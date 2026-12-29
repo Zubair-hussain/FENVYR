@@ -125,3 +125,9 @@ func (c *Client) read(r io.Reader) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.dead = errors.New("the engine has stopped. Restart Fenvyr")
+	for id, w := range c.waiting {
+		w.done <- reply{err: c.dead}
+		delete(c.waiting, id)
+	}
+}
+
