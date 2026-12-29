@@ -1,0 +1,5 @@
+# Looks for known holes in the libraries, secrets in the history, and risky code.
+name: security
+on:
+  push:
+    branches: [main]
