@@ -35,3 +35,17 @@ func TestRecord(t *testing.T) {
 	cols, rows, _ := strings.Cut(os.Getenv("FENVYR_SIZE"), "x")
 	w, _ := strconv.Atoi(cols)
 	h, _ := strconv.Atoi(rows)
+	type frame struct {
+		At     float64 `json:"at"`
+		Screen string  `json:"screen"`
+	}
+	var (
+		mu     sync.Mutex
+		frames []frame
+		do     func(tea.Cmd)
+		start  = time.Now()
+		m      = New(c, os.Getenv("FENVYR_SHOW"))
+	)
+	update := func(msg tea.Msg) {
+		mu.Lock()
+		_, cmd := m.Update(msg)
