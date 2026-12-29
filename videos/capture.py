@@ -49,3 +49,9 @@ if len(sys.argv) > 1:
     cap("big_index", "", "--root", big, "index")
 for n in ("shop", "price", "shop2"):
     subprocess.run([str(EXE), "untrust"], cwd=tmp / n, capture_output=True)
+# The messages of install.ps1 and install.sh on a new computer, with long addresses cut.
+get = ["Downloading https://github.com/ggml-org/llama.cpp/...", "Downloading https://huggingface.co/Qwen/...", "", "Ready. From now on Fenvyr works without the internet.", ""]
+out["install"] = ["Downloading fenvyr-windows-x64.zip", "Installed in ~\\.fenvyr\\app", "Added to your PATH. Open a new terminal to use it.", *get, "Start it with: fenvyr C:\\path\\to\\your\\project"]
+out["install_sh"] = ["Downloading fenvyr-macos-arm64.tar.gz", "Installed in ~/.fenvyr/app", *get, "Start it with: fenvyr path/to/your/project"]
+(WORK / "captures.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+shutil.rmtree(tmp, ignore_errors=True)
