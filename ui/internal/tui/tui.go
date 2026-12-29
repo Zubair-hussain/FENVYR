@@ -472,3 +472,10 @@ func (m *Model) submit(text string) tea.Cmd {
 		}
 		b.WriteString(dim.Render("\n  Enter sends, Alt+Enter adds a line, Page Up scrolls, Esc stops, Ctrl+C leaves."))
 		m.log = append(m.log, b.String())
+	case "/model":
+		m.model = rest
+		if rest == "" {
+			m.log = append(m.log, "The largest installed model will be used.")
+		} else {
+			m.log = append(m.log, "Using "+clean(rest)+" from the next question on.")
+		}
