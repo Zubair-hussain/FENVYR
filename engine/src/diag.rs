@@ -56,3 +56,8 @@ pub struct Report {
 fn trust_file() -> PathBuf { app_dir().join("trusted.json") }
 fn canonical(root: &Path) -> String { std::fs::canonicalize(root).unwrap_or_else(|_| root.into()).to_string_lossy().into_owned() }
 pub fn is_trusted(root: &Path) -> bool {
+    let list: Vec<String> = std::fs::read(trust_file()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    list.contains(&canonical(root))
+}
+pub fn set_trusted(root: &Path, yes: bool) -> Result<()> {
+    let mut list: Vec<String> = std::fs::read(trust_file()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
