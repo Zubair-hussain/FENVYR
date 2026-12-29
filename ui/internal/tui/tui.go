@@ -247,3 +247,23 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		var c tea.Cmd
 		m.spin, c = m.spin.Update(msg)
 		return m, c
+	case eventMsg:
+		e := engine.Event(msg)
+		switch e.Name {
+		case "progress":
+			m.step = clean(e.Text())
+		case "facts":
+			if s := render("facts", e.Data, false); s != "" {
+				m.did(true, "Look up", m.asked, s)
+			}
+			m.facts = true
+			m.layout(true)
+		case "token":
+			if m.facts && !m.streamed {
+				m.log = append(m.log, dim.Render("  What the model thinks. It can be wrong."))
+			}
+			m.streamed = true
+			m.stream.WriteString(e.Text())
+			m.layout(m.view.AtBottom())
+		}
+		return m, nil
