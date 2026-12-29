@@ -327,3 +327,8 @@ mod tests {
         ok("/* outer /* inner */ still */ fn f() {}", Rust);
         ok("let c = 'é';", Rust);
     }
+    #[test] fn js_templates_and_regex() {
+        ok("const a = `x ${ {b: `y ${1}`}.b } z`;", JavaScript);
+        ok("const r = /[/{(]\\/\"/g; const d = a / b / c;", JavaScript);
+        assert!(code("`a ${ eval(x) }`", JavaScript).contains("eval(x)"));
+    }
