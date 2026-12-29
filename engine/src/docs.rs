@@ -78,3 +78,25 @@ pub fn add(path: &Path) -> Result<usize> {
     Ok(n)
 }
 
+fn user_docs(query: &str, limit: usize) -> Vec<Doc> {
+    let mut terms: Vec<String> = vec![];
+    words(query.as_bytes(), true, |w| if w.len() > 2 && !terms.iter().any(|t| t == w) { terms.push(w.into()) });
+    if terms.is_empty() || !docs_dir().is_dir() { return vec![]; }
+    let mut best: Vec<(f32, Doc)> = vec![];
+    for e in ignore::WalkBuilder::new(docs_dir()).build().flatten().filter(|e| e.file_type().is_some_and(|t| t.is_file())) {
+        let Ok(text) = std::fs::read_to_string(e.path()) else { continue };
+        let name = e.path().strip_prefix(docs_dir()).unwrap_or(e.path()).to_string_lossy().replace('\\', "/");
+        for sec in text.split("\n#") {
+            let low = sec.to_lowercase();
+            let hit = terms.iter().filter(|t| low.contains(t.as_str())).count();
+            if hit * 2 < terms.len().max(2) { continue; }
+            let title = sec.lines().next().unwrap_or("").trim_start_matches('#').trim();
+            let in_title = terms.iter().filter(|t| title.to_lowercase().contains(t.as_str())).count();
+            let score = hit as f32 + in_title as f32 * 2.0 - (sec.len() as f32 / 8000.0).min(1.0);
+            best.push((score, Doc { title: clip(title), source: name.clone(), body: sec.chars().take(1800).collect() }));
+        }
+    }
+    best.sort_by(|a, b| b.0.total_cmp(&a.0));
+    best.into_iter().take(limit).map(|b| b.1).collect()
+}
+
