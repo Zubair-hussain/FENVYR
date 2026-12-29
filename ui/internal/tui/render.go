@@ -39,3 +39,15 @@ type place struct {
 	Text string `json:"text"`
 }
 
+func (p place) String() string { return blue.Render(clean(fmt.Sprintf("%s:%d", p.File, p.Line))) }
+
+type diagnostic struct {
+	place
+	Col      int    `json:"col"`
+	Severity string `json:"severity"`
+	Code     string `json:"code"`
+	Message  string `json:"message"`
+	Source   string `json:"source"`
+	Help     string `json:"help"`
+}
+
