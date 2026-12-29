@@ -61,3 +61,12 @@ impl Lang {
         }
     }
 
+    pub fn is_js(self) -> bool {
+        matches!(self, JavaScript | Jsx | TypeScript | Tsx)
+    }
+
+    /// A programming language, as opposed to data, markup or prose.
+    pub fn is_code(self) -> bool {
+        !matches!(self, Html | Css | Json | Yaml | Toml | Markdown | Text)
+    }
+
