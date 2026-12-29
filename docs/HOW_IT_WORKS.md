@@ -69,3 +69,9 @@ The old version is saved first, so `/undo` works even after a crash. It refuses 
 - **Edit**: the same model gets your picture together with your words.
 - **Video**: the chat model writes the scenes and captions, each scene is drawn, and ffmpeg adds the camera moves, the changes between scenes, the captions and your music.
 
+Only one large model is in memory at a time, so a 4 GB graphics card is enough. If Windows resets the card in the middle of a drawing, Fenvyr waits and tries once more with gentler settings.
+
+## Plugins
+
+`engine/src/plugin.rs` reads a `plugin.json` from `plugins/` and from `~/.fenvyr/plugins`. A plugin cannot take the name of a built-in command or read files outside its own folder. The app window can switch plugins on and off, but only the command line can add one.
+
