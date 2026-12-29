@@ -70,3 +70,10 @@ impl Lang {
         !matches!(self, Html | Css | Json | Yaml | Toml | Markdown | Text)
     }
 
+    /// Languages where every bracket in code must be closed. JSX text, shell
+    /// `case x)` and PHP's embedded HTML would all give false alarms.
+    pub fn brackets_must_balance(self) -> bool {
+        matches!(self, C | Cpp | Rust | Go | JavaScript | TypeScript | Python | Java | CSharp | Kotlin)
+    }
+}
+
