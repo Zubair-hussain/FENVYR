@@ -62,3 +62,8 @@ function showMedia(name) {
   $('pbody').replaceChildren(media(name, true)); panel(true);
 }
 
+/* ---------- Side panel ---------- */
+function panel(on) { $('panel').hidden = !on; $('toggle').hidden = false; $('toggle').classList.toggle('open', on) }
+const close = () => panel(false);
+/** Turns a unified diff into numbered lines. */
+function lines(diff) {
