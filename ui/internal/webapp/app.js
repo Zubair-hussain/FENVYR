@@ -275,3 +275,9 @@ async function plugins() {
   const r = await quiet('plugins'); if (!r) return;
   page('plug', 'Plugins', 'Plugins add commands. They run on this computer, like everything else.', el('div', 'card', ...r.plugins.map(g => { const s = press('switch', async () => { if (await quiet('plugin', { text: (g.on ? 'off ' : 'on ') + g.name })) { await start(); plugins() } }); s.setAttribute('role', 'switch'); s.setAttribute('aria-checked', g.on); s.setAttribute('aria-label', g.name); return el('div', 'r', icon('plug'), el('div', '', el('b', '', '/' + g.command), el('p', '', g.about)), s) })), el('p', 'mute', 'To add one of your own, run this in a terminal:'), block('fenvyr plugin add FOLDER', 'terminal')); narrow();
 }
+async function gallery() {
+  const all = await (await api('gallery')).json(), g = el('div', 'grid', ...all.map(m => { const b = press('', () => showMedia(m.name), isFilm(m.name) ? icon('film') : null); b.title = m.name; b.name = m.name; return b }));
+  page('made', 'Images and videos', all.length ? 'Everything you made, newest first. Saved in ' + home.gallery : 'Nothing here yet. Describe a picture in a new chat to make the first one.', g); narrow();
+  // Only what is on screen is loaded: a 4K picture is several megabytes.
+  const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { see.unobserve(e.target); e.target.prepend(media(e.target.name)) } }), { root: $('log'), rootMargin: '200px' }); [...g.children].forEach(b => see.observe(b));
+}
