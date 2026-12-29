@@ -43,3 +43,10 @@ pub fn gallery() -> PathBuf { std::env::var_os("FENVYR_GALLERY").map(PathBuf::fr
 
 /// A free file name made from the first words of the request.
 pub fn name_for(text: &str, ext: &str) -> Result<PathBuf> {
+    let slug: String = text.to_lowercase().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
+    let slug = slug.split('-').filter(|w| !w.is_empty()).take(6).collect::<Vec<_>>().join("-");
+    let slug: String = if slug.is_empty() { "picture".into() } else { slug.chars().take(60).collect() };
+    std::fs::create_dir_all(gallery())?;
+    Ok((1..).map(|i| gallery().join(if i == 1 { format!("{slug}.{ext}") } else { format!("{slug}-{i}.{ext}") })).find(|p| !p.exists()).unwrap())
+}
+
