@@ -111,3 +111,11 @@ Run [setup with Create](INSTALL.md#install) once, and install [ffmpeg](https://f
 /video 20s the fox finds its way home
 ```
 
+A plain sentence works too: "draw a red fox in the snow". Everything is saved in the `Fenvyr` folder in your home folder.
+
+For a video, the chat model writes the scenes, the picture model draws them, and ffmpeg adds camera moves, captions and your music. You can also use pictures you already have, which takes seconds. In a chat, type `/video 20s the way home --pictures one.png,two.png`. From a script:
+
+```powershell
+fenvyr video "the fox finds its way home" --pictures one.png,two.png --music song.mp3 --seconds 20
+```
+
