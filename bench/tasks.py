@@ -79,3 +79,10 @@ pub fn squares(n: u32) -> Vec<u32> {
 }
 """, "", "assert_eq!(squares(3), vec![1, 4, 9]);")
 add("underflow", "rust", "practice", "test", 2, """
+pub fn remaining(limit: u32, used: u32) -> u32 {
+    limit - used
+}
+""", "assert_eq!(remaining(3, 5), 0);", "assert_eq!(remaining(5, 3), 2); assert_eq!(remaining(0, 0), 0);")
+add("unused_var", "go", "practice", "check", 4, """
+package task
+
