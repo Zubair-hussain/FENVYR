@@ -26,3 +26,9 @@ import (
 //go:embed index.html app.css app.js
 var files embed.FS
 
+// Engine is the part of the engine client this package needs.
+type Engine interface {
+	Call(method string, params map[string]any, onEvent func(engine.Event)) (json.RawMessage, error)
+	Cancel()
+}
+
