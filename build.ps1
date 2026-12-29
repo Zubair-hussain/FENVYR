@@ -25,3 +25,9 @@ try {
     Copy-Item 'target\release\fenvyr-engine.exe' $dist -Force
 } finally { $env:CARGO_ENCODED_RUSTFLAGS = $oldFlags; Pop-Location }
 
+Push-Location (Join-Path $root 'ui')
+try {
+    & $go build -trimpath -ldflags '-s -w' -o (Join-Path $dist 'fenvyr.exe') .
+    if ($LASTEXITCODE -ne 0) { throw 'The Go build failed.' }
+} finally { Pop-Location }
+Write-Host "Built into $dist"
