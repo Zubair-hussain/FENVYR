@@ -61,3 +61,11 @@ The old version is saved first, so `/undo` works even after a crash. It refuses 
 
 `engine/src/docs.rs` looks in four places: the built-in guide (`knowledge/errors.md`), `rustc --explain`, `go doc`, and any folder you add.
 
+## Pictures and videos
+
+`engine/src/create.rs`
+
+- **Picture**: stable-diffusion.cpp draws with FLUX.2 klein 4B in four steps. For 4K, ffmpeg enlarges the drawing and sharpens it. That makes a clean large picture, but it adds no new detail.
+- **Edit**: the same model gets your picture together with your words.
+- **Video**: the chat model writes the scenes and captions, each scene is drawn, and ffmpeg adds the camera moves, the changes between scenes, the captions and your music.
+
