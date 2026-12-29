@@ -61,3 +61,10 @@ type message struct {
 // searched, because it is usually someone's project.
 func Path() (string, error) {
 	name := "fenvyr-engine"
+	if runtime.GOOS == "windows" {
+		name += ".exe"
+	}
+	if p := os.Getenv("FENVYR_ENGINE"); p != "" {
+		return p, nil
+	}
+	self, err := os.Executable()
