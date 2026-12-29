@@ -26,3 +26,9 @@ type fake struct {
 	cancelled bool
 }
 
+func (f *fake) Call(m string, p map[string]any, _ func(engine.Event)) (json.RawMessage, error) {
+	f.method, f.params = m, p
+	return json.RawMessage(f.reply), f.err
+}
+func (f *fake) Cancel() { f.cancelled = true }
+
