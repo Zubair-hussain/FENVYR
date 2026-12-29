@@ -33,3 +33,8 @@ pub struct Diagnostic {
     #[serde(default)] pub edits: Vec<Edit>,
     #[serde(default)] pub text: String,
 }
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Edit { pub file: String, pub start: usize, pub end: usize, pub text: String }
+
+impl Diagnostic {
+    pub fn is_error(&self) -> bool { self.severity == "error" }
