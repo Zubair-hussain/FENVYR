@@ -97,3 +97,8 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
     })
 }
 
+fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> String {
+    let s = |v: &Value| v.as_str().unwrap_or("").to_string();
+    let list = |v: &Value| v.as_array().cloned().unwrap_or_default();
+    let mut o = String::new();
+    match cmd {
