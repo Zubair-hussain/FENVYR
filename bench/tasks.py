@@ -39,3 +39,8 @@ function area(w, h) {
 module.exports = { area };
 """, "", "assert.strictEqual(m.area(2, 3), 6); assert.strictEqual(m.area(-2, 3), 0);")
 add("mutable_default", "python", "practice", "test", 1, """
+def collect(item, bag=[]):
+    bag.append(item)
+    return bag
+""", "m.collect(1); assert m.collect(2) == [2]", "assert m.collect(3) == [3]; b = [1]; assert m.collect(2, b) == [1, 2]")
+add("average_empty", "python", "practice", "test", 2, """
