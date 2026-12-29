@@ -15,3 +15,6 @@ else
     cp scripts/setup.sh "release-files/$name/scripts/"
     chmod 755 "release-files/$name/fenvyr" "release-files/$name/fenvyr-engine" "release-files/$name/scripts/setup.sh"
     tar -czf "release-files/$name.tar.gz" -C "release-files/$name" .
+fi
+rm -rf "release-files/$name"
+ls -l release-files
