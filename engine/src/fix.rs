@@ -319,3 +319,9 @@ impl Window {
         let l = (line as usize).clamp(1, total) - 1;
         Window { start: l.saturating_sub(n), end: (l + n + 1).min(total) }
     }
+    /// A few lines, or the whole function when it is short: half a function
+    /// invites a small model to make up the other half.
+    fn small(text: &str, lang: Lang, ix: &Index, t: &Diagnostic) -> Window {
+        let f = Window::function(text, lang, ix, t, 14);
+        if f.end - f.start <= 14 { f } else { Window::around(text, t.line, 4) }
+    }
