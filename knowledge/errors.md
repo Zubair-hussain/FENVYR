@@ -69,3 +69,9 @@ Convert explicitly, such as `int64(x)` or `strconv.Itoa(n)`. For interfaces, che
 ## missing return | go | A path ends without returning
 Add a return after the last if or loop.
 
+## nil pointer dereference | go | A nil pointer was used
+Check err before using the result, and make sure the struct was created. Look at the first line of your own code in the trace.
+
+## assignment to entry in nil map | go | The map was never created
+Create it first: `m := make(map[string]int)`.
+
