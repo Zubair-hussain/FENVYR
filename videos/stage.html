@@ -33,3 +33,8 @@ const tint=l=>{const e=esc(l.length>116?l.slice(0,115)+'…':l);
  return e.replace(/^(\S+\.(?:rs|js|go):\d+)/,'<span class=a>$1</span>')};
 function build(s,i){const o=$('s');parts=[];$('bg').style.backgroundImage=`url(worlds/${s.type=='title'?'title':i%2?'warm':'blue'}.jpg)`;
  if(s.type=='title'){o.innerHTML=`<div class=t><div class=glass><div class=n>${esc(s.kicker)}</div><h1>${s.title.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join(' ')}</h1><p>${esc(s.sub)}</p></div></div>`;parts=[...o.querySelectorAll('h1 i')]}
+ if(s.type=='term'){o.innerHTML=`<div class=w><div class=d3><u></u><u></u><u></u></div><div class=c><b>❯ </b><span id=c></span></div><div id=o></div></div>`;
+  const wide=Math.max(...s.lines.map(l=>Math.min(l.length,116)),1);$('o').style.fontSize=Math.min(36,1610/(wide*.55),640/(s.lines.length*1.48)).toFixed(1)+'px'}
+ if(s.type=='points'){o.innerHTML=`<div class=p>${s.points.map(p=>`<div class=glass>${esc(p[0])}${p[1]?`<small>${esc(p[1])}</small>`:''}</div>`).join('')}</div>`;parts=[...o.querySelectorAll('.p>div')]}
+ if(s.type=='image')o.innerHTML=`<div class=i><img src="${s.src}"></div>`;
+ if(s.type=='bars')o.innerHTML=`<div class=t><div class="glass wide"><h2>${esc(s.title)}</h2><div class=b>${s.bars.map(b=>`<div>${esc(b[0])}</div><span><i style="width:${Math.round(b[1]*760)}px"></i>${esc(b[2])}</span>`).join('')}</div><p style="font-size:32px">${esc(s.note)}</p></div></div>`}
