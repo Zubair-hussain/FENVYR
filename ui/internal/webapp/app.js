@@ -9,7 +9,16 @@ const base = p => p.replace(/[\\/]+$/, '').split(/[\\/]/).pop() || p;
 const many = (n, w) => `${n.toLocaleString()} ${w}${n == 1 ? '' : 's'}`;
 const tidy = s => (s || '').replace(/ in \.$/, '').replace(/\b1 files\b/, '1 file');
 const first = s => (s || '').trim().split('\n')[0];
-const api = async (path, o = {}) => { const r = await fetch('/api/' + path, { ...o, headers: { 'X-Fenvyr-Key': key } }); if (!r.ok) throw Error((await r.text()).trim()); return r };
+/** The key itself is never sent. Every request gets a code of its own that works once: see sign.go. */
+const bytes = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const signer = crypto.subtle.importKey('raw', bytes.encode(key || '-'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+const api = async (path, o = {}) => {
+  const body = new Uint8Array(await new Response(o.body ?? '').arrayBuffer()), sum = hex(await crypto.subtle.digest('SHA-256', body));
+  const at = new URL('/api/' + path, location.origin), time = Date.now(), nonce = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const code = hex(await crypto.subtle.sign('HMAC', await signer, bytes.encode([o.method || 'GET', at.pathname + at.search, time, nonce, sum].join('\n'))));
+  const r = await fetch(at, { method: o.method, body: o.body == null ? undefined : body, headers: { 'X-Fenvyr-Sign': [time, nonce, sum, code].join('.') } });
+  if (!r.ok) throw Error((await r.text()).trim()); return r
+};
 
 let home = { projects: [], chats: [] }, chat = null, run = null, spoken = null, own = {}, models = [], model = '', trusted = false, attached = null, opened = null;
 
@@ -52,7 +61,7 @@ function act(verb, rest, inside, open) {
 
 /* ---------- Pictures and videos ---------- */
 const cache = new Map();
-/** The key travels in a header, so a file is fetched first and shown from memory. */
+/** The code travels in a header, so a file is fetched first and shown from memory. */
 const url = name => { if (!cache.has(name)) { const p = api('media?name=' + encodeURIComponent(name)).then(r => r.blob()).then(b => URL.createObjectURL(b)); p.catch(() => cache.delete(name)); cache.set(name, p) } return cache.get(name) };
 const isFilm = n => /\.mp4$/i.test(n);
 function media(name, play) { const e = el(isFilm(name) ? 'video' : 'img'); if (isFilm(name)) { e.controls = !!play; e.loop = true; e.preload = 'metadata' } e.classList.add('coming'); e.onload = e.onloadedmetadata = () => { e.classList.remove('coming'); if (!isFilm(name)) e.alt = name }; url(name).then(u => { e.src = u }, x => e.replaceWith(el('p', 'bad', x.message))); return e }
@@ -205,7 +214,7 @@ async function start() {
 
 /* ---------- Asking ---------- */
 async function stream(method, params, on) {
-  const r = await fetch('/api/call', { method: 'POST', headers: { 'X-Fenvyr-Key': key }, body: JSON.stringify({ method, params }) }); if (!r.ok) throw Error((await r.text()).trim());
+  const r = await api('call', { method: 'POST', body: JSON.stringify({ method, params }) });
   const rd = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = '', got;
   for (; ;) { const { value, done } = await rd.read(); if (done) break; buf += value; let i; while ((i = buf.indexOf('\n')) >= 0) { const v = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (v.error) throw Error(v.error); if (v.result) got = v.result; else on?.(v.event, v.data) } }
   if (!got) throw Error('the engine stopped before it finished'); return got;
