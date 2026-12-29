@@ -546,3 +546,15 @@ func (m *Model) menuView() string {
 func (m *Model) foot() string {
 	rule := dim.Render(strings.Repeat("─", max(m.w, 1)))
 	work := ""
+	if m.busy != "" {
+		s := m.step
+		if s == "" {
+			s = "thinking"
+		}
+		if r := []rune(s); unicode.IsLetter(r[0]) {
+			r[0] = unicode.ToUpper(r[0])
+			s = string(r)
+		}
+		work = m.spin.View() + " " + title.Render(s+"…") + dim.Render(fmt.Sprintf(" (%ds · esc to interrupt)", int(time.Since(m.started).Seconds())))
+	}
+	under := m.menuView()
