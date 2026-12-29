@@ -33,3 +33,10 @@ impl Engine {
         Ok(Engine { root, ix: None, stats: None, model: None, cancel, talk: vec![] })
     }
 
+    fn refresh(&mut self, emit: Emit) -> Result<()> {
+        let (ix, st) = Index::refresh(&self.root, self.ix.take(), &|d, t| if d > 0 { emit("progress", json!(format!("reading {d} of {t} files"))) })?;
+        self.ix = Some(ix);
+        self.stats = Some(st);
+        Ok(())
+    }
+
