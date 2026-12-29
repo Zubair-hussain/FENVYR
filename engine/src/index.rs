@@ -435,3 +435,24 @@ mod tests {
         for (p, s) in files { let p = d.path().join(p); std::fs::create_dir_all(p.parent().unwrap()).unwrap(); std::fs::write(p, s).unwrap(); }
         d
     }
+    fn build(d: &Path) -> (Index, Stats) { Index::refresh(d, None, &|_, _| {}).unwrap() }
+
+    #[test] fn indexes_searches_and_finds() {
+        let d = project(&[
+            ("src/http.rs", "pub fn parse_http_header(x: &str) -> u32 {\n    1\n}\n"),
+            ("web/App.tsx", "export function LoginForm() {\n  return null\n}\n"),
+            ("node_modules/x/a.js", "function parse_http_header(){}"),
+            ("lib/a.go", "package a\n\nfunc (s *Srv) Serve() {}\ntype Srv struct{}\n"),
+        ]);
+        let (ix, st) = build(d.path());
+        assert_eq!(st.files, 3);
+        assert_eq!(st.lines, 10);
+        assert_eq!(ix.search(d.path(), "where is the http header parsed", 5)[0].file, "src/http.rs");
+        assert_eq!(ix.symbol("loginform", 5)[0].1, "web/App.tsx");
+        assert_eq!(ix.symbol("Serve", 5)[0].0.line, 3);
+        // A partial word must be found too.
+        assert_eq!(ix.find(d.path(), "ttp_head", false, 9).unwrap().len(), 1);
+        assert_eq!(ix.find(d.path(), "{}", false, 9).unwrap().len(), 2);
+        assert_eq!(ix.find(d.path(), r"func.*Serve", true, 9).unwrap()[0].line, 3);
+        assert_eq!(ix.enclosing("src/http.rs", 2).unwrap().name, "parse_http_header");
+    }
