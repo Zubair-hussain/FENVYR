@@ -11,3 +11,13 @@ import (
 	"time"
 )
 
+// Chats and the list of projects are plain JSON files in ~/.fenvyr, on this
+// computer only. Deleting a file deletes the chat.
+
+type chatInfo struct {
+	ID      string    `json:"id"`
+	Title   string    `json:"title"`
+	Project string    `json:"project"`
+	Updated time.Time `json:"updated"`
+}
+
