@@ -48,3 +48,6 @@ function seek(t){const i=Math.max(0,V.findIndex((s,k)=>t<s.end||k==V.length-1)),
   const kk=n+'/'+show;if($('c').dataset.k!=kk){$('c').dataset.k=kk;$('c').textContent=s.cmd.slice(0,n)+(on?'▌':'');$('o').innerHTML=s.lines.slice(0,show).map(tint).join('\n')}k+=kk}
  if(s.type=='title')parts.forEach((p,j)=>{const a=ease((u-.1-j*.028)/.45);p.style.opacity=a;p.style.transform=a<1?`translateY(${(1-a)*60}px) rotate(${(1-a)*24}deg) scale(${.6+.4*a})`:'';p.style.color=a<1?'#e07a12':'';k+=a.toFixed(2)});
  if(s.type=='points')parts.forEach((p,j)=>{const a=ease((u-.2-j*(s.end-s.start-1.5)/parts.length)/.4);p.style.opacity=a;p.style.transform=a<1?`translateX(${(1-a)*140}px)`:'';k+=a.toFixed(2)});
+ const c=s.caps.find(c=>u<c.end)||s.caps.at(-1);if($('cap').textContent!=c.text)$('cap').innerHTML=`<span>${esc(c.text)}</span>`;k+=c.text.length+':'+s.caps.indexOf(c);
+ const w=Math.round(t/V.at(-1).end*192)*10;$('bar').style.width=w+'px';return k+w}
+</script>
