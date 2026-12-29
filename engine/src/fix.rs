@@ -47,3 +47,8 @@ pub enum Goal {
     Command { argv: Vec<String>, before: Failure },
 }
 
+#[derive(Clone, PartialEq, Debug)]
+pub struct Failure { error: String, places: Vec<String> }
+
+const MOVED_ON: &str = "the failure moved on to the next problem";
+
