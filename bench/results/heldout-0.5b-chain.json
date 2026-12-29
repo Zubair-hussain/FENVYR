@@ -1,0 +1,376 @@
+{
+ "summary": {
+  "split": "heldout",
+  "model": "0.5b",
+  "methods": "all",
+  "tasks": 24,
+  "found": 24,
+  "fixed": 14,
+  "wrongly_claimed": 4,
+  "seconds": 230.6,
+  "by_language": {
+   "javascript": "3/6",
+   "python": "4/6",
+   "rust": "3/6",
+   "go": "4/6"
+  }
+ },
+ "tasks": [
+  {
+   "name": "celsius",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: the answer changed nothing"
+   ],
+   "seconds": 21.4,
+   "correct": false
+  },
+  {
+   "name": "sort_numbers",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 1.3,
+   "correct": true
+  },
+  {
+   "name": "deep_name",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [
+    "patch",
+    "loop"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: still failing: ReferenceError: m is not defined\n~\\AppData\\Local\\Temp\\fenvyrbench-9wrs9z88\\project\\task.js:2\n  console.assert(m.cityOf({}), "
+   ],
+   "seconds": 22.7,
+   "correct": false
+  },
+  {
+   "name": "const_change",
+   "lang": "javascript",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "context"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing"
+   ],
+   "seconds": 2.9,
+   "correct": true
+  },
+  {
+   "name": "await_plain",
+   "lang": "javascript",
+   "kind": "check",
+   "found": true,
+   "claimed": false,
+   "methods": [],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: the same problem is still there: await is only valid in async functions and the top level bodies of modules"
+   ],
+   "seconds": 16.8,
+   "correct": false
+  },
+  {
+   "name": "extra_brace",
+   "lang": "javascript",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 1.6,
+   "correct": true
+  },
+  {
+   "name": "last_item",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 1.3,
+   "correct": true
+  },
+  {
+   "name": "palindrome",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: the answer changed nothing"
+   ],
+   "seconds": 8.4,
+   "correct": false
+  },
+  {
+   "name": "text_plus_number",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "context"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing"
+   ],
+   "seconds": 2.0,
+   "correct": true
+  },
+  {
+   "name": "missing_key",
+   "lang": "python",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "loop: the answer deleted working code"
+   ],
+   "seconds": 17.6,
+   "correct": false
+  },
+  {
+   "name": "bad_indent",
+   "lang": "python",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.0,
+   "correct": true
+  },
+  {
+   "name": "open_string",
+   "lang": "python",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.0,
+   "correct": true
+  },
+  {
+   "name": "wrong_type",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "compiler"
+   ],
+   "reasons": [],
+   "seconds": 1.4,
+   "correct": false
+  },
+  {
+   "name": "borrow_conflict",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "loop"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the change causes a new error on line 4: type `i32` cannot be dereferenced"
+   ],
+   "seconds": 16.5,
+   "correct": true
+  },
+  {
+   "name": "missing_arm",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 2.8,
+   "correct": true
+  },
+  {
+   "name": "lifetime",
+   "lang": "rust",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "context"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing"
+   ],
+   "seconds": 3.2,
+   "correct": false
+  },
+  {
+   "name": "inclusive_range",
+   "lang": "rust",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 6.5,
+   "correct": true
+  },
+  {
+   "name": "char_index",
+   "lang": "rust",
+   "kind": "test",
+   "found": true,
+   "claimed": false,
+   "methods": [
+    "context",
+    "loop",
+    "loop"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing",
+    "patch: the answer deleted working code",
+    "context: the answer changed nothing",
+    "loop: the answer deleted working code"
+   ],
+   "seconds": 40.6,
+   "correct": false
+  },
+  {
+   "name": "missing_return",
+   "lang": "go",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 4.2,
+   "correct": true
+  },
+  {
+   "name": "unused_import",
+   "lang": "go",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "loop"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing"
+   ],
+   "seconds": 8.3,
+   "correct": true
+  },
+  {
+   "name": "max_start",
+   "lang": "go",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 7.7,
+   "correct": false
+  },
+  {
+   "name": "divide_zero",
+   "lang": "go",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "loop"
+   ],
+   "reasons": [
+    "patch: still failing: panic: runtime error: integer divide by zero [recovered, repanicked]\n--- FAIL: TestTask (0.00s)\npanic: runtime error: integer divide by zero [rec",
+    "context: still failing: panic: runtime error: integer divide by zero [recovered, repanicked]\n--- FAIL: TestTask (0.00s)\npanic: runtime error: integer divide by zero [rec"
+   ],
+   "seconds": 19.5,
+   "correct": true
+  },
+  {
+   "name": "reverse_text",
+   "lang": "go",
+   "kind": "test",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "loop"
+   ],
+   "reasons": [
+    "patch: the answer changed nothing",
+    "context: the answer changed nothing"
+   ],
+   "seconds": 16.0,
+   "correct": true
+  },
+  {
+   "name": "wrong_result_type",
+   "lang": "go",
+   "kind": "check",
+   "found": true,
+   "claimed": true,
+   "methods": [
+    "patch"
+   ],
+   "reasons": [],
+   "seconds": 3.9,
+   "correct": false
+  }
+ ]
+}
