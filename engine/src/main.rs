@@ -142,3 +142,8 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             for d in list(&r["docs"]) { o += &format!("\n{} ({})\n{}\n", s(&d["title"]), s(&d["source"]), s(&d["body"]).lines().take(14).collect::<Vec<_>>().join("\n")); }
             if !o.is_empty() { o += "\n"; }
         }
+        "image" => o += &format!("{}\n{} x {} pixels, drawn in {:.0} seconds, seed {}\n", s(&r["file"]), r["width"], r["height"], r["seconds"].as_f64().unwrap_or(0.0), r["seed"]),
+        "video" => {
+            for x in list(&r["shots"]) { if !s(&x["caption"]).is_empty() { o += &format!("  {}\n", s(&x["caption"])); } }
+            o += &format!("{}\n{:.0} seconds long, made in {:.0} seconds\n", s(&r["file"]), r["length"].as_f64().unwrap_or(0.0), r["seconds"].as_f64().unwrap_or(0.0));
+        }
