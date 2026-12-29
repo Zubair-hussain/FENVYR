@@ -37,3 +37,12 @@ type App struct {
 	mu     sync.Mutex
 	engine Engine
 	root   string
+	// start runs an engine for another folder.
+	start func(root string) (Engine, error)
+}
+
+func New(e Engine, root string, start func(string) (Engine, error)) *App {
+	remember(root)
+	return &App{engine: e, root: root, start: start}
+}
+
