@@ -25,3 +25,8 @@ windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_
 [dev-dependencies]
 tempfile = { version = "3", default-features = false }
 
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
