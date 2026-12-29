@@ -521,3 +521,12 @@ mod tests {
         assert_eq!(go_imports("package a\nimport (\n\t\"os\"\n)\nvar x = strconv.Itoa(1)\n", "\n"), "package a\nimport (\n\t\"strconv\"\n\t\"os\"\n)\nvar x = strconv.Itoa(1)\n");
         for same in ["package a\nimport \"fmt\"\nvar x = fmt.Sprint(1)", "package a\n// fmt.Println\n", "package a\nfunc f(log Logger) { log.Info(1) }"] { assert_eq!(go_imports(same, "\n"), same); }
     }
+    #[test] fn windows_cover_the_function() {
+        let src = "fn a() {}\nfn b() {\n  if x {\n    1\n  }\n  2\n}\nfn c() {}\n";
+        let (_d, ix) = setup(&[("a.rs", src), ("a.py", "def f():\n  x\n\n  y\nz\n")]);
+        let at = |f: &str, l| Diagnostic { file: f.into(), line: l, col: 1, severity: "error".into(), code: "".into(), message: "".into(), source: "".into(), help: "".into(), edits: vec![], text: "".into() };
+        let w = Window::function(src, Lang::Rust, &ix, &at("a.rs", 4), 80);
+        assert_eq!((w.start, w.end), (1, 7));
+        let w = Window::function("def f():\n  x\n\n  y\nz\n", Lang::Python, &ix, &at("a.py", 2), 80);
+        assert_eq!((w.start, w.end), (0, 4));
+    }
