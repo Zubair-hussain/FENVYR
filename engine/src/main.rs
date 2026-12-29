@@ -47,3 +47,8 @@ Options: --limit N  --model NAME  --methods compiler,patch,context,loop
 
 fn many(n: &Value, word: &str) -> String { format!("{n} {word}{}", if n == 1 { "" } else { "s" }) }
 
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    std::process::exit(match run(args) { Ok(c) => c, Err(e) => { eprintln!("error: {e:#}"); 2 } });
+}
+
