@@ -356,3 +356,8 @@ fn reindent(old: &[&str], new: &str) -> Vec<String> {
     let ind = |l: &str| l.len() - l.trim_start().len();
     let first = |ls: &[&str]| ls.iter().find(|l| !l.trim().is_empty()).map(|l| l.to_string()).unwrap_or_default();
     let mut ls: Vec<&str> = new.split('\n').map(|l| l.trim_end_matches('\r')).collect();
+    // Keep blank lines at the edges the same as in the original.
+    while ls.first().is_some_and(|l| l.trim().is_empty()) { ls.remove(0); }
+    while ls.last().is_some_and(|l| l.trim().is_empty()) { ls.pop(); }
+    let (a, b) = (first(old), first(&ls));
+    let pad = if ind(&a) > ind(&b) { a[..ind(&a) - ind(&b)].to_string() } else { String::new() };
