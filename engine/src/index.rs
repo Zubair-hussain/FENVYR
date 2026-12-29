@@ -456,3 +456,15 @@ mod tests {
         assert_eq!(ix.find(d.path(), r"func.*Serve", true, 9).unwrap()[0].line, 3);
         assert_eq!(ix.enclosing("src/http.rs", 2).unwrap().name, "parse_http_header");
     }
+    #[test] fn updates_only_what_changed() {
+        let d = project(&[("a.py", "def alpha(): pass\n"), ("b.py", "def beta(): pass\n")]);
+        build(d.path());
+        assert_eq!(build(d.path()).1.updated, 0);
+        std::fs::write(d.path().join("a.py"), "def gamma_ray(): pass\n").unwrap();
+        std::fs::remove_file(d.path().join("b.py")).unwrap();
+        let (ix, st) = build(d.path());
+        assert_eq!((st.updated, st.removed, st.files), (1, 1, 1));
+        assert!(ix.symbol("alpha", 1).is_empty() && ix.symbol("beta", 1).is_empty());
+        assert_eq!(ix.symbol("gamma_ray", 1).len(), 1);
+        assert_eq!(ix.search(d.path(), "gamma", 3).len(), 1);
+    }
