@@ -33,3 +33,9 @@ Say which input it comes from: `fn f<'a>(x: &'a str) -> &'a str`. Or return an o
 ## E0373; may outlive the current function | rust | A closure borrows something that may be gone
 Add `move` before the closure. Clone first if you still need the value.
 
+## E0384; cannot assign twice to immutable; E0596; as mutable | rust | The variable is not mutable
+Declare it with `let mut`, or take `&mut self` or `&mut T`.
+
+## E0599; no method named | rust | This type has no such method
+Bring the trait into scope with `use`, check spelling, or unwrap the Option or Result first.
+
