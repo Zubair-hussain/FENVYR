@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Share pictures</title>
+<!-- Photographed by site/cards.py: the share image, the video's still and the Kaggle pictures. -->
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+  .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(rgb(47 8 5 / .28), transparent 40%, rgb(47 8 5 / .55)); }
+  .cloud { width: 118vw; bottom: 0; transform: translate(-50%, 58%); }
+  .name { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding-bottom: 5vh; }
+  .name span { font: 400 21vh/.8 var(--serif); letter-spacing: -.045em; } .name b { font: 700 27vh/.95 var(--sans); letter-spacing: -.055em; } .name { text-shadow: 0 .4vh 6vh rgb(47 8 5 / .5); }
+  .what { position: absolute; left: 0; right: 0; bottom: 6.5vh; text-align: center; font: 600 5.1vh/1.3 var(--sans); letter-spacing: -.01em; }
+  .wide .name { grid-auto-flow: column; align-items: baseline; gap: 2vw; padding-bottom: 14vh; } .wide .name span { font-size: 44vh; } .wide .name b { font-size: 42vh; } .wide .what { font-size: 7.5vh; bottom: 9vh; } .wide .cloud { transform: translate(-50%, 70%); }
+</style>
+<img class="art" src="hero.jpg" alt=""><div class="shade"></div><div class="name"><span>Meet</span><b>Fenvyr</b></div><img class="cloud" src="clouds.webp" alt=""><p class="what">Fixes code. Draws pictures. Makes films. Free, on your own computer.</p>
+<script>if (innerWidth / innerHeight > 3) document.body.classList.add("wide");</script>
