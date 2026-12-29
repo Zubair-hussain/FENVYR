@@ -309,3 +309,12 @@ fn parse_gnu(text: &str, source: &str, root: &Path, prefix: &str) -> Vec<Diagnos
     out
 }
 
+/// Project-relative path, or None for files outside the project.
+fn relative(p: &str, root: &Path, prefix: &str) -> Option<String> {
+    let p = p.trim().replace('\\', "/");
+    if Path::new(&p).is_absolute() || p.starts_with('/') {
+        let strip = |s: String| s.trim_start_matches("//?/").to_string();
+        let r = strip(root.to_string_lossy().replace('\\', "/"));
+        let (pl, rl) = if cfg!(windows) { (p.to_lowercase(), r.to_lowercase()) } else { (p.clone(), r.clone()) };
+        return pl.strip_prefix(&rl).filter(|x| x.starts_with('/')).map(|x| p[p.len() - x.len() + 1..].to_string());
+    }
