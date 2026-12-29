@@ -203,3 +203,10 @@ async function start() {
   $('local').textContent = x ? `${many(x.files, 'file')}, ${x.lines.toLocaleString()} lines. On this computer` : 'Runs on this computer';
 }
 
+/* ---------- Asking ---------- */
+async function stream(method, params, on) {
+  const r = await fetch('/api/call', { method: 'POST', headers: { 'X-Fenvyr-Key': key }, body: JSON.stringify({ method, params }) }); if (!r.ok) throw Error((await r.text()).trim());
+  const rd = r.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = '', got;
+  for (; ;) { const { value, done } = await rd.read(); if (done) break; buf += value; let i; while ((i = buf.indexOf('\n')) >= 0) { const v = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (v.error) throw Error(v.error); if (v.result) got = v.result; else on?.(v.event, v.data) } }
+  if (!got) throw Error('the engine stopped before it finished'); return got;
+}
