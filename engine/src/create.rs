@@ -38,3 +38,8 @@ pub fn kit() -> Result<Kit> {
     })
 }
 
+/// Where everything made here is kept: ~/Fenvyr.
+pub fn gallery() -> PathBuf { std::env::var_os("FENVYR_GALLERY").map(PathBuf::from).or_else(|| home().map(|h| h.join("Fenvyr"))).unwrap_or_else(|| "Fenvyr".into()) }
+
+/// A free file name made from the first words of the request.
+pub fn name_for(text: &str, ext: &str) -> Result<PathBuf> {
