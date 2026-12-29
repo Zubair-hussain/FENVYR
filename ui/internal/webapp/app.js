@@ -244,3 +244,9 @@ function state() {
   $('access').className = 'chip' + (trusted ? ' full' : ''); $('access').children[1].textContent = trusted ? 'Builds allowed' : 'Ask before builds';
   $('model').firstChild.textContent = model ? nice(model) : 'Auto'; $('q').placeholder = attached ? 'Say what to change in this picture' : chat?.items.length ? 'Ask for a follow-up' : 'Ask about your code, or describe a picture or video';
 }
+const nice = n => n.replace(/\.gguf$/i, '').replace(/[-_](instruct|q\d\w*)/gi, '').replace(/-/g, ' ');
+function grow() { const q = $('q'); q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px' }
+function put(t, tail = '') { $('q').value = t + tail; grow(); state(); $('q').focus(); $('q').setSelectionRange(t.length, t.length + tail.length); menu() }
+function attach(name) { attached = name; $('added').hidden = !name; $('added').replaceChildren(); if (name) { const x = press('', () => attach(null), icon('x')); x.setAttribute('aria-label', 'Remove the picture'); $('added').append(el('div', '', media(name), x)); $('q').focus() } state() }
+async function upload(f) { if (!f) return; try { attach((await (await api('upload', { method: 'POST', body: f })).json()).name) } catch (e) { $('note').textContent = e.message; $('note').className = 'bad' } }
+
