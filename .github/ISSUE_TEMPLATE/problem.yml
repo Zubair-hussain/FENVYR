@@ -1,0 +1,7 @@
+name: Something does not work
+description: A crash, a wrong result, or an install that stops
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you typed, what you expected, and what came out. Please remove private code." }
+    validations: { required: true }
