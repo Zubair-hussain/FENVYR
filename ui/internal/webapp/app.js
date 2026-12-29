@@ -229,3 +229,12 @@ async function send(text, label) {
   if (!c.items.length) c.title = title(it.text);
   c.items.push(it); run = { chat: c, item: it, at: Date.now() }; attach(null); show();
   try {
+    // The engine remembers one conversation. Give it this one when it changes.
+    if (spoken != c.id) { await stream('new', { history: c.items.flatMap(i => i.result?.as == 'chat' ? [[true, i.text], [false, i.answer || i.result.answer]] : []) }); spoken = c.id }
+    it.result = await stream(method, params, (e, d) => { if (e == 'progress') it.step = d; else if (e == 'token') it.answer += d; else if (e == 'facts') it.facts = d; else if (e == 'shot') (it.shots ||= []).push(d); refresh() });
+  } catch (e) { it.error = e.message; if (e.message != 'stopped') spoken = null }
+  it.seconds = (Date.now() - run.at) / 1000; delete it.step; run = null; $('say').textContent = it.error ? 'Failed' : 'Done';
+  if (chat == c) { const stay = low(); show(); if (!stay) $('log').scrollTo(0, 1e9); const done = it.result?.as == 'fix' && it.result.results.filter(x => x.fixed); if (done?.length && innerWidth > 1150) showChanges(done) } else state();
+  save(c).catch(e => { $('note').textContent = 'This chat could not be saved: ' + e.message });
+}
+
