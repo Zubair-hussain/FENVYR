@@ -174,3 +174,8 @@ func TestPicturesAreDrawnWithBlocks(t *testing.T) {
 	}
 }
 
+func TestTheMenuShowsEveryChoiceItHasRoomFor(t *testing.T) {
+	m := screen(t, &fake{reply: "{}"})
+	m.input.SetValue("/")
+	m.layout(true)
+	out := ansi.Strip(m.View())
