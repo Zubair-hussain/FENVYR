@@ -302,3 +302,10 @@ pub fn bracket_error(src: &[u8], lexed: &Lexed) -> Option<(usize, String)> {
     stack.pop().map(|(o, at)| (at, format!("`{}` is never closed", o as char)))
 }
 
+pub fn line_of(src: &[u8], at: usize) -> usize {
+    src[..at.min(src.len())].iter().filter(|&&b| b == b'\n').count() + 1
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
