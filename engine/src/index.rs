@@ -427,3 +427,11 @@ pub fn clip(l: &str) -> String {
     if t.chars().count() <= 200 { t.to_string() } else { t.chars().take(200).chain("…".chars()).collect() }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn project(files: &[(&str, &str)]) -> tempfile::TempDir {
+        let d = tempfile::tempdir().unwrap();
+        for (p, s) in files { let p = d.path().join(p); std::fs::create_dir_all(p.parent().unwrap()).unwrap(); std::fs::write(p, s).unwrap(); }
+        d
+    }
