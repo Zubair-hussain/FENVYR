@@ -110,3 +110,11 @@ func Label(id int) string {
 }
 """, "", 'if Label(7) != "item-7" { t.Fatal(Label(7)) }')
 
+# ------------------------------------------------------------------ held out
+add("celsius", "javascript", "heldout", "test", 2, """
+function toFahrenheit(c) {
+  return c * 9 / 5 - 32;
+}
+module.exports = { toFahrenheit };
+""", "assert.strictEqual(m.toFahrenheit(100), 212);", "assert.strictEqual(m.toFahrenheit(0), 32); assert.strictEqual(m.toFahrenheit(-40), -40);")
+add("sort_numbers", "javascript", "heldout", "test", 2, """
