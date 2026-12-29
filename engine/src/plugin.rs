@@ -142,3 +142,13 @@ mod tests {
             if m.kind == "audit" { assert_eq!(crate::audit::parse(r).unwrap().len(), 56); }
         }
     }
+    #[test] fn bad_plugins_are_refused_with_a_reason() {
+        let e = |j: &str, r: &str| format!("{:#}", made(j, r).unwrap_err());
+        assert!(e(r#"{"name":"a","command":"fix","kind":"prompt","prompt":"x"}"#, "").contains("already belongs"));
+        assert!(e(r#"{"name":"../a","command":"a","kind":"prompt","prompt":"x"}"#, "").contains("name"));
+        assert!(e(r#"{"name":"a","command":"a","kind":"audit","rules":"../rules.json"}"#, "[]").contains("own folder"));
+        assert!(e(r#"{"name":"a","command":"a","kind":"audit","rules":"rules.json"}"#, r#"[{"id":"Z1","languages":["go"],"severity":"high","title":"t","fix":"f","match":"code","pattern":"("}]"#).contains("Z1"));
+        assert!(e(r#"{"name":"a","command":"a","kind":"magic"}"#, "").contains("magic"));
+        assert!(made(r#"{"name":"a","command":"a","kind":"prompt","prompt":"x {text}"}"#, "").is_ok());
+    }
+}
