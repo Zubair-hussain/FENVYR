@@ -113,3 +113,8 @@ pub fn words(src: &[u8], parts: bool, mut f: impl FnMut(&str)) -> bool {
     long
 }
 
+fn put(out: &mut Vec<u8>, mut v: u32) { while v >= 128 { out.push(v as u8 | 128); v >>= 7; } out.push(v as u8); }
+fn get(b: &[u8], i: &mut usize) -> Option<u32> {
+    let (mut v, mut s) = (0u32, 0);
+    loop { let x = *b.get(*i)?; *i += 1; v |= ((x & 127) as u32).checked_shl(s)?; if x < 128 { return Some(v); } s += 7; }
+}
