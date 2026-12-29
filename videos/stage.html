@@ -28,3 +28,8 @@ const tint=l=>{const e=esc(l.length>116?l.slice(0,115)+'…':l);
  if(/^\+(?!\+)/.test(l))return`<span class="g d">${e}</span>`;if(/^-(?!-)/.test(l))return`<span class="r d">${e}</span>`;
  if(/^FIXED|\bworked\b|^ok$/.test(l))return`<span class=g>${e}</span>`;
  if(/^NOT FIXED|error:|^HIGH|^CRITICAL|\bfailed\b|Error/.test(l))return`<span class=r>${e}</span>`;
+ if(/^MEDIUM|warning:|NOT checked/.test(l))return`<span class=y>${e}</span>`;
+ if(/^(---|\+\+\+|@@)|^ {4}help:|^ +checked/.test(l))return`<span class=m>${e}</span>`;
+ return e.replace(/^(\S+\.(?:rs|js|go):\d+)/,'<span class=a>$1</span>')};
+function build(s,i){const o=$('s');parts=[];$('bg').style.backgroundImage=`url(worlds/${s.type=='title'?'title':i%2?'warm':'blue'}.jpg)`;
+ if(s.type=='title'){o.innerHTML=`<div class=t><div class=glass><div class=n>${esc(s.kicker)}</div><h1>${s.title.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<i>${esc(c)}</i>`).join('')}</span>`).join(' ')}</h1><p>${esc(s.sub)}</p></div></div>`;parts=[...o.querySelectorAll('h1 i')]}
