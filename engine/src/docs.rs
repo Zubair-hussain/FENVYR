@@ -100,3 +100,12 @@ fn user_docs(query: &str, limit: usize) -> Vec<Doc> {
     best.into_iter().take(limit).map(|b| b.1).collect()
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn guide_matches_the_right_language() {
+        assert!(guide("error[E0382]: borrow of moved value: `s`", Some("rust"))[0].title.contains("moved"));
+        assert!(guide("runtime error: index out of range [5]", Some("go"))[0].title.contains("slice"));
+        assert!(guide("Too many re-renders.", Some("tsx"))[0].source.contains("react"));
+        assert!(guide("undefined: foo", Some("python")).is_empty());
+    }
