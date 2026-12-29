@@ -443,3 +443,9 @@ pub fn undo(root: &Path) -> Result<Vec<String>> {
     Backup { dir }.restore(root)
 }
 
+/// Unified diff of one changed region, which is all a fix ever makes.
+pub fn diff(file: &str, a: &str, b: &str) -> String {
+    let (x, y): (Vec<&str>, Vec<&str>) = (a.lines().collect(), b.lines().collect());
+    let pre = x.iter().zip(&y).take_while(|(p, q)| p == q).count();
+    let post = x[pre..].iter().rev().zip(y[pre..].iter().rev()).take_while(|(p, q)| p == q).count();
+    let (from, xe, ye) = (pre.saturating_sub(2), x.len() - post, y.len() - post);
