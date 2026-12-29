@@ -3,3 +3,9 @@
 ## E0382; use of moved value; borrow of moved value | rust | A value was used after it was moved
 Assigning or passing a non-Copy value (String, Vec, Box) gives it away. Pass a reference (`&x`), call `.clone()` if you truly need two copies, or restructure so the last use does the move.
 
+## E0499; more than once at a time | rust | Two mutable borrows at once
+Only one `&mut` may be alive. End the first borrow before starting the second, split the data with `split_at_mut`, or borrow different fields directly.
+
+## E0502; also borrowed as immutable; also borrowed as mutable | rust | Read and write borrows overlap
+Copy out what you need first (`let n = v.len();`), then do the change. The borrow ends at its last use, so reordering lines is often enough.
+
