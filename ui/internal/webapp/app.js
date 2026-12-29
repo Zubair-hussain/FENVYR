@@ -8,3 +8,8 @@ const tool = (n, label, f) => { const b = press('icon', f, icon(n)); b.title = l
 const base = p => p.replace(/[\\/]+$/, '').split(/[\\/]/).pop() || p;
 const many = (n, w) => `${n.toLocaleString()} ${w}${n == 1 ? '' : 's'}`;
 const tidy = s => (s || '').replace(/ in \.$/, '').replace(/\b1 files\b/, '1 file');
+const first = s => (s || '').trim().split('\n')[0];
+const api = async (path, o = {}) => { const r = await fetch('/api/' + path, { ...o, headers: { 'X-Fenvyr-Key': key } }); if (!r.ok) throw Error((await r.text()).trim()); return r };
+
+let home = { projects: [], chats: [] }, chat = null, run = null, spoken = null, own = {}, models = [], model = '', trusted = false, attached = null, opened = null;
+
