@@ -42,3 +42,16 @@ def to_html(screen):
     return "".join(out)
 
 
+STYLE = "<style>body{margin:0;background:#181818;color:#e6e6e6}pre{margin:0;padding:18px 20px;font:16px/1.25 'Cascadia Mono','Cascadia Code',Consolas,monospace;font-variant-ligatures:none;display:inline-block}</style>"
+
+if __name__ == "__main__":
+    from playwright.sync_api import sync_playwright
+    out, project, size, *typed = sys.argv[1:]
+    frames = record(project, size, typed, pathlib.Path(tempfile.gettempdir()) / "fenvyr-screens.json", os.environ.get("FENVYR_ENGINE"))
+    with sync_playwright() as w:
+        b = w.chromium.launch()
+        pg = b.new_page(viewport={"width": 1600, "height": 1200}, device_scale_factor=1.4)
+        pg.set_content(STYLE + "<pre>" + to_html(frames[-1]["screen"]) + "</pre>")
+        pg.locator("pre").screenshot(path=out)
+        b.close()
+    print(len(frames), "screens,", round(frames[-1]["at"], 1), "seconds")
