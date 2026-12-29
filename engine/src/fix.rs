@@ -313,3 +313,9 @@ pub fn backups(root: &Path) -> Vec<std::path::PathBuf> {
     v
 }
 
+impl Window {
+    fn around(text: &str, line: u32, n: usize) -> Window {
+        let total = text.split('\n').count();
+        let l = (line as usize).clamp(1, total) - 1;
+        Window { start: l.saturating_sub(n), end: (l + n + 1).min(total) }
+    }
