@@ -67,3 +67,16 @@ func write(path string, v any) error {
 	return os.Rename(path+".new", path)
 }
 
+func chats() []chatInfo {
+	out := []chatInfo{}
+	files, _ := filepath.Glob(filepath.Join(dataDir(), "chats", "*.json"))
+	for _, f := range files {
+		var c chatInfo
+		if b, err := os.ReadFile(f); err == nil && json.Unmarshal(b, &c) == nil && c.ID+".json" == filepath.Base(f) {
+			out = append(out, c)
+		}
+	}
+	slices.SortFunc(out, func(a, b chatInfo) int { return b.Updated.Compare(a.Updated) })
+	return out[:min(len(out), 200)]
+}
+
