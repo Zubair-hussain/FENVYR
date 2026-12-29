@@ -347,3 +347,10 @@ mod tests {
         assert!(lex(b"x := \"abc\ny := 1", Go).unterminated.is_some());
         assert!(lex(b"/* abc", C).unterminated.is_some());
     }
+    #[test] fn never_panics_on_truncated_input() {
+        for l in [C, Cpp, Rust, Go, JavaScript, Tsx, Python, Java, Php, Ruby, Shell, Sql, Yaml, Toml, Kotlin] {
+            let s = "r#\"a\\ 'x\\ `a ${ b } \"\"\" ''' R\"( /* é \\\r\n / [ \" ' \\";
+            for end in 0..=s.len() { lex(&s.as_bytes()[..end], l); }
+        }
+    }
+}
