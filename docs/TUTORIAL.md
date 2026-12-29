@@ -67,3 +67,13 @@ fenvyr sightaud --format sarif > audit.sarif
 fenvyr sightaud --fail-on high
 ```
 
+To silence one finding, add a comment with the rule's name on the same line or the line above: `// sightaud:ignore J001`.
+
+## 7. Search
+
+```
+/search where is the login token checked     best matches first
+/find db.query(                              exact text
+/symbol ListenAndServe                       where a name is defined
+```
+
