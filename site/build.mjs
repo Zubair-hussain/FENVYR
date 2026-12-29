@@ -61,7 +61,10 @@ stories.forEach((s, i) => {
 <meta property="og:image" content="${site}art/${s.art}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f0805">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../icon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: s.title, description: s.intro, image: `${site}art/${s.art}.jpg`, mainEntityOfPage: `${site}stories/${s.id}.html`, publisher: { "@type": "Organization", name: "Fenvyr", url: site } })}</script>
 </head>
