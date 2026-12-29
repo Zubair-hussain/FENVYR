@@ -206,3 +206,11 @@ pub enum Light {
     Green,
 }
 
+pub fn seconds(l: Light) -> u32 {
+    match l {
+        Light::Red => 30,
+        Light::Green => 25,
+    }
+}
+""", "", "assert_eq!(seconds(Light::Red), 30); assert_eq!(seconds(Light::Green), 25); let _ = seconds(Light::Amber);")
+add("lifetime", "rust", "heldout", "check", 1, """
