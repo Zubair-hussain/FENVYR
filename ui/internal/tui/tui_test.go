@@ -95,3 +95,8 @@ func TestResultsAndProblemsAreShown(t *testing.T) {
 	}
 	f.err = errors.New("disk full")
 	enter(m, "/index")
+	if !strings.Contains(ansi.Strip(m.View()), "disk full") {
+		t.Error("the error is not shown")
+	}
+}
+
