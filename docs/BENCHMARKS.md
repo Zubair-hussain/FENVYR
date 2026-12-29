@@ -14,3 +14,11 @@ A repair counts only if it passes a hidden test that Fenvyr never sees.
 | Qwen2.5-Coder 1.5B, `patch` only | 24 | **21** | 0 | 103 s |
 | Qwen2.5-Coder 0.5B, all methods | 24 | **14** | 4 | 231 s |
 
+### What this shows
+
+- **Finding** is reliable, because compilers and tests do it and not the model.
+- **The later methods did not help on these tasks.** On the practice tasks they repaired four mistakes that the first methods could not. Here they repaired none, and the full chain did slightly worse than `patch` alone. A difference of one task out of 24 is too small to say which is better.
+- **"Checked" does not mean "correct".** Both wrong repairs compiled:
+  - `wrong_type`: the Rust compiler's own suggestion made the types fit, but still divided whole numbers, so 3 / 2 gave 1.
+  - `borrow_conflict`: the change compiled but failed the hidden test.
+
