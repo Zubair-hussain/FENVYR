@@ -31,3 +31,8 @@ with sync_playwright() as w:
     pg.on("pageerror", lambda e: problems.append(str(e)))
     pg.on("console", lambda m: problems.append(m.text) if m.type == "error" and "400" not in m.text else None)
 
+    def idle():
+        pg.wait_for_timeout(120)
+        pg.wait_for_selector("#stop", state="hidden", timeout=400000)
+        pg.wait_for_timeout(350)
+
