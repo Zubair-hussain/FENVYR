@@ -1,0 +1,27 @@
+1
+00:00:00,450 --> 00:00:03,480
+/sightaud is a plugin that comes with Fenvyr.
+
+2
+00:00:03,480 --> 00:00:06,454
+It looks for security problems and risky code.
+
+3
+00:00:07,254 --> 00:00:11,345
+In this small server it found SQL built by joining text,
+
+4
+00:00:11,345 --> 00:00:16,957
+a shell command built from a variable, and a token made with Math.random.
+
+5
+00:00:17,757 --> 00:00:21,780
+You can also use it in scripts, and with GitHub code scanning.
+
+6
+00:00:22,580 --> 00:00:24,430
+The audit shows you where to look.
+
+7
+00:00:24,430 --> 00:00:27,946
+A clean result does not prove that a project is safe.
