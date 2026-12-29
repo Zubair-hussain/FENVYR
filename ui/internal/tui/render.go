@@ -56,3 +56,60 @@ type pluginInfo struct {
 	On, Bundled                bool
 }
 
+type result struct {
+	File           string
+	Width, Height  int
+	Length         float64
+	Shots          []struct{ Caption string }
+	Plugins        []pluginInfo
+	Added          *pluginInfo `json:"added_plugin"`
+	RemovedPlugin  string      `json:"removed_plugin"`
+	Files, Symbols json.RawMessage
+	Lines          int64
+	Updated        int
+	Removed        int
+	Skipped        json.RawMessage
+	Seconds        float64
+	Languages      [][2]any
+	Hits           []place
+	Diagnostics    []diagnostic
+	Ran            []string
+	Trusted        bool
+	Fixed, Total   int
+	Message        string
+	Restored       []string
+	Root           string
+	Results        []struct {
+		Fixed    bool
+		Target   diagnostic
+		Attempts []struct {
+			Method, Reason string
+			OK             bool
+			Seconds        float64
+		}
+		Diff       string
+		VerifiedBy string `json:"verified_by"`
+		Note       string
+	}
+	Findings []struct {
+		place
+		Rule, Severity, Title, Fix string
+		CWE                        int
+	}
+	Counts map[string]int
+	Rules  int
+	Frames []place
+	Docs   []struct{ Title, Source, Body string }
+	Models []struct {
+		Name  string
+		Bytes int64
+	}
+	Answer  string
+	Sources []string
+	Usage   *struct {
+		Model   string
+		Tokens  int
+		Seconds float64
+	}
+}
+
