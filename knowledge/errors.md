@@ -87,3 +87,9 @@ Protect it with a `sync.Mutex` or use `sync.Map`. Run `go test -race`.
 ## no required module provides package | go | A dependency is missing
 Run `go mod tidy`.
 
+## Cannot read properties of undefined; Cannot read properties of null; is undefined | javascript | A value was undefined
+The thing before the dot is missing. Use `a?.b`, give a default, or wait for the data to load. In React, start state as `[]` and not empty if you call `.map`.
+
+## is not a function | javascript | Something that is not a function was called
+Check the import (default or named), the spelling, and whether a variable has the same name.
+
