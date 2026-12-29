@@ -93,3 +93,9 @@ Add your own notes or a framework's documentation, and they are searched too:
 fenvyr docs --add C:\docs\react
 ```
 
+## 9. Use the app window
+
+```powershell
+fenvyr app C:\code\shop
+```
+
