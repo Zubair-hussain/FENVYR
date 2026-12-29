@@ -290,3 +290,8 @@ fn wrap(s: &str, width: usize) -> String {
     out
 }
 
+pub fn edit_size(p: &Path) -> Result<(u32, u32)> { let (w, h) = dimensions(p)?; Ok(fit(w, h)) }
+
+/// What a plain sentence asks for: a picture, a video, or neither.
+pub fn wants(text: &str) -> Option<&'static str> {
+    static ASK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^\s*(?:please\s+|hey\s+|now\s+|can you\s+|could you\s+|i want you to\s+)*(?:make|create|draw|generate|paint|design|give me|show me)\b(.*)").unwrap());
