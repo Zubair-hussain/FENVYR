@@ -92,3 +92,9 @@ On a GTX 1050 with 4 GB, one picture takes about four minutes and an edit six to
 | `FENVYR_PORT` | Port of the app window. Random by default |
 | `FENVYR_NO_BROWSER` | Set to `1` to stop the app window opening by itself |
 
+## Remove it
+
+Your pictures and videos are in `~/Fenvyr`: keep that folder if you want them. Then delete `~/.fenvyr`, and the `.fenvyr` folder inside each project you opened.
+
+- **Windows:** also remove `.fenvyr\app` from your PATH: search for "environment variables" in the Start menu.
+- **macOS and Linux:** also delete `~/.local/bin/fenvyr` and `~/.local/bin/fenvyr-engine`.
