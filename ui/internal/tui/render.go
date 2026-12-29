@@ -171,3 +171,12 @@ func diff(d string, width int) (text string, plus, minus int) {
 	return strings.TrimRight(b.String(), "\n"), plus, minus
 }
 
+func many(n int, word string) string { return plural(strconv.Itoa(n), word) }
+
+func plural(n, word string) string {
+	if n != "1" {
+		word += "s"
+	}
+	return n + " " + word
+}
+
