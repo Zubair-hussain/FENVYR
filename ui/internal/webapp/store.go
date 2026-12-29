@@ -52,3 +52,9 @@ func chatPath(id string) (string, error) {
 	return filepath.Join(dataDir(), "chats", id+".json"), nil
 }
 
+// write replaces a file in one step, so a crash cannot leave half of it.
+func write(path string, v any) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
