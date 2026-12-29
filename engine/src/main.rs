@@ -147,3 +147,8 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             for x in list(&r["shots"]) { if !s(&x["caption"]).is_empty() { o += &format!("  {}\n", s(&x["caption"])); } }
             o += &format!("{}\n{:.0} seconds long, made in {:.0} seconds\n", s(&r["file"]), r["length"].as_f64().unwrap_or(0.0), r["seconds"].as_f64().unwrap_or(0.0));
         }
+        "plugins" | "plugin" => {
+            if !r["added_plugin"].is_null() { o += &format!("Added {}. Use it with: fenvyr {}\n", s(&r["added_plugin"]["name"]), s(&r["added_plugin"]["command"])); }
+            if !r["removed_plugin"].is_null() { o += &format!("Removed {}\n", s(&r["removed_plugin"])); }
+            for g in list(&r["plugins"]) { o += &format!("{:<4} {:<12} {}{}\n", if g["on"] == true { "on" } else { "off" }, s(&g["command"]), s(&g["about"]), if g["bundled"] == true { "  (comes with Fenvyr)" } else { "" }); }
+        }
