@@ -17,3 +17,17 @@ cells = [
     md("""
 # Train one coding model for every Fenvyr language
 
+This notebook fine-tunes **Qwen2.5-Coder-1.5B-Instruct** (Apache-2.0) on real bug-fix commits from **CommitPackFT** (MIT) in C, C++, Rust, Go, JavaScript, React, TypeScript, Python and Java. The result is one model that covers all of them.
+
+**Status: this notebook has not been run yet.** It was written on a computer without a suitable graphics card. Expect to fix small things on the first run, and do not publish a score that you did not measure.
+
+Before you start, in the notebook settings: choose the **GPU T4** accelerator, switch the internet on, and add your Hugging Face token under Add-ons, Secrets, with the name `HF_TOKEN`.
+"""),
+    code("""
+%pip install -q -U "transformers>=4.51" "peft>=0.15" "accelerate>=1.6" bitsandbytes huggingface_hub
+"""),
+    code("""
+import json, random, torch
+from huggingface_hub import hf_hub_download
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
