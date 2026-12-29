@@ -147,3 +147,12 @@ function load(read) {
 module.exports = { load };
 """, "", "m.load(async () => '{\"a\":1}').then(v => assert.deepStrictEqual(v, { a: 1 }));")
 add("extra_brace", "javascript", "heldout", "check", 6, """
+function clamp(n, lo, hi) {
+  if (n < lo) {
+    return lo;
+  }
+  return n > hi ? hi : n;
+}}
+module.exports = { clamp };
+""", "", "assert.strictEqual(m.clamp(5, 0, 3), 3); assert.strictEqual(m.clamp(-1, 0, 3), 0); assert.strictEqual(m.clamp(2, 0, 3), 2);")
+add("last_item", "python", "heldout", "test", 2, """
