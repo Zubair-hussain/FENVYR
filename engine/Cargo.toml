@@ -9,3 +9,8 @@ description = "Local-first code engine: index, search, find errors, fix and audi
 name = "fenvyr-engine"
 path = "src/main.rs"
 
+[dependencies]
+anyhow = "1"
+ignore = "0.4"
+rayon = "1"
+regex = "1"
