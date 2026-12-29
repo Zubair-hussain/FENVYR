@@ -220,3 +220,9 @@ func (m *Model) fixes(raw json.RawMessage) {
 	}
 }
 
+// render turns an engine result into text for the transcript.
+func render(method string, raw json.RawMessage, streamed bool) string {
+	var r result
+	if err := json.Unmarshal(raw, &r); err != nil {
+		return red.Render("The engine sent something this version cannot read: " + err.Error())
+	}
