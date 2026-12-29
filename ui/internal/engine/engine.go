@@ -27,3 +27,14 @@ func (e Event) Text() string {
 	return s
 }
 
+// Client is one running engine. Calls are answered one at a time, in order.
+type Client struct {
+	cmd     *exec.Cmd
+	in      io.WriteCloser
+	writeMu sync.Mutex
+	mu      sync.Mutex
+	next    int
+	waiting map[int]*call
+	dead    error
+}
+
