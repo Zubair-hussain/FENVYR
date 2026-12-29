@@ -90,3 +90,9 @@ pub fn end_group(_: &Child) {}
 /// The command that downloads the models, for messages.
 pub const SETUP: &str = if cfg!(windows) { r"scripts\setup.ps1" } else { "scripts/setup.sh" };
 
+/// Windows does not end child processes with their parent. A job object does,
+/// so a crash never leaves a model server holding gigabytes of memory.
+#[cfg(windows)]
+pub struct Job(windows_sys::Win32::Foundation::HANDLE);
+#[cfg(windows)]
+unsafe impl Send for Job {}
