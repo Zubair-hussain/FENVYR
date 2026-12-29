@@ -19,3 +19,9 @@ use std::path::{Path, PathBuf};
 pub struct Manifest {
     pub name: String, pub version: String, pub about: String, pub author: String, pub license: String,
     pub kind: String, pub command: String, pub args: String,
+    #[serde(skip_serializing)] pub rules: String,
+    #[serde(skip_serializing)] pub system: String,
+    #[serde(skip_serializing)] pub prompt: String,
+    #[serde(skip_serializing)] pub run: Vec<String>,
+}
+
