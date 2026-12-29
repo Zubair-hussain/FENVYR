@@ -210,3 +210,8 @@ async function stream(method, params, on) {
   for (; ;) { const { value, done } = await rd.read(); if (done) break; buf += value; let i; while ((i = buf.indexOf('\n')) >= 0) { const v = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (v.error) throw Error(v.error); if (v.result) got = v.result; else on?.(v.event, v.data) } }
   if (!got) throw Error('the engine stopped before it finished'); return got;
 }
+const quiet = (m, p = {}) => stream(m, p).catch(() => null);
+const known = /^\/(errors|fix|undo|image|edit|video|chat|explain|search|find|symbol|docs|index|models)(?:\s+([\s\S]*))?$/;
+/** Turns what was typed into an engine method and its settings. */
+function plan(t, picture) {
+  if (picture && !t.startsWith('/')) return ['edit', { text: `"${picture}" ${t}` }];
