@@ -40,3 +40,9 @@ python bench/run.py --split heldout
 python bench/run.py --split heldout --methods patch
 ```
 
+Every task is in [`bench/tasks.py`](../bench/tasks.py), and every answer's outcome is in [`bench/results`](../bench/results).
+
+## Large projects
+
+35,605 files, 11,257,815 lines, 338 MB: five copies of the Go source code, with the functions and types renamed in each copy.
+
