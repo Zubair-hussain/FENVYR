@@ -188,3 +188,11 @@ func (m *Model) say(text string) { m.log = append(m.log, hang("● ", strings.Tr
 
 func (m *Model) did(ok bool, name, args, text string) {
 	dot := green.Render("● ")
+	if !ok {
+		dot = red.Render("● ")
+	}
+	head := bold.Render(name)
+	if args != "" {
+		head += "(" + ansi.Truncate(strings.ReplaceAll(clean(args), "\n", " "), 70, "…") + ")"
+	}
+	b := hang(dot, head, m.w)
