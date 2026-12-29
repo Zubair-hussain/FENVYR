@@ -39,3 +39,9 @@ func screen(t *testing.T, f *fake) *Model {
 	return m
 }
 
+func enter(m *Model, text string) {
+	m.input.SetValue(text)
+	_, c := m.Update(tea.KeyMsg{Type: tea.KeyEnter})
+	run(m, c)
+}
+
