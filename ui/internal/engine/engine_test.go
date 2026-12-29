@@ -47,3 +47,10 @@ func fake(t *testing.T) *Client {
 	return c
 }
 
+func TestCallsEventsAndErrors(t *testing.T) {
+	c := fake(t)
+	var events []string
+	r, err := c.Call("echo", map[string]any{"text": "hi"}, func(e Event) { events = append(events, e.Text()) })
+	if err != nil || string(r) != `"hi"` || len(events) != 1 || events[0] != "working" {
+		t.Fatalf("got %s %v %v", r, err, events)
+	}
