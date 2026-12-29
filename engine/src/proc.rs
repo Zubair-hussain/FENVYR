@@ -84,3 +84,9 @@ pub fn end_group(child: &Child) {
 }
 #[cfg(not(unix))]
 pub fn own_group(_: &mut Command) {}
+#[cfg(not(unix))]
+pub fn end_group(_: &Child) {}
+
+/// The command that downloads the models, for messages.
+pub const SETUP: &str = if cfg!(windows) { r"scripts\setup.ps1" } else { "scripts/setup.sh" };
+
