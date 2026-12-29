@@ -116,3 +116,9 @@ fn pick_device(list: &str) -> Option<String> {
         .map(|(id, _)| id.to_string())
 }
 
+fn random_key() -> String {
+    // RandomState is seeded by the operating system's random source.
+    use std::hash::{BuildHasher, Hasher};
+    (0..4).map(|i| { let mut h = std::collections::hash_map::RandomState::new().build_hasher(); h.write_u32(i); format!("{:016x}", h.finish()) }).collect()
+}
+
