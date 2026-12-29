@@ -26,3 +26,8 @@ if (-not (Test-Path (Join-Path $runtime 'llama-server.exe'))) {
     Expand-Archive $zip $runtime -Force
     Remove-Item $zip
 }
+if ($Small) {
+    Get-Checked 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' (Join-Path $models 'qwen2.5-coder-0.5b-instruct-q4_k_m.gguf') '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32'
+} else {
+    Get-Checked 'https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf' (Join-Path $models 'qwen2.5-coder-1.5b-instruct-q4_k_m.gguf') 'cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046'
+}
