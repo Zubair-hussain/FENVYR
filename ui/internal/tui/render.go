@@ -33,3 +33,9 @@ func clean(s string) string {
 	return control.ReplaceAllString(strings.ReplaceAll(s, "\t", "    "), "")
 }
 
+type place struct {
+	File string `json:"file"`
+	Line int    `json:"line"`
+	Text string `json:"text"`
+}
+
