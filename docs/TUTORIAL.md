@@ -148,3 +148,8 @@ There are three kinds: `audit` (a list of rules, like sightaud), `prompt` (instr
 
 Every command works without the interface, and `--json` gives output that other programs can read. Exit codes: `0` is fine, `1` means errors were found or left, `2` means the command could not run.
 
+```powershell
+fenvyr errors --json
+fenvyr fix --all --no-model
+fenvyr sightaud --fail-on critical
+```
