@@ -31,7 +31,7 @@ jobs:
           cp -r site/. public/
           rm -f public/*.py public/*.mjs public/card.html
           cp videos/intro.mp4 videos/[01]*.mp4 public/videos/
-          sed -i 's#\.\./videos/#videos/#g' public/index.html public/page.js
+          sed -i 's#\.\./videos/#videos/#g' public/*.html public/stories/*.html
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
