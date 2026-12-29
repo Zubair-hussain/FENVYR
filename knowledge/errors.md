@@ -189,3 +189,9 @@ Install it in the same environment with `python -m pip install name`. Do not giv
 ## TypeError | python | Wrong type or number of arguments
 Compare the call with the definition. Convert text with `int()` or `str()`.
 
+## UnboundLocalError; referenced before assignment | python | A local variable was read too early
+Assigning inside a function makes the name local. Pass it in, or use `nonlocal` or `global`.
+
+## RecursionError; maximum recursion depth | python | A function calls itself for ever
+Add or fix the case that stops it.
+
