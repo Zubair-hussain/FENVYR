@@ -9,3 +9,19 @@
 //! checked with the same tool that found the error, and taken back if the error
 //! is still there, a new one appears, or the change only hides the problem.
 
+use crate::diag::{check, trace, Diagnostic, Edit, Report};
+use crate::docs;
+use crate::index::{read_text, state_dir, words, Index};
+use crate::lang::{lex, Kind, Lang};
+use crate::model::{code_block, Model};
+use crate::proc::{run, which};
+use anyhow::{bail, Context, Result};
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::path::Path;
+use std::process::Command;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::LazyLock;
+use std::time::{Duration, Instant};
+
