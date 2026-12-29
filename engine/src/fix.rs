@@ -370,3 +370,8 @@ fn reindent(old: &[&str], new: &str) -> Vec<String> {
     out
 }
 
+/// Adds missing standard library imports. The model only sees part of the file,
+/// so it cannot do this itself, and Go refuses to build without them.
+fn go_imports(src: &str, eol: &str) -> String {
+    const STD: &[&str] = &["bufio", "bytes", "context", "encoding/json", "errors", "fmt", "io", "log", "maps", "math", "net/http", "os", "path/filepath", "slices", "sort", "strconv", "strings", "sync", "time", "unicode", "unicode/utf8"];
+    let code = lex(src.as_bytes(), Lang::Go).mask(src.as_bytes(), &[Kind::Code]);
