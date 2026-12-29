@@ -1,0 +1,51 @@
+1
+00:00:00,450 --> 00:00:01,909
+This is Fenvyr.
+
+2
+00:00:01,909 --> 00:00:05,499
+It fixes code, draws pictures and makes short videos,
+
+3
+00:00:05,499 --> 00:00:08,624
+with models that run on your own computer.
+
+4
+00:00:08,624 --> 00:00:10,195
+Let's start with code.
+
+5
+00:00:10,995 --> 00:00:14,404
+It reads your project and runs the real compiler.
+
+6
+00:00:14,404 --> 00:00:17,380
+Here it found four errors in a small Rust shop.
+
+7
+00:00:18,180 --> 00:00:19,701
+Then it repairs them.
+
+8
+00:00:19,701 --> 00:00:24,571
+Every change is checked before it is kept, and you see exactly what changed.
+
+9
+00:00:25,371 --> 00:00:26,822
+Three things matter.
+
+10
+00:00:26,822 --> 00:00:28,000
+It is free.
+
+11
+00:00:28,000 --> 00:00:29,741
+It works without the internet.
+
+12
+00:00:29,741 --> 00:00:32,334
+And it tells you when it could not fix something.
+
+13
+00:00:33,134 --> 00:00:35,276
+In the next lesson, we set it up.
