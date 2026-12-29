@@ -25,3 +25,12 @@ irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | i
 curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
 ```
 
+Then open a new terminal and run `fenvyr path/to/your/project`, or `fenvyr app path/to/your/project` for the window.
+
+The script puts the programs in `~/.fenvyr/app` and downloads the model runner and the model for code. It checks every file against a known hash, asks for no password and installs nothing outside your user folder. Run it again to update. You can [read it](../install.sh) [first](../install.ps1).
+
+| Option | Windows | macOS and Linux |
+|---|---|---|
+| Smaller model, 0.5 GB, for slow computers. It makes [more mistakes](BENCHMARKS.md) | `~\.fenvyr\app\scripts\setup.ps1 -Small` | `~/.fenvyr/app/scripts/setup.sh --small` |
+| Also pictures, videos and chat, 5.3 GB more | `~\.fenvyr\app\scripts\setup.ps1 -Create` | `~/.fenvyr/app/scripts/setup.sh --create` |
+
