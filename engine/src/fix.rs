@@ -530,3 +530,10 @@ mod tests {
         let w = Window::function("def f():\n  x\n\n  y\nz\n", Lang::Python, &ix, &at("a.py", 2), 80);
         assert_eq!((w.start, w.end), (0, 4));
     }
+    #[test] fn failing_tests_lead_to_the_code_they_call() {
+        let (d, ix) = setup(&[("calc.py", "def add(a, b):\n    return a - b\n"), ("test_calc.py", "from calc import add\n\ndef test_add():\n    assert add(1, 2) == 3\n")]);
+        let stop = STOP;
+        let t = fixer(d.path(), &ix, &stop).locate("Traceback (most recent call last):\n  File \"test_calc.py\", line 4, in test_add\nAssertionError").unwrap();
+        assert_eq!((t.file.as_str(), t.line), ("calc.py", 1));
+        assert!(t.help.contains("add(1, 2) == 3"));
+    }
