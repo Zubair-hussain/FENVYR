@@ -36,3 +36,29 @@ with sync_playwright() as w:
     pg.goto(url)
     pg.wait_for_selector("text=On this computer")
     pg.evaluate("document.querySelectorAll('#chats time').forEach(t => t.textContent = 'now')")
+    # The private folder name of this computer is not worth showing.
+    hide = f"""() => {{ const w = document.createTreeWalker(document.body, 4); let n; while (n = w.nextNode()) if (n.data.includes({json.dumps(str(pictures))})) n.data = n.data.replaceAll({json.dumps(str(pictures))}, 'your Fenvyr folder'); document.querySelectorAll('#chats time').forEach(t => t.textContent = 'now') }}"""
+    for k, i in enumerate(items):
+        pg.click(f"#chats .line >> text={i['text'].split(' ', 1)[1].capitalize()[:24]}")
+        pg.wait_for_selector("figure img, figure video")
+        pg.wait_for_selector(".coming", state="detached", timeout=30000)
+        pg.wait_for_timeout(500)
+        pg.evaluate(hide)
+        if i["method"] == "video":
+            v = pg.locator(".turn > figure video, .turn figure:not(.strip figure) video").last
+            v.scroll_into_view_if_needed()
+            pg.evaluate("document.querySelector('.turn video').pause()")
+            pg.wait_for_timeout(500)
+            r = v.bounding_box()
+            (WORK / "hole.json").write_text(json.dumps({"x": r["x"], "y": r["y"], "w": r["width"], "h": r["height"]}))
+            print("the film plays at", r)
+        pg.screenshot(path=str(WORK / f"app_{['image', 'edit', 'film'][k]}.png"))
+    pg.click("#made")
+    pg.wait_for_selector(".grid img")
+    pg.wait_for_timeout(1200)
+    pg.evaluate(hide)
+    pg.screenshot(path=str(WORK / "app_gallery.png"))
+    b.close()
+p.kill()
+p.wait()
+print("page problems:", problems or "none")
