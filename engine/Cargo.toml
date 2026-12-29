@@ -3,3 +3,9 @@ name = "fenvyr-engine"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+description = "Local-first code engine: index, search, find errors, fix and audit. No cloud calls."
+
+[[bin]]
+name = "fenvyr-engine"
+path = "src/main.rs"
+
