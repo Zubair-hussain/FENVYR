@@ -61,3 +61,11 @@ Memory: 570 MB at most. The index file is 43 MB. These times are for files that 
 python bench/scale.py C:\path\to\a\large\project
 ```
 
+## Speed of the model
+
+| Device | Reading | Writing |
+|---|---|---|
+| NVIDIA GTX 1050 | 323 tokens/s | 44 tokens/s |
+| Intel HD Graphics 630 | 33 tokens/s | 9 tokens/s |
+
+One run each, with `llama-bench`, 1.5B model, Q4_K_M. Fenvyr chooses the separate graphics card when there is one.
