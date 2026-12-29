@@ -51,3 +51,9 @@ Use `.get(i)`, which returns an Option, and check loop bounds: `0..v.len()`, not
 ## called `Option::unwrap()`; called `Result::unwrap()` | rust | unwrap on None or Err
 Handle the empty case with `match`, `if let`, `?` or `unwrap_or`.
 
+## attempt to subtract with overflow; attempt to add with overflow | rust | A number went out of range
+Unsigned numbers cannot go below zero. Use `checked_sub`, `saturating_sub`, or a signed type.
+
+## declared and not used | go | A variable is never used
+First check whether a later line was meant to use this variable: that is a common cause, and the right fix is to use it there. Delete it only if nothing needs it. To ignore a result, assign it to `_`.
+
