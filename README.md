@@ -32,3 +32,9 @@ curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.
 
 This installs the program in your user folder and downloads the model for code, 1.1 GB. Then open a new terminal and start it in your project:
 
+```sh
+fenvyr path/to/your/project
+```
+
+Pictures, videos and chat are 5.3 GB more: see [docs/INSTALL.md](docs/INSTALL.md), which also explains how to build it yourself.
+
