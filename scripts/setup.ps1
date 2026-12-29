@@ -31,3 +31,19 @@ if ($Small) {
 } else {
     Get-Checked 'https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf' (Join-Path $models 'qwen2.5-coder-1.5b-instruct-q4_k_m.gguf') 'cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046'
 }
+if ($Create) {
+    $draw = Join-Path $base 'runtime-image'
+    $pictures = Join-Path $models 'image'
+    New-Item -ItemType Directory -Force $draw, $pictures | Out-Null
+    if (-not (Test-Path (Join-Path $draw 'sd-cli.exe'))) {
+        $zip = Join-Path $base 'sd.zip'
+        Get-Checked 'https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-win-vulkan-x64.zip' $zip '8deed846e8ca3d3aff009f64bbde37b23719b9484e8fd091382640bfecce694a'
+        Expand-Archive $zip $draw -Force
+        Remove-Item $zip
+    }
+    Get-Checked 'https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf' (Join-Path $pictures 'flux-2-klein-4b-Q4_K_M.gguf') '0b25d143c8469b342bc5af3bce92b783bf6b0636d285f7b2f75e38af63af9a15'
+    Get-Checked 'https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors' (Join-Path $pictures 'flux2-vae.safetensors') 'ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04'
+    Get-Checked 'https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf' (Join-Path $models 'qwen3-4b-q4_k_m.gguf') '7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5'
+    if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { Write-Warning 'Videos and 4K pictures also need ffmpeg, which was not found. Get it from https://ffmpeg.org' }
+}
+Write-Host "`nReady. From now on Fenvyr works without the internet."
