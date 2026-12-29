@@ -86,3 +86,8 @@ jobs:
           else
             FENVYR_DOWNLOAD="file://$PWD/files" sh install.sh --small
           fi
+      - name: Find an error, fix it, and answer a question
+        env:
+          FENVYR_GPU_LAYERS: "0"
+        run: sh scripts/try.sh "$HOME/.fenvyr/app"
+
