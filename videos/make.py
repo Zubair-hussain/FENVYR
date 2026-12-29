@@ -7,3 +7,9 @@ shots.py and studio.py first. The voice is computer generated (Kokoro, Apache-2.
 import json, os, pathlib, re, subprocess, sys, textwrap
 from concurrent.futures import ProcessPoolExecutor
 
+HERE = pathlib.Path(__file__).resolve().parent
+WORK = HERE / "work"
+FPS = 30
+VOICE = "am_michael"
+
+
