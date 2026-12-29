@@ -40,3 +40,12 @@ pub fn run(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) 
     cmd.current_dir(dir).stdin(if input.is_some() { Stdio::piped() } else { Stdio::null() }).stdout(Stdio::piped()).stderr(Stdio::piped());
     no_window(cmd);
     own_group(cmd);
+    let mut child = cmd.spawn().with_context(|| format!("cannot start {name}"))?;
+    let _job = tie_to_us(&child);
+    let (mut so, mut se) = (child.stdout.take().unwrap(), child.stderr.take().unwrap());
+    let a = std::thread::spawn(move || { let mut b = vec![]; let _ = so.read_to_end(&mut b); b });
+    let b = std::thread::spawn(move || { let mut b = vec![]; let _ = se.read_to_end(&mut b); b });
+    if let (Some(text), Some(mut si)) = (input, child.stdin.take()) {
+        let text = text.to_string();
+        std::thread::spawn(move || { let _ = si.write_all(text.as_bytes()); });
+    }
