@@ -169,3 +169,9 @@ pub fn symbols_of(src: &[u8], lang: Lang) -> Vec<(String, &'static str, u32)> {
     out
 }
 
+// --------------------------------------------------------------------- build
+
+pub fn index_path(root: &Path) -> PathBuf { root.join(".fenvyr").join("index.bin") }
+
+/// Creates `.fenvyr/` with a .gitignore, so the index is never committed.
+pub fn state_dir(root: &Path) -> Result<PathBuf> {
