@@ -241,3 +241,14 @@ func Handler(a *App, host, key string) http.Handler {
 		w.WriteHeader(http.StatusNoContent)
 	})
 	handle("POST /api/call", func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			Method string         `json:"method"`
+			Params map[string]any `json:"params"`
+		}
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&req); err != nil || !allowed(req.Method, req.Params) {
+			http.Error(w, "unknown request", http.StatusBadRequest)
+			return
+		}
+		delete(req.Params, "add")
+		e, _ := a.now()
+		w.Header().Set("Content-Type", "application/x-ndjson")
