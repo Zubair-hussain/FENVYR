@@ -51,3 +51,8 @@ pub struct Report {
     pub skipped: Vec<String>,
 }
 
+// --------------------------------------------------------------------- trust
+
+fn trust_file() -> PathBuf { app_dir().join("trusted.json") }
+fn canonical(root: &Path) -> String { std::fs::canonicalize(root).unwrap_or_else(|_| root.into()).to_string_lossy().into_owned() }
+pub fn is_trusted(root: &Path) -> bool {
