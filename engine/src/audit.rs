@@ -131,3 +131,23 @@ mod tests {
     use super::*;
     use Lang::*;
     fn rules() -> Vec<Rule> { parse(include_str!("../../plugins/sightaud/rules.json")).unwrap() }
+    fn scan(src: &str, lang: Lang, path: &str) -> (Vec<Finding>, usize) {
+        static C: std::sync::LazyLock<Vec<Compiled>> = std::sync::LazyLock::new(|| compile(&rules()).unwrap());
+        super::scan(&C, src, lang, path)
+    }
+    #[test] fn every_rule_catches_its_bad_example_and_not_the_good_one() {
+        let all = rules();
+        for r in &all {
+            // The mark keeps the rules file itself from being flagged.
+            let (bad, good) = (r.bad.replace('¦', ""), r.good.replace('¦', ""));
+            assert!(!bad.is_empty() && !good.is_empty(), "{} needs both examples", r.id);
+            for &l in &r.languages {
+                let ids = |s: &str| scan(s, l, "a").0.into_iter().map(|f| f.rule).collect::<Vec<_>>();
+                assert!(ids(&bad).contains(&r.id), "{} misses {bad:?} in {l:?}", r.id);
+                assert!(!ids(&good).contains(&r.id), "{} wrongly flags {good:?} in {l:?}", r.id);
+            }
+        }
+        let mut ids: Vec<_> = all.iter().map(|r| &r.id).collect();
+        ids.sort(); ids.dedup();
+        assert_eq!(ids.len(), all.len());
+    }
