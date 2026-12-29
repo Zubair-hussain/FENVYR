@@ -13,3 +13,10 @@ Fenvyr's own code is MIT licensed. It uses these projects, which keep their own 
 | [Bubble Tea, Bubbles, Lip Gloss](https://github.com/charmbracelet) | Terminal interface | MIT |
 | ignore, regex, rayon, serde, serde_json, postcard, anyhow, ureq, windows-sys | Rust libraries | MIT or Apache-2.0 (some also Unlicense) |
 
+The 3B model of the same family is not offered by the setup script, because its license does not allow commercial use.
+
+Claude, Codex and Cursor are products of their owners. Fenvyr is not connected to them and does not use their code, models or services.
+
+## In the intro film
+
+Music: ["Free Uplifting Music"](https://freesound.org/people/Seth_Makes_Sounds/sounds/670819) by Seth_Makes_Sounds, CC0. Sound effects: Pixabay Content License.
