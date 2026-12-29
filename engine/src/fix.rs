@@ -67,3 +67,10 @@ pub const METHODS: &[&str] = &["compiler", "patch", "context", "loop"];
 struct Window { start: usize, end: usize }
 
 impl Fixer<'_> {
+    pub fn fix(&self, target: &Diagnostic, goal: &Goal) -> Result<Outcome> {
+        let path = self.root.join(&target.file);
+        let original = std::fs::read(&path).with_context(|| format!("cannot read {}", target.file))?;
+        let mut out = Outcome { fixed: false, target: target.clone(), attempts: vec![], diff: String::new(), verified_by: String::new(), note: String::new() };
+        let text = match String::from_utf8(original.clone()) { Ok(t) => t, Err(_) => bail!("{} is not UTF-8 text, so it was left alone", target.file) };
+        let lang = Lang::from_path(&target.file).unwrap_or(Lang::Text);
+
