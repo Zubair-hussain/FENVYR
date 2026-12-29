@@ -77,3 +77,8 @@ impl Lang {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Kind { Code, Comment, Str }
+
+pub struct Lexed {
+    pub kinds: Vec<Kind>,
