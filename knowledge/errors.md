@@ -99,3 +99,9 @@ Declare or import it. `window` and `document` do not exist in Node.
 ## Unexpected token; Unexpected end of input; missing ) | javascript | Syntax error
 Look just before the marked spot for a missing bracket, comma or quote. "Unexpected end" means a `{` or `(` was never closed. `Unexpected token '<'` in JSON means the server sent HTML.
 
+## Assignment to constant variable | javascript | A const was changed
+Use `let` if the value must change.
+
+## await is only valid | javascript | await outside an async function
+Mark the function `async`, or use a module (`.mjs` or `"type": "module"`).
+
