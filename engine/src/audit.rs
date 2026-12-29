@@ -16,3 +16,10 @@ use serde_json::json;
 use std::collections::BTreeMap;
 use std::path::Path;
 
+/// One rule, as written in a plugin's rules.json.
+#[derive(Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Rule {
+    pub id: String,
+    pub languages: Vec<Lang>,
+    pub severity: String,
