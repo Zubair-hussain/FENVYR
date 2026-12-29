@@ -25,3 +25,8 @@ pub struct Manifest {
     #[serde(skip_serializing)] pub run: Vec<String>,
 }
 
+#[derive(Serialize, Clone, Debug)]
+pub struct Plugin {
+    #[serde(flatten)] pub about: Manifest,
+    pub bundled: bool,
+    pub on: bool,
