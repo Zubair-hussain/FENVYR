@@ -135,3 +135,9 @@ Fix the spelling, add it to the interface, or narrow the union first.
 ## TS2532; TS18048; possibly 'undefined'; TS18047; possibly 'null' | typescript | The value may be missing
 Check it with `if (x)`, use `x?.y`, or give a default with `??`.
 
+## TS7006; implicitly has an 'any' type | typescript | A parameter has no type
+Write its type.
+
+## TS2304; Cannot find name | typescript | A name does not exist
+Import it, or install its types: `npm i -D @types/node`.
+
