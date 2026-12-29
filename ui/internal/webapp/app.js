@@ -281,3 +281,16 @@ async function gallery() {
   // Only what is on screen is loaded: a 4K picture is several megabytes.
   const see = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { see.unobserve(e.target); e.target.prepend(media(e.target.name)) } }), { root: $('log'), rootMargin: '200px' }); [...g.children].forEach(b => see.observe(b));
 }
+function ideas() { $('ideas').replaceChildren(...[['wrench', 'Find and fix the errors in this project', () => send('/fix', 'Find and fix the errors in this project')], ['image', 'Draw a red fox with a lantern in a snowy forest', () => put('Draw a red fox with a lantern in a snowy forest')], ['film', 'Make a 20 second video about the first snow', () => put('Make a 20 second video about the first snow')], own.sightaud?.on ? ['shield', 'Check this project for security problems', () => send('/sightaud', 'Check this project for security problems')] : null].filter(Boolean).map(([i, t, f]) => press('', f, icon(i), t))) }
+
+$('new').onclick = fresh; $('made').onclick = gallery; $('plug').onclick = plugins; $('openp').onclick = folder;
+$('hide').onclick = $('show').onclick = () => document.body.classList.toggle('closed'); $('pclose').onclick = close; $('toggle').onclick = () => panel($('panel').hidden);
+$('stop').onclick = () => api('cancel', { method: 'POST' }); $('access').onclick = access; $('file').onchange = e => { upload(e.target.files[0]); e.target.value = '' };
+$('where').onclick = () => pop($('where'), false, ...home.projects.map(p => opt('folder', base(p), p, () => p == home.root || open(p), p == home.root)), el('hr'), opt('plus', 'Open a folder', '', folder));
+$('model').onclick = () => pop($('model'), true, opt('mark', 'Auto', 'The coding model for code, the general one for the rest', () => { model = ''; state() }, !model), ...models.map(m => opt('mark', nice(m.name), (m.bytes / 1e9).toFixed(1) + ' GB, on this computer', () => { model = m.name; state() }, model == m.name)));
+$('plus').onclick = () => pop($('plus'), true, opt('image', 'Add a picture', 'PNG or JPEG, to change it', () => $('file').click()), el('hr'), ...commands.slice(0, 5).map(c => opt(c[2], c[1], '', () => choose(c))));
+$('box').onsubmit = e => { e.preventDefault(); if (run) return; const t = $('q').value; $('q').value = ''; grow(); menu(); send(t) };
+$('q').oninput = () => { pick = 0; grow(); state(); menu() };
+$('q').onpaste = e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); upload(f) } };
+$('box').ondragover = e => e.preventDefault(); $('box').ondrop = e => { e.preventDefault(); upload(e.dataTransfer.files[0]) };
+$('q').onkeydown = e => {
