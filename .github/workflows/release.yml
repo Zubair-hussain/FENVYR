@@ -77,3 +77,12 @@ jobs:
         with:
           name: ${{ matrix.name }}
           path: files
+      - name: Install as a user would
+        run: |
+          (cd files && { if command -v sha256sum >/dev/null; then sha256sum fenvyr-*; else shasum -a 256 fenvyr-*; fi; } > SHA256SUMS)
+          if [ "$RUNNER_OS" = Windows ]; then
+            export FENVYR_DOWNLOAD="file:///$(cygpath -m "$PWD/files")"
+            powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Small
+          else
+            FENVYR_DOWNLOAD="file://$PWD/files" sh install.sh --small
+          fi
