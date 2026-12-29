@@ -126,3 +126,8 @@ pub fn markdown(a: &Audit) -> String {
     s + "These are pattern checks. They show where to look; a clean result does not prove the project is safe.\n"
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use Lang::*;
+    fn rules() -> Vec<Rule> { parse(include_str!("../../plugins/sightaud/rules.json")).unwrap() }
