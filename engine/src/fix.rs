@@ -504,3 +504,11 @@ mod tests {
         assert!(undo(d.path()).is_err());
         assert_eq!(std::fs::read_to_string(d.path().join("a.c")).unwrap(), "my own edit");
     }
+    #[test] fn cheating_answers_are_refused() {
+        let old = ["a();", "b();", "c();", "d();", "e();"];
+        let v = |s: &str| s.split('\n').map(String::from).collect::<Vec<_>>();
+        assert!(guard(&old, &v("a();")).is_err());
+        assert!(guard(&old, &v("a();\nb();\n// ... \nd();\ne();")).is_err());
+        assert!(guard(&old, &v("a();\nb();\nc() as any;\nd();\ne();")).is_err());
+        assert!(guard(&old, &v("a();\nb(1);\nc();\nd();\ne();")).is_ok());
+    }
