@@ -148,3 +148,10 @@ func (c *Client) handle(line []byte) {
 		if w.onEvent != nil {
 			w.onEvent(Event{m.Event, m.Data})
 		}
+	case m.Error != "":
+		w.done <- reply{err: errors.New(m.Error)}
+	default:
+		w.done <- reply{result: m.Result}
+	}
+}
+
