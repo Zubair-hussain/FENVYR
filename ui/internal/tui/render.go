@@ -51,3 +51,8 @@ type diagnostic struct {
 	Help     string `json:"help"`
 }
 
+type pluginInfo struct {
+	Name, Command, Args, About string
+	On, Bundled                bool
+}
+
