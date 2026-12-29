@@ -92,3 +92,10 @@ func Start(root string) (*Client, error) {
 	return startCommand(exec.Command(path, "--root", root, "serve"))
 }
 
+func startCommand(cmd *exec.Cmd) (*Client, error) {
+	hideWindow(cmd)
+	in, err := cmd.StdinPipe()
+	if err != nil {
+		return nil, err
+	}
+	out, err := cmd.StdoutPipe()
