@@ -60,3 +60,8 @@ fn check(m: &Manifest) -> Result<()> {
     }
 }
 
+/// Reads and checks one plugin folder.
+pub fn read(from: &Path) -> Result<Plugin> {
+    let text = std::fs::read_to_string(from.join("plugin.json")).with_context(|| format!("there is no plugin.json in {}", from.display()))?;
+    let about: Manifest = serde_json::from_str(&text).context("plugin.json is not valid")?;
+    check(&about)?;
