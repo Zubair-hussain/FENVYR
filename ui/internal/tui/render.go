@@ -341,3 +341,13 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			}
 			p("%s  %s  %s", state, title.Render(fmt.Sprintf("/%-12s", clean(g.Command))), clean(g.About))
 		}
+	case "explain", "ask", "chat":
+		if !streamed && r.Answer != "" {
+			p("%s", clean(r.Answer))
+		}
+		if len(r.Sources) > 0 {
+			p("%s", dim.Render("Read: "+clean(strings.Join(r.Sources, ", "))))
+		}
+		if u := r.Usage; u != nil && u.Seconds > 0 {
+			p("%s", dim.Render(fmt.Sprintf("%s, %.0f tokens a second, on this computer", u.Model, float64(u.Tokens)/u.Seconds)))
+		}
