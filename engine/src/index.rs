@@ -313,3 +313,8 @@ impl Index {
             symbols: self.symbols.len(), terms: self.terms.len(), skipped: self.skipped, updated, removed, languages }
     }
 
+    fn posting(&self, id: u32) -> &[(u32, u16)] {
+        let p = &self.postings;
+        &p.entries[p.offsets[id as usize] as usize..p.offsets[id as usize + 1] as usize]
+    }
+
