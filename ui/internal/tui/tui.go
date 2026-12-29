@@ -176,3 +176,10 @@ func (m *Model) welcome() string {
 	return lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(accent).Width(max(w, 1)).MaxWidth(max(m.w, 1)).Render(body)
 }
 
+// hang writes text after a mark and keeps later lines aligned with the first.
+func hang(mark, text string, width int) string {
+	in := lipgloss.Width(mark)
+	lines := strings.Split(ansi.Wrap(text, max(width-in-1, 8), " "), "\n")
+	return mark + strings.Join(lines, "\n"+strings.Repeat(" ", in))
+}
+
