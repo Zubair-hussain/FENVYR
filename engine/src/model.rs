@@ -138,3 +138,11 @@ mod tests {
         assert_eq!(pick_device(l).as_deref(), Some("Vulkan1"));
         assert_eq!(pick_device("Available devices:\n  Vulkan0: Intel(R) HD Graphics\n"), None);
     }
+    #[test] fn code_is_taken_out_of_replies() {
+        assert_eq!(code_block("Sure:\n```rust\n  a\nb\n```\nDone").unwrap(), "  a\nb");
+        assert_eq!(code_block("```\n```").unwrap(), "");
+        assert_eq!(code_block("x = 1\n").unwrap(), "x = 1");
+        assert!(code_block("```rust\ncut off").is_none());
+        assert!(code_block("  ").is_none());
+    }
+}
