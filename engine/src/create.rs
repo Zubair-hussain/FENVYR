@@ -203,3 +203,9 @@ fn backend(exe: &Path) -> Option<String> {
     let o = crate::proc::run(Command::new(exe).arg("--list-devices"), Path::new("."), None, Duration::from_secs(20)).ok()?;
     pick(&o.stdout)
 }
+fn pick(list: &str) -> Option<String> {
+    list.lines().filter_map(|l| l.trim().split_once('\t')).find(|(_, n)| ["NVIDIA", "GeForce", "Radeon RX", "Radeon Pro", "Arc(TM)"].iter().any(|k| n.contains(k))).map(|(d, _)| d.to_string())
+}
+
+fn ffmpeg() -> Result<PathBuf> { which("ffmpeg").context("videos and 4K need ffmpeg, which is not installed. Get it from https://ffmpeg.org") }
+
