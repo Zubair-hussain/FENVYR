@@ -386,3 +386,8 @@ fn go_imports(src: &str, eol: &str) -> String {
         let at = i + "import (".len();
         return format!("{}{}{}", &src[..at], missing.iter().map(|m| format!("{eol}\t{m}")).collect::<String>(), &src[at..]);
     }
+    let Some(m) = Regex::new(r"(?m)^package \w+[^\r\n]*").unwrap().find(src) else { return src.to_string() };
+    let add = if missing.len() == 1 { format!("{eol}{eol}import {}", missing[0]) } else { format!("{eol}{eol}import ({}{eol})", missing.iter().map(|m| format!("{eol}\t{m}")).collect::<String>()) };
+    format!("{}{add}{}", &src[..m.end()], &src[m.end()..])
+}
+
