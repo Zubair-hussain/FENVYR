@@ -353,3 +353,8 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, c
 		}
 	case tea.MouseMsg:
+		var c tea.Cmd
+		m.view, c = m.view.Update(msg)
+		return m, c
+	}
+	before := m.input.Value()
