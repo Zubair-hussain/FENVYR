@@ -23,3 +23,8 @@ h2{font-size:50px;font-weight:600;margin-bottom:34px}
 .w div .g.d{display:inline-block;width:100%;background:#17492a;color:#eef2ee}.w div .r.d{display:inline-block;width:100%;background:#562327;color:#f2eeee}
 </style><div id="bg"></div><div id="s"></div><div id="cap"></div><div id="bar"></div>
 <script>
+let V,cur=-1,parts=[];const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tint=l=>{const e=esc(l.length>116?l.slice(0,115)+'…':l);
+ if(/^\+(?!\+)/.test(l))return`<span class="g d">${e}</span>`;if(/^-(?!-)/.test(l))return`<span class="r d">${e}</span>`;
+ if(/^FIXED|\bworked\b|^ok$/.test(l))return`<span class=g>${e}</span>`;
+ if(/^NOT FIXED|error:|^HIGH|^CRITICAL|\bfailed\b|Error/.test(l))return`<span class=r>${e}</span>`;
