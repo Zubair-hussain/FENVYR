@@ -55,3 +55,8 @@ func run(m *Model, c tea.Cmd) {
 		for _, c := range msg {
 			run(m, c)
 		}
+	case resultMsg:
+		m.Update(msg)
+	}
+}
+
