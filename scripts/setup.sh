@@ -65,3 +65,9 @@ case "$(uname -s)-$(uname -m)" in
         if vulkan; then runner=ubuntu-vulkan-arm64 run_hash=c2e14056d197001d32c8523199348dbbb74e6d348bb3ec632d11093399eaa4e8
         else runner=ubuntu-arm64 run_hash=3faec8796c792c4bdc9f84259646ea86b5f396c030b83ddc1d9cd51bb0308586; fi ;;
     *) fail "there is no ready-made model runner for $(uname -s) $(uname -m). On Windows, use scripts/setup.ps1." ;;
+esac
+
+if [ -x "$base/runtime/llama-server" ]; then echo "Already here: $base/runtime/llama-server"
+elif [ -n "$runner" ]; then
+    get "https://github.com/ggml-org/llama.cpp/releases/download/b13751/llama-b13751-bin-$runner.tar.gz" "$base/llama.tar.gz" "$run_hash"
+    unpack "$base/llama.tar.gz" llama-server "$base/runtime"
