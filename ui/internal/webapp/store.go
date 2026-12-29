@@ -26,3 +26,11 @@ type chat struct {
 	Items json.RawMessage `json:"items"`
 }
 
+func dataDir() string {
+	if d := os.Getenv("FENVYR_HOME"); d != "" {
+		return d
+	}
+	home, _ := os.UserHomeDir()
+	return filepath.Join(home, ".fenvyr")
+}
+
