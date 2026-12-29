@@ -19,8 +19,9 @@ jobs:
           - { name: linux-arm64, os: ubuntu-24.04-arm, goos: linux, builds: "linux-arm64:aarch64-unknown-linux-musl:arm64" }
           # Mac machines are scarce, so one builds both.
           - { name: macos, os: macos-latest, goos: darwin, builds: "macos-arm64:aarch64-apple-darwin:arm64 macos-x64:x86_64-apple-darwin:amd64" }
-    name: build ${{ matrix.name }}
+    name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -51,55 +52,28 @@ jobs:
             (cd ui && GOARCH="$goarch" go build -trimpath -ldflags "-s -w" -o "../dist/fenvyr$exe" .)
             sh scripts/package.sh "$name"
           done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ${{ matrix.name }}
-          path: release-files/*
-          if-no-files-found: error
-
-  try:
-    needs: build
-    # A system whose build is missing fails here, without holding up the others.
-    if: ${{ !cancelled() }}
-    name: try ${{ matrix.name }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: windows, os: windows-latest }
-          - { name: linux-x64, os: ubuntu-latest }
-          - { name: linux-arm64, os: ubuntu-24.04-arm }
-          - { name: macos, os: macos-latest }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: ${{ matrix.name }}
-          path: files
       - name: Install as a user would
         run: |
-          (cd files && { if command -v sha256sum >/dev/null; then sha256sum fenvyr-*; else shasum -a 256 fenvyr-*; fi; } > SHA256SUMS)
+          (cd release-files && { if command -v sha256sum >/dev/null; then sha256sum fenvyr-*; else shasum -a 256 fenvyr-*; fi; } > SHA256SUMS)
           if [ "$RUNNER_OS" = Windows ]; then
-            export FENVYR_DOWNLOAD="file:///$(cygpath -m "$PWD/files")"
+            export FENVYR_DOWNLOAD="file:///$(cygpath -m "$PWD/release-files")"
             powershell.exe -NoProfile -ExecutionPolicy Bypass -File install.ps1 -Small
           else
-            FENVYR_DOWNLOAD="file://$PWD/files" sh install.sh --small
+            FENVYR_DOWNLOAD="file://$PWD/release-files" sh install.sh --small
           fi
       - name: Find an error, fix it, and answer a question
         env:
           FENVYR_GPU_LAYERS: "0"
         run: sh scripts/try.sh "$HOME/.fenvyr/app"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.name }}
+          path: release-files/fenvyr-*
+          if-no-files-found: error
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build, try]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
