@@ -60,3 +60,9 @@ func (a *App) Close() {
 	}
 }
 
+func (a *App) open(root string) error {
+	root = strings.Trim(strings.TrimSpace(root), `"`)
+	if !filepath.IsAbs(root) {
+		return errors.New(`write the full path of the folder, such as C:\code\shop`)
+	}
+	root = filepath.Clean(root)
