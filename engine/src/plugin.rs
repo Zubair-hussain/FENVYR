@@ -37,3 +37,8 @@ pub struct Plugin {
 /// Names a plugin may not take, because the program already uses them.
 pub const TAKEN: &[&str] = &["index", "search", "find", "symbol", "errors", "fix", "undo", "explain", "ask", "chat", "docs", "trust", "untrust", "models", "model", "status", "serve", "image", "edit", "video", "plugin", "plugins", "clear", "help", "quit", "exit", "app", "cancel"];
 
+const BUNDLED: &[(&str, &str)] = &[
+    (include_str!("../../plugins/sightaud/plugin.json"), include_str!("../../plugins/sightaud/rules.json")),
+    (include_str!("../../plugins/review/plugin.json"), ""),
+];
+
