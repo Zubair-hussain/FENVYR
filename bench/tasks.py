@@ -61,3 +61,12 @@ pub fn shout(s: String) -> String {
 }
 
 pub fn both(s: String) -> (String, usize) {
+    let up = shout(s);
+    // The length of the original text.
+    let n = {
+        s.len()
+    };
+    (up, n)
+}
+""", "", 'assert_eq!(both("ab".to_string()), ("AB".to_string(), 2));')
+add("not_mut", "rust", "practice", "check", 4, """
