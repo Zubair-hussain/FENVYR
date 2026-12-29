@@ -144,3 +144,12 @@ datasets: [bigcode/commitpackft]
 pipeline_tag: text-generation
 tags: [code, bug-fix, gguf]
 ---
+# Fenvyrr 1.5B
+
+A fine-tune of [{BASE}](https://huggingface.co/{BASE}) on real bug-fix commits in C, C++, Rust, Go, JavaScript, React, TypeScript, Python and Java, made for [Fenvyr](https://github.com/Zubair-hussain/FENVYR).
+
+| FenvyrBench, 24 held-out tasks | Repaired |
+|---|---|
+| This model | {FIXED} |
+| Base model | {BASE_FIXED} |
+
