@@ -1,14 +1,19 @@
 package webapp
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
 )
@@ -24,10 +29,20 @@ func (f *fake) Cancel() {}
 
 func app(f *fake) *App { return &App{engine: f, root: "."} }
 
+// sign does what the page does, with a new nonce each time.
+var count int
+
+func sign(r *http.Request, key, body string, age time.Duration) {
+	count++
+	at, nonce, sum := strconv.FormatInt(time.Now().Add(-age).UnixMilli(), 10), fmt.Sprintf("%032d", count), sha256.Sum256([]byte(body))
+	b := hex.EncodeToString(sum[:])
+	r.Header.Set(signHeader, strings.Join([]string{at, nonce, b, hex.EncodeToString(newGuard(key).code(r.Method, r.URL.RequestURI(), at, nonce, b))}, "."))
+}
+
 func post(f *fake, host, key, body string) *httptest.ResponseRecorder {
 	r := httptest.NewRequest(http.MethodPost, "/api/call", strings.NewReader(body))
 	r.Host = host
-	r.Header.Set("X-Fenvyr-Key", key)
+	sign(r, key, body, 0)
 	w := httptest.NewRecorder()
 	Handler(app(f), "127.0.0.1:9", "secret").ServeHTTP(w, r)
 	return w
@@ -55,6 +70,45 @@ func TestOnlyThePageWithTheKeyGetsIn(t *testing.T) {
 	}
 }
 
+func TestACodeWorksOnceAndOnlyForItsOwnRequest(t *testing.T) {
+	const body = `{"method":"errors"}`
+	h := Handler(app(&fake{}), "127.0.0.1:9", "secret")
+	send := func(method, path, body, code string) int {
+		r := httptest.NewRequest(method, path, strings.NewReader(body))
+		r.Host = "127.0.0.1:9"
+		r.Header.Set(signHeader, code)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	code := func(age time.Duration) string {
+		r := httptest.NewRequest("POST", "/api/call", nil)
+		sign(r, "secret", body, age)
+		return r.Header.Get(signHeader)
+	}
+	c := code(0)
+	if send("POST", "/api/cancel", body, c) != 403 || send("POST", "/api/call?x=1", body, c) != 403 {
+		t.Error("a code worked for another address")
+	}
+	if send("POST", "/api/call", body, c) != 200 {
+		t.Error("a good request was refused")
+	}
+	if send("POST", "/api/call", body, c) != 403 {
+		t.Error("a code worked twice")
+	}
+	if send("POST", "/api/call", `{"method":"fix"}`, code(0)) != 403 {
+		t.Error("a changed request was accepted")
+	}
+	if send("POST", "/api/call", body, code(2*time.Minute)) != 403 || send("POST", "/api/call", body, code(-2*time.Minute)) != 403 {
+		t.Error("a code from another time was accepted")
+	}
+	for _, bad := range []string{"", "...", "secret", c + ".", strings.Replace(c, ".", ".x", 1)} {
+		if send("POST", "/api/call", body, bad) != 403 {
+			t.Errorf("%q was accepted", bad)
+		}
+	}
+}
+
 func TestProgressThenResult(t *testing.T) {
 	got := strings.Split(strings.TrimSpace(post(&fake{}, "127.0.0.1:9", "secret", `{"method":"index"}`).Body.String()), "\n")
 	if len(got) != 2 || !strings.Contains(got[0], "reading") || !strings.Contains(got[1], `"result"`) {
@@ -75,7 +129,7 @@ func TestOnlyFilesFromTheGalleryAreServed(t *testing.T) {
 	}{{"fox.png", "secret", 200}, {"fox.png", "wrong", 403}, {"../secret.png", "secret", 400}, {`..\secret.png`, "secret", 400}, {"notes.txt", "secret", 400}, {"gone.png", "secret", 404}} {
 		r := httptest.NewRequest(http.MethodGet, "/api/media?name="+url.QueryEscape(c.name), nil)
 		r.Host = "127.0.0.1:9"
-		r.Header.Set("X-Fenvyr-Key", c.key)
+		sign(r, c.key, "", 0)
 		w := httptest.NewRecorder()
 		Handler(app(&fake{}), "127.0.0.1:9", "secret").ServeHTTP(w, r)
 		if w.Code != c.code || strings.Contains(w.Body.String(), "private") {
@@ -87,7 +141,7 @@ func TestOnlyFilesFromTheGalleryAreServed(t *testing.T) {
 func ask(a *App, method, path, body string) *httptest.ResponseRecorder {
 	r := httptest.NewRequest(method, path, strings.NewReader(body))
 	r.Host = "127.0.0.1:9"
-	r.Header.Set("X-Fenvyr-Key", "secret")
+	sign(r, "secret", body, 0)
 	w := httptest.NewRecorder()
 	Handler(a, "127.0.0.1:9", "secret").ServeHTTP(w, r)
 	return w
