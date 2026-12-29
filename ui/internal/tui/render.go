@@ -237,3 +237,10 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			}
 			p("    %-12v %.0f lines", l[0], l[1])
 		}
+	case "search", "find":
+		for _, h := range r.Hits {
+			p("%s  %s", h.place(), clean(h.Text))
+		}
+		if len(r.Hits) == 0 {
+			p("Nothing found.")
+		}
