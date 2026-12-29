@@ -136,3 +136,9 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             }
             o += &format!("{} of {} fixed\n", r["fixed"], r["total"]);
         }
+        "undo" => o += &format!("Restored {}\n", list(&r["restored"]).iter().map(s).collect::<Vec<_>>().join(", ")),
+        "facts" => {
+            for f in list(&r["frames"]) { o += &format!("{}:{}  {}\n", s(&f["file"]), f["line"], s(&f["text"])); }
+            for d in list(&r["docs"]) { o += &format!("\n{} ({})\n{}\n", s(&d["title"]), s(&d["source"]), s(&d["body"]).lines().take(14).collect::<Vec<_>>().join("\n")); }
+            if !o.is_empty() { o += "\n"; }
+        }
