@@ -227,3 +227,8 @@ fn camera(i: usize, frames: u32) -> String {
     format!("zoompan=z='{z}':x='{x}':y='{y}':d={frames}")
 }
 
+pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, cancel: &AtomicBool, progress: Progress) -> Result<()> {
+    if shots.is_empty() { bail!("a video needs at least one picture"); }
+    const FPS: f64 = 30.0;
+    let (w, h) = dimensions(&shots[0].picture)?;
+    let (w, h) = if w > h { (1920, 1080) } else if h > w { (1080, 1920) } else { (1080, 1080) };
