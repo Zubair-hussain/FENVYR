@@ -172,3 +172,11 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             for d in list(&r["docs"]) { o += &format!("{} ({})\n{}\n\n", s(&d["title"]), s(&d["source"]), s(&d["body"])); }
             if o.is_empty() { o += "Nothing found in the offline documentation.\n"; }
         }
+        "models" => {
+            for m in list(&r["models"]) { o += &format!("{}  {} MB\n", s(&m["name"]), m["bytes"].as_u64().unwrap_or(0) / 1_000_000); }
+            if o.is_empty() { o += "No models installed. Put a .gguf file in ~/.fenvyr/models\n"; }
+        }
+        _ => o += &format!("{}\n", serde_json::to_string_pretty(&json!(r)).unwrap_or_default()),
+    }
+    o
+}
