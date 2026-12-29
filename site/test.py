@@ -5,6 +5,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
 ICONS = "[...document.querySelectorAll('link[rel=icon], link[rel=apple-touch-icon], link[rel=manifest]')].map(l => l.href)"
+FACTS = "JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@graph'].map(x => x['@type'])"
 here, bad = pathlib.Path(__file__).parent, []
 
 
@@ -52,12 +53,13 @@ with sync_playwright() as p:
     check("every picture is there", page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)") == [], page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)"))
     there = lambda l: pathlib.Path(unquote(urlsplit(l).path).lstrip("/")).exists()
     icons = page.evaluate(ICONS); check("the tab and phone icons are there", len(icons) == 4 and all(map(there, icons)), icons)
+    check("the front page has a clear title for search engines", page.locator("h1").inner_text().split() == ["Meet", "Fenvyr"] and page.evaluate(FACTS) == ["SoftwareApplication"] + ["VideoObject"] * 12, page.evaluate(FACTS))
     names = page.evaluate("[...document.querySelectorAll('.case, .post')].map(a => a.getAttribute('href'))"); check("three case studies and four articles", len(names) == 7, names)
     for name in names:
         page.goto((here / name).as_uri()); page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')"); page.wait_for_timeout(150)
         links = page.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith('file:'))")
         gone = [l for l in links + page.evaluate(ICONS) if not there(l)] + page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
-        check(f"{name} reads well", page.locator("article p").count() >= 5 and len(page.evaluate(ICONS)) == 4 and not gone, gone)
+        check(f"{name} reads well", page.locator("article p").count() >= 5 and len(page.evaluate(ICONS)) == 4 and page.evaluate(FACTS) == ["Article", "BreadcrumbList"] and not gone, gone)
     plain = browser.new_context(java_script_enabled=False).new_page(); plain.goto((here / "index.html").as_uri())
     check("the page also shows without scripts", all(plain.locator(q).count() == n and plain.locator(q).first.is_visible() for q, n in ((".film-card", 11), (".case", 3), (".post", 4), (".feat", 3), ("#report", 1))))
     browser.close()
