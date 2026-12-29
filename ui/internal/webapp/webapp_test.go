@@ -62,3 +62,10 @@ func TestProgressThenResult(t *testing.T) {
 	}
 }
 
+func TestOnlyFilesFromTheGalleryAreServed(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("FENVYR_GALLERY", filepath.Join(dir, "gallery"))
+	_ = os.Mkdir(filepath.Join(dir, "gallery"), 0o755)
+	_ = os.WriteFile(filepath.Join(dir, "gallery", "fox.png"), []byte("fox"), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, "gallery", "notes.txt"), []byte("private"), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, "secret.png"), []byte("private"), 0o644)
