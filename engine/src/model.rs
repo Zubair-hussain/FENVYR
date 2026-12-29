@@ -16,3 +16,10 @@ pub struct ModelFile { pub name: String, pub path: PathBuf, pub bytes: u64 }
 
 /// Installed models, smallest first.
 pub fn installed() -> Vec<ModelFile> {
+    let mut v: Vec<ModelFile> = std::fs::read_dir(app_dir().join("models")).into_iter().flatten().flatten()
+        .filter(|e| e.path().extension().is_some_and(|x| x == "gguf"))
+        .map(|e| ModelFile { name: e.path().file_stem().unwrap_or_default().to_string_lossy().into(), bytes: e.metadata().map_or(0, |m| m.len()), path: e.path() }).collect();
+    v.sort_by_key(|m| m.bytes);
+    v
+}
+
