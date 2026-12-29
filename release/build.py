@@ -57,3 +57,29 @@ def example(row, lang):
     b = tok(f"```{lang}\\n{new.rstrip()}\\n```" + tok.eos_token, add_special_tokens=False)["input_ids"]
     if len(a) + len(b) > MAX_TOKENS:
         return None
+    # -100 means: learn to write the answer, not the question.
+    return {"input_ids": a + b, "labels": [-100] * len(a) + b}
+
+data = []
+for folder, lang in LANGS.items():
+    path = hf_hub_download("bigcode/commitpackft", f"data/{folder}/data.jsonl", repo_type="dataset")
+    rows = [json.loads(l) for l in open(path, encoding="utf-8")]
+    random.shuffle(rows)
+    kept = []
+    for r in rows:
+        e = example(r, lang)
+        if e:
+            kept.append(e)
+        if len(kept) == PER_LANGUAGE:
+            break
+    print(f"{lang:<12}{len(kept)} examples")
+    data += kept
+random.shuffle(data)
+valid, train = data[:200], data[200:]
+print(len(train), "for training,", len(valid), "for checking")
+'''),
+    md("## Training"),
+    code("""
+from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from transformers import DataCollatorForSeq2Seq, Trainer, TrainingArguments
+
