@@ -81,3 +81,18 @@ fi
 hub=https://huggingface.co
 if [ "$small" = 1 ]; then
     get "$hub/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf" "$models/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf" 1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32
+else
+    get "$hub/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf" "$models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf" cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046
+fi
+
+if [ "$create" = 1 ]; then
+    if [ -x "$base/runtime-image/sd-cli" ] || { [ -z "$draw" ] && has sd-cli; }; then echo "Already here: sd-cli"
+    elif [ -n "$draw" ]; then
+        get "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1352-400a530/sd-master-400a530-bin-$draw.zip" "$base/sd.zip" "$draw_hash"
+        unpack "$base/sd.zip" sd-cli "$base/runtime-image"
+    else fail "stable-diffusion.cpp has no ready-made program for this computer. Build it from https://github.com/leejet/stable-diffusion.cpp, put sd-cli on your PATH and run this script again."; fi
+    mkdir -p "$models/image"
+    get "$hub/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf" "$models/image/flux-2-klein-4b-Q4_K_M.gguf" 0b25d143c8469b342bc5af3bce92b783bf6b0636d285f7b2f75e38af63af9a15
+    get "$hub/black-forest-labs/FLUX.2-klein-4B/resolve/main/vae/diffusion_pytorch_model.safetensors" "$models/image/flux2-vae.safetensors" ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04
+    get "$hub/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf" "$models/qwen3-4b-q4_k_m.gguf" 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+    has ffmpeg || echo "Videos and 4K pictures also need ffmpeg, which was not found. Install it with your package manager (on a Mac: brew install ffmpeg)."
