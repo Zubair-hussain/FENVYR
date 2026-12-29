@@ -46,3 +46,14 @@ Only commits whose message says that they fix something are used, and only small
     code('''
 FIX = ("fix", "bug", "error", "crash", "wrong", "incorrect", "missing")
 
+def example(row, lang):
+    old, new, why = row["old_contents"], row["new_contents"], row["subject"].strip()
+    if not old.strip() or not new.strip() or old == new or not any(w in why.lower() for w in FIX):
+        return None
+    system = f"You repair {lang} code. You reply with one code block and nothing else. You never delete working code, never add placeholder comments, and never silence an error instead of fixing it."
+    user = f"File: {row['new_file']}\\nProblem: {why}\\n\\nThe file:\\n```{lang}\\n{old.rstrip()}\\n```\\n\\nReply with the corrected version in one code block. Change only what the problem needs."
+    head = tok.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": user}], tokenize=False, add_generation_prompt=True)
+    a = tok(head, add_special_tokens=False)["input_ids"]
+    b = tok(f"```{lang}\\n{new.rstrip()}\\n```" + tok.eos_token, add_special_tokens=False)["input_ids"]
+    if len(a) + len(b) > MAX_TOKENS:
+        return None
