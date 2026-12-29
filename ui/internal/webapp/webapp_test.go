@@ -55,3 +55,10 @@ func TestOnlyThePageWithTheKeyGetsIn(t *testing.T) {
 	}
 }
 
+func TestProgressThenResult(t *testing.T) {
+	got := strings.Split(strings.TrimSpace(post(&fake{}, "127.0.0.1:9", "secret", `{"method":"index"}`).Body.String()), "\n")
+	if len(got) != 2 || !strings.Contains(got[0], "reading") || !strings.Contains(got[1], `"result"`) {
+		t.Errorf("got %q", got)
+	}
+}
+
