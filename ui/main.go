@@ -121,3 +121,11 @@ func openBrowser(url string) {
 		}
 	}
 	name, args := "xdg-open", []string{url}
+	switch runtime.GOOS {
+	case "windows":
+		name, args = "rundll32", []string{"url.dll,FileProtocolHandler", url}
+	case "darwin":
+		name = "open"
+	}
+	_ = exec.Command(name, args...).Start()
+}
