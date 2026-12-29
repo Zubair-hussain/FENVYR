@@ -19,3 +19,9 @@ use std::process::Command;
 use std::sync::LazyLock;
 use std::time::Duration;
 
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Diagnostic {
+    pub file: String,
+    pub line: u32,
+    pub col: u32,
+    pub severity: String,
