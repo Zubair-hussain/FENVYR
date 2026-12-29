@@ -119,3 +119,20 @@ For a video, the chat model writes the scenes, the picture model draws them, and
 fenvyr video "the fox finds its way home" --pictures one.png,two.png --music song.mp3 --seconds 20
 ```
 
+## 11. Add a plugin
+
+A plugin is a folder with a `plugin.json`. This one adds `/names`:
+
+```json
+{
+  "name": "names",
+  "version": "1.0.0",
+  "about": "Suggests clearer names for one file",
+  "kind": "prompt",
+  "command": "names",
+  "args": "file",
+  "system": "You suggest clearer names for variables and functions. At most five, each with a reason.",
+  "prompt": "Suggest better names.\n\n{file}"
+}
+```
+
