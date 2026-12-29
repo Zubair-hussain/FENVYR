@@ -173,3 +173,9 @@ function show() {
   $('log').replaceChildren(...(chat?.items || []).map(turn)); tick(); $('log').scrollTo(0, 1e9);
   document.querySelectorAll('#side nav button').forEach(b => b.classList.remove('on')); side(); state();
 }
+function page(id, title, about, ...body) { $('main').classList.remove('start'); $('title').textContent = ''; $('log').replaceChildren(el('div', 'page', el('h1', '', title), el('p', '', about), ...body)); $('log').scrollTop = 0; chat = null; side(); document.querySelectorAll('#side nav button').forEach(b => b.classList.toggle('on', b.id == id)) }
+
+/* ---------- Sidebar ---------- */
+function ago(t) { const m = (Date.now() - new Date(t)) / 60000; return m < 1 ? 'now' : m < 60 ? Math.floor(m) + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : m < 10080 ? Math.floor(m / 1440) + 'd' : Math.floor(m / 10080) + 'w' }
+/** A line in the sidebar. A button cannot hold another button, so it is a div that acts as one. */
+function entry(label, f, on, ...k) { const e = el('div', 'line' + (on ? ' on' : ''), ...k); e.tabIndex = 0; e.setAttribute('role', 'button'); e.title = label; if (on) e.setAttribute('aria-current', 'true'); e.onclick = f; e.onkeydown = v => { if (v.target == e && (v.key == 'Enter' || v.key == ' ')) { v.preventDefault(); f() } }; return e }
