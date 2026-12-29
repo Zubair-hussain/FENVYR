@@ -28,3 +28,10 @@ func TestRecord(t *testing.T) {
 	lipgloss.SetColorProfile(termenv.TrueColor)
 	lipgloss.SetHasDarkBackground(true)
 	c, err := engine.Start(os.Getenv("FENVYR_ROOT"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	cols, rows, _ := strings.Cut(os.Getenv("FENVYR_SIZE"), "x")
+	w, _ := strconv.Atoi(cols)
+	h, _ := strconv.Atoi(rows)
