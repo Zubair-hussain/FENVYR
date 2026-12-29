@@ -328,3 +328,8 @@ fn relative(p: &str, root: &Path, prefix: &str) -> Option<String> {
 #[derive(Serialize, Debug, Clone, PartialEq)]
 pub struct Frame { pub file: String, pub line: u32, pub in_project: bool, pub text: String }
 
+/// Pulls every file:line out of a pasted error, panic or stack trace and
+/// matches it to a file in the project.
+pub fn trace(root: &Path, ix: &Index, text: &str) -> Vec<Frame> {
+    static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(
+        r#"File "([^"]+)", line (\d+)|((?:[A-Za-z]:)?[\w@%+~ ./\\-]*[\w-]+\.(?:rs|go|tsx?|jsx?|mjs|cjs|mts|py|cpp|cc|cxx|c|hpp|h|java|cs|kt|swift|php|rb))(?::(\d+)|\((\d+)|:line (\d+)| on line (\d+))"#).unwrap());
