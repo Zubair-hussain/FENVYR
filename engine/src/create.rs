@@ -180,3 +180,15 @@ pub fn draw(k: &Kit, d: &Drawing, out: &Path, cancel: &AtomicBool, progress: Pro
     Ok(())
 }
 
+/// Gives the driver time to free the memory of one model before the next one
+/// asks for it. Changing at once has crashed an old driver.
+pub fn settle() { std::thread::sleep(Duration::from_secs(3)); }
+
+/// `the way home --pictures a.png,b.png` is a text and a list.
+pub fn pictures_in(text: &str) -> (&str, Option<&str>) {
+    match text.split_once("--pictures") {
+        Some((t, list)) if !list.trim().is_empty() => (if t.trim().is_empty() { "my video" } else { t.trim() }, Some(list.trim())),
+        _ => (text, None),
+    }
+}
+
