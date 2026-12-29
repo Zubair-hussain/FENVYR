@@ -422,3 +422,10 @@ impl Engine {
         Ok(json!({ "answer": a, "sources": sources, "usage": u }))
     }
 
+    fn say(&self, system: &str, prompt: String, max: usize, emit: Emit) -> Result<(String, Value)> {
+        let m = self.model.as_ref().context("no model is loaded")?;
+        let (a, u) = m.chat(&[("system", system.into()), ("user", prompt)], 0.1, max, &self.cancel, &mut |t| emit("token", json!(t)))?;
+        Ok((a, json!({ "model": m.name, "tokens": u.tokens, "seconds": u.seconds })))
+    }
+}
+
