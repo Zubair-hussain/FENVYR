@@ -1,0 +1,43 @@
+1
+00:00:00,450 --> 00:00:03,216
+Here are the measured results, good and bad.
+
+2
+00:00:04,016 --> 00:00:09,548
+On 24 small tasks that were not used for tuning, it really repaired 20.
+
+3
+00:00:09,548 --> 00:00:12,118
+Every repair had to pass a hidden test.
+
+4
+00:00:12,118 --> 00:00:15,687
+On this set, the first method alone did slightly better.
+
+5
+00:00:15,687 --> 00:00:19,313
+The later methods helped on the practice tasks, but not here.
+
+6
+00:00:20,113 --> 00:00:21,780
+It also has limits.
+
+7
+00:00:21,780 --> 00:00:25,104
+2 repairs passed the visible check, but were wrong.
+
+8
+00:00:25,104 --> 00:00:26,731
+These tasks are small.
+
+9
+00:00:26,731 --> 00:00:32,027
+And it was not measured against Claude or Codex, which use far larger models.
+
+10
+00:00:32,827 --> 00:00:37,217
+Everything is open, so you can check it yourself, and help make it better.
+
+11
+00:00:38,017 --> 00:00:39,543
+Thank you for watching.
