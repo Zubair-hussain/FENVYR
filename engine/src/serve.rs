@@ -272,3 +272,28 @@ impl Engine {
         let limit = p["limit"].as_u64().unwrap_or(20) as usize;
         let mut results: Vec<Outcome> = vec![];
 
+        // Find the problem before loading a model, which takes seconds.
+        let mut command_output = String::new();
+        let mut before = None;
+        let mut queue: Vec<Diagnostic> = vec![];
+        if !argv.is_empty() {
+            if !trusted { bail!("running a command needs trust. Run `trust` in this folder first"); }
+            progress(&format!("running {}", argv.join(" ")));
+            let o = fix::run_command(&self.root, &argv)?;
+            if o.ok { return Ok(json!({ "results": [], "fixed": 0, "total": 0, "message": "the command already passes" })); }
+            command_output = format!("{}\n{}", o.stdout, o.stderr);
+        } else {
+            let place = if p["all"] == true { None } else { Some(self.place(text).context("say what to fix: FILE:LINE, --all, or --run \"command\"")?) };
+            let r = diag::check(&self.root, self.ix.as_ref().unwrap(), place.as_ref().map(|x| x.0.as_str()), trusted, &progress);
+            queue = match &place {
+                Some((f, l)) => r.diagnostics.iter().filter(|d| d.file == *f).min_by_key(|d| (d.line.abs_diff(*l), !d.is_error())).filter(|d| d.line.abs_diff(*l) <= 3).cloned().into_iter().collect(),
+                None => r.diagnostics.iter().filter(|d| d.is_error()).cloned().collect(),
+            };
+            if let (Some((f, l)), true) = (&place, queue.is_empty()) { bail!("no checker reports a problem near {f}:{l}. If it fails when it runs, use --run \"command\""); }
+            before = Some(r);
+        }
+        if (!argv.is_empty() || !queue.is_empty()) && p["no_model"] != true && methods.iter().any(|m| m != "compiler") | methods.is_empty() {
+            let all_easy = !queue.is_empty() && queue.iter().all(|d| !d.edits.is_empty());
+            if !all_easy { if let Err(e) = self.load_model(p, emit) { progress(&format!("no model: {e:#}")); } }
+        }
+
