@@ -8,3 +8,10 @@ case "$1" in windows-*) exe=.exe ;; esac
 rm -rf "release-files/$name"
 mkdir -p "release-files/$name/scripts"
 cp "dist/fenvyr$exe" "dist/fenvyr-engine$exe" LICENSE THIRD_PARTY_NOTICES.md README.md "release-files/$name/"
+if [ -n "$exe" ]; then
+    cp scripts/setup.ps1 "release-files/$name/scripts/"
+    (cd "release-files/$name" && powershell.exe -NoProfile -Command "Compress-Archive -Path * -DestinationPath '../$name.zip' -Force")
+else
+    cp scripts/setup.sh "release-files/$name/scripts/"
+    chmod 755 "release-files/$name/fenvyr" "release-files/$name/fenvyr-engine" "release-files/$name/scripts/setup.sh"
+    tar -czf "release-files/$name.tar.gz" -C "release-files/$name" .
