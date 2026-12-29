@@ -80,3 +80,7 @@ func TestACrashedEngineDoesNotHangTheInterface(t *testing.T) {
 	if _, err := c.Call("die", nil, nil); err == nil {
 		t.Fatal("expected an error")
 	}
+	if _, err := c.Call("echo", nil, nil); err == nil {
+		t.Fatal("expected later calls to fail too")
+	}
+}
