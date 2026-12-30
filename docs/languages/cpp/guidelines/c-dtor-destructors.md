@@ -1,0 +1,9 @@
+# C.dtor: Destructors
+
+"Does this class need a destructor?" is a surprisingly insightful design question.
+For most classes the answer is "no" either because the class holds no resources or because destruction is handled by [the rule of zero](#rc-zero);
+that is, its members can take care of themselves as concerns destruction.
+If the answer is "yes", much of the design of the class follows (see [the rule of five](#rc-five)).
+
+---
+Source: C++ Core Guidelines by Bjarne Stroustrup, Herb Sutter and contributors, https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines. Licence: their own MIT-style licence, in docs/languages/licences.
