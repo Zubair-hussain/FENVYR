@@ -1,0 +1,31 @@
+# Window: external property
+
+The **`external`** read-only property of the `Window` interface returns an instance of the `External` interface, which was intended to contain functions related to adding external search providers to the browser. However, this is now deprecated, and the contained methods are now dummy functions that do nothing as per spec.
+
+## Instance methods
+
+The `External` object has the following methods:
+
+<table class="fullwidth-table">
+  <tbody>
+    <tr>
+      <th>Method</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td>
+        <code>AddSearchProvider(descriptionURL)</code>
+      </td>
+      <td>
+        Dummy function; does nothing. Used to <a href="/en-US/docs/Web/XML/Guides/OpenSearch">register search descriptions</a>.
+      </td>
+    </tr>
+    <tr>
+      <td><code>IsSearchProviderInstalled()</code></td>
+      <td>Dummy function; does nothing.</td>
+    </tr>
+  </tbody>
+</table>
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/Window/external. Licence: CC BY-SA 2.5, code examples CC0.
