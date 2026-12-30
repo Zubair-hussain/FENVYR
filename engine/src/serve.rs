@@ -56,11 +56,9 @@ impl Engine {
 
     /// `file.rs:12`, checked to be a real file inside the project.
     fn place(&self, s: &str) -> Option<(String, u32)> {
-        let (f, l) = s.trim().rsplit_once(':')?;
-        let f = f.replace('\\', "/");
-        let f = f.trim_start_matches("./");
+        let (f, l) = split_place(s)?;
         let ix = self.ix.as_ref()?;
-        ix.files.iter().find(|r| r.path == f).map(|r| r.path.clone()).zip(l.parse().ok())
+        ix.files.iter().find(|r| r.path == f).map(|r| (r.path.clone(), l))
     }
 
     pub fn call(&mut self, method: &str, p: &Value, emit: Emit) -> Result<Value> {
@@ -283,7 +281,10 @@ impl Engine {
             if o.ok { return Ok(json!({ "results": [], "fixed": 0, "total": 0, "message": "the command already passes" })); }
             command_output = format!("{}\n{}", o.stdout, o.stderr);
         } else {
-            let place = if p["all"] == true { None } else { Some(self.place(text).context("say what to fix: FILE:LINE, --all, or --run \"command\"")?) };
+            let place = if p["all"] == true { None } else { Some(self.place(text).with_context(|| match split_place(text) {
+                Some((f, _)) => format!("{f} is not a source file in this project"),
+                None => "say what to fix: FILE:LINE, --all, or --run \"command\"".into(),
+            })?) };
             let r = diag::check(&self.root, self.ix.as_ref().unwrap(), place.as_ref().map(|x| x.0.as_str()), trusted, &progress);
             queue = match &place {
                 Some((f, l)) => r.diagnostics.iter().filter(|d| d.file == *f).min_by_key(|d| (d.line.abs_diff(*l), !d.is_error())).filter(|d| d.line.abs_diff(*l) <= 3).cloned().into_iter().collect(),
@@ -373,7 +374,7 @@ impl Engine {
             let from = self.ix.as_ref().unwrap().enclosing(file, *line).map_or(0, |s| s.line as usize - 1).max((*line as usize).saturating_sub(40));
             let to = (*line as usize + 20).min(lines.len());
             frames = json!([{ "file": file, "line": line, "in_project": true, "text": target.trim() }]);
-            docs = docs::beside_code(target, lang.map(|l| l.name()));
+            docs = docs::for_line(target, lang.map(|l| l.name()));
             prompt = format!("From {file}:\n```{}\n{}\n```\n\nExplain what line {line} does and why it is there:\n`{}`", lang.map_or("", |l| l.name()), lines[from..to].join("\n"), target.trim());
         } else {
             let f = diag::trace(&self.root, self.ix.as_ref().unwrap(), text);
@@ -429,6 +430,14 @@ impl Engine {
     }
 }
 
+/// Reads FILE:LINE, and FILE:LINE:COLUMN as the list of errors prints it.
+fn split_place(s: &str) -> Option<(String, u32)> {
+    let (f, l) = s.trim().rsplit_once(':')?;
+    let l: u32 = l.parse().ok()?;
+    let (f, l) = f.rsplit_once(':').and_then(|(f, n)| Some((f, n.parse().ok()?))).unwrap_or((f, l));
+    Some((f.replace('\\', "/").trim_start_matches("./").to_string(), l))
+}
+
 pub fn serve(mut engine: Engine) -> Result<()> {
     let cancel = engine.cancel.clone();
     let out = Arc::new(Mutex::new(std::io::stdout()));
@@ -460,4 +469,13 @@ pub fn serve(mut engine: Engine) -> Result<()> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test] fn a_place_can_have_a_column() {
+        for s in ["web/a.js:2", "web/a.js:2:22", " ./web\\a.js:2:1 "] { assert_eq!(split_place(s), Some(("web/a.js".into(), 2)), "{s}"); }
+        for s in ["a.js", "a.js:x", "why does it fail?"] { assert_eq!(split_place(s), None, "{s}"); }
+    }
 }
