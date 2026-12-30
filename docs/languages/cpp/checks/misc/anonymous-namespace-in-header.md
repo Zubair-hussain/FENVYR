@@ -1,0 +1,18 @@
+# misc-anonymous-namespace-in-header
+
+Finds anonymous namespaces in headers.
+
+Anonymous namespaces in headers can lead to One Definition Rule (ODR)
+violations because each translation unit including the header will get its
+own unique version of the symbols. This increases binary size and can cause
+confusing link-time errors.
+
+## References
+
+This check corresponds to the CERT C++ Coding Standard rule
+[DCL59-CPP. Do not define an unnamed namespace in a header file](https://cmu-sei.github.io/secure-coding-standards/sei-cert-cpp-coding-standard/rules/declarations-and-initialization-dcl/dcl59-cpp/).
+
+Corresponding cpplint.py check name: `build/namespaces`.
+
+---
+Source: clang-tidy by the LLVM project, https://clang.llvm.org/extra/clang-tidy/checks/misc/anonymous-namespace-in-header.html. Licence: Apache-2.0 with LLVM exceptions.
