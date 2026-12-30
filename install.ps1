@@ -1,8 +1,8 @@
 # Installs Fenvyr on Windows:
 #   irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
-# To choose options, download this file and run it with -Small, -Create (see
+# To choose options, download this file and run it with -Small, -Large, -Create (see
 # scripts/setup.ps1) or -NoModels. Nothing is installed outside your user folder.
-param([switch]$Small, [switch]$Create, [switch]$NoModels)
+param([switch]$Small, [switch]$Large, [switch]$Create, [switch]$NoModels)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 & {
@@ -44,7 +44,7 @@ $ProgressPreference = 'SilentlyContinue'
         $key.Close()
     }
     if (-not $NoModels) {
-        $options = @(); if ($Small) { $options += '-Small' }; if ($Create) { $options += '-Create' }
+        $options = @(); if ($Small) { $options += '-Small' }; if ($Large) { $options += '-Large' }; if ($Create) { $options += '-Create' }
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $app 'scripts\setup.ps1') @options
         if ($LASTEXITCODE -ne 0) { throw 'The models could not be set up. Run the last command again.' }
     }
