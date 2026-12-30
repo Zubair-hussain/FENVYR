@@ -62,6 +62,9 @@ pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
     out
 }
 
+/// The manuals that came with the program, next to it in docs/manuals.pack.
+fn shipped() -> Option<std::path::PathBuf> { Some(std::env::current_exe().ok()?.canonicalize().ok()?.parent()?.join("docs").join("manuals.pack")).filter(|p| p.is_file()) }
+
 pub fn docs_dir() -> std::path::PathBuf { app_dir().join("docs") }
 
 /// Copies Markdown and text files into the offline library.
@@ -79,6 +82,9 @@ pub fn add(path: &Path) -> Result<usize> {
     if n == 0 { bail!("no .md, .txt or .rst files found in {}", path.display()); }
     Ok(n)
 }
+
+/// The folders of docs/languages.
+const MANUALS: &[&str] = &["browser", "cpp", "css", "go", "html", "java", "javascript", "nodejs", "python", "react", "rust", "typescript"];
 
 /// The language a question is about: its own words win over the open file.
 fn meant<'a>(terms: &[String], lang: Option<&'a str>) -> Option<&'a str> {
@@ -120,7 +126,7 @@ fn score(name: &str, title: &str, low: &str, terms: &[String], lang: Option<&str
     let exact = (named / own.len().max(1) as f32).min(1.0);
     let mut path = name.split('/');
     let top = path.next().unwrap_or("");
-    let place = match lang { Some(l) if l == top => 3.0, Some(l) if related(l, top) => 1.0, Some(_) if name.contains('/') => -3.0, _ => 0.0 };
+    let place = match lang { Some(l) if l == top => 3.0, Some(l) if related(l, top) => 1.0, Some(l) if l == "nodejs" && top == "javascript" => 0.0, Some(_) if MANUALS.contains(&top) => return None, _ => 0.0 };
     // To learn something, the tutorial and the language reference come before the special parts.
     let kind = match path.next().unwrap_or("") {
         "tutorial" | "book" | "examples" | "guide" | "statements" | "handbook-v2" | "learn" | "specification" => 2.0, "reference" | "operators" | "guidelines" | "effective-go" => 1.5,
@@ -150,14 +156,15 @@ fn user_docs(query: &str, lang: Option<&str>, limit: usize) -> Vec<Doc> {
         // "for loop" asks for the word itself, "loop for a list" does not.
         if w.len() > 1 && (!small || w == "for" && (query.contains("for loop") || query.contains("for statement"))) && !terms.iter().any(|t| t == w) { terms.push(stem(w)); }
     }
-    if terms.is_empty() || !docs_dir().is_dir() { return vec![]; }
+    if terms.is_empty() { return vec![]; }
     let lang = meant(&terms, lang);
     if terms.len() > 1 { terms.retain(|t| meant(std::slice::from_ref(t), None).is_none()); }
     if terms.is_empty() { return vec![]; }
-    let files: Vec<_> = ignore::WalkBuilder::new(docs_dir()).build().flatten().filter(|e| e.file_type().is_some_and(|t| t.is_file())).collect();
+    let own = ignore::WalkBuilder::new(docs_dir()).build().flatten().filter(|e| e.file_type().is_some_and(|t| t.is_file())).map(|e| e.into_path());
+    let files: Vec<_> = shipped().into_iter().chain(own).collect();
     let mut best: Vec<(f32, Doc)> = files.par_iter().flat_map_iter(|e| {
-        let Ok(text) = std::fs::read_to_string(e.path()) else { return vec![] };
-        let name = e.path().strip_prefix(docs_dir()).unwrap_or(e.path()).to_string_lossy().replace('\\', "/");
+        let Ok(text) = std::fs::read_to_string(e) else { return vec![] };
+        let name = e.strip_prefix(docs_dir()).unwrap_or(e).to_string_lossy().replace('\\', "/");
         // A pack holds many pages: a mark, the page's name, then the page.
         let pages: Vec<(&str, &str)> = if name.ends_with(".pack") { text.split('\u{1e}').filter_map(|p| p.split_once('\n')).collect() } else { vec![(name.as_str(), text.as_str())] };
         pages.into_par_iter().flat_map_iter(|(name, page)| {
@@ -193,6 +200,7 @@ mod tests {
         let events = ask(&["for", "loop"], Some("python"), "python/library/asyncio-eventloop", "Event loop: Examples", "Run the event loop and wait for it");
         assert!(loops > events);
         assert_eq!(ask(&["zebra"], None, "python/tutorial/x", "Lists", "nothing about it"), None);
+        assert_eq!(ask(&["for", "loop"], Some("python"), "go/tutorial/loops", "For loops", "a for loop"), None);
         assert_eq!(count("before the loop, for x", "for"), 1);
         assert_eq!((stem("dictionaries").as_str(), stem("class").as_str()), ("dictionary", "class"));
     }
