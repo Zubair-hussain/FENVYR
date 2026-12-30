@@ -1,0 +1,11 @@
+# Runners
+
+**Source code:** `Lib/asyncio/runners.py`
+
+This section outlines high-level asyncio primitives to run asyncio code.
+
+They are built on top of an `event loop` with the aim
+to simplify async code usage for common wide-spread scenarios.
+
+---
+Source: Python documentation, https://docs.python.org/3/library/asyncio-runner.html. Licence: PSF License 2, examples 0BSD.
