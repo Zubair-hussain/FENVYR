@@ -70,7 +70,7 @@ Pictures, videos and chat are 5.3 GB more: see [docs/INSTALL.md](docs/INSTALL.md
 | `/explain src/main.rs:17`, or paste an error | understand it |
 | `/search where is the token checked` | find code by what it is about |
 | `/find text` and `/symbol name` | find exact text, or a definition |
-| `/docs E0382` | read offline documentation |
+| `/docs python for loop` | read the [official manuals](docs/languages) offline |
 | `/plugins` | see your plugins |
 
 `fenvyr app` opens the same thing in a window. Every command also works in scripts: `fenvyr sightaud --fail-on high`.
@@ -98,6 +98,8 @@ On 24 small mistakes in JavaScript, Python, Rust and Go that were not used for t
 |---|---|---|---|
 | 1.5B model (the default) | 24 | **20** | 2 |
 | 0.5B model | 24 | **14** | 4 |
+
+The small model has since been replaced by [Fenvyr Coder 0.5B](https://huggingface.co/zubairH123/fenvyr-coder-0.5b), trained for repairs. In a separate run it repaired 18 of these tasks, and the old one 14.
 
 Trying more methods did not raise this score: the first method alone repaired 21. The tasks are only a few lines long, and there are few of them.
 
