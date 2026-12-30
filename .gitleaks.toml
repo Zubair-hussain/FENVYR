@@ -1,0 +1,7 @@
+# The manuals of the languages show example keys and tokens. They are not ours and open nothing.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Example keys in the official manuals"
+paths = ['''^docs/languages/''']
