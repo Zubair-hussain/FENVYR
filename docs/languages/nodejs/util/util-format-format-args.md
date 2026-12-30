@@ -1,0 +1,72 @@
+# Util: util.format(format[, ...args])
+
+* `format` {string} A `printf`-like format string.
+
+The `util.format()` method returns a formatted string using the first argument
+as a `printf`-like format string which can contain zero or more format
+specifiers. Each specifier is replaced with the converted value from the
+corresponding argument. Supported specifiers are:
+
+* `%s`: `String` will be used to convert all values except `BigInt`, `Object`
+  and `-0`. `BigInt` values will be represented with an `n` and Objects that
+  have neither a user defined `toString` function nor `Symbol.toPrimitive` function are inspected using `util.inspect()`
+  with options `{ depth: 0, colors: false, compact: 3 }`.
+* `%d`: `Number` will be used to convert all values except `BigInt` and
+  `Symbol`.
+* `%i`: `parseInt(value, 10)` is used for all values except `BigInt` and
+  `Symbol`.
+* `%f`: `parseFloat(value)` is used for all values except `Symbol`.
+* `%j`: JSON. Replaced with the string `'[Circular]'` if the argument contains
+  circular references.
+* `%o`: `Object`. A string representation of an object with generic JavaScript
+  object formatting. Similar to `util.inspect()` with options
+  `{ showHidden: true, showProxy: true }`. This will show the full object
+  including non-enumerable properties and proxies.
+* `%O`: `Object`. A string representation of an object with generic JavaScript
+  object formatting. Similar to `util.inspect()` without options. This will show
+  the full object not including non-enumerable properties and proxies.
+* `%c`: `CSS`. This specifier is ignored and will skip any CSS passed in.
+* `%%`: single percent sign (`'%'`). This does not consume an argument.
+* Returns: {string} The formatted string
+
+If a specifier does not have a corresponding argument, it is not replaced:
+
+```js
+util.format('%s:%s', 'foo');
+// Returns: 'foo:%s'
+```
+
+Values that are not part of the format string are formatted using
+`util.inspect()` if their type is not `string`.
+
+If there are more arguments passed to the `util.format()` method than the
+number of specifiers, the extra arguments are concatenated to the returned
+string, separated by spaces:
+
+```js
+util.format('%s:%s', 'foo', 'bar', 'baz');
+// Returns: 'foo:bar baz'
+```
+
+If the first argument does not contain a valid format specifier, `util.format()`
+returns a string that is the concatenation of all arguments separated by spaces:
+
+```js
+util.format(1, 2, 3);
+// Returns: '1 2 3'
+```
+
+If only one argument is passed to `util.format()`, it is returned as it is
+without any formatting:
+
+```js
+util.format('%% %s');
+// Returns: '%% %s'
+```
+
+`util.format()` is a synchronous method that is intended as a debugging tool.
+Some input values can have a significant performance overhead that can block the
+event loop. Use this function with care and never in a hot code path.
+
+---
+Source: Node.js documentation, https://nodejs.org/api/util.html. Licence: MIT.
