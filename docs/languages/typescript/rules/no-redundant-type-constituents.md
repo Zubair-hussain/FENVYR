@@ -1,0 +1,111 @@
+# no redundant type constituents
+
+> 🛑 This file is source code, not the primary documentation location! 🛑
+>
+> See **https://typescript-eslint.io/rules/no-redundant-type-constituents/** for documentation.
+
+Some types can override some other types ("constituents") in a union or intersection and/or be overridden by some other types.
+TypeScript's set theory of types includes cases where a constituent type might be useless in the parent union or intersection.
+
+Within `|` unions:
+
+- `any` and `unknown` "override" all other union members
+- `never` is dropped from unions in any position except when in a return type position
+- primitive types such as `string` "override" any of their literal types such as `""`
+- array types such as `string[]` "override" any tuple types of their element type such as `[string]`
+- wider object types "override" narrower inline object types with the same properties
+
+Within `&` intersections:
+
+- `any` and `never` "override" all other intersection members
+- `unknown` is dropped from intersections
+- literal types "override" any primitive types in an intersection
+- literal types such as `""` "override" any of their primitive types such as `string`
+- tuple types such as `[string]` "override" any array types of their element type such as `string[]`
+- narrower object types "override" wider inline object types with the same properties
+
+## Examples
+
+```ts
+type UnionAny = any | 'foo';
+type UnionUnknown = unknown | 'foo';
+type UnionNever = never | 'foo';
+
+type UnionBooleanLiteral = boolean | false;
+type UnionNumberLiteral = number | 1;
+type UnionStringLiteral = string | 'foo';
+type UnionArrayTuple = string[] | [string];
+type UnionObjectLiteral = { a: string } | { a: 'foo' };
+
+type IntersectionAny = any & 'foo';
+type IntersectionUnknown = string & unknown;
+type IntersectionNever = string | never;
+
+type IntersectionBooleanLiteral = boolean & false;
+type IntersectionNumberLiteral = number & 1;
+type IntersectionStringLiteral = string & 'foo';
+type IntersectionArrayTuple = string[] & [string];
+type IntersectionObjectLiteral = { a: string } & { a: 'foo' };
+```
+
+```ts
+type UnionAny = any;
+type UnionUnknown = unknown;
+type UnionNever = never;
+
+type UnionBooleanLiteral = boolean;
+type UnionNumberLiteral = number;
+type UnionStringLiteral = string;
+type UnionArrayTuple = string[];
+type UnionObjectLiteral = { a: string };
+
+type IntersectionAny = any;
+type IntersectionUnknown = string;
+type IntersectionNever = string;
+
+type IntersectionBooleanLiteral = false;
+type IntersectionNumberLiteral = 1;
+type IntersectionStringLiteral = 'foo';
+type IntersectionArrayTuple = [string];
+type IntersectionObjectLiteral = { a: 'foo' };
+```
+
+## Limitations
+
+This rule plays it safe and only compares:
+
+- bottom types and top types with any other type
+- literal types with primitive types
+- tuple types with array types
+- object types that have the same properties
+
+Object types are only reported if they're written inline, such as `{ a: 1 }`, and not if they're referred to by name, such as an interface.
+They're only compared if [`strictNullChecks`](https://www.typescriptlang.org/tsconfig#strictNullChecks) is enabled.
+
+## When Not To Use It
+
+Some projects choose to occasionally intentionally include a redundant type constituent for documentation purposes.
+For example, the following code includes `string` in a union even though the `unknown` makes it redundant:
+
+```ts
+/**
+ * Normally a string name, but sometimes arbitrary unknown data.
+ */
+type NameOrOther = string | unknown;
+```
+
+If you strongly feel a preference for these unnecessary type constituents, this rule might not be for you.
+
+## Further Reading
+
+- [Union Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#union-types)
+- [Intersection Types](https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types)
+- [Bottom Types](https://en.wikipedia.org/wiki/Bottom_type)
+- [Top Types](https://en.wikipedia.org/wiki/Top_type)
+
+## Related To
+
+- [no-duplicate-type-constituents](./no-duplicate-type-constituents.mdx)
+
+---
+Source: typescript-eslint, https://typescript-eslint.io/rules/no-redundant-type-constituents. Licence: MIT.
