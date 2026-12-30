@@ -1,0 +1,32 @@
+# CSS environment variables
+
+The **CSS environment variables** module defines the concept of environment variables and the `env` function. Environment variables work similarly to [custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--*) and the `var` function, except that they are globally defined; they are global variables scoped to the entire document. They are user agent values, provided by the browser or operating system, you can access using the `env` function enabling you to adapt your styles to the user's device or context.
+
+Environment variables provide values that can be used on the page based on information the user agent has access to, such as the size of the titlebar, dynamic keyboard, and safe area insets. Safe area insets define a rectangle that is guaranteed to be visible on non-rectangular displays, based on its distance from the edges of the viewport. You can include the user-agent sizes in your styles, enabling you to modify the layout of essential content based on the available space inside the safe area rectangle, next to a visible dynamic keyboard, or adjacent to a visible title bar.
+
+## Reference
+
+### Functions
+
+- `env`
+
+### Data types
+
+- [`<environment-variable-name>`](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Environment_variables/Using#browser-defined_environment_variables)
+
+## Guides
+
+- [Using environment variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Environment_variables/Using)
+  - : An overview of what environment variables are, browser-defined environment variables, and how to use the `env()` function.
+
+## Related concepts
+
+- [CSS media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries) module
+- [custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/--*)
+- `var`
+- `VirtualKeyboard` interface
+- [`display_override`](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/display_override) manifest field
+  [Window Controls Overlay API](https://developer.mozilla.org/en-US/docs/Web/API/Window_Controls_Overlay_API) and `WindowControlsOverlay` interface
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/CSS/Guides/Environment_variables. Licence: CC BY-SA 2.5, code examples CC0.
