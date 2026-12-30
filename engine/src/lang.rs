@@ -87,6 +87,12 @@ pub struct Lexed {
 }
 
 impl Lexed {
+    /// The code with letters of every language left in, for finding names. Lines stay the same.
+    pub fn names(&self, src: &[u8]) -> String {
+        let out: Vec<u8> = src.iter().zip(&self.kinds).map(|(&b, k)| if b == b'\n' || *k == Kind::Code { b } else { b' ' }).collect();
+        String::from_utf8_lossy(&out).replace('\u{feff}', " ")
+    }
+
     /// Source with everything except the wanted kinds blanked out. Offsets and
     /// line numbers stay identical to the original file.
     pub fn mask(&self, src: &[u8], keep: &[Kind]) -> String {
