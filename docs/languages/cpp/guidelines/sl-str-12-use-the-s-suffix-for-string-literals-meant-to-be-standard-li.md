@@ -1,0 +1,19 @@
+# SL.str.12: Use the `s` suffix for string literals meant to be standard-library `string`s
+
+##### Reason
+
+Direct expression of an idea minimizes mistakes.
+
+##### Example
+
+    auto pp1 = make_pair("Tokyo", 9.00);         // {C-style string,double} intended?
+    pair<string, double> pp2 = {"Tokyo", 9.00};  // a bit verbose
+    auto pp3 = make_pair("Tokyo"s, 9.00);        // {std::string,double}    // C++14
+    pair pp4 = {"Tokyo"s, 9.00};                 // {std::string,double}    // C++17
+
+##### Enforcement
+
+???
+
+---
+Source: C++ Core Guidelines by Bjarne Stroustrup, Herb Sutter and contributors, https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines. Licence: their own MIT-style licence, in docs/languages/licences.
