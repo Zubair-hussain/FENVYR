@@ -1,0 +1,66 @@
+# `row-rule-break` CSS property
+
+> This is experimental.
+
+The **`row-rule-break`** [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) property sets the behavior for breaking row rules into segments where row rules intersect column gaps.
+
+```css
+row-rule-break: none;
+```
+
+```css
+row-rule-break: normal;
+```
+
+```css
+row-rule-break: intersection;
+```
+
+```html
+<section id="default-example">
+  <div id="example-element">
+    <i>A</i>
+    <i>B</i>
+    <i>C</i>
+    <i>D</i>
+    <i>E</i>
+    <i>F</i>
+    <i>G</i>
+    <i>H</i>
+    <i>I</i>
+    <i>J</i>
+    <i>K</i>
+    <i>L</i>
+    <i>M</i>
+    <i>N</i>
+    <i>O</i>
+    <i>P</i>
+    <i>Q</i>
+    <i>R</i>
+    <i>S</i>
+    <i>T</i>
+    <i>U</i>
+    <i>V</i>
+    <i>W</i>
+    <i>X</i>
+    <i>Y</i>
+    <i>Z</i>
+  </div>
+</section>
+```
+
+```css
+#example-element {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-rule: solid thick orange;
+  column-rule: solid thick lavender;
+  gap: 15px;
+}
+#example-element i {
+  padding: 5px;
+}
+```
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/row-rule-break. Licence: CC BY-SA 2.5, code examples CC0.
