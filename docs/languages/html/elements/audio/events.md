@@ -1,0 +1,47 @@
+# `<audio>` HTML embed audio element: Events
+
+- `audioprocess` (deprecated)
+  - : The input buffer of a `ScriptProcessorNode` is ready to be processed.
+- `canplay`
+  - : The browser can play the media, but estimates that not enough data has been loaded to play the media up to its end without having to stop for further buffering of content.
+- `canplaythrough`
+  - : The browser estimates it can play the media up to its end without stopping for content buffering.
+- `complete`
+  - : The rendering of an `OfflineAudioContext` is terminated.
+- `durationchange`
+  - : The `duration` attribute has been updated.
+- `emptied`
+  - : The media has become empty; for example, this event is sent if the media has already been loaded (or partially loaded), and the `HTMLMediaElement.load` method is called to reload it.
+- `ended`
+  - : Playback has stopped because the end of the media was reached.
+- `loadeddata`
+  - : The first frame of the media has finished loading.
+- `loadedmetadata`
+  - : The metadata has been loaded.
+- `loadstart`
+  - : Fired when the browser has started to load the resource.
+- `pause`
+  - : Playback has been paused.
+- `play`
+  - : Playback has begun.
+- `playing`
+  - : Playback is ready to start after having been paused or delayed due to lack of data.
+- `ratechange`
+  - : The playback rate has changed.
+- `seeked`
+  - : A _seek_ operation completed.
+- `seeking`
+  - : A _seek_ operation began.
+- `stalled`
+  - : The user agent is trying to fetch media data, but data is unexpectedly not forthcoming.
+- `suspend`
+  - : Media data loading has been suspended.
+- `timeupdate`
+  - : The time indicated by the `currentTime` attribute has been updated.
+- `volumechange`
+  - : The volume has changed.
+- `waiting`
+  - : Playback has stopped because of a temporary lack of data.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/audio. Licence: CC BY-SA 2.5, code examples CC0.
