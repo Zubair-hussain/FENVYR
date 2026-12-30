@@ -30,4 +30,8 @@ try {
     & $go build -trimpath -ldflags '-s -w' -o (Join-Path $dist 'fenvyr.exe') .
     if ($LASTEXITCODE -ne 0) { throw 'The Go build failed.' }
 } finally { Pop-Location }
+New-Item -ItemType Directory -Force (Join-Path $dist 'docs') | Out-Null
+$python = Get-Command python, python3 -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($python) { & $python.Source (Join-Path $root 'release\manuals.py') --pack (Join-Path $dist 'docs\manuals.pack') }
+else { Write-Warning 'Python was not found, so the language manuals are left out.' }
 Write-Host "Built into $dist"
