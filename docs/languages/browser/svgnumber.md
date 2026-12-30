@@ -1,0 +1,19 @@
+# SVGNumber
+
+The **`SVGNumber`** interface corresponds to the `&lt;number&gt;` basic data type.
+
+An `SVGNumber` object can be designated as read only, which means that attempts to modify the object will result in an exception being thrown.
+
+## Instance properties
+
+- `SVGNumber.value`
+  - : A float representing the number.
+
+    Note: If the `SVGNumber` is read-only, a `DOMException` with the code NO_MODIFICATION_ALLOWED_ERR is raised on an attempt to change the value.
+
+## Instance methods
+
+_This interface doesn't provide any specific methods._
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/SVGNumber. Licence: CC BY-SA 2.5, code examples CC0.
