@@ -4,7 +4,7 @@
 //! used for ranking are rebuilt from those in memory, so a changed file can be
 //! replaced on its own without touching the rest of the index.
 
-use crate::lang::{lex, Kind, Lang};
+use crate::lang::{lex, Lang};
 use anyhow::{Context, Result};
 use rayon::prelude::*;
 use regex::Regex;
@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, RwLock};
 use std::time::UNIX_EPOCH;
 
-const VERSION: u32 = 1;
+const VERSION: u32 = 2;
 const MAX_FILE: u64 = 2 * 1024 * 1024;
 const MAX_TERM: usize = 96;
 const SKIP_DIRS: &[&str] = &["node_modules", "target", "__pycache__", ".git", ".fenvyr", ".venv", "venv", "dist", ".next", "vendor"];
@@ -153,7 +153,7 @@ static SYMBOLS: LazyLock<Vec<SymRule>> = LazyLock::new(|| {
 
 pub fn symbols_of(src: &[u8], lang: Lang) -> Vec<(String, &'static str, u32)> {
     if !SYMBOLS.iter().any(|r| r.langs.contains(&lang)) { return vec![]; }
-    let code = lex(src, lang).mask(src, &[Kind::Code]);
+    let code = lex(src, lang).names(src);
     let mut out = vec![];
     for r in SYMBOLS.iter().filter(|r| r.langs.contains(&lang)) {
         let (mut at, mut line) = (0, 1u32);
@@ -487,6 +487,9 @@ mod tests {
         has("export const useThing = (a: string): number => 1", Lang::Tsx, "useThing");
         has("public class A {\n  public static void main(String[] a) {\n }}", Lang::Java, "main");
         has("async def go(): pass", Lang::Python, "go");
+        has("def grüß(n): pass", Lang::Python, "grüß");
+        has("\u{feff}def first(): pass", Lang::Python, "first");
+        has("# ä\nfunction naïve() {}", Lang::JavaScript, "naïve");
         assert!(symbols_of(b"// fn nope() {}", Lang::Rust).is_empty());
     }
 }
