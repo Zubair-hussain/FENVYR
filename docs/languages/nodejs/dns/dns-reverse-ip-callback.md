@@ -1,0 +1,15 @@
+# DNS: dns.reverse(ip, callback)
+
+* `ip` {string}
+* `callback` {Function}
+  * `err` {Error}
+  * `hostnames` {string\[]}
+
+Performs a reverse DNS query that resolves an IPv4 or IPv6 address to an
+array of host names.
+
+On error, `err` is an [`Error`][] object, where `err.code` is
+one of the [DNS error codes][].
+
+---
+Source: Node.js documentation, https://nodejs.org/api/dns.html. Licence: MIT.
