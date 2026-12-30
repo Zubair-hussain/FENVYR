@@ -1,0 +1,61 @@
+# UI Events: Events
+
+- `abort`
+  - : Fired when loading a resource has been aborted (for example, because the user canceled it).
+- `auxclick`
+  - : Fired when the user clicks the non-primary pointer button.
+- `beforeinput`
+  - : Fired just before the DOM is about to be updated with some user input.
+- `blur`
+  - : Fired when an element has lost focus.
+- `click`
+  - : Fired when the user clicks the primary pointer button.
+- `compositionend`
+  - : Fired when a text composition system (such as a speech-to-text processor) has finished its session; for example, because the user has closed it.
+- `compositionstart`
+  - : Fired when the user has started a new session with a text composition system.
+- `compositionupdate`
+  - : Fired when a text composition system updates its text with a new character, reflected in an update to the `data` property of the `CompositionEvent`.
+- `contextmenu`
+  - : Fired just before a context menu is invoked.
+- `dblclick`
+  - : Fired when the user double-clicks the primary pointer button.
+- `error`
+  - : Fired when a resource fails to load or can't be processed (for example, if an image is invalid or a script has an error).
+- `focus`
+  - : Fired when an element has received focus.
+- `focusin`
+  - : Fired when an element is just about to receive focus.
+- `focusout`
+  - : Fired when an element is just about to lose focus.
+- `input`
+  - : Fired just after the DOM has been updated with some user input (for example, some text input).
+- `keydown`
+  - : Fired when the user has pressed a key.
+- `keypress` (deprecated)
+  - : Fired when the user has pressed a key, only if the key produces a character value. Use `keydown` instead.
+- `keyup`
+  - : Fired when the user has released a key.
+- `load`
+  - : Fired when the whole page has loaded, including all dependent resources such as stylesheets and images.
+- `mousedown`
+  - : Fired when the user presses a button on a mouse or other pointing device, while the pointer is over the element.
+- `mouseenter`
+  - : Fired when a mouse or other pointing device is moved inside the boundary of the element or one of its descendants.
+- `mouseleave`
+  - : Fired when a mouse or other pointing device is moved outside the boundary of the element and all of its descendants.
+- `mousemove`
+  - : Fired when a mouse or other pointing device is moved while over an element.
+- `mouseout`
+  - : Fired when a mouse or other pointing device is moved outside the boundary of the element.
+- `mouseover`
+  - : Fired when a mouse or other pointing device is moved over an element.
+- `mouseup`
+  - : Fired when the user releases a button on a mouse or other pointing device, while the pointer is over the element.
+- `unload`
+  - : Fired when the document or a child resource are being unloaded.
+- `wheel`
+  - : Fired when the user rotates a mouse wheel or similar user interface component such as a touchpad.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/UI_Events. Licence: CC BY-SA 2.5, code examples CC0.
