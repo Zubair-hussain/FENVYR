@@ -1,0 +1,32 @@
+# Temporal.Duration.prototype.abs()
+
+The **`abs()`** method of `Temporal.Duration` instances returns a new `Temporal.Duration` object with the absolute value of this duration (all fields have the same magnitude, but sign becomes positive).
+
+## Syntax
+
+```js
+abs()
+```
+
+### Parameters
+
+None.
+
+### Return value
+
+A new `Temporal.Duration` object with the absolute value of this duration, which is either the same as this duration if it is already positive, or its [negation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration/negated) if it is negative.
+
+## Examples
+
+### Using abs()
+
+```js
+const d1 = Temporal.Duration.from({ hours: 1, minutes: 30 });
+const d2 = Temporal.Duration.from({ hours: -1, minutes: -30 });
+
+console.log(d1.abs().toString()); // "PT1H30M"
+console.log(d2.abs().toString()); // "PT1H30M"
+```
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration/abs. Licence: CC BY-SA 2.5, code examples CC0.
