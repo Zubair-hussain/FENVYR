@@ -1,0 +1,44 @@
+# AudioParamDescriptor
+
+The **`AudioParamDescriptor`** dictionary of the [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) specifies properties for `AudioParam` objects.
+
+It is used to create custom `AudioParam`s on an `AudioWorkletNode`. If the underlying `AudioWorkletProcessor` has a `parameterDescriptors` static getter, then the returned array of objects based on this dictionary is used internally by `AudioWorkletNode` constructor to populate its `parameters` property accordingly.
+
+## Instance properties
+
+- `name`
+  - : The string which represents the name of the `AudioParam`. Under this name the `AudioParam` will be available in the `parameters` property of the node, and under this name the `AudioWorkletProcessor.process` method will acquire the calculated values of this `AudioParam`.
+- `automationRate` (optional)
+  - : Either [`"a-rate"`](https://developer.mozilla.org/en-US/docs/Web/API/AudioParam#a-rate), or [`"k-rate"`](https://developer.mozilla.org/en-US/docs/Web/API/AudioParam#k-rate) string which represents an automation rate of this `AudioParam`. Defaults to `"a-rate"`.
+- `minValue` (optional)
+  - : A `float` which represents minimum value of the `AudioParam`. Defaults to `-3.4028235e38`.
+- `maxValue` (optional)
+  - : A `float` which represents maximum value of the `AudioParam`. Defaults to `3.4028235e38`.
+- `defaultValue` (optional)
+  - : A `float` which represents initial value of the `AudioParam`. Defaults to `0`.
+
+## Examples
+
+The code fragment below shows a descriptor of this type being returned by a static `parameterDescriptors` method defined in a custom `AudioWorkletProcessor` (this is part of the more complete example in [AudioWorkletNode.parameters](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletNode/parameters#examples)).
+
+```js
+// white-noise-processor.js
+class WhiteNoiseProcessor extends AudioWorkletProcessor {
+  static get parameterDescriptors() {
+    return [
+      {
+        name: "customGain",
+        defaultValue: 1,
+        minValue: 0,
+        maxValue: 1,
+        automationRate: "a-rate",
+      },
+    ];
+  }
+
+  // …
+}
+```
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/AudioParamDescriptor. Licence: CC BY-SA 2.5, code examples CC0.
