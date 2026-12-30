@@ -1,0 +1,113 @@
+# Clang Language Extensions: Intrinsics Support within Constant Expressions
+
+The following builtin intrinsics can be used in constant expressions:
+
+- `__builtin_addcb`
+- `__builtin_addcs`
+- `__builtin_addc`
+- `__builtin_addcl`
+- `__builtin_addcll`
+- `__builtin_bitreverse8`
+- `__builtin_bitreverse16`
+- `__builtin_bitreverse32`
+- `__builtin_bitreverse64`
+- `__builtin_bswap16`
+- `__builtin_bswap32`
+- `__builtin_bswap64`
+- `__builtin_clrsb`
+- `__builtin_clrsbl`
+- `__builtin_clrsbll`
+- `__builtin_clz`
+- `__builtin_clzl`
+- `__builtin_clzll`
+- `__builtin_clzs`
+- `__builtin_clzg`
+- `__builtin_ctz`
+- `__builtin_ctzl`
+- `__builtin_ctzll`
+- `__builtin_ctzs`
+- `__builtin_ctzg`
+- `__builtin_ffs`
+- `__builtin_ffsl`
+- `__builtin_ffsll`
+- `__builtin_fmax`
+- `__builtin_fmin`
+- `__builtin_fpclassify`
+- `__builtin_inf`
+- `__builtin_isinf`
+- `__builtin_isinf_sign`
+- `__builtin_isfinite`
+- `__builtin_isnan`
+- `__builtin_isnormal`
+- `__builtin_nan`
+- `__builtin_nans`
+- `__builtin_parity`
+- `__builtin_parityl`
+- `__builtin_parityll`
+- `__builtin_popcount`
+- `__builtin_popcountl`
+- `__builtin_popcountll`
+- `__builtin_popcountg`
+- `__builtin_rotateleft8`
+- `__builtin_rotateleft16`
+- `__builtin_rotateleft32`
+- `__builtin_rotateleft64`
+- `__builtin_rotateright8`
+- `__builtin_rotateright16`
+- `__builtin_rotateright32`
+- `__builtin_rotateright64`
+- `__builtin_subcb`
+- `__builtin_subcs`
+- `__builtin_subc`
+- `__builtin_subcl`
+- `__builtin_subcll`
+
+The following x86-specific intrinsics can be used in constant expressions:
+
+- `_addcarry_u32`
+- `_addcarry_u64`
+- `_bit_scan_forward`
+- `_bit_scan_reverse`
+- `__bsfd`
+- `__bsfq`
+- `__bsrd`
+- `__bsrq`
+- `__bswap`
+- `__bswapd`
+- `__bswap64`
+- `__bswapq`
+- `_castf32_u32`
+- `_castf64_u64`
+- `_castu32_f32`
+- `_castu64_f64`
+- `__lzcnt16`
+- `__lzcnt`
+- `__lzcnt64`
+- `_mm_popcnt_u32`
+- `_mm_popcnt_u64`
+- `_popcnt32`
+- `_popcnt64`
+- `__popcntd`
+- `__popcntq`
+- `__popcnt16`
+- `__popcnt`
+- `__popcnt64`
+- `__rolb`
+- `__rolw`
+- `__rold`
+- `__rolq`
+- `__rorb`
+- `__rorw`
+- `__rord`
+- `__rorq`
+- `_rotl`
+- `_rotr`
+- `_rotwl`
+- `_rotwr`
+- `_lrotl`
+- `_lrotr`
+- `_subborrow_u32`
+- `_subborrow_u64`
+
+---
+Source: Clang documentation by the LLVM project, https://clang.llvm.org/docs/LanguageExtensions.html. Licence: Apache-2.0 with LLVM exceptions.
