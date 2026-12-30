@@ -84,6 +84,12 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
     r.diagnostics.extend(files.par_iter().filter_map(|(p, l)| builtin(root, p, *l)).collect::<Vec<_>>());
     if !files.is_empty() { r.ran.push(format!("built-in syntax checks on {}", count(files.len(), ""))); }
 
+    let data: Vec<&str> = ix.files.iter().filter(|f| f.path.ends_with(".json") && only.is_none_or(|o| o == f.path)).map(|f| f.path.as_str()).collect();
+    if !data.is_empty() {
+        r.diagnostics.extend(data.par_iter().filter_map(|p| json_error(p, &std::fs::read(root.join(p)).ok()?)).collect::<Vec<_>>());
+        r.ran.push(format!("JSON syntax on {}", count(data.len(), "")));
+    }
+
     let js = of(&[JavaScript, TypeScript]);
     if !js.is_empty() { syntax(root, &js, "node", &["--no-warnings", "--experimental-vm-modules", "-e", include_str!("check_js.cjs")], progress, &mut r); }
     let py = of(&[Python]);
@@ -160,6 +166,12 @@ pub fn check(root: &Path, ix: &Index, only: Option<&str>, trusted: bool, progres
         }
     }
 
+    // A file outside a project is not compiled. Without a word about it, "0 errors" would look like proof.
+    for (marker, tool, lang) in [("Cargo.toml", "cargo", Rust), ("go.mod", "go", Go)] {
+        let alone: Vec<&str> = of(&[lang]).into_iter().filter(|p| !Path::new(p).ancestors().skip(1).any(|d| root.join(d).join(marker).is_file())).collect();
+        if let Some(first) = alone.first() { r.skipped.push(format!("{tool}: {} outside a project ({first}): there is no {marker}, so only built-in checks ran", count(alone.len(), ""))); }
+    }
+
     // ---- one report per problem: compilers explain better than our own checks
     let compiler: HashSet<String> = r.diagnostics.iter().filter(|d| d.source != "fenvyr").map(|d| d.file.clone()).collect();
     r.diagnostics.retain(|d| d.source != "fenvyr" || !compiler.contains(&d.file));
@@ -190,6 +202,28 @@ pub fn builtin(root: &Path, path: &str, lang: Lang) -> Option<Diagnostic> {
     Some(diag(path, line_of(&src, at) as u32, (at - start) as u32 + 1, "error", msg, "fenvyr"))
 }
 
+/// Files that may hold comments or a last comma, such as tsconfig.json, are left alone.
+fn json_error(path: &str, src: &[u8]) -> Option<Diagnostic> {
+    let src = src.strip_prefix(b"\xef\xbb\xbf").unwrap_or(src);
+    let name = path.rsplit('/').next().unwrap_or(path);
+    let relaxed = ["tsconfig", "jsconfig", ".eslintrc", ".babelrc", "devcontainer"].iter().any(|n| name.starts_with(n)) || path.split('/').any(|d| d == ".vscode");
+    if relaxed || src.trim_ascii().is_empty() { return None; }
+    let ok = |b: &[u8]| serde_json::from_slice::<serde::de::IgnoredAny>(b);
+    ok(src).err()?;
+    // Reading it in full takes longer, but explains the mistake better.
+    let e = serde_json::from_slice::<Value>(src).err()?;
+    // A "/" outside a string means comments, and one value on each line is a common format for logs.
+    let (mut inside, mut escaped) = (false, false);
+    for &b in src {
+        if escaped { escaped = false; } else if inside && b == b'\\' { escaped = true; } else if b == b'"' { inside = !inside; } else if b == b'/' && !inside { return None; }
+    }
+    let message = e.to_string();
+    if message.starts_with("recursion") || src.split(|&b| b == b'\n').filter(|l| !l.trim_ascii().is_empty()).all(|l| ok(l).is_ok()) { return None; }
+    let mut d = diag(path, e.line().max(1) as u32, e.column().max(1) as u32, "error", message.split(" at line ").next().unwrap_or(&message), "json");
+    d.code = "syntax".into();
+    Some(d)
+}
+
 fn count(n: usize, kind: &str) -> String { format!("{n} {kind}file{}", if n == 1 { "" } else { "s" }) }
 
 fn syntax(root: &Path, files: &[&str], tool: &str, args: &[&str], progress: &dyn Fn(&str), r: &mut Report) {
@@ -211,7 +245,7 @@ fn syntax(root: &Path, files: &[&str], tool: &str, args: &[&str], progress: &dyn
             Err(e) => { r.skipped.push(format!("{tool} syntax check failed: {e:#}")); return; }
         }
     }
-    r.ran.push(format!("{tool} syntax check on {} files", files.len()));
+    r.ran.push(format!("{tool} syntax check on {}", count(files.len(), "")));
 }
 
 fn cargo(exe: &Path, dir: &Path, prefix: &str) -> Result<Vec<Diagnostic>> {
@@ -375,6 +409,19 @@ mod tests {
         assert_eq!((f[1].file.as_str(), f[1].line), ("x.py", 3));
         assert_eq!((f[2].file.as_str(), f[2].line), ("web/a.js", 1));
         assert!(!f[3].in_project);
+    }
+    #[test] fn broken_json_is_found_and_relaxed_files_are_not() {
+        let d = json_error("package.json", b"{\n  \"a\": 1,\n}\n").unwrap();
+        assert_eq!((d.line, d.message.as_str()), (3, "trailing comma"));
+        for (p, s) in [("a.json", "{\"u\": \"http://x\"}"), ("a.json", "\u{feff}{}"), ("a.json", ""), ("a.json", "// note\n{}"), ("log.json", "{\"a\":1}\n{\"a\":2}\n"), ("tsconfig.json", "{\"a\": 1,}"), (".vscode/settings.json", "{\"a\": 1,}")] { assert!(json_error(p, s.as_bytes()).is_none(), "{p} {s}"); }
+    }
+    #[test] fn files_outside_a_project_are_named() {
+        let t = tempfile::tempdir().unwrap();
+        std::fs::write(t.path().join("main.go"), "package main\nfunc main() { x := 1 }\n").unwrap();
+        let ix = Index::refresh(t.path(), None, &|_, _| {}).unwrap().0;
+        assert!(check(t.path(), &ix, None, true, &|_| {}).skipped.iter().any(|s| s.contains("no go.mod")));
+        std::fs::write(t.path().join("go.mod"), "module x\n").unwrap();
+        assert!(!check(t.path(), &ix, None, false, &|_| {}).skipped.iter().any(|s| s.contains("no go.mod")));
     }
     #[test] fn untrusted_projects_never_run_a_build() {
         let t = tempfile::tempdir().unwrap();
