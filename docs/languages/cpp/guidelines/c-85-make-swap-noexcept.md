@@ -1,0 +1,13 @@
+# C.85: Make `swap` `noexcept`
+
+##### Reason
+
+ [A `swap` must not fail](#rc-swap-fail).
+If a `swap` tries to exit with an exception, it's a bad design error and the program had better terminate.
+
+##### Enforcement
+
+(Simple) When a class has a `swap` member function, it should be declared `noexcept`.
+
+---
+Source: C++ Core Guidelines by Bjarne Stroustrup, Herb Sutter and contributors, https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines. Licence: their own MIT-style licence, in docs/languages/licences.
