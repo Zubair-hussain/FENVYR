@@ -1,0 +1,29 @@
+# selectors --- High-level I/O multiplexing: Introduction
+
+This module allows high-level and efficient I/O multiplexing, built upon the
+`select` module primitives. Users are encouraged to use this module
+instead, unless they want precise control over the OS-level primitives used.
+
+It defines a `BaseSelector` abstract base class, along with several
+concrete implementations (`KqueueSelector`, `EpollSelector`...),
+that can be used to wait for I/O readiness notification on multiple file
+objects. In the following, "file object" refers to any object with a
+`io.IOBase.fileno` method, or a raw file descriptor. See `file object`.
+
+`DefaultSelector` is an alias to the most efficient implementation
+available on the current platform: this should be the default choice for most
+users.
+
+**Note:**
+   The type of file objects supported depends on the platform: on Windows,
+   sockets are supported, but not pipes, whereas on Unix, both are supported
+   (some other types may be supported as well, such as fifos or special file
+   devices).
+
+**See also:**
+
+   `select`
+      Low-level I/O multiplexing module.
+
+---
+Source: Python documentation, https://docs.python.org/3/library/selectors.html. Licence: PSF License 2, examples 0BSD.
