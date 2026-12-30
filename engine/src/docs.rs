@@ -41,7 +41,21 @@ pub fn guide(text: &str, lang: Option<&str>) -> Vec<Doc> {
 }
 
 /// Everything known about an error or a name such as `E0382` or `fmt.Println`.
-pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
+pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> { find(query, lang, true) }
+
+/// The same for a question about the user's own code. "What does the light function do?" is
+/// not about CSS, so the manuals are read only if a short question names a language.
+pub fn beside_code(query: &str, lang: Option<&str>) -> Vec<Doc> { find(query, lang, names_a_language(query)) }
+
+fn names_a_language(query: &str) -> bool {
+    let low = query.to_lowercase().replace("c++", "cpp");
+    let w: Vec<String> = low.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(Into::into).collect();
+    // "go" is an everyday word, so it needs a word before it that makes it the language.
+    let go = w.windows(2).any(|p| p[1] == "go" && matches!(p[0].as_str(), "in" | "a" | "of" | "with"));
+    w.len() <= 14 && w.iter().any(|t| if t == "go" { go } else { meant(std::slice::from_ref(t), None).is_some() })
+}
+
+fn find(query: &str, lang: Option<&str>, manuals: bool) -> Vec<Doc> {
     static CODE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\bE\d{4}\b").unwrap());
     static GO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?:[a-z]\w*/)*[a-z]\w*(?:\.[A-Z]\w*){1,2}$").unwrap());
     let mut out = guide(query, lang);
@@ -58,7 +72,7 @@ pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
             }
         }
     }
-    out.extend(user_docs(query, lang, 3));
+    out.extend(user_docs(query, lang, 3, manuals));
     out
 }
 
@@ -148,7 +162,7 @@ fn sections(page: &str) -> Vec<&str> {
     out
 }
 
-fn user_docs(query: &str, lang: Option<&str>, limit: usize) -> Vec<Doc> {
+fn user_docs(query: &str, lang: Option<&str>, limit: usize, manuals: bool) -> Vec<Doc> {
     let mut terms: Vec<String> = vec![];
     let query = query.to_lowercase().replace("c++", "cpp");
     for w in query.split(|c: char| !c.is_alphanumeric() && c != '_') {
@@ -161,7 +175,7 @@ fn user_docs(query: &str, lang: Option<&str>, limit: usize) -> Vec<Doc> {
     if terms.len() > 1 { terms.retain(|t| meant(std::slice::from_ref(t), None).is_none()); }
     if terms.is_empty() { return vec![]; }
     let own = ignore::WalkBuilder::new(docs_dir()).build().flatten().filter(|e| e.file_type().is_some_and(|t| t.is_file())).map(|e| e.into_path());
-    let files: Vec<_> = shipped().into_iter().chain(own).collect();
+    let files: Vec<_> = shipped().filter(|_| manuals).into_iter().chain(own).collect();
     let mut best: Vec<(f32, Doc)> = files.par_iter().flat_map_iter(|e| {
         let Ok(text) = std::fs::read_to_string(e) else { return vec![] };
         let name = e.strip_prefix(docs_dir()).unwrap_or(e).to_string_lossy().replace('\\', "/");
@@ -203,6 +217,10 @@ mod tests {
         assert_eq!(ask(&["for", "loop"], Some("python"), "go/tutorial/loops", "For loops", "a for loop"), None);
         assert_eq!(count("before the loop, for x", "for"), 1);
         assert_eq!((stem("dictionaries").as_str(), stem("class").as_str()), ("dictionary", "class"));
+    }
+    #[test] fn the_manuals_stay_out_of_questions_about_code() {
+        for q in ["What does the light function do?", "Where does the program go next?", "error[E0594]: cannot assign to `self.lit`"] { assert!(!names_a_language(q), "{q}"); }
+        for q in ["How do closures work in Rust?", "python for loop", "How do I read a file in Go?", "What is a c++ reference?"] { assert!(names_a_language(q), "{q}"); }
     }
     #[test] fn every_entry_is_complete() {
         assert!(GUIDE.len() > 60);
