@@ -1,8 +1,9 @@
 # Downloads the model runner and one model, and checks both against known hashes.
 # Usage: .\scripts\setup.ps1            1.5B model, 1.1 GB (recommended)
-#        .\scripts\setup.ps1 -Small     0.5B model, 0.5 GB, for slow computers
+#        .\scripts\setup.ps1 -Small     Fenvyr Coder 0.5B, 0.4 GB, for slow computers
+#        .\scripts\setup.ps1 -Large     7B model, 4.7 GB, for 16 GB of memory or more
 #        .\scripts\setup.ps1 -Create    also pictures, videos and general chat, 5.3 GB more
-param([switch]$Small, [switch]$Create)
+param([switch]$Small, [switch]$Large, [switch]$Create)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $base = if ($env:FENVYR_HOME) { $env:FENVYR_HOME } else { Join-Path $HOME '.fenvyr' }
@@ -27,7 +28,9 @@ if (-not (Test-Path (Join-Path $runtime 'llama-server.exe'))) {
     Remove-Item $zip
 }
 if ($Small) {
-    Get-Checked 'https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf' (Join-Path $models 'qwen2.5-coder-0.5b-instruct-q4_k_m.gguf') '1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32'
+    Get-Checked 'https://huggingface.co/zubairH123/fenvyr-coder-0.5b/resolve/main/fenvyr-coder-0.5b-q4_k_m.gguf' (Join-Path $models 'fenvyr-coder-0.5b-q4_k_m.gguf') '63144688b33f7ee9d3e068ee18e565bffaac07e3503c31616919da91b479b816'
+} elseif ($Large) {
+    Get-Checked 'https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf' (Join-Path $models 'qwen2.5-coder-7b-instruct-q4_k_m.gguf') '509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c'
 } else {
     Get-Checked 'https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf' (Join-Path $models 'qwen2.5-coder-1.5b-instruct-q4_k_m.gguf') 'cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046'
 }
