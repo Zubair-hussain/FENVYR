@@ -1,0 +1,13 @@
+# Templates
+
+[global-modifying-module.d.ts](./templates/global-modifying-module.d.ts.md)
+
+- [global-plugin.d.ts](/docs/handbook/declaration-files/templates/global-plugin-d-ts.html)
+- [global.d.ts](/docs/handbook/declaration-files/templates/global-d-ts.html)
+- [module-class.d.ts](/docs/handbook/declaration-files/templates/module-class-d-ts.html)
+- [module-function.d.ts](/docs/handbook/declaration-files/templates/module-function-d-ts.html)
+- [module-plugin.d.ts](/docs/handbook/declaration-files/templates/module-plugin-d-ts.html)
+- [module.d.ts](/docs/handbook/declaration-files/templates/module-d-ts.html)
+
+---
+Source: TypeScript documentation by Microsoft, https://www.typescriptlang.org/docs/declaration-files/Templates.html. Licence: CC BY 4.0, code MIT.
