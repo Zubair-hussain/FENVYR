@@ -1,0 +1,61 @@
+# VM (executing JavaScript)
+
+> Stability: 2 - Stable
+
+The `node:vm` module enables compiling and running code within V8 Virtual
+Machine contexts.
+
+<strong class="critical">The `node:vm` module is not a security
+mechanism. Do not use it to run untrusted code.</strong>
+
+JavaScript code can be compiled and run immediately or
+compiled, saved, and run later.
+
+A common use case is to run the code in a different V8 Context. This means
+invoked code has a different global object than the invoking code.
+
+One can provide the context by [_contextifying_][contextified] an
+object. The invoked code treats any property in the context like a
+global variable. Any changes to global variables caused by the invoked
+code are reflected in the context object.
+
+```mjs
+import { createContext, runInContext } from 'node:vm';
+
+const x = 1;
+
+const context = { x: 2 };
+createContext(context); // Contextify the object.
+
+const code = 'x += 40; var y = 17;';
+// `x` and `y` are global variables in the context.
+// Initially, x has the value 2 because that is the value of context.x.
+runInContext(code, context);
+
+console.log(context.x); // 42
+console.log(context.y); // 17
+
+console.log(x); // 1; y is not defined
+```
+
+```cjs
+const { createContext, runInContext } = require('node:vm');
+
+const x = 1;
+
+const context = { x: 2 };
+createContext(context); // Contextify the object.
+
+const code = 'x += 40; var y = 17;';
+// `x` and `y` are global variables in the context.
+// Initially, x has the value 2 because that is the value of context.x.
+runInContext(code, context);
+
+console.log(context.x); // 42
+console.log(context.y); // 17
+
+console.log(x); // 1; y is not defined
+```
+
+---
+Source: Node.js documentation, https://nodejs.org/api/vm.html. Licence: MIT.
