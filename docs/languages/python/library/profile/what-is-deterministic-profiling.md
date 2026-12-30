@@ -1,0 +1,32 @@
+# profile --- Pure Python profiler: What is deterministic profiling?
+
+`Deterministic profiling` is meant to reflect the fact that all *function
+call*, *function return*, and *exception* events are monitored, and precise
+timings are made for the intervals between these events (during which time the
+user's code is executing).  In contrast, `statistical profiling` (which is
+provided by the `profiling.sampling` module) periodically samples the
+effective instruction pointer, and deduces where time is being spent.  The
+latter technique traditionally involves less overhead (as the code does not
+need to be instrumented), but provides only relative indications of where time
+is being spent.
+
+In Python, since there is an interpreter active during execution, the presence
+of instrumented code is not required in order to do deterministic profiling.
+Python automatically provides a `hook` (optional callback) for each event.
+In addition, the interpreted nature of Python tends to add so much overhead to
+execution, that deterministic profiling tends to only add small processing
+overhead in typical applications.  The result is that deterministic profiling is
+not that expensive, yet provides extensive run time statistics about the
+execution of a Python program.
+
+Call count statistics can be used to identify bugs in code (surprising counts),
+and to identify possible inline-expansion points (high call counts).  Internal
+time statistics can be used to identify "hot loops" that should be carefully
+optimized.  Cumulative time statistics should be used to identify high level
+errors in the selection of algorithms.  Note that the unusual handling of
+cumulative times in this profiler allows statistics for recursive
+implementations of algorithms to be directly compared to iterative
+implementations.
+
+---
+Source: Python documentation, https://docs.python.org/3/library/profile.html. Licence: PSF License 2, examples 0BSD.
