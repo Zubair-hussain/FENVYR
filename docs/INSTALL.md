@@ -32,7 +32,7 @@ npm install -g fenvyr
 fenvyr setup
 ```
 
-The first line adds the command `fenvyr`. The second one downloads the model: add `--small` for the smaller one, or `--create` for pictures, videos and chat too. To update, run the first line again. The package is on [npm](https://www.npmjs.com/package/fenvyr) and on [GitHub Packages](https://github.com/Zubair-hussain/FENVYR/pkgs/npm/fenvyr) as `@zubair-hussain/fenvyr`. GitHub asks for a login there, even to read.
+The first line adds the command `fenvyr`. The second one downloads the model: add `--small` for the smaller one, `--large` for the larger one, or `--create` for pictures, videos and chat too. To update, run the first line again. The package is on [npm](https://www.npmjs.com/package/fenvyr) and on [GitHub Packages](https://github.com/Zubair-hussain/FENVYR/pkgs/npm/fenvyr) as `@zubair-hussain/fenvyr`. GitHub asks for a login there, even to read.
 
 Then open a new terminal and run `fenvyr path/to/your/project`, or `fenvyr app path/to/your/project` for the window.
 
@@ -40,7 +40,8 @@ The script puts the programs in `~/.fenvyr/app` and downloads the model runner a
 
 | Option | Windows | macOS and Linux |
 |---|---|---|
-| Smaller model, 0.5 GB, for slow computers. It makes [more mistakes](BENCHMARKS.md) | `~\.fenvyr\app\scripts\setup.ps1 -Small` | `~/.fenvyr/app/scripts/setup.sh --small` |
+| Fenvyr Coder 0.5B, 0.4 GB, for slow computers. It makes [more mistakes](BENCHMARKS.md) | `~\.fenvyr\app\scripts\setup.ps1 -Small` | `~/.fenvyr/app/scripts/setup.sh --small` |
+| Larger model, 4.7 GB, for 16 GB of memory or more. It is slower | `~\.fenvyr\app\scripts\setup.ps1 -Large` | `~/.fenvyr/app/scripts/setup.sh --large` |
 | Also pictures, videos and chat, 5.3 GB more | `~\.fenvyr\app\scripts\setup.ps1 -Create` | `~/.fenvyr/app/scripts/setup.sh --create` |
 
 If Windows says that running scripts is disabled, use `powershell -ExecutionPolicy Bypass -File` in front of the script.
