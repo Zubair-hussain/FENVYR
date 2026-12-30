@@ -1,0 +1,67 @@
+# WebGLRenderingContext: State information
+
+- `WebGLRenderingContext.activeTexture()`
+  - : Selects the active texture unit.
+- `WebGLRenderingContext.blendColor()`
+  - : Sets the source and destination blending factors.
+- `WebGLRenderingContext.blendEquation()`
+  - : Sets both the RGB blend equation and alpha blend equation to a single equation.
+- `WebGLRenderingContext.blendEquationSeparate()`
+  - : Sets the RGB blend equation and alpha blend equation separately.
+- `WebGLRenderingContext.blendFunc()`
+  - : Defines which function is used for blending pixel arithmetic.
+- `WebGLRenderingContext.blendFuncSeparate()`
+  - : Defines which function is used for blending pixel arithmetic for RGB and alpha components separately.
+- `WebGLRenderingContext.clearColor()`
+  - : Specifies the color values used when clearing color buffers.
+- `WebGLRenderingContext.clearDepth()`
+  - : Specifies the depth value used when clearing the depth buffer.
+- `WebGLRenderingContext.clearStencil()`
+  - : Specifies the stencil value used when clearing the stencil buffer.
+- `WebGLRenderingContext.colorMask()`
+  - : Sets which color components to enable or to disable when drawing or rendering to a `WebGLFramebuffer`.
+- `WebGLRenderingContext.cullFace()`
+  - : Specifies whether or not front- and/or back-facing polygons can be culled.
+- `WebGLRenderingContext.depthFunc()`
+  - : Specifies a function that compares incoming pixel depth to the current depth buffer value.
+- `WebGLRenderingContext.depthMask()`
+  - : Sets whether writing into the depth buffer is enabled or disabled.
+- `WebGLRenderingContext.depthRange()`
+  - : Specifies the depth range mapping from normalized device coordinates to window or viewport coordinates.
+- `WebGLRenderingContext.disable()`
+  - : Disables specific WebGL capabilities for this context.
+- `WebGLRenderingContext.enable()`
+  - : Enables specific WebGL capabilities for this context.
+- `WebGLRenderingContext.frontFace()`
+  - : Specifies whether polygons are front- or back-facing by setting a winding orientation.
+- `WebGLRenderingContext.getParameter()`
+  - : Returns a value for the passed parameter name.
+- `WebGLRenderingContext.getError()`
+  - : Returns error information.
+- `WebGLRenderingContext.hint()`
+  - : Specifies hints for certain behaviors. The interpretation of these hints depend on the implementation.
+- `WebGLRenderingContext.isEnabled()`
+  - : Tests whether a specific WebGL capability is enabled or not for this context.
+- `WebGLRenderingContext.lineWidth()`
+  - : Sets the line width of rasterized lines.
+- `WebGLRenderingContext.pixelStorei()`
+  - : Specifies the pixel storage modes
+- `WebGLRenderingContext.polygonOffset()`
+  - : Specifies the scale factors and units to calculate depth values.
+- `WebGLRenderingContext.sampleCoverage()`
+  - : Specifies multi-sample coverage parameters for anti-aliasing effects.
+- `WebGLRenderingContext.stencilFunc()`
+  - : Sets both the front and back function and reference value for stencil testing.
+- `WebGLRenderingContext.stencilFuncSeparate()`
+  - : Sets the front and/or back function and reference value for stencil testing.
+- `WebGLRenderingContext.stencilMask()`
+  - : Controls enabling and disabling of both the front and back writing of individual bits in the stencil planes.
+- `WebGLRenderingContext.stencilMaskSeparate()`
+  - : Controls enabling and disabling of front and/or back writing of individual bits in the stencil planes.
+- `WebGLRenderingContext.stencilOp()`
+  - : Sets both the front and back-facing stencil test actions.
+- `WebGLRenderingContext.stencilOpSeparate()`
+  - : Sets the front and/or back-facing stencil test actions.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext. Licence: CC BY-SA 2.5, code examples CC0.
