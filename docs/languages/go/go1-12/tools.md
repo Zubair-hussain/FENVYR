@@ -1,0 +1,208 @@
+# Introduction to Go 1.12: Tools
+
+### `go tool vet` no longer supported
+
+The `go vet` command has been rewritten to serve as the
+base for a range of different source code analysis tools. See
+the [golang.org/x/tools/go/analysis](https://godoc.org/golang.org/x/tools/go/analysis)
+package for details. A side-effect is that `go tool vet`
+is no longer supported. External tools that use `go tool
+  vet` must be changed to use `go
+  vet`. Using `go vet` instead of `go tool
+  vet` should work with all supported versions of Go.
+
+As part of this change, the experimental `-shadow` option
+is no longer available with `go vet`. Checking for
+variable shadowing may now be done using
+
+	go get -u golang.org/x/tools/go/analysis/passes/shadow/cmd/shadow
+	go vet -vettool=$(which shadow)
+
+### Tour
+
+The Go tour is no longer included in the main binary distribution. To
+run the tour locally, instead of running `go` `tool` `tour`,
+manually install it:
+
+	go get -u golang.org/x/tour
+	tour
+
+### Build cache requirement
+
+The [build cache](/cmd/go/#hdr-Build_and_test_caching) is now
+required as a step toward eliminating
+`$GOPATH/pkg`. Setting the environment variable
+`GOCACHE=off` will cause `go` commands that write to the
+cache to fail.
+
+### Binary-only packages
+
+Go 1.12 is the last release that will support binary-only packages.
+
+### Cgo
+
+Go 1.12 will translate the C type `EGLDisplay` to the Go type `uintptr`.
+This change is similar to how Go 1.10 and newer treats Darwin's CoreFoundation
+and Java's JNI types. See the
+[cgo documentation](/cmd/cgo/#hdr-Special_cases)
+for more information.
+
+Mangled C names are no longer accepted in packages that use Cgo. Use the Cgo
+names instead. For example, use the documented cgo name `C.char`
+rather than the mangled name `_Ctype_char` that cgo generates.
+
+### Modules
+
+When `GO111MODULE` is set to `on`, the `go`
+command now supports module-aware operations outside of a module directory,
+provided that those operations do not need to resolve import paths relative to
+the current directory or explicitly edit the `go.mod` file.
+Commands such as `go` `get`,
+`go` `list`, and
+`go` `mod` `download` behave as if in a
+module with initially-empty requirements.
+In this mode, `go` `env` `GOMOD` reports
+the system's null device (`/dev/null` or `NUL`).
+
+`go` commands that download and extract modules are now safe to
+invoke concurrently.
+The module cache (`GOPATH/pkg/mod`) must reside in a filesystem that
+supports file locking.
+
+The `go` directive in a `go.mod` file now indicates the
+version of the language used by the files within that module.
+It will be set to the current release
+(`go` `1.12`) if no existing version is
+present.
+If the `go` directive for a module specifies a
+version _newer_ than the toolchain in use, the `go` command
+will attempt to build the packages regardless, and will note the mismatch only if
+that build fails.
+
+This changed use of the `go` directive means that if you
+use Go 1.12 to build a module, thus recording `go 1.12`
+in the `go.mod` file, you will get an error when
+attempting to build the same module with Go 1.11 through Go 1.11.3.
+Go 1.11.4 or later will work fine, as will releases older than Go 1.11.
+If you must use Go 1.11 through 1.11.3, you can avoid the problem by
+setting the language version to 1.11, using the Go 1.12 go tool,
+via `go mod edit -go=1.11`.
+
+When an import cannot be resolved using the active modules,
+the `go` command will now try to use the modules mentioned in the
+main module's `replace` directives before consulting the module
+cache and the usual network sources.
+If a matching replacement is found but the `replace` directive does
+not specify a version, the `go` command uses a pseudo-version
+derived from the zero `time.Time` (such
+as `v0.0.0-00010101000000-000000000000`).
+
+### Compiler toolchain
+
+The compiler's live variable analysis has improved. This may mean that
+finalizers will be executed sooner in this release than in previous
+releases. If that is a problem, consider the appropriate addition of a
+[`runtime.KeepAlive`](/pkg/runtime/#KeepAlive) call.
+
+More functions are now eligible for inlining by default, including
+functions that do nothing but call another function.
+This extra inlining makes it additionally important to use
+[`runtime.CallersFrames`](/pkg/runtime/#CallersFrames)
+instead of iterating over the result of
+[`runtime.Callers`](/pkg/runtime/#Callers) directly.
+
+```
+// Old code which no longer works correctly (it will miss inlined call frames).
+var pcs [10]uintptr
+n := runtime.Callers(1, pcs[:])
+for _, pc := range pcs[:n] {
+	f := runtime.FuncForPC(pc)
+	if f != nil {
+		fmt.Println(f.Name())
+	}
+}
+```
+
+```
+// New code which will work correctly.
+var pcs [10]uintptr
+n := runtime.Callers(1, pcs[:])
+frames := runtime.CallersFrames(pcs[:n])
+for {
+	frame, more := frames.Next()
+	fmt.Println(frame.Function)
+	if !more {
+		break
+	}
+}
+```
+
+Wrappers generated by the compiler to implement method expressions
+are no longer reported
+by [`runtime.CallersFrames`](/pkg/runtime/#CallersFrames)
+and [`runtime.Stack`](/pkg/runtime/#Stack). They
+are also not printed in panic stack traces.
+This change aligns the `gc` toolchain to match
+the `gccgo` toolchain, which already elided such wrappers
+from stack traces.
+Clients of these APIs might need to adjust for the missing
+frames. For code that must interoperate between 1.11 and 1.12
+releases, you can replace the method expression `x.M`
+with the function literal ` func (...) { x.M(...) }  `.
+
+The compiler now accepts a `-lang` flag to set the Go language
+version to use. For example, `-lang=go1.8` causes the compiler to
+emit an error if the program uses type aliases, which were added in Go 1.9.
+Language changes made before Go 1.12 are not consistently enforced.
+
+The compiler toolchain now uses different conventions to call Go
+functions and assembly functions. This should be invisible to users,
+except for calls that simultaneously cross between Go and
+assembly _and_ cross a package boundary. If linking results
+in an error like "relocation target not defined for ABIInternal (but
+is defined for ABI0)", please refer to the
+[compatibility section](https://github.com/golang/proposal/blob/master/design/27539-internal-abi.md#compatibility)
+of the ABI design document.
+
+There have been many improvements to the DWARF debug information
+produced by the compiler, including improvements to argument
+printing and variable location information.
+
+Go programs now also maintain stack frame pointers on `linux/arm64`
+for the benefit of profiling tools like `perf`. The frame pointer
+maintenance has a small run-time overhead that varies but averages around 3%.
+To build a toolchain that does not use frame pointers, set
+`GOEXPERIMENT=noframepointer` when running `make.bash`.
+
+The obsolete "safe" compiler mode (enabled by the `-u` gcflag) has been removed.
+
+### `godoc` and `go` `doc`
+
+In Go 1.12, `godoc` no longer has a command-line interface and
+is only a web server. Users should use `go` `doc`
+for command-line help output instead. Go 1.12 is the last release that will
+include the `godoc` webserver; in Go 1.13 it will be available
+via `go` `get`.
+
+`go` `doc` now supports the `-all` flag,
+which will cause it to print all exported APIs and their documentation,
+as the `godoc` command line used to do.
+
+`go` `doc` also now includes the `-src` flag,
+which will show the target's source code.
+
+### Trace
+
+The trace tool now supports plotting mutator utilization curves,
+including cross-references to the execution trace. These are useful
+for analyzing the impact of the garbage collector on application
+latency and throughput.
+
+### Assembler
+
+On `arm64`, the platform register was renamed from
+`R18` to `R18_PLATFORM` to prevent accidental
+use, as the OS could choose to reserve this register.
+
+---
+Source: The Go project, https://go.dev/doc/go1.12. Licence: BSD 3-Clause, text CC BY 4.0.
