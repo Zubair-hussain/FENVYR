@@ -13,7 +13,7 @@ const windows = process.platform === "win32", exe = windows ? ".exe" : "";
 const base = process.env.FENVYR_HOME || join(homedir(), ".fenvyr"), app = join(base, "app");
 // These work without a model.
 const PLAIN = /^(errors|undo|search|find|symbol|docs|index|sightaud|plugins?|models|trust|untrust|status|help|-h|--help|--version)$/;
-const OPTIONS = { "--small": "-Small", "--create": "-Create" };
+const OPTIONS = { "--small": "-Small", "--large": "-Large", "--create": "-Create" };
 
 // Runs one of our scripts and tells whether it worked.
 function script(file, options) {
@@ -43,7 +43,7 @@ const hasModel = () => existsSync(join(base, "models")) && readdirSync(join(base
 
 async function main(args) {
   const setup = args[0] === "setup";
-  if (setup && args.slice(1).some((a) => !OPTIONS[a])) throw new Error("use: fenvyr setup [--small] [--create]");
+  if (setup && args.slice(1).some((a) => !OPTIONS[a])) throw new Error("use: fenvyr setup [--small | --large] [--create]");
   const have = installed();
   if (!have || older(have, version)) {
     console.error(have ? `Updating Fenvyr ${have} to ${version}` : `Getting Fenvyr ${version}, 5 MB`);
@@ -53,7 +53,7 @@ async function main(args) {
   if (setup) { models(args.slice(1)); console.error("Ready. Start it in your project with: fenvyr"); return 0; }
 
   if (!hasModel() && !args.some((a) => PLAIN.test(a))) {
-    const hint = "Get it with: fenvyr setup (1.1 GB) or fenvyr setup --small (0.5 GB)";
+    const hint = "Get it with: fenvyr setup (1.1 GB), fenvyr setup --small (0.4 GB) or fenvyr setup --large (4.7 GB)";
     if (process.stdin.isTTY && process.stderr.isTTY) {
       const ask = createInterface({ input: process.stdin, output: process.stderr });
       const answer = await ask.question("Fenvyr needs a model for code, 1.1 GB. It is downloaded once and then works offline.\nDownload it now? [Y/n] "); ask.close();
