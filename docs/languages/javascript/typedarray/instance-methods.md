@@ -1,0 +1,71 @@
+# TypedArray: Instance methods
+
+These methods are defined on the `TypedArray` prototype object and are thus shared by all `TypedArray` subclass instances.
+
+- `TypedArray.prototype.at()`
+  - : Takes an integer value and returns the item at that index. This method allows for negative integers, which count back from the last item.
+- `TypedArray.prototype.copyWithin()`
+  - : Copies a sequence of array elements within the array. See also `Array.prototype.copyWithin()`.
+- `TypedArray.prototype.entries()`
+  - : Returns a new _array iterator_ object that contains the key/value pairs for each index in the array. See also `Array.prototype.entries()`.
+- `TypedArray.prototype.every()`
+  - : Returns `false` if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns `true`. See also `Array.prototype.every()`.
+- `TypedArray.prototype.fill()`
+  - : Fills all the elements of an array from a start index to an end index with a static value. See also `Array.prototype.fill()`.
+- `TypedArray.prototype.filter()`
+  - : Creates a new array with all of the elements of this array for which the provided filtering function returns `true`. See also `Array.prototype.filter()`.
+- `TypedArray.prototype.find()`
+  - : Returns the first `element` in the array that satisfies a provided testing function, or `undefined` if no appropriate element is found. See also `Array.prototype.find()`.
+- `TypedArray.prototype.findIndex()`
+  - : Returns the first index value in the array that has an element that satisfies a provided testing function, or `-1` if no appropriate element was found. See also `Array.prototype.findIndex()`.
+- `TypedArray.prototype.findLast()`
+  - : Returns the value of the last element in the array that satisfies a provided testing function, or `undefined` if no appropriate element is found. See also `Array.prototype.findLast()`.
+- `TypedArray.prototype.findLastIndex()`
+  - : Returns the index of the last element in the array that satisfies a provided testing function, or `-1` if no appropriate element was found. See also `Array.prototype.findLastIndex()`.
+- `TypedArray.prototype.forEach()`
+  - : Calls a function for each element in the array. See also `Array.prototype.forEach()`.
+- `TypedArray.prototype.includes()`
+  - : Determines whether a typed array includes a certain element, returning `true` or `false` as appropriate. See also `Array.prototype.includes()`.
+- `TypedArray.prototype.indexOf()`
+  - : Returns the first (least) index of an element within the array equal to the specified value, or `-1` if none is found. See also `Array.prototype.indexOf()`.
+- `TypedArray.prototype.join()`
+  - : Returns a new string that is the concatenation of all elements in this typed array, separated by commas or a specified separator string. See also `Array.prototype.join()`.
+- `TypedArray.prototype.keys()`
+  - : Returns a new array iterator that contains the keys for each index in the array. See also `Array.prototype.keys()`.
+- `TypedArray.prototype.lastIndexOf()`
+  - : Returns the last (greatest) index of an element within the array equal to the specified value, or `-1` if none is found. See also `Array.prototype.lastIndexOf()`.
+- `TypedArray.prototype.map()`
+  - : Creates a new array with the results of calling a provided function on every element in this array. See also `Array.prototype.map()`.
+- `TypedArray.prototype.reduce()`
+  - : Apply a function against an accumulator and each value of the array (from left-to-right) as to reduce it to a single value. See also `Array.prototype.reduce()`.
+- `TypedArray.prototype.reduceRight()`
+  - : Apply a function against an accumulator and each value of the array (from right-to-left) as to reduce it to a single value. See also `Array.prototype.reduceRight()`.
+- `TypedArray.prototype.reverse()`
+  - : Reverses the order of the elements of an array — the first becomes the last, and the last becomes the first. See also `Array.prototype.reverse()`.
+- `TypedArray.prototype.set()`
+  - : Stores multiple values in the typed array, reading input values from a specified array.
+- `TypedArray.prototype.slice()`
+  - : Extracts a section of an array and returns a new array. See also `Array.prototype.slice()`.
+- `TypedArray.prototype.some()`
+  - : Returns `true` if it finds an element in the array that satisfies the provided testing function. Otherwise, it returns `false`. See also `Array.prototype.some()`.
+- `TypedArray.prototype.sort()`
+  - : Sorts the elements of an array in place and returns the array. See also `Array.prototype.sort()`.
+- `TypedArray.prototype.subarray()`
+  - : Returns a new `TypedArray` from the given start and end element index.
+- `TypedArray.prototype.toLocaleString()`
+  - : Returns a localized string representing the array and its elements. See also `Array.prototype.toLocaleString()`.
+- `TypedArray.prototype.toReversed()`
+  - : Returns a new array with the elements in reversed order, without modifying the original array.
+- `TypedArray.prototype.toSorted()`
+  - : Returns a new array with the elements sorted in ascending order, without modifying the original array.
+- `TypedArray.prototype.toString()`
+  - : Returns a string representing the array and its elements. See also `Array.prototype.toString()`.
+- `TypedArray.prototype.values()`
+  - : Returns a new _array iterator_ object that contains the values for each index in the array. See also `Array.prototype.values()`.
+- `TypedArray.prototype.with()`
+  - : Returns a new array with the element at the given index replaced with the given value, without modifying the original array.
+- [`TypedArray.prototype[Symbol.iterator]()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/Symbol.iterator)
+  - : Returns a new _array iterator_ object that contains the values for each index in the array.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypedArray. Licence: CC BY-SA 2.5, code examples CC0.
