@@ -1,0 +1,10 @@
+# SelfEquals
+
+The arguments to equals method are the same object, so it always returns true.
+Either change the arguments to point to different objects or substitute true.
+
+For test cases, instead of explicitly testing equals, use
+[EqualsTester from Guava](https://javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html).
+
+---
+Source: Error Prone by Google, https://errorprone.info/bugpattern/SelfEquals. Licence: Apache-2.0.
