@@ -1,0 +1,32 @@
+# urllib.request --- Extensible library for opening URLs: HTTPPasswordMgrWithPriorAuth Objects
+
+This password manager extends `HTTPPasswordMgrWithDefaultRealm` to support
+tracking URIs for which authentication credentials should always be sent.
+
+**`HTTPPasswordMgrWithPriorAuth.add_password(realm, uri, user, \`**
+
+            passwd, is_authenticated=False)
+
+   *realm*, *uri*, *user*, *passwd* are as for
+   `HTTPPasswordMgr.add_password`.  *is_authenticated* sets the initial
+   value of the `is_authenticated` flag for the given URI or list of URIs.
+   If *is_authenticated* is specified as `True`, *realm* is ignored.
+
+**`HTTPPasswordMgrWithPriorAuth.find_user_password(realm, authuri)`**
+
+   Same as for `HTTPPasswordMgrWithDefaultRealm` objects
+
+**`HTTPPasswordMgrWithPriorAuth.update_authenticated(self, uri, \`**
+
+            is_authenticated=False)
+
+   Update the `is_authenticated` flag for the given *uri* or list
+   of URIs.
+
+**`HTTPPasswordMgrWithPriorAuth.is_authenticated(self, authuri)`**
+
+   Returns the current state of the `is_authenticated` flag for
+   the given URI.
+
+---
+Source: Python documentation, https://docs.python.org/3/library/urllib.request.html. Licence: PSF License 2, examples 0BSD.
