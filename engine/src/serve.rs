@@ -373,12 +373,12 @@ impl Engine {
             let from = self.ix.as_ref().unwrap().enclosing(file, *line).map_or(0, |s| s.line as usize - 1).max((*line as usize).saturating_sub(40));
             let to = (*line as usize + 20).min(lines.len());
             frames = json!([{ "file": file, "line": line, "in_project": true, "text": target.trim() }]);
-            docs = docs::lookup(target, lang.map(|l| l.name()));
+            docs = docs::beside_code(target, lang.map(|l| l.name()));
             prompt = format!("From {file}:\n```{}\n{}\n```\n\nExplain what line {line} does and why it is there:\n`{}`", lang.map_or("", |l| l.name()), lines[from..to].join("\n"), target.trim());
         } else {
             let f = diag::trace(&self.root, self.ix.as_ref().unwrap(), text);
             lang = f.iter().find(|f| f.in_project).and_then(|f| Lang::from_path(&f.file));
-            docs = docs::lookup(text, lang.map(|l| l.name()));
+            docs = docs::beside_code(text, lang.map(|l| l.name()));
             prompt = format!("Explain this. If it is an error, give the cause and the fix. If it is code, say what it does.\n```\n{}\n```\n", text.chars().take(3000).collect::<String>());
             for x in f.iter().filter(|f| f.in_project).take(3) {
                 let src = read_text(&self.root.join(&x.file)).unwrap_or_default();
@@ -411,7 +411,7 @@ impl Engine {
             ctx += &format!("--- {} from line {}\n{}\n", h.file, a + 1, part.join("\n"));
             sources.push(format!("{}:{}", h.file, h.line));
         }
-        for d in docs::lookup(text, None).iter().take(2) {
+        for d in docs::beside_code(text, None).iter().take(2) {
             ctx += &format!("--- offline documentation: {} ({})\n{}\n", d.title, d.source, d.body.chars().take(1200).collect::<String>());
             sources.push(d.source.clone());
         }
