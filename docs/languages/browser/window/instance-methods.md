@@ -1,0 +1,122 @@
+# Window: Instance methods
+
+_This interface inherits methods from the `EventTarget` interface._
+
+- `Window.atob()`
+  - : Decodes a string of data which has been encoded using base-64 encoding.
+- `Window.alert()`
+  - : Displays an alert dialog.
+- `Window.blur()` (deprecated)
+  - : Sets focus away from the window.
+- `Window.btoa()`
+  - : Creates a base-64 encoded ASCII string from a string of binary data.
+- `Window.cancelAnimationFrame()`
+  - : Enables you to cancel a callback previously scheduled with `Window.requestAnimationFrame`.
+- `Window.cancelIdleCallback()`
+  - : Enables you to cancel a callback previously scheduled with `Window.requestIdleCallback`.
+- `Window.clearInterval()`
+  - : Cancels the repeated execution set using `Window.setInterval()`.
+- `Window.clearTimeout()`
+  - : Cancels the delayed execution set using `Window.setTimeout()`.
+- `Window.close()`
+  - : Closes the current window.
+- `Window.confirm()`
+  - : Displays a dialog with a message that the user needs to respond to.
+- `Window.createImageBitmap()`
+  - : Accepts a variety of different image sources, and returns a `Promise` which resolves to an `ImageBitmap`. Optionally the source is cropped to the rectangle of pixels originating at _(sx, sy)_ with width sw, and height sh.
+- `Window.dump()` (not standard)
+  - : Writes a message to the console.
+- `Window.fetch()`
+  - : Starts the process of fetching a resource from the network.
+- `Window.fetchLater()` (experimental)
+  - : Creates a deferred fetch, which is sent once the page is navigated away from (it is destroyed or enters the [bfcache](https://developer.mozilla.org/en-US/docs/Glossary/bfcache)), or after a provided `activateAfter` timeout — whichever comes first.
+- `Window.find()` (not standard)
+  - : Searches for a given string in a window.
+- `Window.focus()`
+  - : Sets focus on the current window.
+- `Window.getComputedStyle()`
+  - : Gets computed style for the specified element. Computed style indicates the computed values of all CSS properties of the element.
+- `Window.getDefaultComputedStyle()` (not standard)
+  - : Gets default computed style for the specified element, ignoring author stylesheets.
+- `Window.getScreenDetails()` (experimental)
+  - : Returns a `Promise` that fulfills with a `ScreenDetails` object instance representing the details of all the screens available to the user's device.
+- `Window.getSelection()`
+  - : Returns the selection object representing the selected item(s).
+- `Window.matchMedia()`
+  - : Returns a `MediaQueryList` object representing the specified media query string.
+- `Window.moveBy()`
+  - : Moves the current window by a specified amount.
+- `Window.moveTo()`
+  - : Moves the window to the specified coordinates.
+- `Window.open()`
+  - : Opens a new window.
+- `Window.postMessage()`
+  - : Provides a secure means for one window to send a string of data to another window, which need not be within the same domain as the first.
+- `Window.print()`
+  - : Opens the Print Dialog to print the current document.
+- `Window.prompt()`
+  - : Returns the text entered by the user in a prompt dialog.
+- `Window.queryLocalFonts()` (experimental)
+  - : Returns a `Promise` that fulfills with an array of `FontData` objects representing the font faces available locally.
+- `Window.queueMicrotask()`
+  - : Queues a microtask to be executed at a safe time prior to control returning to the browser's event loop.
+- `Window.reportError()`
+  - : Reports an error in a script, emulating an unhandled exception.
+- `Window.requestAnimationFrame()`
+  - : Tells the browser that an animation is in progress, requesting that the browser schedule a repaint of the window for the next animation frame.
+- `Window.requestIdleCallback()`
+  - : Enables the scheduling of tasks during a browser's idle periods.
+- `Window.requestResize()` (experimental)
+  - : Updates the size information shared by an embedded document with its embedding parent, but only if the embedded document has opted in to sharing its size information.
+- `Window.resizeBy()`
+  - : Resizes the current window by a certain amount.
+- `Window.resizeTo()`
+  - : Dynamically resizes window.
+- `Window.scroll()`
+  - : Scrolls the window to a particular place in the document.
+- `Window.scrollBy()`
+  - : Scrolls the document in the window by the given amount.
+- `Window.scrollByLines()` (not standard)
+  - : Scrolls the document by the given number of lines.
+- `Window.scrollByPages()` (not standard)
+  - : Scrolls the current document by the specified number of pages.
+- `Window.scrollTo()`
+  - : Scrolls to a particular set of coordinates in the document.
+- `Window.setInterval()`
+  - : Schedules a function to execute every time a given number of milliseconds elapses.
+- `Window.setTimeout()`
+  - : Schedules a function to execute in a given amount of time.
+- `Window.showDirectoryPicker()` (experimental)
+  - : Displays a directory picker which allows the user to select a directory.
+- `Window.showOpenFilePicker()` (experimental)
+  - : Shows a file picker that allows a user to select a file or multiple files.
+- `Window.showSaveFilePicker()` (experimental)
+  - : Shows a file picker that allows a user to save a file.
+- `Window.sizeToContent()` (not standard)
+  - : Sizes the window according to its content.
+- `Window.stop()`
+  - : This method stops window loading.
+- `Window.structuredClone()`
+  - : Creates a [deep clone](https://developer.mozilla.org/en-US/docs/Glossary/Deep_copy) of a given value using the [structured clone algorithm](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm).
+
+### Deprecated methods
+
+- `Window.captureEvents()` (deprecated)
+  - : Registers the window to capture all events of the specified type.
+- `Window.clearImmediate()` (not standard) (deprecated)
+  - : Cancels the repeated execution set using `setImmediate()`.
+- `Window.releaseEvents()` (deprecated)
+  - : Releases the window from trapping events of a specific type.
+- `Window.requestFileSystem()` (not standard) (deprecated)
+  - : Lets a website or app gain access to a sandboxed file system for its own use.
+- `Window.setImmediate()` (not standard) (deprecated)
+  - : Executes a function after the browser has finished other heavy tasks.
+- `Window.setResizable()`
+  - : Does nothing (no-op). Kept for backward compatibility with Netscape 4.x.
+- `Window.webkitConvertPointFromNodeToPage()` (not standard) (deprecated)
+  - : Transforms a `WebKitPoint` from the node's coordinate system to the page's coordinate system.
+- `Window.webkitConvertPointFromPageToNode()` (not standard) (deprecated)
+  - : Transforms a `WebKitPoint` from the page's coordinate system to the node's coordinate system.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/Window. Licence: CC BY-SA 2.5, code examples CC0.
