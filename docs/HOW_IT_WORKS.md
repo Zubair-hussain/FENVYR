@@ -29,7 +29,7 @@ An exact search uses the word list to rule out files, then reads the remaining o
 
 | Order | Method | Runs |
 |---|---|---|
-| 1 | Built-in check for unclosed brackets, strings and comments | Always |
+| 1 | Built-in checks: unclosed brackets, strings and comments, and mistakes in JSON files | Always |
 | 2 | Syntax parsers: Node.js and Python parse the file without running it, clang or gcc with `-fsyntax-only`, javac | If installed |
 | 3 | Full builds: `cargo check`, `go build` and `go vet`, `tsc` | If installed, and you trusted the folder |
 | 4 | A command of yours, such as your tests | When you ask with `/fix run` |
