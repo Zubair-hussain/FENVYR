@@ -1,0 +1,92 @@
+# `::selection` CSS pseudo-element
+
+The **`::selection`** [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) [pseudo-element](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements) applies styles to the part of a document that has been highlighted by the user (such as clicking and dragging the mouse across text).
+
+The `::selection` pseudo-element follows a special inheritance model common to all highlight pseudo-elements. For more details on how this inheritance works, see the [Highlight pseudo-elements inheritance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-elements#highlight_pseudo-elements_inheritance) section.
+
+```css
+p::selection {
+  color: red;
+  background-color: yellow;
+}
+```
+
+```html
+<p>
+  Select a fragment of this paragraph, to see how its appearance is affected.
+</p>
+```
+
+## Allowable properties
+
+Only certain CSS properties can be used with `::selection`:
+
+- `color`
+- `background-color`
+- `text-decoration` and its associated properties
+- `text-shadow`
+- `-webkit-text-stroke-color`, `-webkit-text-fill-color` and `-webkit-text-stroke-width`
+
+In particular, `background-image` is ignored.
+
+## Syntax
+
+```css
+::selection {
+  /* ... */
+}
+```
+
+## Accessibility
+
+**Don't override selected text styles for purely aesthetic reasons** — users can customize them to suit their needs. For people experiencing cognitive concerns or who are less technologically literate, unexpected changes to selection styles may hurt their understanding of the functionality.
+
+If overridden, it is important to ensure that the **contrast ratio** between the text and background colors of the selection is high enough that people experiencing low vision conditions can read it.
+
+Color contrast ratio is found by comparing the luminosity of the selected text and the selected text background colors. To meet current [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/), text content must have a contrast ratio of **4.5:1**, or 3:1 for larger text such as headings. (WCAG defines large text as between `18.66px` and `24px` and [bold](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight), or `24px` or larger.)
+
+- [WebAIM: Color Contrast Checker](https://webaim.org/resources/contrastchecker/)
+- [MDN Understanding WCAG, Guideline 1.4 explanations](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable#guideline_1.4_make_it_easier_for_users_to_see_and_hear_content_including_separating_foreground_from_background)
+- [Understanding Success Criterion 1.4.3 | W3C Understanding WCAG 2.0](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html)
+
+## Examples
+
+### HTML
+
+```html
+This text has special styles when you highlight it.
+<p>Also try selecting text in this paragraph.</p>
+```
+
+### CSS
+
+```css
+::-moz-selection {
+  color: gold;
+  background-color: red;
+}
+
+p::-moz-selection {
+  color: white;
+  background-color: blue;
+}
+```
+
+```css
+/* Make selected text gold on a red background */
+::selection {
+  color: gold;
+  background-color: red;
+}
+
+/* Make selected text in a paragraph white on a blue background */
+p::selection {
+  color: white;
+  background-color: blue;
+}
+```
+
+### Result
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/::selection. Licence: CC BY-SA 2.5, code examples CC0.
