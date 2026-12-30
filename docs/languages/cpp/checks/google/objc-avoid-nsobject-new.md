@@ -1,0 +1,28 @@
+# google-objc-avoid-nsobject-new
+
+Finds calls to `+new` or overrides of it, which are prohibited by the
+Google Objective-C style guide.
+
+The Google Objective-C style guide forbids calling `+new` or overriding it in
+class implementations, preferring `+alloc` and `-init` methods to
+instantiate objects.
+
+An example:
+
+```objc
+NSDate *now = [NSDate new];
+Foo *bar = [Foo new];
+```
+
+Instead, code should use `+alloc`/`-init` or class factory methods.
+
+```objc
+NSDate *now = [NSDate date];
+Foo *bar = [[Foo alloc] init];
+```
+
+This check corresponds to the Google Objective-C Style Guide rule
+[Do Not Use +new](https://google.github.io/styleguide/objcguide.html#do-not-use-new).
+
+---
+Source: clang-tidy by the LLVM project, https://clang.llvm.org/extra/clang-tidy/checks/google/objc-avoid-nsobject-new.html. Licence: Apache-2.0 with LLVM exceptions.
