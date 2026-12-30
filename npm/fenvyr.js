@@ -46,7 +46,7 @@ async function main(args) {
   if (setup && args.slice(1).some((a) => !OPTIONS[a])) throw new Error("use: fenvyr setup [--small | --large] [--create]");
   const have = installed();
   if (!have || older(have, version)) {
-    console.error(have ? `Updating Fenvyr ${have} to ${version}` : `Getting Fenvyr ${version}, 5 MB`);
+    console.error(have ? `Updating Fenvyr ${have} to ${version}` : `Getting Fenvyr ${version}, about 20 MB`);
     if (!script(join(__dirname, "..", "install"), ["--no-models"]) && !have) throw new Error("the installation did not finish. Run the same command again");
   }
   const models = (options) => { if (!script(join(app, "scripts", "setup"), options)) throw new Error("the model could not be set up. Run: fenvyr setup"); };
