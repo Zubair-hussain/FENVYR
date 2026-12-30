@@ -1,9 +1,11 @@
-//! Offline documentation. Four sources, none of them the internet: the built-in
-//! error guide, the compiler's own manual, `go doc`, and any folder the user adds.
+//! Offline documentation. Five sources, none of them the internet: the built-in
+//! error guide, the compiler's own manual, `go doc`, the packed language manuals, and any
+//! folder the user adds.
 
-use crate::index::{clip, words};
+use crate::index::clip;
 use crate::proc::{app_dir, run, which};
 use anyhow::{bail, Result};
+use rayon::prelude::*;
 use regex::Regex;
 use serde::Serialize;
 use std::path::Path;
@@ -56,7 +58,7 @@ pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> {
             }
         }
     }
-    out.extend(user_docs(query, 3));
+    out.extend(user_docs(query, lang, 3));
     out
 }
 
@@ -78,26 +80,99 @@ pub fn add(path: &Path) -> Result<usize> {
     Ok(n)
 }
 
-fn user_docs(query: &str, limit: usize) -> Vec<Doc> {
-    let mut terms: Vec<String> = vec![];
-    words(query.as_bytes(), true, |w| if w.len() > 2 && !terms.iter().any(|t| t == w) { terms.push(w.into()) });
-    if terms.is_empty() || !docs_dir().is_dir() { return vec![]; }
-    let mut best: Vec<(f32, Doc)> = vec![];
-    for e in ignore::WalkBuilder::new(docs_dir()).build().flatten().filter(|e| e.file_type().is_some_and(|t| t.is_file())) {
-        let Ok(text) = std::fs::read_to_string(e.path()) else { continue };
-        let name = e.path().strip_prefix(docs_dir()).unwrap_or(e.path()).to_string_lossy().replace('\\', "/");
-        for sec in text.split("\n#") {
-            let low = sec.to_lowercase();
-            let hit = terms.iter().filter(|t| low.contains(t.as_str())).count();
-            if hit * 2 < terms.len().max(2) { continue; }
-            let title = sec.lines().next().unwrap_or("").trim_start_matches('#').trim();
-            let in_title = terms.iter().filter(|t| title.to_lowercase().contains(t.as_str())).count();
-            let score = hit as f32 + in_title as f32 * 2.0 - (sec.len() as f32 / 8000.0).min(1.0);
-            best.push((score, Doc { title: clip(title), source: name.clone(), body: sec.chars().take(1800).collect() }));
-        }
+/// The language a question is about: its own words win over the open file.
+fn meant<'a>(terms: &[String], lang: Option<&'a str>) -> Option<&'a str> {
+    terms.iter().find_map(|t| Some(match t.as_str() {
+        "python" => "python", "rust" => "rust", "go" | "golang" => "go", "java" => "java", "javascript" | "js" => "javascript",
+        "typescript" | "ts" => "typescript", "cpp" => "cpp", "react" => "react", "css" => "css", "html" => "html", "node" | "nodejs" => "nodejs", _ => return None,
+    })).or(lang.map(|l| match l { "c" => "cpp", "jsx" | "tsx" => "react", l => l }))
+}
+
+/// "loops" and "loop" are the same word here, and so are "dictionaries" and "dictionary".
+fn stem(w: &str) -> String {
+    if let Some(y) = w.strip_suffix("ies").filter(|y| y.len() > 2) { return format!("{y}y"); }
+    if w.len() > 3 && !w.ends_with("ss") { w.strip_suffix('s').unwrap_or(w).into() } else { w.into() }
+}
+
+/// Manuals often use another word than people do.
+fn same(term: &str) -> &'static [&'static str] {
+    match term { "loop" => &["statement", "expression", "iteration", "while", "for"], "dictionary" | "dict" => &["dict", "dictionary"], "list" => &["array"], "array" => &["list", "slice"], "string" => &["str", "text"],
+        "function" => &["fn", "func", "def"], "error" => &["exception", "panic"], "exception" => &["error"], "conditional" => &["if"], "file" => &["path", "fs"], "read" | "open" => &["reading", "open"], "write" => &["writing"], "thread" => &["concurrency", "goroutine"], _ => &[] }
+}
+
+/// How often a word occurs. Short words must stand alone, or "for" is found in "before".
+fn count(low: &str, term: &str) -> usize {
+    let edge = |c: Option<char>| c.is_none_or(|c| !c.is_alphanumeric() && c != '_');
+    low.match_indices(term).take(400).filter(|(i, _)| term.len() > 4 || edge(low[..*i].chars().next_back()) && edge(low[i + term.len()..].trim_start_matches('s').chars().next())).take(40).count()
+}
+
+/// How well one part of a page answers the question. None if it is about something else.
+fn score(name: &str, title: &str, low: &str, terms: &[String], lang: Option<&str>) -> Option<f32> {
+    let counts: Vec<usize> = terms.iter().map(|t| count(low, t)).collect();
+    let hit = counts.iter().filter(|c| **c > 0).count();
+    if hit == 0 || hit * 2 < terms.len() { return None; }
+    let title = title.to_lowercase();
+    let last = title.rsplit(": ").next().unwrap_or("");
+    let split = |t: &str| -> Vec<String> { t.split(|c: char| !c.is_alphanumeric() && c != '_').filter(|w| !w.is_empty()).map(stem).collect() };
+    let (all, own) = (split(&title), split(last));
+    // The heading itself says more than the title of the page it is on.
+    let named: f32 = terms.iter().map(|t| if own.contains(t) { 1.0 } else if own.iter().any(|w| same(t).contains(&w.as_str())) { 0.7 } else if all.contains(t) { 0.5 } else { 0.0 }).sum();
+    let exact = (named / own.len().max(1) as f32).min(1.0);
+    let mut path = name.split('/');
+    let top = path.next().unwrap_or("");
+    let place = match lang { Some(l) if l == top => 3.0, Some(l) if related(l, top) => 1.0, Some(_) if name.contains('/') => -3.0, _ => 0.0 };
+    // To learn something, the tutorial and the language reference come before the special parts.
+    let kind = match path.next().unwrap_or("") {
+        "tutorial" | "book" | "examples" | "guide" | "statements" | "handbook-v2" | "learn" | "specification" => 2.0, "reference" | "operators" | "guidelines" | "effective-go" => 1.5,
+        "c-api" | "compiler" | "clang" | "extending" => -2.0, "errors" | "checks" | "mistakes" | "rules" | "faq" | "howto" => -0.5, _ => 0.5,
+    };
+    let often: f32 = counts.iter().map(|c| (1.0 + *c as f32).ln().min(2.5)).sum::<f32>() / terms.len() as f32;
+    Some(hit as f32 / terms.len() as f32 * 3.0 + named * 2.0 + exact * 3.0 + often + place + kind)
+}
+
+/// The parts of a page. A "#" inside a code block is a comment and not a heading.
+fn sections(page: &str) -> Vec<&str> {
+    let (mut out, mut from, mut at, mut fence) = (vec![], 0, 0, false);
+    for l in page.split_inclusive('\n') {
+        if l.trim_start().starts_with("```") { fence = !fence; }
+        else if !fence && l.starts_with('#') && at > from { out.push(&page[from..at]); from = at; }
+        at += l.len();
     }
-    best.sort_by(|a, b| b.0.total_cmp(&a.0));
-    best.into_iter().take(limit).map(|b| b.1).collect()
+    out.push(&page[from..]);
+    out
+}
+
+fn user_docs(query: &str, lang: Option<&str>, limit: usize) -> Vec<Doc> {
+    let mut terms: Vec<String> = vec![];
+    let query = query.to_lowercase().replace("c++", "cpp");
+    for w in query.split(|c: char| !c.is_alphanumeric() && c != '_') {
+        let small = matches!(w, "how" | "the" | "what" | "does" | "why" | "and" | "with" | "are" | "can" | "for" | "this" | "that" | "you" | "use" | "work" | "do" | "is" | "in" | "to" | "an" | "of" | "it" | "my" | "on" | "or" | "be" | "as" | "at" | "by");
+        // "for loop" asks for the word itself, "loop for a list" does not.
+        if w.len() > 1 && (!small || w == "for" && (query.contains("for loop") || query.contains("for statement"))) && !terms.iter().any(|t| t == w) { terms.push(stem(w)); }
+    }
+    if terms.is_empty() || !docs_dir().is_dir() { return vec![]; }
+    let lang = meant(&terms, lang);
+    if terms.len() > 1 { terms.retain(|t| meant(std::slice::from_ref(t), None).is_none()); }
+    if terms.is_empty() { return vec![]; }
+    let files: Vec<_> = ignore::WalkBuilder::new(docs_dir()).build().flatten().filter(|e| e.file_type().is_some_and(|t| t.is_file())).collect();
+    let mut best: Vec<(f32, Doc)> = files.par_iter().flat_map_iter(|e| {
+        let Ok(text) = std::fs::read_to_string(e.path()) else { return vec![] };
+        let name = e.path().strip_prefix(docs_dir()).unwrap_or(e.path()).to_string_lossy().replace('\\', "/");
+        // A pack holds many pages: a mark, the page's name, then the page.
+        let pages: Vec<(&str, &str)> = if name.ends_with(".pack") { text.split('\u{1e}').filter_map(|p| p.split_once('\n')).collect() } else { vec![(name.as_str(), text.as_str())] };
+        pages.into_par_iter().flat_map_iter(|(name, page)| {
+            let main = page.lines().next().unwrap_or("").trim_start_matches('#').trim();
+            sections(page).into_iter().filter_map(|sec| {
+                let head = sec.lines().next().unwrap_or("").trim_start_matches('#').trim();
+                let title = if head == main || name.contains('.') { head.to_string() } else { format!("{main}: {head}") };
+                Some((score(name, &title, &sec.to_lowercase(), &terms, lang)?, Doc { title: clip(&title), source: name.into(), body: sec.trim().chars().take(1800).collect() }))
+            }).collect::<Vec<_>>()
+        }).collect::<Vec<_>>()
+    }).collect();
+    best.sort_by(|a, b| b.0.total_cmp(&a.0).then_with(|| a.1.source.cmp(&b.1.source)));
+    // One part from each page, so that the answers differ.
+    let mut seen = std::collections::HashSet::new();
+    best.into_iter().filter(|b| seen.insert(b.1.source.clone())).take(limit).map(|b| b.1).collect()
 }
 
 #[cfg(test)]
@@ -108,6 +183,18 @@ mod tests {
         assert!(guide("runtime error: index out of range [5]", Some("go"))[0].title.contains("slice"));
         assert!(guide("Too many re-renders.", Some("tsx"))[0].source.contains("react"));
         assert!(guide("undefined: foo", Some("python")).is_empty());
+    }
+    #[test] fn a_comment_in_code_is_no_heading() {
+        assert_eq!(sections("# Loops\nText\n```python\n# not a heading\nx = 1\n```\n## While\nMore\n").len(), 2);
+    }
+    #[test] fn the_right_page_comes_first() {
+        let ask = |q: &[&str], lang, name, title: &str, text: &str| score(name, title, &text.to_lowercase(), &q.iter().map(|w| stem(w)).collect::<Vec<_>>(), lang);
+        let loops = ask(&["for", "loop"], Some("python"), "python/tutorial/controlflow/for-statements", "More Control Flow Tools: for Statements", "The for statement in Python loops over a list");
+        let events = ask(&["for", "loop"], Some("python"), "python/library/asyncio-eventloop", "Event loop: Examples", "Run the event loop and wait for it");
+        assert!(loops > events);
+        assert_eq!(ask(&["zebra"], None, "python/tutorial/x", "Lists", "nothing about it"), None);
+        assert_eq!(count("before the loop, for x", "for"), 1);
+        assert_eq!((stem("dictionaries").as_str(), stem("class").as_str()), ("dictionary", "class"));
     }
     #[test] fn every_entry_is_complete() {
         assert!(GUIDE.len() > 60);
