@@ -1,0 +1,20 @@
+# T.122: Use templates (usually template aliases) to compute types at compile time
+
+##### Reason
+
+Template metaprogramming is the only directly supported and half-way principled way of generating types at compile time.
+
+##### Note
+
+"Traits" techniques are mostly replaced by template aliases to compute types and `constexpr` functions to compute values.
+
+##### Example
+
+    ??? big object / small object optimization
+
+##### Enforcement
+
+???
+
+---
+Source: C++ Core Guidelines by Bjarne Stroustrup, Herb Sutter and contributors, https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines. Licence: their own MIT-style licence, in docs/languages/licences.
