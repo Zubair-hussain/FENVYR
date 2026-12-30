@@ -1,4 +1,4 @@
-"""Makes docs/languages from the official manuals. Usage: python release/manuals.py FOLDER_WITH_THE_CLONES
+"""Makes docs/languages from the official manuals. Usage: python release/manuals.py FOLDER_WITH_THE_CLONES [PACK]
        python release/manuals.py --pack FILE     puts docs/languages into one file for Fenvyr
 
 Nothing is written by hand here: every page is the original text, turned into plain Markdown.
@@ -256,11 +256,13 @@ def everything():
 
 if __name__ == "__main__":
     if sys.argv[1] == "--pack":
-        found = sorted(f for f in OUT.rglob("*.md") if f.parent != OUT)
+        found = sorted(f for f in OUT.rglob("*.md") if f.parent != OUT and f.parent.name != "licences")
         with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as o:
             for f in found: o.write("\x1e" + f.relative_to(OUT).as_posix()[:-3] + "\n" + f.read_text(encoding="utf-8"))
         sys.exit(f"{len(found)} pages in {sys.argv[2]}" if not found else 0)
     everything()
+    if len(sys.argv) > 2:   # the same pages in one file, which Fenvyr reads much faster
+        with open(sys.argv[2], "w", encoding="utf-8", newline="\n") as o: o.writelines(f"\x1e{k}\n{pages[k]}" for k in sorted(pages))
     if OUT.exists(): shutil.rmtree(OUT)
     for key, text in pages.items():
         # A page may have the name of a folder: it goes inside, as README does on GitHub.
