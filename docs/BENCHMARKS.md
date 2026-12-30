@@ -14,6 +14,19 @@ A repair counts only if it passes a hidden test that Fenvyr never sees.
 | Qwen2.5-Coder 1.5B, `patch` only | 24 | **21** | 0 | 103 s |
 | Qwen2.5-Coder 0.5B, all methods | 24 | **14** | 4 | 231 s |
 
+### The Fenvyr Coder models
+
+Two models were trained further on bug fixes, and measured on 30 December 2026 on Kaggle, on the processor. The machine and the build differ from the table above, so compare only within this table.
+
+| Really repaired | Before the training | After |
+|---|---|---|
+| 0.5B, 24 held-out tasks inside Fenvyr | 14 | **18** |
+| 0.5B, 327 programs from HumanEvalPack, one try | 15 | **112** |
+| 1.5B, 24 held-out tasks inside Fenvyr | **22** | 19 |
+| 1.5B, 327 programs from HumanEvalPack, one try | 100 | **163** |
+
+[Fenvyr Coder 0.5B](https://huggingface.co/zubairH123/fenvyr-coder-0.5b) is now the model for slow computers. [Fenvyr Coder 1.5B](https://huggingface.co/zubairH123/fenvyr-coder-1.5b) did worse inside Fenvyr, so the default is still the original Qwen model. A 7B model was trained too, but it was not clearly better (182 before, 189 after), so it was not published.
+
 ### What this shows
 
 - **Finding** is reliable, because compilers and tests do it and not the model.
