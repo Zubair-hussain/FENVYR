@@ -1,0 +1,81 @@
+# Event: preventDefault() method
+
+The **`preventDefault()`** method of the `Event` interface tells the user agent that the event is being explicitly handled, so its default action, such as page scrolling, link navigation, or pasting text, should not be taken.
+
+The event continues to propagate as usual,
+unless one of its event listeners calls
+`stopPropagation()`
+or `stopImmediatePropagation()`,
+either of which terminates propagation at once.
+
+As noted below, calling **`preventDefault()`** for a
+non-cancelable event, such as one dispatched via
+`EventTarget.dispatchEvent()`, without specifying
+`cancelable: true` has no effect.
+
+If a passive listener calls `preventDefault()`, nothing will happen and a console warning may be generated.
+
+> [!NOTE]
+> Look for better alternatives than using `preventDefault()` to block default actions. For example, you can use the `disabled` or `readonly` attribute on a form control to prevent it from being interacted with, use [HTML constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) to reject invalid input, or use the `overflow` property to prevent scrolling.
+
+## Syntax
+
+```js
+preventDefault()
+```
+
+### Parameters
+
+None.
+
+### Return value
+
+None (`undefined`).
+
+## Examples
+
+### Blocking default click handling
+
+Toggling a checkbox is the default action of clicking on a checkbox. This example
+demonstrates how to prevent that from happening:
+
+#### HTML
+
+```html
+<p>Please click on the checkbox control.</p>
+
+<form>
+  <label for="id-checkbox">Checkbox:</label>
+  <input type="checkbox" id="id-checkbox" />
+</form>
+
+<div id="output-box"></div>
+```
+
+#### JavaScript
+
+```js
+const checkbox = document.querySelector("#id-checkbox");
+
+checkbox.addEventListener("click", checkboxClick);
+
+function checkboxClick(event) {
+  const warn = "preventDefault() won't let you check this!\n";
+  document.getElementById("output-box").innerText += warn;
+  event.preventDefault();
+}
+```
+
+#### Result
+
+## Notes
+
+Calling `preventDefault()` during any stage of event flow cancels the event,
+meaning that any default action normally taken by the implementation as a result of the
+event will not occur.
+
+You can use `Event.cancelable` to check if the event is cancelable.
+Calling `preventDefault()` for a non-cancelable event has no effect.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/Event/preventDefault. Licence: CC BY-SA 2.5, code examples CC0.
