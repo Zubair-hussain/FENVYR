@@ -1,0 +1,47 @@
+# WebGLRenderingContext: Programs and shaders
+
+- `WebGLRenderingContext.attachShader()`
+  - : Attaches a `WebGLShader` to a `WebGLProgram`.
+- `WebGLRenderingContext.bindAttribLocation()`
+  - : Binds a generic vertex index to a named attribute variable.
+- `WebGLRenderingContext.compileShader()`
+  - : Compiles a `WebGLShader`.
+- `WebGLRenderingContext.createProgram()`
+  - : Creates a `WebGLProgram`.
+- `WebGLRenderingContext.createShader()`
+  - : Creates a `WebGLShader`.
+- `WebGLRenderingContext.deleteProgram()`
+  - : Deletes a `WebGLProgram`.
+- `WebGLRenderingContext.deleteShader()`
+  - : Deletes a `WebGLShader`.
+- `WebGLRenderingContext.detachShader()`
+  - : Detaches a `WebGLShader`.
+- `WebGLRenderingContext.getAttachedShaders()`
+  - : Returns a list of `WebGLShader` objects attached to a `WebGLProgram`.
+- `WebGLRenderingContext.getProgramParameter()`
+  - : Returns information about the program.
+- `WebGLRenderingContext.getProgramInfoLog()`
+  - : Returns the information log for a `WebGLProgram` object.
+- `WebGLRenderingContext.getShaderParameter()`
+  - : Returns information about the shader.
+- `WebGLRenderingContext.getShaderPrecisionFormat()`
+  - : Returns a `WebGLShaderPrecisionFormat` object describing the precision for the numeric format of the shader.
+- `WebGLRenderingContext.getShaderInfoLog()`
+  - : Returns the information log for a `WebGLShader` object.
+- `WebGLRenderingContext.getShaderSource()`
+  - : Returns the source code of a `WebGLShader` as a string.
+- `WebGLRenderingContext.isProgram()`
+  - : Returns a Boolean indicating if the passed `WebGLProgram` is valid.
+- `WebGLRenderingContext.isShader()`
+  - : Returns a Boolean indicating if the passed `WebGLShader` is valid.
+- `WebGLRenderingContext.linkProgram()`
+  - : Links the passed `WebGLProgram` object.
+- `WebGLRenderingContext.shaderSource()`
+  - : Sets the source code in a `WebGLShader`.
+- `WebGLRenderingContext.useProgram()`
+  - : Uses the specified `WebGLProgram` as part the current rendering state.
+- `WebGLRenderingContext.validateProgram()`
+  - : Validates a `WebGLProgram`.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext. Licence: CC BY-SA 2.5, code examples CC0.
