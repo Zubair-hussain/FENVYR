@@ -1,0 +1,45 @@
+# `font-weight` CSS property: Examples
+
+### Setting font weights
+
+#### HTML
+
+```html
+<p>
+  Alice was beginning to get very tired of sitting by her sister on the bank,
+  and of having nothing to do: once or twice she had peeped into the book her
+  sister was reading, but it had no pictures or conversations in it, "and what
+  is the use of a book," thought Alice "without pictures or conversations?"
+</p>
+
+<div>
+  I'm heavy<br />
+  <span>I'm lighter</span>
+</div>
+```
+
+#### CSS
+
+```css
+/* Set paragraph text to be bold. */
+p {
+  font-weight: bold;
+}
+
+/* Set div text to two steps heavier than
+   normal but less than a standard bold. */
+div {
+  font-weight: 600;
+}
+
+/* Set span text to be one step lighter
+   than its parent. */
+span {
+  font-weight: lighter;
+}
+```
+
+#### Result
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-weight. Licence: CC BY-SA 2.5, code examples CC0.
