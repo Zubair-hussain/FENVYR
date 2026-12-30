@@ -14,7 +14,9 @@ def slug(s): return re.sub(r"[^a-z0-9]+", "-", re.sub(r"[`*]", "", s.lower()).re
 
 
 def put(where, title, body, source, licence, whole=False):
-    body = re.sub(r"^\s*:::.*$", "", fences(body, slug(where[0])), flags=re.M)
+    title = re.sub(r"\s*\{#[^}]*\}", "", title)
+    body = re.sub(r"^(#+ .*?)\s*\{#[^}]*\}[ \t]*$", r"\1", fences(body, slug(where[0])), flags=re.M)
+    body = re.sub(r"^\s*:::.*$", "", body, flags=re.M)
     if len(body) > 6000 and not whole and len(parts := split("# \n" + body, 2)) > 2:   # one topic, one file
         put(where, title, parts[0][1], source, licence, True)
         for t, b in parts[1:]: put([*where, t], f"{title}: {re.sub('`', '', t)}", b, source, licence, True)
@@ -70,7 +72,7 @@ def outside_code(text, change):
 
 def headed(body, title):
     """Takes the first heading as the title, if there is one."""
-    m = re.match(r"\s*#\s+(.+?)\s*(?:\{#.*\}|\{/\*.*\*/\})?\n", body)
+    m = re.match(r"\s*#{1,3}\s+(.+?)\s*(?:\{#.*\}|\{/\*.*\*/\})?\n", body)
     return (m[1], body[m.end():]) if m else (title, body)
 
 
