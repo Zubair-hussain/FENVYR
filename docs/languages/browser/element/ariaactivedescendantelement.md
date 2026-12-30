@@ -1,0 +1,82 @@
+# Element: ariaActiveDescendantElement property
+
+The **`ariaActiveDescendantElement`** property of the `Element` interface represents the current active element when focus is on a [`composite`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/composite_role) widget, [`combobox`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/combobox_role), [`textbox`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/textbox_role), [`group`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role), or [`application`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/application_role).
+
+The [`aria-activedescendant`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant) topic contains additional information about how the attribute and property should be used.
+
+## Value
+
+A subclass of `HTMLElement` that represents the active descendant, or `null` if there is no active descendant.
+
+## Description
+
+The property is a flexible alternative to using the [`aria-activedescendant`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-activedescendant) attribute.
+Unlike `aria-activedescendant`, the element assigned to this property does not have to have an [`id`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/id) attribute.
+
+The property reflects the element's [`aria-activedescendant`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-errormessage) attribute when it is defined, but only for reference `id` values that match valid in-scope elements.
+If the property is set, then the corresponding attribute is cleared.
+For more information about reflected element references and scope see [Reflected element references](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Reflected_attributes#reflected_element_references) in the _Reflected attributes_ guide.
+
+## Examples
+
+### Get the active descendant
+
+This example shows how `ariaActiveDescendantElement` can be used to get the current active descendant.
+
+#### HTML
+
+The HTML defines a listbox for selecting different kinds of streets, consisting of a `<div>` element with the [`listbox` role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/listbox_role) and nested `<div>` items for each of the options.
+The active descendant is initially set to the element with `id` of `avenue` using `aria-activedescendant`.
+
+```html
+<div id="streetType" role="listbox" aria-activedescendant="avenue">
+  <div>Street</div>
+  <div id="avenue">Avenue</div>
+  <div>Lane</div>
+</div>
+```
+
+```html
+<pre id="log"></pre>
+```
+
+```css
+#log {
+  height: 70px;
+  overflow: scroll;
+  padding: 0.5rem;
+  border: 1px solid black;
+}
+```
+
+#### JavaScript
+
+The code below first checks whether the `ariaActiveDescendantElement` is supported.
+It the property is supported the code then logs the value of `aria-activedescendant` (the `id` of the referenced element) using `Element.getAttribute()`, the property element, and the element's text content.
+
+```js
+const logElement = document.querySelector("#log");
+function log(text) {
+  logElement.innerText = `${logElement.innerText}${text}\n`;
+  logElement.scrollTop = logElement.scrollHeight;
+}
+```
+
+```js
+// Feature test for ariaActiveDescendantElement
+if ("ariaActiveDescendantElement" in Element.prototype) {
+  log(`getAttribute(): ${streetType.getAttribute("aria-activedescendant")}`);
+  log(`ariaActiveDescendantElement: ${streetType.ariaActiveDescendantElement}`);
+  log(`text: ${streetType.ariaActiveDescendantElement?.textContent.trim()}`);
+} else {
+  log("ariaActiveDescendantElement not supported by browser");
+}
+```
+
+#### Result
+
+The log below shows the output of the above code.
+The value returned from the `aria-activedescendant` property should be `"avenue"`, the associated element should be a `HTMLDivElement` element, and the text in that element should be `Avenue`.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/Element/ariaActiveDescendantElement. Licence: CC BY-SA 2.5, code examples CC0.
