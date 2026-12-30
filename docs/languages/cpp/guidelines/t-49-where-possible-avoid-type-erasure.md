@@ -1,0 +1,20 @@
+# T.49: Where possible, avoid type-erasure
+
+##### Reason
+
+Type erasure incurs an extra level of indirection by hiding type information behind a separate compilation boundary.
+
+##### Example
+
+    ???
+
+**Exceptions**: Type erasure is sometimes appropriate, such as for `std::function`.
+
+##### Enforcement
+
+???
+
+##### Note
+
+---
+Source: C++ Core Guidelines by Bjarne Stroustrup, Herb Sutter and contributors, https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines. Licence: their own MIT-style licence, in docs/languages/licences.
