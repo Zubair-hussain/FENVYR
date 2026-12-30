@@ -1,0 +1,101 @@
+# `corner-bottom-shape` CSS property
+
+The **`corner-bottom-shape`** [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) property specifies the shape of both the corners on a box's bottom edge, within their `border-radius` area.
+
+For a full description of corner shape behavior and multiple examples, see the `corner-shape` shorthand property page.
+
+## Constituent properties
+
+This property is a shorthand for the following physical properties:
+
+- `corner-bottom-left-shape`
+- `corner-bottom-right-shape`
+
+## Syntax
+
+```css
+/* Single keyword value set for both corners */
+corner-bottom-shape: scoop;
+corner-bottom-shape: square;
+
+/* Single superellipse() value set for both corners */
+corner-bottom-shape: superellipse(0.7);
+corner-bottom-shape: superellipse(-2.8);
+
+/* Left-hand corner, right-hand corner */
+corner-bottom-shape: scoop square;
+corner-bottom-shape: scoop superellipse(0.7);
+
+/* Global values */
+corner-bottom-shape: inherit;
+corner-bottom-shape: initial;
+corner-bottom-shape: revert;
+corner-bottom-shape: revert-layer;
+corner-bottom-shape: unset;
+```
+
+### Values
+
+The `corner-bottom-shape` property is specified using one or two `&lt;corner-shape-value>` values:
+
+- If **one value** is used, it specifies the shape of **both bottom corners**.
+- If **two values** are used, the first one specifies the shape of the **bottom-left** corner, and the second one specifies the shape of the **bottom-right** corner.
+
+## Formal definition
+
+## Formal syntax
+
+## Examples
+
+You can find other related examples on the `corner-shape` reference page.
+
+### Basic `corner-bottom-shape` usage
+
+#### HTML
+
+The markup for this example contains a single `<div>` element.
+
+```html
+<div></div>
+```
+
+#### CSS
+
+We give the box some basic styles, which we've hidden for brevity. We also apply a `box-shadow`, a `border-radius` of `60px 30px 20% 40%`, and a `corner-bottom-shape` of `square squircle`.
+
+```css
+body {
+  font-family: "Helvetica", "Arial", sans-serif;
+  width: 240px;
+  margin: 20px auto;
+}
+
+div {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: orange;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0),
+    rgb(255 255 255 / 0.5)
+  );
+}
+```
+
+```css
+div {
+  box-shadow: 1px 1px 3px gray;
+  border-radius: 60px 30px 20% 40%;
+  corner-bottom-shape: square squircle;
+}
+```
+
+#### Result
+
+The rendered result looks like this:
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/corner-bottom-shape. Licence: CC BY-SA 2.5, code examples CC0.
