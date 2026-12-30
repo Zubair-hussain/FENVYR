@@ -1,0 +1,49 @@
+# DataView: Instance methods
+
+- `DataView.prototype.getBigInt64()`
+  - : Reads 8 bytes starting at the specified byte offset of this `DataView` and interprets them as a 64-bit signed integer.
+- `DataView.prototype.getBigUint64()`
+  - : Reads 8 bytes starting at the specified byte offset of this `DataView` and interprets them as a 64-bit unsigned integer.
+- `DataView.prototype.getFloat16()`
+  - : Reads 2 bytes starting at the specified byte offset of this `DataView` and interprets them as a 16-bit floating point number.
+- `DataView.prototype.getFloat32()`
+  - : Reads 4 bytes starting at the specified byte offset of this `DataView` and interprets them as a 32-bit floating point number.
+- `DataView.prototype.getFloat64()`
+  - : Reads 8 bytes starting at the specified byte offset of this `DataView` and interprets them as a 64-bit floating point number.
+- `DataView.prototype.getInt16()`
+  - : Reads 2 bytes starting at the specified byte offset of this `DataView` and interprets them as a 16-bit signed integer.
+- `DataView.prototype.getInt32()`
+  - : Reads 4 bytes starting at the specified byte offset of this `DataView` and interprets them as a 32-bit signed integer.
+- `DataView.prototype.getInt8()`
+  - : Reads 1 byte at the specified byte offset of this `DataView` and interprets it as an 8-bit signed integer.
+- `DataView.prototype.getUint16()`
+  - : Reads 2 bytes starting at the specified byte offset of this `DataView` and interprets them as a 16-bit unsigned integer.
+- `DataView.prototype.getUint32()`
+  - : Reads 4 bytes starting at the specified byte offset of this `DataView` and interprets them as a 32-bit unsigned integer.
+- `DataView.prototype.getUint8()`
+  - : Reads 1 byte at the specified byte offset of this `DataView` and interprets it as an 8-bit unsigned integer.
+- `DataView.prototype.setBigInt64()`
+  - : Takes a BigInt and stores it as a 64-bit signed integer in the 8 bytes starting at the specified byte offset of this `DataView`.
+- `DataView.prototype.setBigUint64()`
+  - : Takes a BigInt and stores it as a 64-bit unsigned integer in the 8 bytes starting at the specified byte offset of this `DataView`.
+- `DataView.prototype.setFloat16()`
+  - : Takes a number and stores it as a 16-bit float in the 2 bytes starting at the specified byte offset of this `DataView`.
+- `DataView.prototype.setFloat32()`
+  - : Takes a number and stores it as a 32-bit float in the 4 bytes starting at the specified byte offset of this `DataView`.
+- `DataView.prototype.setFloat64()`
+  - : Takes a number and stores it as a 64-bit float in the 8 bytes starting at the specified byte offset of this `DataView`.
+- `DataView.prototype.setInt16()`
+  - : Takes a number and stores it as a 16-bit signed integer in the 2 bytes at the specified byte offset of this `DataView`.
+- `DataView.prototype.setInt32()`
+  - : Takes a number and stores it as a 32-bit signed integer in the 4 bytes at the specified byte offset of this `DataView`.
+- `DataView.prototype.setInt8()`
+  - : Takes a number and stores it as an 8-bit signed integer in the byte at the specified byte offset of this `DataView`.
+- `DataView.prototype.setUint16()`
+  - : Takes a number and stores it as a 16-bit unsigned integer in the 2 bytes at the specified byte offset of this `DataView`.
+- `DataView.prototype.setUint32()`
+  - : Takes a number and stores it as a 32-bit unsigned integer in the 4 bytes at the specified byte offset of this `DataView`.
+- `DataView.prototype.setUint8()`
+  - : Takes a number and stores it as an 8-bit unsigned integer in the byte at the specified byte offset of this `DataView`.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/DataView. Licence: CC BY-SA 2.5, code examples CC0.
