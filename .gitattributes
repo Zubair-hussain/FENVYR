@@ -3,3 +3,5 @@
 *.mp4 binary
 *.png binary
 *.jpg binary
+# The original manuals, not code of this project
+docs/languages/** linguist-documentation
