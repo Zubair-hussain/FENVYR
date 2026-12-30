@@ -1,0 +1,52 @@
+# CSS viewport
+
+The **CSS viewport** module enables specifying the size, zoom factor, and orientation of the user-agent's initial containing block, or _viewport_.
+
+Content designed for large viewports may exhibit a variety of bugs when viewed in smaller viewports, including unintended wrapping, clipped content, and incorrectly sized scroll containers. HTML provides a [viewport meta tag](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport), `<meta name="viewport">`, to provide hints about the initial size of the viewport. If the site isn't designed to work well on small viewports and this tag is omitted, some mobile browsers render the site using a fixed initial containing block width, typically `980px`. The content is then scaled down, making the CSS pixel size smaller than an actual pixel. The resulting page fits into the available screen space but is illegible, requiring the user to zoom and pan to view the content.
+
+The viewport initial containing block for continuous media has the dimensions of the viewport. Since the viewport is generally no larger than the display, devices with smaller displays, such as phones or tablets, typically present a smaller viewport than larger devices like desktops or laptops.
+
+## Reference
+
+### Properties
+
+- `zoom`
+
+### Interfaces
+
+- `Window.Viewport`
+- `Viewport`
+  - `Viewport.segments`
+
+### Glossary terms and definitions
+
+- Viewport
+- [Actual viewport](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts#actual_viewport)
+- [Initial viewport](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts#initial_viewport)
+
+## Guides
+
+- [Viewport concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/CSSOM_view/Viewport_concepts)
+  - : The concept of the viewport — what it is, its impact in terms of CSS, SVG, and mobile devices — and the difference between the visual viewport and the layout viewport.
+
+- [Using environment variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Environment_variables/Using)
+  - : An overview of what environment variables are, browser-defined environment variables, and how to use the `env()` function.
+
+- [Using the Viewport Segments API](https://developer.mozilla.org/en-US/docs/Web/API/Viewport_segments_API/Using)
+  - : Create responsive designs optimized for different viewport segment sizes and arrangements with the API and environment variables.
+
+## Related concepts
+
+- [CSS media queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries) module
+  - `@media`
+  - `horizontal-viewport-segments` descriptor
+  - `vertical-viewport-segments` descriptor
+
+- [CSS environment variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Environment_variables)
+  - `env()`
+  - [`<environment-variable-name>`](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Environment_variables/Using#browser-defined_environment_variables)
+
+- [Device Posture API](https://developer.mozilla.org/en-US/docs/Web/API/Device_Posture_API)
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/CSS/Guides/Viewport. Licence: CC BY-SA 2.5, code examples CC0.
