@@ -1,0 +1,53 @@
+# console: Instance methods
+
+- `console.assert()`
+  - : Log an error message to console if the first argument is `false`.
+- `console.clear()`
+  - : Clear the console.
+- `console.context()` (not standard)
+  - : Creates a new console context, an object with most of the `console` methods whose messages are associated with an optional label.
+- `console.count()`
+  - : Log the number of times this line has been called with the given label.
+- `console.countReset()`
+  - : Resets the value of the counter with the given label.
+- `console.debug()`
+  - : Outputs a message to the console with the debug log level.
+- `console.dir()`
+  - : Displays an interactive listing of the properties of a specified JavaScript object. This listing lets you use disclosure triangles to examine the contents of child objects.
+- `console.dirxml()`
+  - : Displays an XML/HTML Element representation of the specified object if possible or the JavaScript Object view if it is not possible.
+- `console.error()`
+  - : Outputs a message to the console with the error log level.
+- `console.exception()` (not standard) (deprecated)
+  - : An alias for `console.error()`.
+- `console.group()`
+  - : Creates a new inline [group](#using_groups_in_the_console), indenting all following output by another level. To move back out a level, call `console.groupEnd()`.
+- `console.groupCollapsed()`
+  - : Creates a new inline [group](#using_groups_in_the_console), indenting all following output by another level. However, unlike `console.group()` this starts with the inline group collapsed requiring the use of a disclosure button to expand it. To move back out a level, call `console.groupEnd()`.
+- `console.groupEnd()`
+  - : Exits the current inline [group](#using_groups_in_the_console).
+- `console.info()`
+  - : Outputs a message to the console with the info log level.
+- `console.log()`
+  - : Outputs a message to the console.
+- `console.profile()` (not standard)
+  - : Starts the browser's built-in profiler (for example, the [Firefox performance tool](https://firefox-source-docs.mozilla.org/devtools-user/performance/index.html)). You can specify an optional name for the profile.
+- `console.profileEnd()` (not standard)
+  - : Stops the profiler. You can see the resulting profile in the browser's performance tool (for example, the [Firefox performance tool](https://firefox-source-docs.mozilla.org/devtools-user/performance/index.html)).
+- `console.table()`
+  - : Displays tabular data as a table.
+- `console.time()`
+  - : Starts a [timer](#timers) with a name specified as an input parameter. Up to 10,000 simultaneous timers can run on a given page.
+- `console.timeEnd()`
+  - : Stops the specified [timer](#timers) and logs the elapsed time in milliseconds since it started.
+- `console.timeLog()`
+  - : Logs the value of the specified [timer](#timers) to the console.
+- `console.timeStamp()` (not standard)
+  - : Adds a marker to a performance recording in developer tools that support it. Recording and display depend on the browser and profiling tool.
+- `console.trace()`
+  - : Outputs a [stack trace](#stack_traces).
+- `console.warn()`
+  - : Outputs a message to the console with the warning log level.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/console. Licence: CC BY-SA 2.5, code examples CC0.
