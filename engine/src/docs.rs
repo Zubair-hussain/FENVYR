@@ -47,8 +47,13 @@ pub fn lookup(query: &str, lang: Option<&str>) -> Vec<Doc> { find(query, lang, t
 /// not about CSS, so the manuals are read only if a short question names a language.
 pub fn beside_code(query: &str, lang: Option<&str>) -> Vec<Doc> { find(query, lang, names_a_language(query)) }
 
+/// For one line of code: a word such as `css` in it is no question about CSS.
+pub fn for_line(line: &str, lang: Option<&str>) -> Vec<Doc> { find(line, lang, false) }
+
 fn names_a_language(query: &str) -> bool {
-    let low = query.to_lowercase().replace("c++", "cpp");
+    // The ending of a file name, as in b.js:2, names no language.
+    let low = query.to_lowercase().replace("c++", "cpp").replace("node.js", "nodejs");
+    let low = low.split_whitespace().filter(|w| !w.trim_end_matches(['.', '?', '!', ',']).contains('.')).collect::<Vec<_>>().join(" ");
     let w: Vec<String> = low.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(Into::into).collect();
     // "go" is an everyday word, so it needs a word before it that makes it the language.
     let go = w.windows(2).any(|p| p[1] == "go" && matches!(p[0].as_str(), "in" | "a" | "of" | "with"));
@@ -116,7 +121,7 @@ fn stem(w: &str) -> String {
 
 /// Manuals often use another word than people do.
 fn same(term: &str) -> &'static [&'static str] {
-    match term { "loop" => &["statement", "expression", "iteration", "while", "for"], "dictionary" | "dict" => &["dict", "dictionary"], "list" => &["array"], "array" => &["list", "slice"], "string" => &["str", "text"],
+    match term { "vec" => &["vector"], "loop" => &["statement", "expression", "iteration", "while", "for"], "dictionary" | "dict" => &["dict", "dictionary"], "list" => &["array"], "array" => &["list", "slice"], "string" => &["str", "text"],
         "function" => &["fn", "func", "def"], "error" => &["exception", "panic"], "exception" => &["error"], "conditional" => &["if"], "file" => &["path", "fs"], "read" | "open" => &["reading", "open"], "write" => &["writing"], "thread" => &["concurrency", "goroutine"], _ => &[] }
 }
 
@@ -127,7 +132,7 @@ fn count(low: &str, term: &str) -> usize {
 }
 
 /// How well one part of a page answers the question. None if it is about something else.
-fn score(name: &str, title: &str, low: &str, terms: &[String], lang: Option<&str>) -> Option<f32> {
+fn score(name: &str, title: &str, lead: bool, low: &str, terms: &[String], lang: Option<&str>) -> Option<f32> {
     let counts: Vec<usize> = terms.iter().map(|t| count(low, t)).collect();
     let hit = counts.iter().filter(|c| **c > 0).count();
     if hit == 0 || hit * 2 < terms.len() { return None; }
@@ -137,6 +142,10 @@ fn score(name: &str, title: &str, low: &str, terms: &[String], lang: Option<&str
     let (all, own) = (split(&title), split(last));
     // The heading itself says more than the title of the page it is on.
     let named: f32 = terms.iter().map(|t| if own.contains(t) { 1.0 } else if own.iter().any(|w| same(t).contains(&w.as_str())) { 0.7 } else if all.contains(t) { 0.5 } else { 0.0 }).sum();
+    // "read file" is also the heading readFile.
+    let joined = terms.concat();
+    let named = if terms.len() > 1 && own.iter().any(|w| *w == joined) { terms.len() as f32 } else { named };
+    let own: Vec<_> = own.iter().filter(|w| !matches!(w.as_str(), "a" | "an" | "the" | "of" | "to" | "with" | "and" | "in")).collect();
     let exact = (named / own.len().max(1) as f32).min(1.0);
     let mut path = name.split('/');
     let top = path.next().unwrap_or("");
@@ -147,7 +156,10 @@ fn score(name: &str, title: &str, low: &str, terms: &[String], lang: Option<&str
         "c-api" | "compiler" | "clang" | "extending" => -2.0, "errors" | "checks" | "mistakes" | "rules" | "faq" | "howto" => -0.5, _ => 0.5,
     };
     let often: f32 = counts.iter().map(|c| (1.0 + *c as f32).ln().min(2.5)).sum::<f32>() / terms.len() as f32;
-    Some(hit as f32 / terms.len() as f32 * 3.0 + named * 2.0 + exact * 3.0 + often + place + kind)
+    // The start of a page on the subject comes before a part of one. Long pages are kept in
+    // several files, and those have the name of the whole page in front of a ": ".
+    let start = if lead && named > 0.0 { 1.5 } else { 0.0 };
+    Some(start + hit as f32 / terms.len() as f32 * 3.0 + named * 2.0 + exact * 3.0 + often + place + kind)
 }
 
 /// The parts of a page. A "#" inside a code block is a comment and not a heading.
@@ -186,7 +198,7 @@ fn user_docs(query: &str, lang: Option<&str>, limit: usize, manuals: bool) -> Ve
             sections(page).into_iter().filter_map(|sec| {
                 let head = sec.lines().next().unwrap_or("").trim_start_matches('#').trim();
                 let title = if head == main || name.contains('.') { head.to_string() } else { format!("{main}: {head}") };
-                Some((score(name, &title, &sec.to_lowercase(), &terms, lang)?, Doc { title: clip(&title), source: name.into(), body: sec.trim().chars().take(1800).collect() }))
+                Some((score(name, &title, head == main && !main.contains(": "), &sec.to_lowercase(), &terms, lang)?, Doc { title: clip(&title), source: name.into(), body: sec.trim().chars().take(1800).collect() }))
             }).collect::<Vec<_>>()
         }).collect::<Vec<_>>()
     }).collect();
@@ -209,18 +221,21 @@ mod tests {
         assert_eq!(sections("# Loops\nText\n```python\n# not a heading\nx = 1\n```\n## While\nMore\n").len(), 2);
     }
     #[test] fn the_right_page_comes_first() {
-        let ask = |q: &[&str], lang, name, title: &str, text: &str| score(name, title, &text.to_lowercase(), &q.iter().map(|w| stem(w)).collect::<Vec<_>>(), lang);
+        let ask = |q: &[&str], lang, name, title: &str, text: &str| score(name, title, false, &text.to_lowercase(), &q.iter().map(|w| stem(w)).collect::<Vec<_>>(), lang);
         let loops = ask(&["for", "loop"], Some("python"), "python/tutorial/controlflow/for-statements", "More Control Flow Tools: for Statements", "The for statement in Python loops over a list");
         let events = ask(&["for", "loop"], Some("python"), "python/library/asyncio-eventloop", "Event loop: Examples", "Run the event loop and wait for it");
         assert!(loops > events);
+        let flex = |title, lead| score("css/guides/x", title, lead, "flexbox", &["flexbox".to_string()], Some("css"));
+        assert!(flex("Basic concepts of flexbox", true) > flex("Grid layout: Grid and flexbox", false));
+        assert!(ask(&["read", "file"], Some("nodejs"), "nodejs/fs/x", "File system: readFile", "read a file") > ask(&["read", "file"], Some("nodejs"), "nodejs/cli/x", "Options: `--allow-fs-read`", "read a file"));
         assert_eq!(ask(&["zebra"], None, "python/tutorial/x", "Lists", "nothing about it"), None);
         assert_eq!(ask(&["for", "loop"], Some("python"), "go/tutorial/loops", "For loops", "a for loop"), None);
         assert_eq!(count("before the loop, for x", "for"), 1);
         assert_eq!((stem("dictionaries").as_str(), stem("class").as_str()), ("dictionary", "class"));
     }
     #[test] fn the_manuals_stay_out_of_questions_about_code() {
-        for q in ["What does the light function do?", "Where does the program go next?", "error[E0594]: cannot assign to `self.lit`"] { assert!(!names_a_language(q), "{q}"); }
-        for q in ["How do closures work in Rust?", "python for loop", "How do I read a file in Go?", "What is a c++ reference?"] { assert!(names_a_language(q), "{q}"); }
+        for q in ["What does the light function do?", "Where does the program go next?", "error[E0594]: cannot assign to `self.lit`", "b.js:2:22", "Why does src/main.go fail?"] { assert!(!names_a_language(q), "{q}"); }
+        for q in ["How do closures work in Rust?", "python for loop", "How do I read a file in Go?", "What is a c++ reference?", "How do I read a file in Node.js?"] { assert!(names_a_language(q), "{q}"); }
     }
     #[test] fn every_entry_is_complete() {
         assert!(GUIDE.len() > 60);
