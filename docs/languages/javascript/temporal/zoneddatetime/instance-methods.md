@@ -1,0 +1,45 @@
+# Temporal.ZonedDateTime: Instance methods
+
+- `Temporal.ZonedDateTime.prototype.add()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing this date-time moved forward by a given duration (in a form convertible by `Temporal.Duration.from()`).
+- `Temporal.ZonedDateTime.prototype.equals()`
+  - : Returns `true` if this date-time is equivalent in value to another date-time (in a form convertible by `Temporal.ZonedDateTime.from()`), and `false` otherwise. They are compared both by their instant values, time zones, and their calendars, so two date-times from different calendars or time zones may be considered equal by `Temporal.ZonedDateTime.compare()` but not by `equals()`.
+- `Temporal.ZonedDateTime.prototype.getTimeZoneTransition()`
+  - : Returns a `Temporal.ZonedDateTime` object representing the first instant after or before this instant at which the time zone's UTC offset changes, or `null` if there is no such transition. This is useful for finding out the offset rules of a time zone, such as its daylight saving time pattern.
+- `Temporal.ZonedDateTime.prototype.round()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing this date-time rounded to the given unit.
+- `Temporal.ZonedDateTime.prototype.since()`
+  - : Returns a new `Temporal.Duration` object representing the duration from another date-time (in a form convertible by `Temporal.ZonedDateTime.from()`) to this date-time. The duration is positive if the other date-time is before this date-time, and negative if after.
+- `Temporal.ZonedDateTime.prototype.startOfDay()`
+  - : Returns a `Temporal.ZonedDateTime` object representing the first instant of this date in the time zone. It usually has a time of `00:00:00`, but may be different if the midnight doesn't exist due to offset changes, in which case the first time that exists is returned.
+- `Temporal.ZonedDateTime.prototype.subtract()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing this date-time moved backward by a given duration (in a form convertible by `Temporal.Duration.from()`).
+- `Temporal.ZonedDateTime.prototype.toInstant()`
+  - : Returns a new `Temporal.Instant` object representing the instant of this date-time.
+- `Temporal.ZonedDateTime.prototype.toJSON()`
+  - : Returns a string representing this date-time in the same [RFC 9557 format](#rfc_9557_format) as calling `toString()`. Intended to be implicitly called by `JSON.stringify()`.
+- `Temporal.ZonedDateTime.prototype.toLocaleString()`
+  - : Returns a string with a language-sensitive representation of this date-time.
+- `Temporal.ZonedDateTime.prototype.toPlainDate()`
+  - : Returns a new `Temporal.PlainDate` object representing the date portion of this date-time.
+- `Temporal.ZonedDateTime.prototype.toPlainDateTime()`
+  - : Returns a new `Temporal.PlainDateTime` object representing the date and time portions of this date-time. Only the time zone information is removed.
+- `Temporal.ZonedDateTime.prototype.toPlainTime()`
+  - : Returns a new `Temporal.PlainTime` object representing the time portion of this date-time.
+- `Temporal.ZonedDateTime.prototype.toString()`
+  - : Returns a string representing this date-time in the [RFC 9557 format](#rfc_9557_format).
+- `Temporal.ZonedDateTime.prototype.until()`
+  - : Returns a new `Temporal.Duration` object representing the duration from this date-time to another date-time (in a form convertible by `Temporal.ZonedDateTime.from()`). The duration is positive if the other date-time is after this date-time, and negative if before.
+- `Temporal.ZonedDateTime.prototype.valueOf()`
+  - : Throws a `TypeError`, which prevents `Temporal.ZonedDateTime` instances from being [implicitly converted to primitives](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures#primitive_coercion) when used in arithmetic or comparison operations.
+- `Temporal.ZonedDateTime.prototype.with()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing this date-time with some fields replaced by new values.
+- `Temporal.ZonedDateTime.prototype.withCalendar()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing this date-time interpreted in the new calendar system.
+- `Temporal.ZonedDateTime.prototype.withPlainTime()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing this date-time with the time part entirely replaced by the new time (in a form convertible by `Temporal.PlainTime.from()`)
+- `Temporal.ZonedDateTime.prototype.withTimeZone()`
+  - : Returns a new `Temporal.ZonedDateTime` object representing the same instant as this date-time but in the new time zone.
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Temporal/ZonedDateTime. Licence: CC BY-SA 2.5, code examples CC0.
