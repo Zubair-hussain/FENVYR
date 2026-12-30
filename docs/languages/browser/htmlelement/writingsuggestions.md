@@ -1,0 +1,28 @@
+# HTMLElement: writingSuggestions property
+
+The **`writingSuggestions`** property of the `HTMLElement` interface is a string indicating if browser-provided writing suggestions should be enabled under the scope of the element or not.
+
+It reflects the value of the [`writingsuggestions`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/writingsuggestions) HTML global attribute.
+
+## Value
+
+An enumerated value; possible values are:
+
+- `"true"`
+  - : The browser automatically shows the virtual keyboard when the user taps or focuses the element.
+- `"false"`
+  - : The browser does not automatically show the virtual keyboard: showing/hiding the virtual keyboard is handled manually by the script.
+
+## Examples
+
+The following example shows how to disable writing suggestions offered by user agents via script:
+
+```js
+const element = document.querySelector("input");
+
+// disable user agent writing suggestions
+element.writingSuggestions = "false";
+```
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/HTMLElement/writingSuggestions. Licence: CC BY-SA 2.5, code examples CC0.
