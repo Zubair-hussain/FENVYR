@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs Fenvyr on Linux or macOS:
 #   curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
-# Options go after "sh -s --": --small, --create (see scripts/setup.sh), --no-models.
+# Options go after "sh -s --": --small, --large, --create (see scripts/setup.sh), --no-models.
 # Nothing is installed outside your home folder, and no password is asked for.
 set -eu
 main() {
@@ -15,8 +15,8 @@ main() {
         shift
         case "$a" in
             --no-models) models=0 ;;
-            --small|--create) set -- "$@" "$a" ;;
-            *) fail "unknown option: $a. Use --small, --create or --no-models." ;;
+            --small|--large|--create) set -- "$@" "$a" ;;
+            *) fail "unknown option: $a. Use --small, --large, --create or --no-models." ;;
         esac
     done
     has curl || fail "curl is needed. Install it with your package manager."
