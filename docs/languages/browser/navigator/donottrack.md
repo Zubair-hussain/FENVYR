@@ -1,0 +1,25 @@
+# Navigator: doNotTrack property
+
+> This is not standard.
+
+The **`doNotTrack`** read-only property of the `Navigator` interface returns the user's Do Not Track setting, which indicates whether the user is requesting websites and advertisers to not track them.
+
+The value of the property reflects that of the `DNT` HTTP header, i.e., values of `"1"`, `"0"`, or `null`.
+
+The whole DNT (Do Not Track) specification has been discontinued. The mechanism design was flawed, because it was a cooperative feature between users, websites, and browsers. The idea is that the user tells the _website_ to not track them, and the _website_ would comply. However, there is no strict enforcement of this policy, so advertisement websites ignored the DNT header and tracked users anyway. The feature is therefore useless. Moreover, it is harmful as it leaves more user [fingerprint](https://developer.mozilla.org/en-US/docs/Glossary/Fingerprinting) in the header, which can be used to track users even more.
+
+Browsers are exploring other more enforceable privacy features, such as [global privacy control](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/globalPrivacyControl), restriction to third-party cookies, and more.
+
+## Value
+
+A string or `null`.
+
+## Examples
+
+```js
+console.log(navigator.doNotTrack);
+// prints "1" if DNT is enabled; "0" if the user opted-in for tracking; otherwise null
+```
+
+---
+Source: MDN Web Docs by Mozilla and contributors, https://developer.mozilla.org/docs/Web/API/Navigator/doNotTrack. Licence: CC BY-SA 2.5, code examples CC0.
