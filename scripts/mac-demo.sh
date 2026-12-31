@@ -4,6 +4,7 @@
 out="$1"
 export PATH="$HOME/.local/bin:$PATH" FENVYR_GPU_LAYERS=0 FENVYR_PORT=8765
 # The runner cannot start programs of the project unless Rust is on the PATH.
+# shellcheck source=/dev/null
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 say() { printf '\n\033[1;32m$\033[0m \033[1m%s\033[0m\n' "$*"; sleep 1; }
 run() { say "$*"; "$@"; code=$?; sleep "${pause:-3}"; return $code; }
