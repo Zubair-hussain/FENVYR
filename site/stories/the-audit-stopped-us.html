@@ -12,38 +12,41 @@
 <meta property="og:title" content="The day our own audit stopped this website">
 <meta property="og:description" content="Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.">
 <meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html">
-<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/guard.jpg">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/the-audit-stopped-us.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The audit command and the two problems it found">
 <meta property="article:published_time" content="2026-12-29">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The day our own audit stopped this website">
 <meta name="twitter:description" content="Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.">
-<meta name="twitter:image" content="https://zubair-hussain.github.io/FENVYR/art/guard.jpg">
-<meta name="theme-color" content="#2f0805">
+<meta name="twitter:image" content="https://zubair-hussain.github.io/FENVYR/art/the-audit-stopped-us.jpg">
+<meta name="theme-color" content="#f4f7f5">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"The day our own audit stopped this website","description":"Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.","image":"https://zubair-hussain.github.io/FENVYR/art/guard.jpg","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html","author":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]},"publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fenvyr","item":"https://zubair-hussain.github.io/FENVYR/"},{"@type":"ListItem","position":2,"name":"The day our own audit stopped this website","item":"https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"The day our own audit stopped this website","description":"Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.","image":"https://zubair-hussain.github.io/FENVYR/art/the-audit-stopped-us.jpg","datePublished":"2026-12-29","dateModified":"2027-01-01","mainEntityOfPage":"https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html","author":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]},"publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fenvyr","item":"https://zubair-hussain.github.io/FENVYR/"},{"@type":"ListItem","position":2,"name":"The day our own audit stopped this website","item":"https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html"}]}]}</script>
 </head>
 <body class="story">
-<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<header class="bar"><a class="mark" href="../index.html"><img src="../icon.svg" alt="" width="28" height="28">Fenvyr</a><nav aria-label="Page"><a href="../index.html#features">Features</a><a href="../index.html#install">Install</a><a href="../index.html#stories">Blog</a><a href="../index.html#faq">FAQ</a></nav><a class="button" href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
-<div class="cover"><img src="../art/guard.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
 <article>
 <h1>The day our own audit stopped this website</h1>
 <p class="intro">Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.</p>
 <p class="when"><time datetime="2026-12-29">December 29, 2026</time></p>
+<img class="cover" src="../art/the-audit-stopped-us.jpg" alt="The audit command and the two problems it found" width="1200" height="630" fetchpriority="high">
 <p>Fenvyr comes with <code>/sightaud</code>, a plugin with 56 rules for risky code. The same rules run on GitHub each time something in the project changes. A finding of high severity stops the check.</p>
 <h2>Two findings</h2>
-<ul><li><strong>Dangerous code in a page script.</strong> It was the sample code that you can load into <a href="../index.html#audit">the audit on the front page</a>. It is full of holes on purpose, but it sat in the middle of a script that we ship.</li><li><strong>Text run as a program.</strong> A build script read one of our own files and ran it with <code>new Function</code>. It was harmless, because the file was ours, but it is a habit that goes wrong as soon as the text comes from somewhere else.</li></ul>
+<ul><li><strong>Dangerous code in a page script.</strong> It was the sample code that you can load into <a href="../index.html#audit">the audit on the front page</a>. It is full of holes on purpose, but it sat in the middle of a script that we ship.</li><li><strong>Text run as a program.</strong> A build script read one of our own files and ran it with <code>new Function</code>. The file was ours, so it was harmless. The habit goes wrong as soon as the text comes from somewhere else.</li></ul>
 <h2>What we did</h2>
 <p>We did not silence the rules. The samples moved to a folder named <code>examples</code>, which the audit knows is not part of the program. The build script now uses an ordinary <code>import</code>, which does the same job in one line.</p>
 <p>The next run counted 0 critical, 0 high, 20 medium and 42 low findings in 10,944 lines. The low ones are places where the program ends instead of explaining what went wrong. They are still on the list.</p>
 <h2>What to take from it</h2>
 <p>The rules look for known patterns and do not understand your program. A finding is a place to look. A clean result is not a promise that the code is safe.</p>
 </article>
-<a class="onward" href="compiles-but-wrong.html"><img src="../art/sunrise.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>A fix that compiles can still be wrong</b></a>
+<a class="onward" href="compiles-but-wrong.html"><img src="../art/compiles-but-wrong.jpg" alt="" width="1200" height="630" loading="lazy"><div><span>Read next</span><b>A fix that compiles can still be wrong</b></div></a>
 </main>
 </body>
 </html>
