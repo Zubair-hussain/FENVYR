@@ -1,0 +1,581 @@
+# Fenvyr
+
+> Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards.
+
+Version 0.1.2. MIT license. Website: https://zubair-hussain.github.io/FENVYR/ Source: https://github.com/Zubair-hussain/FENVYR
+
+## Install
+
+- Windows, in PowerShell: `irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex`
+- macOS and Linux: `curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh`
+- With Node.js 18 or newer: `npm install -g fenvyr && fenvyr setup`
+- Start: `fenvyr path/to/your/project`
+
+## Documentation
+
+- [Install guide](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/INSTALL.md): every system, options, settings, updating and removing
+- [Tutorial](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md): each command with an example
+- [How it works](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md): the engine, the repair methods, documentation search and safety
+- [Benchmarks](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/BENCHMARKS.md): measured results, failures and what they do not show
+- [How it is tested](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TESTING.md): tests on Windows, macOS and Linux
+- [Everything in one file](https://zubair-hussain.github.io/FENVYR/llms-full.txt): the documents above as plain text
+
+## Questions and answers
+
+### What is Fenvyr?
+
+Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards.
+
+### Is Fenvyr free?
+
+Yes. The code is under the MIT license, and there is no account, key, trial or paid plan. The models it downloads are open too, under Apache 2.0.
+
+### Does it work without the internet?
+
+Yes. You need a connection once, to install it and download a model. After that it works offline, including 18,057 pages of official language manuals.
+
+### Does my code leave my computer?
+
+Fenvyr sends your code nowhere. Its engine only talks to the model running on the same computer. Tools it starts for you, such as cargo, can still download your project's own dependencies.
+
+### What computer do I need?
+
+A 64-bit computer with 8 GB of memory and 2 GB of free disk space. A graphics card makes answers faster but is optional. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space.
+
+### Which programming languages does it support?
+
+Rust and Go get full checks. JavaScript and Python get syntax checks and anything your tests catch. TypeScript, React, C, C++ and Java use their own compilers if you have them. The security audit and the search also cover C#, Kotlin, PHP, Ruby, Swift and Shell in part.
+
+### Is it as good as Claude Code, Codex or Cursor?
+
+It has not been compared with them. They use far larger models and will solve much harder problems. Fenvyr repaired 20 of 24 small test programs with its default model, runs offline and costs nothing.
+
+### How do I uninstall it?
+
+Delete the folder .fenvyr in your user folder. On macOS and Linux, also delete fenvyr and fenvyr-engine in ~/.local/bin. Pictures and videos you made are in the folder Fenvyr, so keep that one if you want them.
+
+## Articles
+
+- [Three of four errors fixed, and one honest no](https://zubair-hussain.github.io/FENVYR/stories/shop.html): A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.
+- [Searching eleven million lines on an old laptop](https://zubair-hussain.github.io/FENVYR/stories/eleven-million-lines.html): 35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.
+- [The day our own audit stopped this website](https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html): Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.
+- [A fix that compiles can still be wrong](https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html): We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.
+- [Make a short film from four pictures](https://zubair-hussain.github.io/FENVYR/stories/make-a-film.html): You need four pictures and one line. On our laptop the film was ready in 22 seconds.
+- [Six things to check before you publish your code](https://zubair-hussain.github.io/FENVYR/stories/before-you-publish.html): The moment a repository becomes public, everything in its history does too. Here is what we look for first.
+- [Why your assistant should work without the internet](https://zubair-hussain.github.io/FENVYR/stories/why-offline.html): A small model on your own computer cannot do everything. It can do more than you may think, and nobody else reads along.
+
+## Optional
+
+- [Models on Hugging Face](https://huggingface.co/zubairH123/fenvyr-coder-0.5b): Fenvyr Coder 0.5B, trained to repair code
+- [npm package](https://www.npmjs.com/package/fenvyr)
+
+
+---
+
+Source: https://github.com/Zubair-hussain/FENVYR/blob/main/docs/INSTALL.md
+
+# Install
+
+Fenvyr installs with one line on Windows, macOS and Linux. It was built on Windows 10 with 16 GB of memory and an NVIDIA GTX 1050 (4 GB), and every release is [tested](TESTING.md) on Windows, on Linux and on a Mac with an Apple chip. The version for Macs with an Intel chip has not been run yet.
+
+## What you need
+
+| | |
+|---|---|
+| Disk space | 2 GB. With pictures, videos and chat: 8 GB |
+| Memory | 8 GB or more. 16 GB for pictures and videos |
+| Graphics card | Optional. Without one, answers are slower |
+| Internet | Once, for setup. Never after that |
+
+## Install
+
+**Windows**, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
+```
+
+**macOS and Linux**, in a terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
+```
+
+**With npm**, on any of them, if you have Node.js 18 or newer:
+
+```sh
+npm install -g fenvyr
+fenvyr setup
+```
+
+The first line adds the command `fenvyr`. The second one downloads the model: add `--small` for the smaller one, `--large` for the larger one, or `--create` for pictures, videos and chat too. To update, run the first line again. The package is on [npm](https://www.npmjs.com/package/fenvyr) and on [GitHub Packages](https://github.com/Zubair-hussain/FENVYR/pkgs/npm/fenvyr) as `@zubair-hussain/fenvyr`. GitHub asks for a login there, even to read.
+
+Then open a new terminal and run `fenvyr path/to/your/project`, or `fenvyr app path/to/your/project` for the window.
+
+The script puts the programs in `~/.fenvyr/app` and downloads the model runner and the model for code. It checks every file against a known hash, asks for no password and installs nothing outside your user folder. Run it again to update. You can [read it](../install.sh) [first](../install.ps1).
+
+| Option | Windows | macOS and Linux |
+|---|---|---|
+| Fenvyr Coder 0.5B, 0.4 GB, for slow computers. It makes [more mistakes](BENCHMARKS.md) | `~\.fenvyr\app\scripts\setup.ps1 -Small` | `~/.fenvyr/app/scripts/setup.sh --small` |
+| Larger model, 4.7 GB, for 16 GB of memory or more. It is slower | `~\.fenvyr\app\scripts\setup.ps1 -Large` | `~/.fenvyr/app/scripts/setup.sh --large` |
+| Also pictures, videos and chat, 5.3 GB more | `~\.fenvyr\app\scripts\setup.ps1 -Create` | `~/.fenvyr/app/scripts/setup.sh --create` |
+
+If Windows says that running scripts is disabled, use `powershell -ExecutionPolicy Bypass -File` in front of the script.
+
+Videos and 4K also need [ffmpeg](https://ffmpeg.org) on your PATH: `winget install ffmpeg`, `brew install ffmpeg` or `sudo apt install ffmpeg`.
+
+### Good to know
+
+- **Mac with an Intel chip:** the model runner has no ready-made program for it. Run `brew install llama.cpp` first. For pictures you have to build [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) yourself.
+- **Mac with an Apple chip:** the graphics part of the chip is used without any setup.
+- **Linux:** the model runner is built for Ubuntu 22.04 or newer, and the picture model runner for Ubuntu 24.04. Other systems of the same age usually work. The graphics card is used when a Vulkan driver is installed, and the processor when not.
+- **Linux on arm64:** there is no ready-made picture model runner.
+
+## Build it yourself
+
+You need [Rust](https://rustup.rs) and [Go](https://go.dev/dl).
+
+| | Windows | macOS and Linux |
+|---|---|---|
+| Build | `.\build.ps1` | `./build.sh` |
+| Get the models | `.\scripts\setup.ps1` | `./scripts/setup.sh` |
+| Start | `.\dist\fenvyr.exe C:\path\to\project` | `./dist/fenvyr path/to/project` |
+
+## Use another model
+
+Put any chat model in GGUF format in `~/.fenvyr/models`. Code uses the best coder model there, and chat uses the largest general one, unless you choose another with `/model NAME` or `--model NAME`. If your graphics card has 6 GB or more, try Qwen2.5-Coder 7B, which writes better code.
+
+## Checkers
+
+Fenvyr finds more errors when these are installed. It always tells you which checks did not run.
+
+| Language | Tool | Without it |
+|---|---|---|
+| Rust | cargo | Unclosed brackets, strings and comments only |
+| Go | go | Same |
+| JavaScript | Node.js 22 or newer | Same |
+| TypeScript, React | Node.js, and `typescript` in the project's `node_modules` | `.ts` syntax only. `.tsx` and `.jsx` need `typescript` |
+| Python | Python 3 | Same as Rust |
+| C, C++ | clang or gcc | Same as Rust |
+| Java | javac | Same as Rust |
+
+## How long pictures take
+
+On a GTX 1050 with 4 GB, one picture takes about four minutes and an edit six to eight. A 20 second video from a description needs four new pictures, so allow about 20 minutes. From pictures you already have, it takes about 20 seconds. A newer card is much faster. Close games, videos and heavy browser tabs first: they share the card. If Fenvyr says that the graphics card stopped twice, restart the computer: after such a stop the card can stay slow until then.
+
+**Update your graphics driver first, and save your work.** Drawing uses the whole card. On the laptop this was built on, with an NVIDIA driver from early 2023, Windows crashed once while a video was being made. Setting `FENVYR_IMAGE_DEVICE` or `FENVYR_GPU_LAYERS` changes which part of the computer does the work.
+
+## Settings
+
+| Variable | Meaning |
+|---|---|
+| `FENVYR_HOME` | Folder for models and settings. Default `~/.fenvyr` |
+| `FENVYR_GALLERY` | Folder for pictures and videos. Default `~/Fenvyr` |
+| `FENVYR_DEVICE` | Graphics device, such as `Vulkan1`. Chosen for you by default |
+| `FENVYR_IMAGE_DEVICE` | Device that draws, such as `Vulkan0`. `CPU` uses the processor, which is much slower |
+| `FENVYR_GPU_LAYERS` | `0` uses only the processor |
+| `FENVYR_ENGINE` | Path of the engine program |
+| `FENVYR_PORT` | Port of the app window. Random by default |
+| `FENVYR_NO_BROWSER` | Set to `1` to stop the app window opening by itself |
+
+## Remove it
+
+Your pictures and videos are in `~/Fenvyr`: keep that folder if you want them. Then delete `~/.fenvyr`, and the `.fenvyr` folder inside each project you opened.
+
+- **Windows:** also remove `.fenvyr\app` from your PATH: search for "environment variables" in the Start menu.
+- **macOS and Linux:** also delete `~/.local/bin/fenvyr` and `~/.local/bin/fenvyr-engine`.
+
+---
+
+Source: https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md
+
+# Tutorial
+
+Eleven short lessons. The first ten match a video in [`videos/`](../videos).
+
+## 1. Open a project
+
+```powershell
+fenvyr C:\code\shop
+```
+
+Fenvyr reads the project and tells you how many files and lines it found. Type a question, paste an error, or type `/` to see every command. If you prefer a window to a terminal, use `fenvyr app C:\code\shop`.
+
+## 2. Set it up once
+
+The [install command](INSTALL.md) for Windows, macOS or Linux gets the programs and the model. After that you can switch the internet off.
+
+## 3. Find errors
+
+```
+/errors
+```
+
+You get every error with its file, line, the code and a hint. Below that is a list of what was checked and, just as important, what was **not** checked.
+
+The first time, builds are off. A build can run code that belongs to the project (a Rust `build.rs`, for example), so Fenvyr asks first. If you trust the project:
+
+```
+/trust
+```
+
+## 4. Fix errors
+
+```
+/fix                  every error
+/fix src/main.rs:13   one error
+/undo                 take the newest fix back
+```
+
+Every change is shown as a diff, together with what proved it. Read it before you keep it: a program that compiles can still be wrong.
+
+## 5. Fix code that runs but gives the wrong answer
+
+No compiler can see this kind of mistake, but a test can:
+
+```
+/fix run node price.test.js
+/fix run go test ./...
+/fix run python test_calc.py
+```
+
+Fenvyr runs the command, follows the failure to the code that caused it, and repairs it until the command passes. If fixing one bug uncovers the next, it carries on. If the command never passes, every change is taken back.
+
+## 6. Audit with /sightaud
+
+sightaud is a plugin that comes with Fenvyr.
+
+```
+/sightaud
+/sightaud src/api
+```
+
+From a script, with a report or for GitHub code scanning:
+
+```powershell
+fenvyr sightaud --format md > audit.md
+fenvyr sightaud --format sarif > audit.sarif
+fenvyr sightaud --fail-on high
+```
+
+To silence one finding, add a comment with the rule's name on the same line or the line above: `// sightaud:ignore J001`.
+
+## 7. Search
+
+```
+/search where is the login token checked     best matches first
+/find db.query(                              exact text
+/symbol ListenAndServe                       where a name is defined
+```
+
+## 8. Understand an error
+
+Paste the whole message. Fenvyr shows the lines of your project it points to, then the offline documentation, then the model's view, which is marked because it can be wrong.
+
+```
+/explain src/main.rs:17
+/docs E0382
+/docs strings.Split
+/docs python for loop
+```
+
+Add your own notes or a framework's documentation, and they are searched too:
+
+```powershell
+fenvyr docs --add C:\docs\react
+```
+
+## 9. Use the app window
+
+```powershell
+fenvyr app C:\code\shop
+```
+
+The same features in a window. Projects and past chats are on the left, the conversation is in the middle, and changed code, files and pictures open on the right. You can drop or paste a picture into the message box to edit it. The page is only reachable from your own computer and needs the key in its link.
+
+## 10. Make pictures and videos
+
+Run [setup with Create](INSTALL.md#install) once, and install [ffmpeg](https://ffmpeg.org) for videos and 4K. Then describe what you want, in any chat:
+
+```
+/image a red fox with a lantern in a snowy forest, 4k, wide
+/edit make it sunrise
+/video 20s the fox finds its way home
+```
+
+A plain sentence works too: "draw a red fox in the snow". Everything is saved in the `Fenvyr` folder in your home folder.
+
+For a video, the chat model writes the scenes, the picture model draws them, and ffmpeg adds camera moves, captions and your music. You can also use pictures you already have, which takes seconds. In a chat, type `/video 20s the way home --pictures one.png,two.png`. From a script:
+
+```powershell
+fenvyr video "the fox finds its way home" --pictures one.png,two.png --music song.mp3 --seconds 20
+```
+
+## 11. Add a plugin
+
+A plugin is a folder with a `plugin.json`. This one adds `/names`:
+
+```json
+{
+  "name": "names",
+  "version": "1.0.0",
+  "about": "Suggests clearer names for one file",
+  "kind": "prompt",
+  "command": "names",
+  "args": "file",
+  "system": "You suggest clearer names for variables and functions. At most five, each with a reason.",
+  "prompt": "Suggest better names.\n\n{file}"
+}
+```
+
+```powershell
+fenvyr plugin add C:\plugins\names
+fenvyr plugin off names
+fenvyr plugins
+```
+
+There are three kinds: `audit` (a list of rules, like sightaud), `prompt` (instructions for the model) and `run` (a program). Look at [`plugins`](../plugins) for examples. A plugin of the kind `run` can do anything a program can, so add only the ones you trust.
+
+## 12. Use it in scripts
+
+Every command works without the interface, and `--json` gives output that other programs can read. Exit codes: `0` is fine, `1` means errors were found or left, `2` means the command could not run.
+
+```powershell
+fenvyr errors --json
+fenvyr fix --all --no-model
+fenvyr sightaud --fail-on critical
+```
+
+---
+
+Source: https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md
+
+# How it works
+
+Fenvyr finds errors with your compilers, asks a local model for a change, and keeps the change only if the same compiler accepts it.
+
+![Diagram: the interface sends requests to the Rust engine, which uses your files, your compilers, the offline manuals and a local model, all inside your computer](../site/diagrams/architecture.svg)
+
+The interface and the engine are two programs, so a crash in one does not freeze the other. They talk in JSON lines: see `engine/src/serve.rs`.
+
+## Reading millions of lines
+
+`engine/src/index.rs`
+
+1. All processor cores read the project at once, following `.gitignore`.
+2. For each file it keeps a list of words (with the parts of compound names, so `parseHttpHeader` is found by `header`) and the functions and types it defines.
+3. Everything goes into one file, `.fenvyr/index.bin`.
+4. Next time, only files whose size or date changed are read again.
+
+Files over 2 MB are skipped and counted. They are nearly always generated.
+
+An exact search uses the word list to rule out files, then reads the remaining ones from disk. What it shows is what the file says now, not a stale copy.
+
+## Finding errors
+
+`engine/src/diag.rs`
+
+| Order | Method | Runs |
+|---|---|---|
+| 1 | Built-in checks: unclosed brackets, strings and comments, and mistakes in JSON files | Always |
+| 2 | Syntax parsers: Node.js and Python parse the file without running it, clang or gcc with `-fsyntax-only`, javac | If installed |
+| 3 | Full builds: `cargo check`, `go build` and `go vet`, `tsc` | If installed, and you trusted the folder |
+| 4 | A command of yours, such as your tests | When you ask with `/fix run` |
+
+The model is **not** asked to find errors. Small models report problems that are not there, and a compiler does not.
+
+## Fixing errors: one method, then the next
+
+`engine/src/fix.rs`
+
+![Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back](../site/diagrams/repair.svg)
+
+| Method | What it does | Similar in spirit to |
+|---|---|---|
+| `compiler` | Applies the fix the compiler marked as safe. No model | IDE quick fixes |
+| `patch` | Shows the model the error and a few lines around it | Small patch edits |
+| `context` | Adds the whole function, related definitions from the index, and the offline guide | Editors that search the codebase first |
+| `loop` | The model explains the cause, tries, reads why the try failed, and tries again, three times | Agents that work in a loop |
+
+Coding tools such as Claude Code, Codex and Cursor are known for these general ideas. Fenvyr does not contain their code or call their services: every method here is its own, and all of them use the model on your computer.
+
+After **every** attempt the change is written to disk and checked by the same tool that found the error. It is taken back if:
+
+- the error is still there, or a new one appears in the changed lines
+- it deletes working code, or rewrites far more than needed
+- it hides the problem, with `@ts-ignore`, `as any`, `#[allow]`, `todo!()` and similar
+
+The old version is saved first, so `/undo` works even after a crash. It refuses to overwrite a file you have edited since.
+
+## Answering from documentation, not the internet
+
+`engine/src/docs.rs` looks in five places: the built-in guide (`knowledge/errors.md`), `rustc --explain`, `go doc`, the [language manuals](languages), and any folder you add.
+
+The manuals are the official ones, split so that each topic has its own page. `release/manuals.py` builds them from the projects that write them, and a release carries them in one file, `docs/manuals.pack`. A question that names a language is answered only from that language. Tutorials and language references come before rare parts.
+
+## Pictures and videos
+
+`engine/src/create.rs`
+
+- **Picture**: stable-diffusion.cpp draws with FLUX.2 klein 4B in four steps. For 4K, ffmpeg enlarges the drawing and sharpens it. That makes a clean large picture, but it adds no new detail.
+- **Edit**: the same model gets your picture together with your words.
+- **Video**: the chat model writes the scenes and captions, each scene is drawn, and ffmpeg adds the camera moves, the changes between scenes, the captions and your music.
+
+Only one large model is in memory at a time, so a 4 GB graphics card is enough. If Windows resets the card in the middle of a drawing, Fenvyr waits and tries once more with gentler settings.
+
+## Plugins
+
+`engine/src/plugin.rs` reads a `plugin.json` from `plugins/` and from `~/.fenvyr/plugins`. A plugin cannot take the name of a built-in command or read files outside its own folder. The app window can switch plugins on and off, but only the command line can add one.
+
+## The sightaud plugin
+
+`plugins/sightaud/rules.json` has 56 rules, and `engine/src/audit.rs` runs them. Comments, and usually the contents of strings, are blanked out first, so a rule about `eval(` does not react to the word in a comment. Every rule has an example it must catch and one it must not, and the tests run both.
+
+## Safety
+
+- The engine makes no network requests except to the language model on `127.0.0.1`, which uses a random port and a random key. Tools it runs for you, such as `cargo`, can download your project's dependencies.
+- Builds and commands only run in folders you trusted.
+- Every request of the app window carries a code of its own: an HMAC-SHA256 over the time, a random number, the address and the hash of its content. The key behind it is new at every start and is never sent, so a code that somebody copies is useless: it works once, for that request only, and for one minute. The app also checks the address on every request, and never treats project text as HTML.
+- Control codes are removed from project text before it reaches your terminal.
+- Secrets found by the audit are never printed.
+
+---
+
+Source: https://github.com/Zubair-hussain/FENVYR/blob/main/docs/BENCHMARKS.md
+
+# Benchmarks
+
+Measured on 28 December 2026 on a laptop with an Intel Core i7-7700HQ, 16 GB of memory and an NVIDIA GTX 1050 (4 GB), Windows 10, llama.cpp b13751 (Vulkan).
+
+## Fixing mistakes: FenvyrBench
+
+36 small tasks in JavaScript, Python, Rust and Go. Half are errors a compiler can see, half are code that runs and gives the wrong answer. 12 tasks (`practice`) were used while building Fenvyr. The other 24 (`heldout`) were not used for tuning.
+
+A repair counts only if it passes a hidden test that Fenvyr never sees.
+
+| 24 held-out tasks | Found | Really repaired | Looked repaired but wrong | Total time |
+|---|---|---|---|---|
+| Qwen2.5-Coder 1.5B, all methods (the default) | 24 | **20** | 2 | 123 s |
+| Qwen2.5-Coder 1.5B, `patch` only | 24 | **21** | 0 | 103 s |
+| Qwen2.5-Coder 0.5B, all methods | 24 | **14** | 4 | 231 s |
+
+### The Fenvyr Coder models
+
+Two models were trained further on bug fixes, and measured on 30 December 2026 on Kaggle, on the processor. The machine and the build differ from the table above, so compare only within this table.
+
+| Really repaired | Before the training | After |
+|---|---|---|
+| 0.5B, 24 held-out tasks inside Fenvyr | 14 | **18** |
+| 0.5B, 327 programs from HumanEvalPack, one try | 15 | **112** |
+| 1.5B, 24 held-out tasks inside Fenvyr | **22** | 19 |
+| 1.5B, 327 programs from HumanEvalPack, one try | 100 | **163** |
+
+[Fenvyr Coder 0.5B](https://huggingface.co/zubairH123/fenvyr-coder-0.5b) is now the model for slow computers. [Fenvyr Coder 1.5B](https://huggingface.co/zubairH123/fenvyr-coder-1.5b) did worse inside Fenvyr, so the default is still the original Qwen model. A 7B model was trained too, but it was not clearly better (182 before, 189 after), so it was not published.
+
+### What this shows
+
+- **Finding** is reliable, because compilers and tests do it and not the model.
+- **The later methods did not help on these tasks.** On the practice tasks they repaired four mistakes that the first methods could not. Here they repaired none, and the full chain did slightly worse than `patch` alone. A difference of one task out of 24 is too small to say which is better.
+- **"Checked" does not mean "correct".** Both wrong repairs compiled:
+  - `wrong_type`: the Rust compiler's own suggestion made the types fit, but still divided whole numbers, so 3 / 2 gave 1.
+  - `borrow_conflict`: the change compiled but failed the hidden test.
+
+  When you have a test, use `/fix run`, which checks the result and not only the types.
+- **Never repaired in any 1.5B run:** `celsius` (a wrong sign in a formula) and `palindrome` (ignoring upper case). A discount written as a percentage, in the practice set, is repaired on some runs and not on others.
+
+### What it does not show
+
+- The tasks are a few lines long. Real projects are harder.
+- C, C++, Java, TypeScript and React are not in the set yet.
+- One task was replaced after a trial run, because it turned out to be valid Rust with nothing to fix. `--validate` now proves that every task starts out broken. The trial run used an earlier build, and one general change was made between the two runs (short files are shown whole to the `loop` method), prompted by the `shop` example and not by these tasks.
+- **There is no comparison with Claude, Codex or Cursor.** They were not run, so there is no number to give. To compare one yourself, let it repair each task and check the answer with the hidden test.
+
+### Run it yourself
+
+```powershell
+python bench/run.py --validate
+python bench/run.py --split heldout
+python bench/run.py --split heldout --methods patch
+```
+
+Every task is in [`bench/tasks.py`](../bench/tasks.py), and every answer's outcome is in [`bench/results`](../bench/results).
+
+## Large projects
+
+35,605 files, 11,257,815 lines, 338 MB: five copies of the Go source code, with the functions and types renamed in each copy.
+
+| | Time |
+|---|---|
+| First read | 7.3 s |
+| Read again, nothing changed | 1.4 s |
+| Ranked search | 1.4 s |
+| Exact search | 1.5 s |
+| Find a definition | 1.4 s |
+| Audit of everything | 4.9 s |
+
+Memory: 570 MB at most. The index file is 43 MB. These times are for files that Windows had read before. With files that were brand new, the first read had not finished after 110 seconds, when it was stopped. Most of that is the disk and the virus scanner, which checks each new file.
+
+```powershell
+python bench/scale.py C:\path\to\a\large\project
+```
+
+## Speed of the model
+
+| Device | Reading | Writing |
+|---|---|---|
+| NVIDIA GTX 1050 | 323 tokens/s | 44 tokens/s |
+| Intel HD Graphics 630 | 33 tokens/s | 9 tokens/s |
+
+One run each, with `llama-bench`, 1.5B model, Q4_K_M. Fenvyr chooses the separate graphics card when there is one.
+
+---
+
+Source: https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TESTING.md
+
+# How Fenvyr is tested
+
+Every release is installed and used on Windows, on Linux (x64 and arm64) and on a Mac with an Apple chip before it is published. If one of the four fails, nothing is published.
+
+![Diagram: a new version is tested in the same way on Windows, macOS and Linux, and published only if all four pass](../site/diagrams/testing.svg)
+
+The steps are in [release.yml](../.github/workflows/release.yml). The version for Macs with an Intel chip is built there too, but nobody has run it yet.
+
+## On a real Mac
+
+You do not need a Mac to test on one: GitHub lends Macs to public projects for free. This recording was made on 31 December 2026 on macOS 15.8 with an Apple chip. Fenvyr 0.1.2 finds an error in a small Rust program and repairs it, and the program then runs.
+
+[![The Mac terminal: Fenvyr finds one error, repairs it, and the program prints that the lantern is lit](mac-test.png)](https://zubair-hussain.github.io/FENVYR/videos/mac-test.mp4)
+
+[Watch the recording, 47 seconds](https://zubair-hussain.github.io/FENVYR/videos/mac-test.mp4)
+
+To make a new one, open Actions, choose the workflow that records Fenvyr on a Mac ([mac-recording.yml](../.github/workflows/mac-recording.yml)) and press Run workflow. The film is attached to the run. In our recording the app window also started, but the welcome message of Chrome covered it, so the film ends before that. The window has not been looked at on a Mac yet.
+
+## What about xtool?
+
+[xtool](https://github.com/xtool-org/xtool) builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January 2027.
+
+[![The xtool session: it creates an iPhone project, asks for Xcode, and finds no Swift package in Fenvyr](xtool-test.png)](https://zubair-hussain.github.io/FENVYR/videos/xtool-test.mp4)
+
+[Watch the recording, 44 seconds](https://zubair-hussain.github.io/FENVYR/videos/xtool-test.mp4)
+
+| Step | Result |
+|---|---|
+| Start xtool on Windows, in a Linux container | Works |
+| `xtool new Hello` | Creates an iPhone project |
+| `xtool dev build` in that project | Stops and asks for `Xcode.xip`, which you download with an Apple account |
+| `xtool dev build` in Fenvyr's interface | `Could not find Package.swift in this directory` |
+
+xtool cannot test Fenvyr. It builds apps written as Swift packages, and Fenvyr is written in Rust and Go. It also does not run Mac programs on Windows. It would be useful if Fenvyr had an iPhone app one day.
+
+To try it yourself, follow [xtool's installation guide](https://github.com/xtool-org/xtool#readme).
+
+## Run the tests yourself
+
+| Part | Command |
+|---|---|
+| Engine | `cd engine && cargo test` |
+| Interface | `cd ui && go test ./...` |
+| The programs together | `sh scripts/try.sh` |
+| Website | `node site/build.mjs && python site/test.py` |
+
+Each change also goes through these tests on Windows, macOS and Ubuntu, and through [Fenvyr's own security audit](../.github/workflows/security.yml).
