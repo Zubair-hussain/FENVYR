@@ -1,14 +1,10 @@
 # How it works
 
-```
- you ──► fenvyr (Go)                     fenvyr-engine (Rust)                  llama-server
-         terminal or app window ─ JSON ──►  index · errors · fix · plugins · docs ──►  local models
-                                  lines                    │
-                                                           ├──► cargo, go, node, python, clang, javac
-                                                           └──► your files
-```
+Fenvyr finds errors with your compilers, asks a local model for a change, and keeps the change only if the same compiler accepts it.
 
-Two programs, so that a crash in one never freezes the other. They talk in JSON lines: see `engine/src/serve.rs`.
+![Diagram: the interface sends requests to the Rust engine, which uses your files, your compilers, the offline manuals and a local model, all inside your computer](../site/diagrams/architecture.svg)
+
+The interface and the engine are two programs, so a crash in one does not freeze the other. They talk in JSON lines: see `engine/src/serve.rs`.
 
 ## Reading millions of lines
 
@@ -39,6 +35,8 @@ The model is **not** asked to find errors. Small models report problems that are
 ## Fixing errors: one method, then the next
 
 `engine/src/fix.rs`
+
+![Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back](../site/diagrams/repair.svg)
 
 | Method | What it does | Similar in spirit to |
 |---|---|---|
