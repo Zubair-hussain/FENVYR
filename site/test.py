@@ -79,6 +79,6 @@ with sync_playwright() as p:
         gone = [l for l in links + page.evaluate(ICONS) if not there(l)] + page.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src)")
         check(f"{name} reads well", page.locator("article p").count() >= 5 and len(page.evaluate(ICONS)) == 4 and page.evaluate(FACTS) == ["Article", "BreadcrumbList"] and not gone, gone)
     plain = browser.new_context(java_script_enabled=False).new_page(); plain.goto(HOME + "index.html")
-    check("the page also shows without scripts", all(plain.locator(q).count() == n and plain.locator(q).first.is_visible() for q, n in ((".film-card", 11), ("a.card", 7), (".slip", 4), (".faq div", 8), (".hero .fox", 1), ("#report", 1))))
+    check("the page also shows without scripts", all(plain.locator(q).count() == n and plain.locator(q).first.is_visible() for q, n in ((".film-card", 11), ("a.card", 7), (".slip", 4), (".faq div", 9), (".hero .fox", 1), ("#report", 1))))
     browser.close()
 sys.exit(1 if bad else 0)
