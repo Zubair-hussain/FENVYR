@@ -48,8 +48,8 @@ def lessons():
             done("In the next lesson, we set it up.")]),
         2: ("set-up", [
             title(2, "Set it up", "Windows, Mac and Linux", "Setting up takes one command, on Windows, Mac or Linux. You need about two gigabytes of disk space."),
-            dict(type="term", cmd="irm https://raw.githubusercontent.com/Zubair-hussain/fenvyr/main/install.ps1 | iex", lines=c["install"], say="On Windows, open PowerShell and paste this line from the GitHub page. It installs the program, and then downloads the model for code. Each file is checked against a known fingerprint, so a damaged file is refused."),
-            dict(type="term", cmd="curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/fenvyr/main/install.sh | sh", lines=c["install_sh"], say="On a Mac or on Linux, open the terminal and paste the other line. It does the same, and never asks for your password."),
+            dict(type="term", cmd="irm https://unpkg.com/fenvyr/install.ps1 | iex", lines=c["install"], say="On Windows, open PowerShell and paste this line from the GitHub page. It installs the program, and then downloads the model for code. Each file is checked against a known fingerprint, so a damaged file is refused."),
+            dict(type="term", cmd="curl -fsSL https://unpkg.com/fenvyr/install.sh | sh", lines=c["install_sh"], say="On a Mac or on Linux, open the terminal and paste the other line. It does the same, and never asks for your password."),
             pts("For pictures and videos too, run the setup once more with Create. That needs five more gigabytes.", ("setup.ps1 -Create", "On Windows"), ("setup.sh --create", "On a Mac or Linux")),
             term("fenvyr index", part("index"), "Then go to your project and start. It reads the project once, and after that only reads the files you change."),
             done("From now on, you can switch the internet off.")]),
