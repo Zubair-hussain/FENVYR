@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try Fenvyr in your browser: free coding chat</title>
+<meta name="description" content="Chat with Fenvyr in your browser, free and without an account. It remembers what you tell it and uses the skills of Claude Code and Codex plugins.">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/try.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fenvyr"><meta property="og:title" content="Try Fenvyr in your browser">
+<meta property="og:description" content="A free coding chat with memory and plugins. No account.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/try.html"><meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f2f0ec">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="try.css">
+</head>
+<body>
+<aside id="side" aria-label="Chats">
+  <div class="top"><a class="mark" href="index.html"><img src="icon.svg" alt="" width="26" height="26">Fenvyr</a><button type="button" id="fold" class="icon" aria-label="Hide the chats"><svg viewBox="0 0 20 20"><rect x="2.500" y="3.500" width="15" height="13" rx="2.500"/><path d="M8 3.500v13"/></svg></button></div>
+  <button type="button" class="line" id="new"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>New chat</button>
+  <button type="button" class="line" data-open="plugins"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.500"/><rect x="11" y="11" width="6" height="6" rx="1.500"/><rect x="3" y="11" width="6" height="6" rx="1.500"/><path d="M14 3v6M11 6h6"/></svg>Plugins<b id="nplugins"></b></button>
+  <button type="button" class="line" data-open="memory"><svg viewBox="0 0 20 20"><path d="M5 3h10v14l-5-3.500L5 17z"/></svg>Memory<b id="nmemory"></b></button>
+  <h2>Recents</h2>
+  <div id="chats"></div>
+  <a class="get" href="index.html#install"><strong>Get the app</strong><span>It runs offline and checks its repairs with your compiler</span></a>
+</aside>
+<main>
+  <header><button type="button" id="unfold" class="icon" aria-label="Show the chats"><svg viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><strong id="title">New chat</strong><button type="button" class="quiet" data-open="path">What was sent</button></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="ask">
+    <h1 id="hello">What are we fixing today?</h1>
+    <div id="menu" role="listbox" hidden></div>
+    <div class="box">
+      <div id="files"></div>
+      <textarea id="q" rows="1" aria-label="Your message" placeholder="Paste code or an error, or type / for plugins"></textarea>
+      <div class="row"><button type="button" class="icon" id="attach" aria-label="Add files"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg></button><input type="file" id="file" multiple hidden>
+        <button type="button" class="quiet" id="engine" data-open="engine"></button>
+        <button type="submit" id="send" aria-label="Send"><svg viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button><button type="button" id="stop" aria-label="Stop" hidden><svg viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1.500" fill="currentColor"/></svg></button></div>
+    </div>
+    <div id="ideas"></div>
+    <p class="fine" id="fine"></p>
+  </form>
+</main>
+<section id="panel" aria-label="Details" hidden><header><h2 id="ptitle"></h2><button type="button" class="icon" id="shut" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></header><div id="pbody"></div></section>
+<script src="data.js"></script><script src="audit.js"></script><script src="examples/bad-code.js"></script><script type="module" src="try.js"></script>
+</body>
+</html>
