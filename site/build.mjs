@@ -1,6 +1,7 @@
 // Writes site/data.js, the story pages and the cards on the front page, and checks that every rule also works in the page: node site/build.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import stories from "./stories.mjs";
+import faq from "./faq.mjs";
 const at = (p) => new URL(p, import.meta.url), rules = JSON.parse(readFileSync(at("../plugins/sightaud/rules.json"), "utf8"));
 globalThis.window = globalThis; await import("./audit.js");
 // Rust can ignore upper and lower case from the middle of a pattern on; browsers cannot, so letters are spelled out.
@@ -32,21 +33,26 @@ for (const r of rules) for (const l of r.languages) {
 writeFileSync(at("data.js"), "// Made by site/build.mjs from plugins/sightaud/rules.json\nwindow.RULES = " + JSON.stringify(rules.map(({ bad, good, ...r }) => r)) + ";\n");
 
 // The day the page went online. A story can have its own `date`.
-const DAY = "2026-12-29", site = "https://zubair-hussain.github.io/FENVYR/", repo = "https://github.com/Zubair-hussain/FENVYR";
+const DAY = "2026-12-29", CHANGED = "2027-01-01", site = "https://zubair-hussain.github.io/FENVYR/", repo = "https://github.com/Zubair-hussain/FENVYR";
+const VERSION = readFileSync(at("../engine/Cargo.toml"), "utf8").match(/^version = "(.+)"/m)[1];
 const maker = { "@type": "Organization", name: "Fenvyr", url: site, logo: `${site}icon-512.png`, sameAs: [repo] };
 const data = (o) => `<script type="application/ld+json">${JSON.stringify(o).replaceAll("<", "\\u003c")}</script>`;
 const FILMS = [["01-what-it-is", "What it is", 36, "Fenvyr in 36 seconds: a free assistant for code, pictures and films that runs on your own computer."], ["02-set-up", "Set it up", 50, "Install Fenvyr on Windows, Mac or Linux with one command."], ["03-find-errors", "Find errors", 35, "Find the errors in a project with real compilers."], ["04-fix-errors", "Fix errors", 40, "Repair a whole project with one command, and undo it if you wish."], ["05-three-methods", "Three methods", 46, "Fenvyr tries three repair methods in a row and keeps only what passes a check."], ["06-audit", "Audit a project", 28, "Find leaked keys and risky code with the /sightaud plugin."], ["07-millions-of-lines", "Search millions of lines", 47, "Search 11.26 million lines of code on an old laptop."], ["08-explain", "Explain code", 30, "Paste an error or point to a line and ask what it means."], ["09-app-window", "The app window", 34, "Use Fenvyr in a window instead of a terminal."], ["10-pictures-and-videos", "Pictures and films", 55, "Draw and edit pictures, and turn them into short films."], ["11-how-good-is-it", "How good is it?", 40, "The measured results of Fenvyr, good and bad."]];
 const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const film = (file, poster, name, seconds, description) => ({ "@type": "VideoObject", name: `Fenvyr: ${name}`, description, thumbnailUrl: `${site}posters/${poster}.jpg`, contentUrl: `${site}videos/${file}.mp4`, uploadDate: `${DAY}T00:00:00Z`, duration: `PT${seconds}S` });
+const card = (s) => `<a class="card" href="stories/${s.id}.html"><img src="art/${s.id}.jpg" alt="${s.alt}" width="1200" height="630" loading="lazy" decoding="async"><h3>${s.title}</h3><p>${s.intro}</p></a>`;
 const parts = {
   data: [data({ "@context": "https://schema.org", "@graph": [
-    { "@type": "SoftwareApplication", name: "Fenvyr", url: site, description: "A free, open-source coding assistant that runs on your own computer.", applicationCategory: "DeveloperApplication", operatingSystem: "Windows, macOS, Linux", softwareVersion: readFileSync(at("../engine/Cargo.toml"), "utf8").match(/^version = "(.+)"/m)[1], downloadUrl: `${repo}/releases/latest`, license: "https://opensource.org/license/mit", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, image: `${site}share.jpg`, screenshot: `${site}art/app.png`, publisher: maker },
+    { "@type": "WebSite", name: "Fenvyr", url: site, inLanguage: "en", publisher: maker },
+    { "@type": "SoftwareApplication", name: "Fenvyr", url: site, description: faq[0][1], applicationCategory: "DeveloperApplication", operatingSystem: "Windows, macOS, Linux", softwareVersion: VERSION, dateModified: CHANGED, downloadUrl: `${repo}/releases/latest`, license: "https://opensource.org/license/mit", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, image: `${site}share.jpg`, screenshot: `${site}art/app-1600.webp`, codeRepository: repo, softwareHelp: `${repo}/blob/main/docs/TUTORIAL.md`, featureList: ["Finds errors with your own compilers", "Repairs code with a local model and checks every change", "Works offline with 18,057 pages of manuals", "Security audit with 56 rules", "Searches millions of lines", "Draws pictures and makes short films"], publisher: maker },
     film("intro", "intro", "the introduction film", 30, "Meet Fenvyr in 30 seconds: it fixes your code, draws your pictures and makes your films, on your own computer."),
     ...FILMS.map(([f, name, s, about]) => film(f, f, name, s, about)),
+    { "@type": "FAQPage", mainEntity: faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
   ] })],
-  films: FILMS.map(([f, name, s]) => `<a class="film-card" href="../videos/${f}.mp4" data-film><span><img src="posters/${f}.jpg" alt="" width="1280" height="720" loading="lazy"><time>${time(s)}</time></span><strong>${name}</strong></a>`),
-  cases: stories.filter((s) => s.kind === "Case study").map((s) => `<a class="case" href="stories/${s.id}.html"><img src="art/${s.art}.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>${s.title}</h3><p>${s.intro}</p><u>Read the case study</u></div></a>`),
-  posts: stories.filter((s) => s.kind === "Article").map((s) => `<a class="post" href="stories/${s.id}.html"><img src="art/${s.art}.jpg" alt="" width="1100" height="619" loading="lazy"><h3>${s.title}</h3><p>${s.intro}</p></a>`),
+  films: FILMS.map(([f, name, s, about]) => `<a class="film-card" href="../videos/${f}.mp4" data-film title="${about}"><span><img src="posters/${f}.jpg" alt="First picture of the video: ${name}" width="1280" height="720" loading="lazy" decoding="async"><time>${time(s)}</time></span><strong>${name}</strong></a>`),
+  cases: stories.filter((s) => s.kind === "Case study").map(card),
+  posts: stories.filter((s) => s.kind === "Article").map(card),
+  faq: faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`),
 };
 let home = readFileSync(at("index.html"), "utf8");
 for (const [k, v] of Object.entries(parts)) home = home.replace(new RegExp(`<!-- ${k} -->[\\s\\S]*?<!-- /${k} -->`), () => `<!-- ${k} -->\n${v.join("\n")}\n<!-- /${k} -->`);
@@ -69,34 +75,37 @@ stories.forEach((s, i) => {
 <meta property="og:title" content="${s.title}">
 <meta property="og:description" content="${plain(s.intro)}">
 <meta property="og:url" content="${site}stories/${s.id}.html">
-<meta property="og:image" content="${site}art/${s.art}.jpg">
+<meta property="og:image" content="${site}art/${s.id}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${s.alt}">
 <meta property="article:published_time" content="${s.date ?? DAY}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${s.title}">
 <meta name="twitter:description" content="${plain(s.intro)}">
-<meta name="twitter:image" content="${site}art/${s.art}.jpg">
-<meta name="theme-color" content="#2f0805">
+<meta name="twitter:image" content="${site}art/${s.id}.jpg">
+<meta name="theme-color" content="#f4f7f5">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../style.css">
 ${data({ "@context": "https://schema.org", "@graph": [
-    { "@type": "Article", headline: s.title, description: plain(s.intro), image: `${site}art/${s.art}.jpg`, datePublished: s.date ?? DAY, dateModified: s.date ?? DAY, mainEntityOfPage: `${site}stories/${s.id}.html`, author: maker, publisher: maker },
+    { "@type": "Article", headline: s.title, description: plain(s.intro), image: `${site}art/${s.id}.jpg`, datePublished: s.date ?? DAY, dateModified: CHANGED, mainEntityOfPage: `${site}stories/${s.id}.html`, author: maker, publisher: maker },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Fenvyr", item: site }, { "@type": "ListItem", position: 2, name: s.title, item: `${site}stories/${s.id}.html` }] },
   ] })}
 </head>
 <body class="story">
-<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<header class="bar"><a class="mark" href="../index.html"><img src="../icon.svg" alt="" width="28" height="28">Fenvyr</a><nav aria-label="Page"><a href="../index.html#features">Features</a><a href="../index.html#install">Install</a><a href="../index.html#stories">Blog</a><a href="../index.html#faq">FAQ</a></nav><a class="button" href="${repo}">GitHub</a></header>
 <main>
-<div class="cover"><img src="../art/${s.art}.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
 <article>
 <h1>${s.title}</h1>
 <p class="intro">${s.intro}</p>
 <p class="when"><time datetime="${s.date ?? DAY}">${new Date(s.date ?? DAY).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })}</time></p>
+<img class="cover" src="../art/${s.id}.jpg" alt="${s.alt}" width="1200" height="630" fetchpriority="high">
 ${s.body}
 </article>
-<a class="onward" href="${next.id}.html"><img src="../art/${next.art}.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>${next.title}</b></a>
+<a class="onward" href="${next.id}.html"><img src="../art/${next.id}.jpg" alt="" width="1200" height="630" loading="lazy"><div><span>Read next</span><b>${next.title}</b></div></a>
 </main>
 </body>
 </html>
@@ -104,6 +113,42 @@ ${s.body}
 });
 // For search engines.
 const pages = ["", ...stories.map((s) => `stories/${s.id}.html`)];
-writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${DAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${CHANGED}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+// For language models: a short guide, and the whole documentation in one file. See https://llmstxt.org
+const doc = (p) => readFileSync(at(`../${p}`), "utf8").trim(), blob = `${repo}/blob/main/`;
+const docs = [["docs/INSTALL.md", "Install guide", "every system, options, settings, updating and removing"], ["docs/TUTORIAL.md", "Tutorial", "each command with an example"], ["docs/HOW_IT_WORKS.md", "How it works", "the engine, the repair methods, documentation search and safety"], ["docs/BENCHMARKS.md", "Benchmarks", "measured results, failures and what they do not show"], ["docs/TESTING.md", "How it is tested", "tests on Windows, macOS and Linux"]];
+const short = `# Fenvyr
+
+> ${faq[0][1]}
+
+Version ${VERSION}. MIT license. Website: ${site} Source: ${repo}
+
+## Install
+
+- Windows, in PowerShell: \`irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex\`
+- macOS and Linux: \`curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh\`
+- With Node.js 18 or newer: \`npm install -g fenvyr && fenvyr setup\`
+- Start: \`fenvyr path/to/your/project\`
+
+## Documentation
+
+${docs.map(([p, name, about]) => `- [${name}](${blob}${p}): ${about}`).join("\n")}
+- [Everything in one file](${site}llms-full.txt): the documents above as plain text
+
+## Questions and answers
+
+${faq.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}
+
+## Articles
+
+${stories.map((s) => `- [${s.title}](${site}stories/${s.id}.html): ${plain(s.intro)}`).join("\n")}
+
+## Optional
+
+- [Models on Hugging Face](https://huggingface.co/zubairH123/fenvyr-coder-0.5b): Fenvyr Coder 0.5B, trained to repair code
+- [npm package](https://www.npmjs.com/package/fenvyr)
+`;
+writeFileSync(at("llms.txt"), short); writeFileSync(at("../llms.txt"), short);
+writeFileSync(at("llms-full.txt"), `${short}\n${docs.map(([p]) => `\n---\n\nSource: ${blob}${p}\n\n${doc(p)}\n`).join("")}`);
 console.log(`${stories.length} stories, ${FILMS.length} videos`);
 console.log(`${rules.length} rules, ${wrong} wrong`); process.exit(wrong ? 1 : 0);
