@@ -12,24 +12,56 @@
 <link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <style>
-  .lost { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; min-height: calc(100svh - 68px); }
-  .lost p { margin-top: 20px; max-width: 30em; color: var(--soft); font-size: 18.5px; }
-  .lost .act { margin-top: 28px; }
-  .lost img { justify-self: center; max-height: 70svh; width: auto; }
-  @media (max-width: 760px) { .lost { grid-template-columns: minmax(0, 1fr); } .lost img { max-height: 40svh; } }
+  /* The site's paper, with a faint pile of old machines (art/junk.py) along the bottom. */
+  body { background: linear-gradient(var(--paper) 25%, #f2f0ec99), url(art/junk.svg?v=3) center bottom / max(100%, 1100px) auto no-repeat fixed, var(--paper); }
+  .lost { display: flex; flex-direction: column; align-items: center; gap: 20px; min-height: calc(100svh - 68px); padding: 30px 20px 60px; text-align: center; }
+  .lost h1 { font: 800 clamp(36px, 5vw, 58px)/1.08 Geist, sans-serif; letter-spacing: -.02em; }
+  .lost p { max-width: 34em; font-weight: 600; }
+  .lost .links-note { padding: 10px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  /* One object: a cream pad with a dark screen, a round reset knob and soft square keys. */
+  .device { width: min(500px, 100%); container-type: inline-size; }
+  .body { position: relative; margin: 6cqw 4cqw 2cqw; padding: 3cqw 4cqw 5cqw; border-radius: 9cqw; background: linear-gradient(150deg, #fbf8f0, #e6e1d4); box-shadow: inset 0 .6cqw 0 #fff, inset 0 -1cqw 1cqw #00000014, 0 1.6cqw 0 #c9c3b4, 0 6cqw 8cqw #1d222140; }
+  .body::before, .body::after { content: ""; position: absolute; z-index: -1; left: -2.6cqw; border-radius: 1.6cqw; }
+  .body::before { top: 34%; width: 4cqw; height: 14cqw; background: linear-gradient(90deg, #6f9cf5, #3567d8); }
+  .body::after { top: 56%; left: -4.6cqw; width: 6cqw; height: 10cqw; background: linear-gradient(#fbf8f0, #cfc9ba); }
+  .top { display: flex; align-items: flex-start; gap: 2cqw; margin-bottom: 4cqw; }
+  .screen { display: flex; flex-direction: column; flex: 1; min-width: 0; height: 24cqw; padding: 3.5cqw 4cqw 2.5cqw; border: 1.4cqw solid #f6f2e8; border-radius: 6cqw 6cqw 3cqw 3cqw; background: #222423; color: #e8ebe8; font: 600 4.2cqw/1.4 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; text-align: left; }
+  .screen .text { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .screen #typed::after { content: "_"; animation: blink 1s steps(1) infinite; }
+  .screen .foot { display: flex; justify-content: space-between; font-size: 2.8cqw; color: #c9a58c; } .screen .foot span:last-child { color: #3fd17a; }
+  .side { display: flex; flex-direction: column; align-items: center; gap: 3cqw; }
+  .knob { width: 17cqw; height: 17cqw; display: grid; place-items: center; padding: 0; border: .8cqw solid #ded8c9; border-radius: 50%; background: #f4f0e4; box-shadow: inset 0 0 0 1.4cqw #f4f0e4, inset 0 0 0 2.2cqw #4a2fd6, 0 1.4cqw 0 #bdb6a5, 0 2.4cqw 3cqw #0003; cursor: pointer; }
+  .knob img { width: 8cqw; height: 8cqw; }
+  .knob:active { translate: 0 .8cqw; }
+  .led { width: 3cqw; height: 3cqw; border-radius: 50%; background: #0a7d1e; box-shadow: 0 0 2cqw #2fd15a; }
+  .keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.6cqw; }
+  .key { --c: #eeeeec; --d: #c9c9c6; aspect-ratio: 1.12; min-width: 0; padding: 0; border: .4cqw solid #3a2a1e; border-radius: 3cqw; background: linear-gradient(160deg, var(--c), var(--d)); box-shadow: inset 0 .8cqw .8cqw #ffffffb0, inset 0 -1.4cqw 1.4cqw #0000002b, 0 1.2cqw 1.6cqw #00000030; color: #1d2221; cursor: pointer; touch-action: manipulation; }
+  .key span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 74%; height: 74%; margin: auto; border-radius: 2.2cqw; background: var(--c); box-shadow: 0 .6cqw 1.4cqw #00000024, inset 0 .5cqw .5cqw #ffffff80; }
+  .key b.word { font-size: 2.6cqw; text-transform: uppercase; } .key b { font: 600 5cqw/1 Geist, system-ui, sans-serif; }
+  .key.blush { --c: #efe0db; --d: #dcc0bb; } .key.lilac { --c: #e8cbea; --d: #c99fd0; } .key.blue { --c: #0d7bf0; --d: #0445c4; color: #fff; }
+  .key.yellow { --c: #f8ea06; --d: #dbb400; } .key.green { --c: #08bd1c; --d: #04790f; color: #fff; } .key.peach { --c: #efc9ae; --d: #d99a76; } .key.coral { --c: #f88f7c; --d: #df5a45; }
+  .key:hover { filter: brightness(1.04); } .key:focus-visible, .knob:focus-visible { outline: 3px solid var(--fox); outline-offset: 3px; }
+  .key:active, .key.down { translate: 0 .8cqw; box-shadow: inset 0 .8cqw .8cqw #ffffff90, inset 0 -.6cqw 1cqw #0000002b, 0 .3cqw .6cqw #00000030; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .screen #typed::after { animation: none; } }
 </style>
+<script src="404.js" defer></script>
 </head>
 <body>
 <header class="bar"><a class="mark" href="./"><img src="icon.svg" alt="" width="28" height="28">Fenvyr</a><nav aria-label="Page"><a href="./try.html">Try</a><a href="./#features">Features</a><a href="./#install">Install</a><a href="./#stories">Blog</a><a href="./#faq">FAQ</a></nav><a class="button" href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <section class="lost">
-  <div>
-    <h1>This page is not here</h1>
-    <p>Error 404. The address may be mistyped, or the page may have moved. Nothing is wrong with your computer.</p>
-    <p class="act"><a class="button" href="./">Go to the front page</a> <a class="button line-only" href="./#install">Install Fenvyr</a></p>
-    <p>Or read <a href="stories/shop.html">how Fenvyr fixed three of four errors</a>, or <a href="https://github.com/Zubair-hussain/FENVYR/issues">tell us about a broken link</a>.</p>
-  </div>
-  <img src="art/fox-560.webp" alt="An oil painting of a red fox looking down at a laptop" width="560" height="717">
+  <h1>This page is not here</h1>
+  <p>Type on your keyboard, or tap the letters.</p>
+  <div class="device"><div class="body">
+    <div class="top">
+      <div class="screen"><div class="text"><span id="typed" aria-live="polite">404 code not found</span></div><div class="foot"><span>404</span><span id="chars">18</span></div></div>
+      <div class="side"><button type="button" class="knob" aria-label="Reset the message" title="Reset"><img src="icon.svg" alt=""></button><span class="led"></span></div>
+    </div>
+    <div class="keys" role="group" aria-label="Letters"></div>
+  </div></div>
+  <p class="act"><a class="button" href="./">Go to the front page</a> <a class="button line-only" href="./#install">Install Fenvyr</a></p>
+  <p class="links-note">Or read <a href="stories/shop.html">how Fenvyr fixed three of four errors</a>, or <a href="https://github.com/Zubair-hussain/FENVYR/issues">tell us about a broken link</a>.</p>
 </section>
 </main>
 </body>
