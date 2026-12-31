@@ -12,7 +12,10 @@ const buttons = new Map();
 for (const [key, print, color] of KEYS) {
   const b = document.createElement("button");
   b.type = "button"; b.className = "key " + color;
-  b.innerHTML = `<span><b${print.length > 1 ? " class=\"word\"" : ""}>${print}</b></span>`;
+  const face = document.createElement("span"), mark = document.createElement("b");
+  mark.textContent = print;
+  if (print.length > 1) mark.className = "word";
+  face.append(mark); b.append(face);
   b.setAttribute("aria-label", key === " " ? "Space" : print.length === 1 && key.length === 1 ? print : key);
   b.addEventListener("click", (e) => { press(key); if (e.detail) b.blur(); });
   pad.append(b); buttons.set(key, b);
