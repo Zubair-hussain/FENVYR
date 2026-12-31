@@ -40,6 +40,10 @@ with sync_playwright() as p:
     box = page.locator("[data-object=laptop]").bounding_box(); x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
     page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 160, y, steps=4); check("an object can be turned by hand", page.evaluate("motion.things[0].held && motion.things[0].spin > 1")); page.mouse.up()
     page.click("[data-intro] >> nth=0"); page.wait_for_timeout(600); check("the intro plays", page.evaluate("cinema.open && player.src.includes('intro') && !player.paused")); page.click("#shut")
+    check("no personal name in the install lines", not any("hussain" in t.lower() for t in page.locator(".line code").all_inner_texts()))
+    for i in (0, 1):
+        page.locator("[data-play]").nth(i).scroll_into_view_if_needed(); page.wait_for_function(f"(v => v.currentTime > .2 && !v.paused)(document.querySelectorAll('[data-play]')[{i}])", timeout=15000)
+    check("both films play when they are seen", True)
     check("eleven videos are shown", page.locator("[data-film] img").count() == 11)
     page.click("[data-film] >> nth=9"); page.wait_for_timeout(700)
     check("a video plays", page.evaluate("cinema.open && player.src.includes('10-pictures') && !player.paused && player.videoWidth === 1920"), page.evaluate("[player.src, player.paused, player.videoWidth]"))
