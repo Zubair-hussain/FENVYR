@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - name: Install the way a user does
         run: |
-          curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh -s -- --small
+          curl -fsSL https://unpkg.com/fenvyr/install.sh | sh -s -- --small
           mkdir -p "$HOME/demo" out
           cp -R examples/lantern examples/api "$HOME/demo/"
       - name: Work with it and record the screen
