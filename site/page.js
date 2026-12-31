@@ -16,6 +16,13 @@
 
   $("#compare input").addEventListener("input", (e) => $("#compare").style.setProperty("--cut-at", `${e.target.value}%`));
 
+  // Films in the page play only while they are seen, and not for people who ask for less movement.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, seen = new IntersectionObserver((all) => all.forEach(({ target: v, isIntersecting }) => { if (!isIntersecting) v.pause(); else if (!v.dataset.off) v.play().catch(() => {}); }), { threshold: .25 });
+  document.querySelectorAll("[data-play]").forEach((v) => {
+    const b = v.nextElementSibling, tell = () => { b.classList.toggle("off", v.paused); b.ariaLabel = v.paused ? "Play this video" : "Pause this video"; }; if (calm) v.dataset.off = "1";
+    b.addEventListener("click", () => { if (v.paused) { delete v.dataset.off; v.play(); } else { v.dataset.off = "1"; v.pause(); } }); v.addEventListener("play", tell); v.addEventListener("pause", tell); tell(); seen.observe(v);
+  });
+
   // ---------- The audit ----------
   const LANGS = { python: "Python", javascript: "JavaScript", typescript: "TypeScript", c: "C", cpp: "C++", go: "Go", rust: "Rust", java: "Java", php: "PHP", ruby: "Ruby", csharp: "C#", kotlin: "Kotlin", swift: "Swift", shell: "Shell" };
   const code = $("#code"), lang = $("#lang"), gutter = $("#gutter"), found = $("#found"), count = $("#count");
@@ -37,7 +44,7 @@
   document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => sample(b.dataset.sample))); sample("python");
 
   // ---------- Download ----------
-  const RAW = "https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main", SH = `curl -fsSL ${RAW}/install.sh | sh`;
+  const RAW = "https://unpkg.com/fenvyr", SH = `curl -fsSL ${RAW}/install.sh | sh`;
   const SYSTEMS = {
     windows: { name: "Windows", say: "Paste it into PowerShell and press Enter.", cmd: `irm ${RAW}/install.ps1 | iex`, files: [["Windows", "windows-x64.zip"]] },
     mac: { name: "macOS", say: "Paste it into Terminal. With an Intel chip, run “brew install llama.cpp” first.", cmd: SH, files: [["Apple chip", "macos-arm64.tar.gz"], ["Intel chip", "macos-x64.tar.gz"]] },
