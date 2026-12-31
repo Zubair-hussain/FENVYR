@@ -6,13 +6,16 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+    commit-message: { prefix: deps }
     schedule: { interval: weekly }
     groups: { rust: { patterns: ["*"] } }
   - package-ecosystem: gomod
     directory: /ui
+    commit-message: { prefix: deps }
     schedule: { interval: weekly }
     groups: { go: { patterns: ["*"] } }
   - package-ecosystem: github-actions
     directory: /
+    commit-message: { prefix: deps }
     schedule: { interval: weekly }
     groups: { actions: { patterns: ["*"] } }
