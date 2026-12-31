@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="The parts of Fenvyr, all on your computer" font-family="Inter, 'Segoe UI', system-ui, sans-serif"><title>The parts of Fenvyr, all on your computer</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1d2221"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c4502c"/></marker></defs><rect width="1120" height="560" rx="14" fill="#fff"/>
+<rect x="24" y="24" width="1072" height="440" rx="14" fill="none" stroke="#265c5f" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="48" y="58" font-size="16" font-weight="650" fill="#265c5f">Your computer</text>
+<rect x="56" y="196" width="200" height="104" rx="10" fill="#e3eeed" stroke="none" stroke-width="1.5"/><text x="156" y="234" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221">Interface</text><text x="156" y="256" text-anchor="middle" font-size="14" fill="#56605e">terminal or app window</text><text x="156" y="276" text-anchor="middle" font-size="14" fill="#56605e">Go</text>
+<path d="M260 236H356" fill="none" stroke="#1d2221" stroke-width="2" marker-end="url(#a)"/>
+<path d="M352 264H264" fill="none" stroke="#1d2221" stroke-width="2" marker-end="url(#a)"/>
+<text x="308" y="222" text-anchor="middle" font-size="14" fill="#56605e">JSON lines</text>
+<rect x="360" y="92" width="330" height="312" rx="10" fill="#265c5f" stroke="none" stroke-width="1.5"/><text x="525" y="254" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221"></text>
+<text x="525" y="128" text-anchor="middle" font-weight="650" font-size="19" fill="#fff">Engine, written in Rust</text>
+<rect x="384" y="148" width="282" height="32" rx="6" fill="#ffffff1c"/><text x="525" y="169" text-anchor="middle" font-size="14.500" fill="#fff">Index and search</text>
+<rect x="384" y="188" width="282" height="32" rx="6" fill="#ffffff1c"/><text x="525" y="209" text-anchor="middle" font-size="14.500" fill="#fff">Find errors</text>
+<rect x="384" y="228" width="282" height="32" rx="6" fill="#ffffff1c"/><text x="525" y="249" text-anchor="middle" font-size="14.500" fill="#fff">Repair and undo</text>
+<rect x="384" y="268" width="282" height="32" rx="6" fill="#ffffff1c"/><text x="525" y="289" text-anchor="middle" font-size="14.500" fill="#fff">Manuals and error guide</text>
+<rect x="384" y="308" width="282" height="32" rx="6" fill="#ffffff1c"/><text x="525" y="329" text-anchor="middle" font-size="14.500" fill="#fff">Plugins and sightaud</text>
+<rect x="384" y="348" width="282" height="32" rx="6" fill="#ffffff1c"/><text x="525" y="369" text-anchor="middle" font-size="14.500" fill="#fff">Pictures and films</text>
+<rect x="800" y="84" width="264" height="68" rx="10" fill="#fff" stroke="#a9bab8" stroke-width="1.5"/><text x="932" y="114" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221">Your project files</text><text x="932" y="136" text-anchor="middle" font-size="14" fill="#56605e">read, changed, restored</text>
+<path d="M694 118H796" fill="none" stroke="#1d2221" stroke-width="2" marker-end="url(#a)"/>
+<rect x="800" y="172" width="264" height="68" rx="10" fill="#fff" stroke="#a9bab8" stroke-width="1.5"/><text x="932" y="202" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221">Your compilers and tests</text><text x="932" y="224" text-anchor="middle" font-size="14" fill="#56605e">cargo, go, node, python, clang</text>
+<path d="M694 206H796" fill="none" stroke="#1d2221" stroke-width="2" marker-end="url(#a)"/>
+<rect x="800" y="260" width="264" height="68" rx="10" fill="#fff" stroke="#a9bab8" stroke-width="1.5"/><text x="932" y="290" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221">Local language model</text><text x="932" y="312" text-anchor="middle" font-size="14" fill="#56605e">llama.cpp on 127.0.0.1</text>
+<path d="M694 294H796" fill="none" stroke="#1d2221" stroke-width="2" marker-end="url(#a)"/>
+<rect x="800" y="348" width="264" height="68" rx="10" fill="#fff" stroke="#a9bab8" stroke-width="1.5"/><text x="932" y="378" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221">Offline manuals</text><text x="932" y="400" text-anchor="middle" font-size="14" fill="#56605e">18,057 pages in one file</text>
+<path d="M694 382H796" fill="none" stroke="#1d2221" stroke-width="2" marker-end="url(#a)"/>
+<rect x="320" y="492" width="410" height="52" rx="10" fill="#fff" stroke="#a9bab8" stroke-width="1.5"/><text x="525" y="524" text-anchor="middle" font-weight="650" font-size="17" fill="#1d2221">Internet: once, to install it and get a model</text>
+<path d="M525 490V408" fill="none" stroke="#c4502c" stroke-width="2" marker-end="url(#f)"/>
+</svg>
