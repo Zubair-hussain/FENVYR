@@ -12,28 +12,31 @@
 <meta property="og:title" content="A fix that compiles can still be wrong">
 <meta property="og:description" content="We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.">
 <meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html">
-<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/sunrise.jpg">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/art/compiles-but-wrong.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="24 squares: 20 repaired, 2 wrong, 2 left alone">
 <meta property="article:published_time" content="2026-12-29">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A fix that compiles can still be wrong">
 <meta name="twitter:description" content="We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.">
-<meta name="twitter:image" content="https://zubair-hussain.github.io/FENVYR/art/sunrise.jpg">
-<meta name="theme-color" content="#2f0805">
+<meta name="twitter:image" content="https://zubair-hussain.github.io/FENVYR/art/compiles-but-wrong.jpg">
+<meta name="theme-color" content="#f4f7f5">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"A fix that compiles can still be wrong","description":"We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.","image":"https://zubair-hussain.github.io/FENVYR/art/sunrise.jpg","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html","author":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]},"publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fenvyr","item":"https://zubair-hussain.github.io/FENVYR/"},{"@type":"ListItem","position":2,"name":"A fix that compiles can still be wrong","item":"https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"A fix that compiles can still be wrong","description":"We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.","image":"https://zubair-hussain.github.io/FENVYR/art/compiles-but-wrong.jpg","datePublished":"2026-12-29","dateModified":"2027-01-01","mainEntityOfPage":"https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html","author":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]},"publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fenvyr","item":"https://zubair-hussain.github.io/FENVYR/"},{"@type":"ListItem","position":2,"name":"A fix that compiles can still be wrong","item":"https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html"}]}]}</script>
 </head>
 <body class="story">
-<header class="bar"><a class="mark" href="../index.html" aria-label="Fenvyr, front page"><i>Fen</i><b>vyr</b></a><nav aria-label="Page"><a href="../index.html#cases">Case studies</a><a href="../index.html#blog">Blog</a><a href="../index.html#feedback">Feedback</a><a href="../index.html#download" class="pill small">Download</a></nav></header>
+<header class="bar"><a class="mark" href="../index.html"><img src="../icon.svg" alt="" width="28" height="28">Fenvyr</a><nav aria-label="Page"><a href="../index.html#features">Features</a><a href="../index.html#install">Install</a><a href="../index.html#stories">Blog</a><a href="../index.html#faq">FAQ</a></nav><a class="button" href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
-<div class="cover"><img src="../art/sunrise.jpg" alt="" width="1100" height="619"><img class="cloud" src="../clouds.webp" alt="" width="1800" height="675"></div>
 <article>
 <h1>A fix that compiles can still be wrong</h1>
 <p class="intro">We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.</p>
 <p class="when"><time datetime="2026-12-29">December 29, 2026</time></p>
+<img class="cover" src="../art/compiles-but-wrong.jpg" alt="24 squares: 20 repaired, 2 wrong, 2 left alone" width="1200" height="630" fetchpriority="high">
 <p>It is easy to make a coding assistant look good: count every answer that compiles. We wanted to know how many answers are right.</p>
 <h2>How we measured</h2>
 <p>There were 24 small programs in JavaScript, Python, Rust and Go, each with one mistake. Fenvyr repaired what it could. Then a hidden test ran on each result.</p>
@@ -45,7 +48,7 @@
 <h2>What you can do</h2>
 <p>Give it your tests. <code>/fix run go test ./...</code> keeps a change only when your own tests pass, which is a much harder judge than a compiler.</p>
 </article>
-<a class="onward" href="make-a-film.html"><img src="../art/home.jpg" alt="" width="1100" height="619" loading="lazy"><span>Read next</span><b>Make a short film from four pictures</b></a>
+<a class="onward" href="make-a-film.html"><img src="../art/make-a-film.jpg" alt="" width="1200" height="630" loading="lazy"><div><span>Read next</span><b>Make a short film from four pictures</b></div></a>
 </main>
 </body>
 </html>
