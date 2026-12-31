@@ -1,5 +1,5 @@
 # Installs Fenvyr on Windows:
-#   irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
+#   irm https://unpkg.com/fenvyr/install.ps1 | iex
 # To choose options, download this file and run it with -Small, -Large, -Create (see
 # scripts/setup.ps1) or -NoModels. Nothing is installed outside your user folder.
 param([switch]$Small, [switch]$Large, [switch]$Create, [switch]$NoModels)
