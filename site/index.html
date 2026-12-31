@@ -66,7 +66,7 @@
     <div class="tabs" role="tablist" aria-label="Your system">
       <button role="tab" type="button" data-system="windows" aria-selected="true">Windows</button><button role="tab" type="button" data-system="mac" aria-selected="false">macOS</button><button role="tab" type="button" data-system="linux" aria-selected="false">Linux</button><button role="tab" type="button" data-system="npm" aria-selected="false">npm</button>
     </div>
-    <div class="line"><code id="command">irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex</code><button type="button" id="copy">Copy</button></div>
+    <div class="line"><code id="command">irm https://unpkg.com/fenvyr/install.ps1 | iex</code><button type="button" id="copy">Copy</button></div>
     <p><span id="where">Paste it into PowerShell and press Enter.</span> Or download: <span id="files"><a href="https://github.com/Zubair-hussain/FENVYR/releases/latest">all files</a></span></p>
   </div>
 </section>
@@ -83,8 +83,8 @@
 <section id="how">
   <div class="head"><h2>How Fenvyr repairs an error</h2><p>The model never decides whether its own answer is right. The tool that found the error checks every attempt, and a failed one is taken back.</p></div>
   <figure class="window">
-    <img src="art/app-1600.webp" srcset="art/app-900.webp 900w, art/app-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 94vw" alt="The Fenvyr app window. Three of four errors in a Rust project are fixed and proved by cargo, with the changed lines on the right" width="1600" height="1000" loading="lazy">
-    <figcaption>A real run on <a href="https://github.com/Zubair-hussain/FENVYR/tree/main/examples/shop">a small Rust project</a>. It fixed three errors and left the fourth alone.</figcaption>
+    <div class="live-film"><video src="art/app-live.mp4" poster="art/app-live.webp" width="1440" height="900" muted loop playsinline preload="none" data-play aria-label="The Fenvyr window at work: it repairs a Rust project, shows the changed lines, then checks the code for security problems"></video><button type="button" class="pause" aria-label="Pause this video"></button></div>
+    <figcaption>A real run on <a href="https://github.com/Zubair-hussain/FENVYR/tree/main/examples/shop">a small Rust project</a>. It fixed three errors and left the fourth alone. The waiting is shortened.</figcaption>
   </figure>
   <div class="scroll"><img class="diagram" src="diagrams/repair.svg" alt="Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back" width="1120" height="400" loading="lazy"></div>
 </section>
@@ -106,7 +106,7 @@
   <div class="head"><h2>What it can do</h2></div>
   <div class="feature">
     <div><h3>Work in a window or a terminal</h3><p>Both do the same things. Type <code>/fix</code> to repair a project, <code>/undo</code> to take a change back, or ask a question about your code and see which lines the answer came from.</p><p><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Read the tutorial</a></p></div>
-    <img src="art/terminal-1418.webp" srcset="art/terminal-720.webp 720w, art/terminal-1418.webp 1418w" sizes="(min-width: 900px) 600px, 94vw" alt="The terminal version of Fenvyr after the command /fix, with each changed line in red and green" width="1418" height="1282" loading="lazy">
+    <div class="live-film"><video src="art/terminal-live.mp4" poster="art/terminal-1418.webp" width="1418" height="1282" muted loop playsinline preload="none" data-play aria-label="The terminal version of Fenvyr after the command /fix, with each changed line in red and green"></video><button type="button" class="pause" aria-label="Pause this video"></button></div>
   </div>
   <div class="objects">
     <div class="thing"><div class="object"><canvas data-object="search" role="img" aria-label="A magnifying glass in 3D. Drag it to turn it"></canvas></div><h3>Search a whole project</h3><p>A ranked search through 11.26 million lines takes 1.4 seconds on a laptop from 2017.</p><p><code>/search where is the token checked</code></p></div>
@@ -143,8 +143,8 @@
   <ol class="steps">
     <li><h3>Run one line</h3>
       <dl>
-        <dt>Windows 10 and 11, in PowerShell</dt><dd class="line"><code>irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex</code><button type="button" data-copy>Copy</button></dd>
-        <dt>macOS and Linux, in a terminal</dt><dd class="line"><code>curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh</code><button type="button" data-copy>Copy</button></dd>
+        <dt>Windows 10 and 11, in PowerShell</dt><dd class="line"><code>irm https://unpkg.com/fenvyr/install.ps1 | iex</code><button type="button" data-copy>Copy</button></dd>
+        <dt>macOS and Linux, in a terminal</dt><dd class="line"><code>curl -fsSL https://unpkg.com/fenvyr/install.sh | sh</code><button type="button" data-copy>Copy</button></dd>
         <dt>Any system with Node.js 18 or newer</dt><dd class="line"><code>npm install -g fenvyr &amp;&amp; fenvyr setup</code><button type="button" data-copy>Copy</button></dd>
       </dl></li>
     <li><h3>Open a new terminal and start it in your project</h3><div class="line"><code>fenvyr path/to/your/project</code><button type="button" data-copy>Copy</button></div></li>
