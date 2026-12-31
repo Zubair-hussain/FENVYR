@@ -51,10 +51,11 @@ def problems(path):
 
 def main():
     site = pathlib.Path(__file__).resolve().parent.parent / "site"
-    pages = [site / "index.html", *sorted((site / "stories").glob("*.html"))]
+    pages = [site / "index.html", *sorted((site / "stories").glob("*.html")), *sorted((site / "docs").rglob("*.html"))]
     found = [f"{p.relative_to(site.parent).as_posix()}: {m}" for p in pages for m in problems(p)]
-    if not (site / "sitemap.xml").is_file():
-        found.append("site/sitemap.xml is missing")
+    for name in ("sitemap.xml", "sitemap-docs.xml"):
+        if not (site / name).is_file():
+            found.append(f"site/{name} is missing")
     print("\n".join(found) or f"{len(pages)} pages pass")
     return 1 if found else 0
 
