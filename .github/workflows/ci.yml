@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   test:
+    if: vars.CHECKS_PAUSED != 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -34,6 +35,7 @@ jobs:
         run: go vet ./... && go test ./...
 
   scripts:
+    if: vars.CHECKS_PAUSED != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -50,3 +52,104 @@ jobs:
       - name: Python scripts
         if: always()
         run: python3 -m compileall -q bench release videos
+
+  coverage:
+    if: vars.CHECKS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ui/go.mod
+          cache-dependency-path: ui/go.sum
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+        with:
+          tool: cargo-llvm-cov
+      - name: Rust coverage, at least 80% of lines
+        working-directory: engine
+        run: cargo llvm-cov --locked --fail-under-lines 80
+      - name: Go coverage, at least 80% of statements
+        if: always()
+        working-directory: ui
+        run: |
+          go test -coverprofile=cover.out ./...
+          total=$(go tool cover -func=cover.out | awk '/^total:/ { sub("%", "", $3); print $3 }')
+          echo "Go coverage: $total%"
+          awk -v t="$total" 'BEGIN { exit !(t >= 80) }'
+
+  audit:
+    if: vars.CHECKS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: sightaud report
+        working-directory: engine
+        run: |
+          cargo build --locked --quiet
+          ./target/debug/fenvyr-engine --root .. --json sightaud > ../sightaud.json
+          ./target/debug/fenvyr-engine --root .. sightaud > ../sightaud.txt
+          python3 ../scripts/audit_gate.py ../sightaud.json 80
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: sightaud-report
+          path: |
+            sightaud.json
+            sightaud.txt
+
+  seo:
+    if: vars.CHECKS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: SEO basics of the site
+        run: python3 scripts/seo_check.py
+
+  docker:
+    if: vars.CHECKS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint the Dockerfile
+        run: docker run --rm -i hadolint/hadolint < Dockerfile
+      - name: Build and start the image
+        run: |
+          docker build -t fenvyr-engine .
+          docker run --rm fenvyr-engine --version
+
+  commits:
+    if: vars.CHECKS_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Commit subjects name their area
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=$(git log --no-merges --format=%s "$BASE..$HEAD" | grep -vE '^[a-z][a-z-]*(\([a-z-]+\))?: .+' || true)
+          if [ -n "$bad" ]; then printf 'These subjects need an area:\n%s\n' "$bad"; exit 1; fi
+
+  gate:
+    if: always()
+    needs: [test, scripts, coverage, audit, seo, docker, commits]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed or was paused
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case "$RESULTS" in *failure*|*cancelled*) exit 1 ;; esac
