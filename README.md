@@ -2,7 +2,7 @@
 
 **A free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your own compilers, repairs them with a model on your computer, and keeps a change only if the same check passes afterwards.**
 
-[Website](https://zubair-hussain.github.io/FENVYR/) · [How to install](#how-to-install) · [Tutorial](docs/TUTORIAL.md) · [30-second film](https://zubair-hussain.github.io/FENVYR/videos/intro.mp4) · [Download](https://github.com/Zubair-hussain/FENVYR/releases/latest)
+[Website](https://zubair-hussain.github.io/FENVYR/) · [Try it in your browser](https://zubair-hussain.github.io/FENVYR/try.html) · [How to install](#how-to-install) · [Tutorial](docs/TUTORIAL.md) · [30-second film](https://zubair-hussain.github.io/FENVYR/videos/intro.mp4) · [Download](https://github.com/Zubair-hussain/FENVYR/releases/latest)
 
 [![A painted fox beside a laptop, and the text: The coding assistant that runs on your own computer](site/share.jpg)](https://zubair-hussain.github.io/FENVYR/)
 
