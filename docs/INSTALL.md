@@ -16,13 +16,13 @@ Fenvyr installs with one line on Windows, macOS and Linux. It was built on Windo
 **Windows**, in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
+irm https://unpkg.com/fenvyr/install.ps1 | iex
 ```
 
 **macOS and Linux**, in a terminal:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
+curl -fsSL https://unpkg.com/fenvyr/install.sh | sh
 ```
 
 **With npm**, on any of them, if you have Node.js 18 or newer:
