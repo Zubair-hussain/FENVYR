@@ -1,6 +1,6 @@
 # Install
 
-Used and tested on Windows 10 with 16 GB of memory and an NVIDIA GTX 1050 (4 GB). The versions for Linux and macOS are new: please report what does not work.
+Fenvyr installs with one line on Windows, macOS and Linux. It was built on Windows 10 with 16 GB of memory and an NVIDIA GTX 1050 (4 GB), and every release is [tested](TESTING.md) on Windows, on Linux and on a Mac with an Apple chip. The version for Macs with an Intel chip has not been run yet.
 
 ## What you need
 
