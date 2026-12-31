@@ -1,0 +1,7 @@
+# Everything on this website may be read by search engines and assistants.
+# Crawlers only read this file from the root of a host, so on github.io it takes
+# effect once the site has its own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://zubair-hussain.github.io/FENVYR/sitemap.xml
