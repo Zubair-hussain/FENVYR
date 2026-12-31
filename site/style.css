@@ -41,7 +41,8 @@ section { padding: 96px var(--side); position: relative; }
 
 .sea { background: var(--sea); } .sea section { padding-block: 60px; }
 .head { max-width: 700px; margin-bottom: 44px; } .head p { margin-top: 16px; font-size: 18.500px; color: #46514f; }
-.window { margin: 0 0 56px; } .window img { width: 100%; border-radius: 14px; box-shadow: 0 40px 70px -34px #0d2b2dcc; } figcaption, .note { margin-top: 16px; font-size: 15px; color: #4b5654; max-width: 44em; }
+.live-film { position: relative; } .live-film video { width: 100%; border-radius: 14px; background: #181818; } .pause { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #0009; color: #fff; opacity: 0; transition: opacity .2s; } .pause::before { content: "\275A\275A"; font-size: 12px; letter-spacing: 1px; } .pause.off::before { content: "\25B6"; } .live-film:hover .pause, .pause:focus-visible, .pause.off { opacity: 1; }
+.window { margin: 0 0 56px; } .window video, .window img { width: 100%; border-radius: 14px; box-shadow: 0 40px 70px -34px #0d2b2dcc; } figcaption, .note { margin-top: 16px; font-size: 15px; color: #4b5654; max-width: 44em; }
 .scroll { overflow-x: auto; border-radius: 14px; background: #fff; } .diagram { width: 100%; }
 
 #errors { overflow: clip; isolation: isolate; padding-top: 20px; padding-bottom: 150px; } #install { padding-top: 30px; } .tree { -webkit-mask: linear-gradient(#000 72%, #0000 97%); mask: linear-gradient(#000 72%, #0000 97%); position: absolute; z-index: -1; left: 50%; bottom: 0; width: max(1500px, 104vw); max-width: none; margin-left: calc(max(1500px, 104vw) / -2.300); }
