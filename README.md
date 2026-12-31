@@ -21,13 +21,13 @@
 **Windows 10 and 11**, in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
+irm https://unpkg.com/fenvyr/install.ps1 | iex
 ```
 
 **macOS and Linux**, in a terminal. On a Mac with an Intel chip, run `brew install llama.cpp` first.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
+curl -fsSL https://unpkg.com/fenvyr/install.sh | sh
 ```
 
 **With npm**, on any system with Node.js 18 or newer:
