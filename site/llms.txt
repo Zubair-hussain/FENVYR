@@ -1,0 +1,70 @@
+# Fenvyr
+
+> Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards.
+
+Version 0.1.2. MIT license. Website: https://zubair-hussain.github.io/FENVYR/ Source: https://github.com/Zubair-hussain/FENVYR
+
+## Install
+
+- Windows, in PowerShell: `irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex`
+- macOS and Linux: `curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh`
+- With Node.js 18 or newer: `npm install -g fenvyr && fenvyr setup`
+- Start: `fenvyr path/to/your/project`
+
+## Documentation
+
+- [Install guide](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/INSTALL.md): every system, options, settings, updating and removing
+- [Tutorial](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md): each command with an example
+- [How it works](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md): the engine, the repair methods, documentation search and safety
+- [Benchmarks](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/BENCHMARKS.md): measured results, failures and what they do not show
+- [How it is tested](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TESTING.md): tests on Windows, macOS and Linux
+- [Everything in one file](https://zubair-hussain.github.io/FENVYR/llms-full.txt): the documents above as plain text
+
+## Questions and answers
+
+### What is Fenvyr?
+
+Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards.
+
+### Is Fenvyr free?
+
+Yes. The code is under the MIT license, and there is no account, key, trial or paid plan. The models it downloads are open too, under Apache 2.0.
+
+### Does it work without the internet?
+
+Yes. You need a connection once, to install it and download a model. After that it works offline, including 18,057 pages of official language manuals.
+
+### Does my code leave my computer?
+
+Fenvyr sends your code nowhere. Its engine only talks to the model running on the same computer. Tools it starts for you, such as cargo, can still download your project's own dependencies.
+
+### What computer do I need?
+
+A 64-bit computer with 8 GB of memory and 2 GB of free disk space. A graphics card makes answers faster but is optional. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space.
+
+### Which programming languages does it support?
+
+Rust and Go get full checks. JavaScript and Python get syntax checks and anything your tests catch. TypeScript, React, C, C++ and Java use their own compilers if you have them. The security audit and the search also cover C#, Kotlin, PHP, Ruby, Swift and Shell in part.
+
+### Is it as good as Claude Code, Codex or Cursor?
+
+It has not been compared with them. They use far larger models and will solve much harder problems. Fenvyr repaired 20 of 24 small test programs with its default model, runs offline and costs nothing.
+
+### How do I uninstall it?
+
+Delete the folder .fenvyr in your user folder. On macOS and Linux, also delete fenvyr and fenvyr-engine in ~/.local/bin. Pictures and videos you made are in the folder Fenvyr, so keep that one if you want them.
+
+## Articles
+
+- [Three of four errors fixed, and one honest no](https://zubair-hussain.github.io/FENVYR/stories/shop.html): A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.
+- [Searching eleven million lines on an old laptop](https://zubair-hussain.github.io/FENVYR/stories/eleven-million-lines.html): 35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.
+- [The day our own audit stopped this website](https://zubair-hussain.github.io/FENVYR/stories/the-audit-stopped-us.html): Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.
+- [A fix that compiles can still be wrong](https://zubair-hussain.github.io/FENVYR/stories/compiles-but-wrong.html): We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.
+- [Make a short film from four pictures](https://zubair-hussain.github.io/FENVYR/stories/make-a-film.html): You need four pictures and one line. On our laptop the film was ready in 22 seconds.
+- [Six things to check before you publish your code](https://zubair-hussain.github.io/FENVYR/stories/before-you-publish.html): The moment a repository becomes public, everything in its history does too. Here is what we look for first.
+- [Why your assistant should work without the internet](https://zubair-hussain.github.io/FENVYR/stories/why-offline.html): A small model on your own computer cannot do everything. It can do more than you may think, and nobody else reads along.
+
+## Optional
+
+- [Models on Hugging Face](https://huggingface.co/zubairH123/fenvyr-coder-0.5b): Fenvyr Coder 0.5B, trained to repair code
+- [npm package](https://www.npmjs.com/package/fenvyr)
