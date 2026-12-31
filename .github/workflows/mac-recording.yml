@@ -1,0 +1,38 @@
+# Installs the newest release on a real Mac, works with it and records the screen.
+# Start it by hand: Actions, "mac recording", "Run workflow".
+name: mac recording
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the way a user does
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh -s -- --small
+          mkdir -p "$HOME/demo" out
+          cp -R examples/lantern examples/api "$HOME/demo/"
+      - name: Work with it and record the screen
+        run: |
+          printf '#!/bin/sh\nexec sh "%s/scripts/mac-demo.sh" "%s/out"\n' "$PWD" "$PWD" > "$HOME/demo.command"
+          chmod +x "$HOME/demo.command"
+          screencapture -x out/before.png || true
+          screencapture -v -V 240 -x out/mac.mov & recorder=$!
+          sleep 3
+          open -a Terminal "$HOME/demo.command"
+          for _ in $(seq 110); do [ -f out/done ] && break; sleep 2; screencapture -x out/last.png || true; done
+          kill -INT "$recorder" || true
+          wait "$recorder" || true
+          ls -l out
+          [ "$(cat out/done)" = 0 ]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac-recording
+          path: out
