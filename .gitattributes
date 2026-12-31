@@ -3,5 +3,7 @@
 *.mp4 binary
 *.png binary
 *.jpg binary
+*.wasm binary
+site/run/** -text linguist-vendored
 # The original manuals, not code of this project
 docs/languages/** linguist-documentation
