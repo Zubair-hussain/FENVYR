@@ -3,224 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fenvyr: free offline coding assistant for Windows, Mac and Linux</title>
-<meta name="description" content="A free, open-source coding assistant that runs on your own computer. It finds and fixes errors, draws pictures and makes short films. No account, no cloud.">
-<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<title>Fenvyr: free offline AI coding assistant for Windows, Mac, Linux</title>
+<meta name="description" content="Fenvyr is a free, open-source coding assistant that runs on your own computer. It finds errors with real compilers and keeps only the fixes that pass.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Summary for language models">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fenvyr">
-<meta property="og:title" content="Fenvyr fixes your code, draws your pictures and makes your films">
-<meta property="og:description" content="Free and open source. It runs on your own Windows, Mac or Linux computer, with no account and no cloud.">
+<meta property="og:title" content="Fenvyr: the coding assistant that runs on your own computer">
+<meta property="og:description" content="Free and open source for Windows, macOS and Linux. It finds errors with real compilers and keeps only the fixes that pass.">
 <meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/">
 <meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An oil painting of a red fox holding a lantern, with the words Meet Fenvyr">
+<meta property="og:image:alt" content="The Fenvyr app after repairing three of four errors in a Rust project">
 <meta property="og:video" content="https://zubair-hussain.github.io/FENVYR/videos/intro.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fenvyr fixes your code, draws your pictures and makes your films">
-<meta name="twitter:description" content="Free and open source, on your own computer. No account, no cloud.">
+<meta name="twitter:title" content="Fenvyr: the coding assistant that runs on your own computer">
+<meta name="twitter:description" content="Free and open source. It finds errors with real compilers and keeps only the fixes that pass.">
 <meta name="twitter:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
-<meta name="theme-color" content="#2f0805">
+<meta name="theme-color" content="#f2f0ec">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" href="hero.jpg" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/source-serif.woff2" crossorigin>
+<link rel="preload" as="image" href="art/fox-880.webp" imagesrcset="art/fox-560.webp 560w, art/fox-880.webp 882w" imagesizes="(min-width: 900px) 46vw, 78vw" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <!-- data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","description":"A free, open-source coding assistant that runs on your own computer.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.2","downloadUrl":"https://github.com/Zubair-hussain/FENVYR/releases/latest","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://zubair-hussain.github.io/FENVYR/share.jpg","screenshot":"https://zubair-hussain.github.io/FENVYR/art/app.png","publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"VideoObject","name":"Fenvyr: the introduction film","description":"Meet Fenvyr in 30 seconds: it fixes your code, draws your pictures and makes your films, on your own computer.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/intro.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/intro.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT30S"},{"@type":"VideoObject","name":"Fenvyr: What it is","description":"Fenvyr in 36 seconds: a free assistant for code, pictures and films that runs on your own computer.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/01-what-it-is.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/01-what-it-is.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT36S"},{"@type":"VideoObject","name":"Fenvyr: Set it up","description":"Install Fenvyr on Windows, Mac or Linux with one command.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/02-set-up.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/02-set-up.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT50S"},{"@type":"VideoObject","name":"Fenvyr: Find errors","description":"Find the errors in a project with real compilers.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/03-find-errors.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/03-find-errors.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT35S"},{"@type":"VideoObject","name":"Fenvyr: Fix errors","description":"Repair a whole project with one command, and undo it if you wish.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/04-fix-errors.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/04-fix-errors.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT40S"},{"@type":"VideoObject","name":"Fenvyr: Three methods","description":"Fenvyr tries three repair methods in a row and keeps only what passes a check.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/05-three-methods.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/05-three-methods.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT46S"},{"@type":"VideoObject","name":"Fenvyr: Audit a project","description":"Find leaked keys and risky code with the /sightaud plugin.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/06-audit.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/06-audit.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT28S"},{"@type":"VideoObject","name":"Fenvyr: Search millions of lines","description":"Search 11.26 million lines of code on an old laptop.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/07-millions-of-lines.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/07-millions-of-lines.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT47S"},{"@type":"VideoObject","name":"Fenvyr: Explain code","description":"Paste an error or point to a line and ask what it means.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/08-explain.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/08-explain.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT30S"},{"@type":"VideoObject","name":"Fenvyr: The app window","description":"Use Fenvyr in a window instead of a terminal.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/09-app-window.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/09-app-window.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT34S"},{"@type":"VideoObject","name":"Fenvyr: Pictures and films","description":"Draw and edit pictures, and turn them into short films.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/10-pictures-and-videos.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/10-pictures-and-videos.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT55S"},{"@type":"VideoObject","name":"Fenvyr: How good is it?","description":"The measured results of Fenvyr, good and bad.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/11-how-good-is-it.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/11-how-good-is-it.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT40S"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","inLanguage":"en","publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"SoftwareApplication","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","description":"Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.2","dateModified":"2027-01-01","downloadUrl":"https://github.com/Zubair-hussain/FENVYR/releases/latest","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://zubair-hussain.github.io/FENVYR/share.jpg","screenshot":"https://zubair-hussain.github.io/FENVYR/art/app-1600.webp","codeRepository":"https://github.com/Zubair-hussain/FENVYR","softwareHelp":"https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md","featureList":["Finds errors with your own compilers","Repairs code with a local model and checks every change","Works offline with 18,057 pages of manuals","Security audit with 56 rules","Searches millions of lines","Draws pictures and makes short films"],"publisher":{"@type":"Organization","name":"Fenvyr","url":"https://zubair-hussain.github.io/FENVYR/","logo":"https://zubair-hussain.github.io/FENVYR/icon-512.png","sameAs":["https://github.com/Zubair-hussain/FENVYR"]}},{"@type":"VideoObject","name":"Fenvyr: the introduction film","description":"Meet Fenvyr in 30 seconds: it fixes your code, draws your pictures and makes your films, on your own computer.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/intro.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/intro.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT30S"},{"@type":"VideoObject","name":"Fenvyr: What it is","description":"Fenvyr in 36 seconds: a free assistant for code, pictures and films that runs on your own computer.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/01-what-it-is.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/01-what-it-is.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT36S"},{"@type":"VideoObject","name":"Fenvyr: Set it up","description":"Install Fenvyr on Windows, Mac or Linux with one command.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/02-set-up.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/02-set-up.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT50S"},{"@type":"VideoObject","name":"Fenvyr: Find errors","description":"Find the errors in a project with real compilers.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/03-find-errors.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/03-find-errors.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT35S"},{"@type":"VideoObject","name":"Fenvyr: Fix errors","description":"Repair a whole project with one command, and undo it if you wish.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/04-fix-errors.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/04-fix-errors.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT40S"},{"@type":"VideoObject","name":"Fenvyr: Three methods","description":"Fenvyr tries three repair methods in a row and keeps only what passes a check.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/05-three-methods.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/05-three-methods.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT46S"},{"@type":"VideoObject","name":"Fenvyr: Audit a project","description":"Find leaked keys and risky code with the /sightaud plugin.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/06-audit.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/06-audit.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT28S"},{"@type":"VideoObject","name":"Fenvyr: Search millions of lines","description":"Search 11.26 million lines of code on an old laptop.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/07-millions-of-lines.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/07-millions-of-lines.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT47S"},{"@type":"VideoObject","name":"Fenvyr: Explain code","description":"Paste an error or point to a line and ask what it means.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/08-explain.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/08-explain.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT30S"},{"@type":"VideoObject","name":"Fenvyr: The app window","description":"Use Fenvyr in a window instead of a terminal.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/09-app-window.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/09-app-window.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT34S"},{"@type":"VideoObject","name":"Fenvyr: Pictures and films","description":"Draw and edit pictures, and turn them into short films.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/10-pictures-and-videos.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/10-pictures-and-videos.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT55S"},{"@type":"VideoObject","name":"Fenvyr: How good is it?","description":"The measured results of Fenvyr, good and bad.","thumbnailUrl":"https://zubair-hussain.github.io/FENVYR/posters/11-how-good-is-it.jpg","contentUrl":"https://zubair-hussain.github.io/FENVYR/videos/11-how-good-is-it.mp4","uploadDate":"2026-12-29T00:00:00Z","duration":"PT40S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Fenvyr?","acceptedAnswer":{"@type":"Answer","text":"Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards."}},{"@type":"Question","name":"Is Fenvyr free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is under the MIT license, and there is no account, key, trial or paid plan. The models it downloads are open too, under Apache 2.0."}},{"@type":"Question","name":"Does it work without the internet?","acceptedAnswer":{"@type":"Answer","text":"Yes. You need a connection once, to install it and download a model. After that it works offline, including 18,057 pages of official language manuals."}},{"@type":"Question","name":"Does my code leave my computer?","acceptedAnswer":{"@type":"Answer","text":"Fenvyr sends your code nowhere. Its engine only talks to the model running on the same computer. Tools it starts for you, such as cargo, can still download your project's own dependencies."}},{"@type":"Question","name":"What computer do I need?","acceptedAnswer":{"@type":"Answer","text":"A 64-bit computer with 8 GB of memory and 2 GB of free disk space. A graphics card makes answers faster but is optional. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space."}},{"@type":"Question","name":"Which programming languages does it support?","acceptedAnswer":{"@type":"Answer","text":"Rust and Go get full checks. JavaScript and Python get syntax checks and anything your tests catch. TypeScript, React, C, C++ and Java use their own compilers if you have them. The security audit and the search also cover C#, Kotlin, PHP, Ruby, Swift and Shell in part."}},{"@type":"Question","name":"Is it as good as Claude Code, Codex or Cursor?","acceptedAnswer":{"@type":"Answer","text":"It has not been compared with them. They use far larger models and will solve much harder problems. Fenvyr repaired 20 of 24 small test programs with its default model, runs offline and costs nothing."}},{"@type":"Question","name":"How do I uninstall it?","acceptedAnswer":{"@type":"Answer","text":"Delete the folder .fenvyr in your user folder. On macOS and Linux, also delete fenvyr and fenvyr-engine in ~/.local/bin. Pictures and videos you made are in the folder Fenvyr, so keep that one if you want them."}}]}]}</script>
 <!-- /data -->
 </head>
 <body>
-<a class="skip" href="#download">Skip to download</a>
+<a class="skip" href="#install">Skip to install</a>
 
 <header class="bar">
-  <a class="mark" href="#top" aria-label="Fenvyr, top of the page"><i>Fen</i><b>vyr</b></a>
+  <a class="mark" href="#top" aria-label="Fenvyr, top of the page"><img src="icon.svg" alt="" width="30" height="30">Fenvyr</a>
   <nav aria-label="Page">
-    <a href="#does">What it does</a><a href="#films">Videos</a><a href="#cases">Case studies</a><a href="#blog">Blog</a><a href="#audit">Audit</a><a href="#feedback">Feedback</a><a href="#download" class="pill small">Download</a>
+    <a href="#how">How it works</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#audit">Audit</a><a href="#stories">Blog</a><a href="#faq">FAQ</a>
   </nav>
+  <a class="button" href="https://github.com/Zubair-hussain/FENVYR">GitHub</a>
 </header>
 
 <main id="top">
-<section class="hero" aria-label="Fenvyr">
-  <div class="stage">
-    <div class="painting"><img src="hero.jpg" alt="An oil painting of a red fox holding a glowing lantern in a snowy forest" width="1920" height="1080"></div>
-    <h1 class="title"><span>Meet</span> <b>Fenvyr</b></h1>
-    <img class="cloud back" src="clouds.webp" alt="" width="1800" height="675">
-    <figure class="film" id="film">
-      <video id="intro" muted loop playsinline preload="metadata" poster="posters/intro.jpg" src="../videos/intro.mp4" aria-label="The introduction film, 30 seconds"></video>
-      <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Watch with sound</span></button>
-    </figure>
-    <img class="cloud front" src="clouds.webp" alt="" width="1800" height="675">
+<section class="hero">
+  <div class="pitch">
+    <h1>The coding assistant that runs on your own computer</h1>
+    <p>Fenvyr is free and open source. Your compilers find the errors, a local model repairs them, and only changes that pass the check stay.</p>
+    <p class="act"><a class="button" href="#install">Install Fenvyr</a><a class="button line-only" href="../videos/intro.mp4" data-intro="Meet Fenvyr">Watch the film</a></p>
   </div>
+  <div class="dots sky" aria-hidden="true"></div>
+  <img class="fox" src="art/fox-880.webp" srcset="art/fox-560.webp 560w, art/fox-880.webp 882w" sizes="(min-width: 900px) 46vw, 78vw" alt="An oil painting of a red fox looking down at a laptop" width="882" height="1129" fetchpriority="high">
+  <div class="object laptop"><img src="art/laptop.webp" alt="" width="900" height="760"><canvas data-object="laptop" role="img" aria-label="A laptop in 3D. Drag it to turn it"></canvas></div>
 </section>
 
-<section class="say">
-  <p class="lead"><b>Fenvyr</b> fixes your code, draws your pictures and makes your films. All of it on your own computer.</p>
-  <a class="pill" id="get" href="#download">Download it free</a>
-  <p class="small-print">Open source under the MIT license. No account, no key, no cloud.</p>
-</section>
-
-<section class="does" id="does">
-  <h2><i>What it</i> <b>can do</b></h2>
-  <article class="feat wide">
-    <img src="art/terminal.png" alt="The terminal after /fix: three errors repaired and proved by cargo, one left alone with the reason" width="1418" height="1282" loading="lazy">
-    <div><h3>Fix your code, and prove it</h3><p>Compilers and tests find the errors. Three methods try to repair each one, and only a change that passes the check stays. If nothing works, it says so and leaves your file alone.</p><code>/fix</code></div>
-  </article>
-  <article class="feat flip">
-    <div class="compare" id="compare" style="--cut:50%"><img src="art/after.jpg" alt="The same fox and lantern at a golden sunrise" width="1280" height="720" loading="lazy"><img class="top" src="art/before.jpg" alt="A small red fox beside a glowing lantern in a snowy forest at night" width="1280" height="720" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare the drawing with the edited one"></div>
-    <div><h3>Draw a picture, then change it</h3><p>Describe what you want, up to 4K. Then change it with one more sentence. The night became a morning, and the fox stayed where it was. Pull the line to see both.</p><code>/image a small red fox beside a glowing lantern</code><code>/edit make it a golden sunrise</code></div>
-  </article>
-  <article class="feat">
-    <video class="loop" muted loop playsinline preload="none" poster="art/film.jpg" src="art/film.mp4" width="960" height="540" aria-label="A short film of a fox with a lantern, made by Fenvyr"></video>
-    <div><h3>Turn pictures into a film</h3><p>Give it a title and a length. It moves the camera through your pictures, blends the scenes and adds captions and music. This one was put together in 22 seconds.</p><code>/video 20s the fox finds its way home</code></div>
-  </article>
-  <div class="trio">
-    <article><img src="art/library.jpg" alt="An oil painting of a red fox with a glowing lantern in a grand old library" width="1100" height="619" loading="lazy"><h3>Search millions of lines</h3><p>It read 11.26 million lines and answers a search in 1.4 seconds, on a laptop from 2017.</p><code>/search parse header</code></article>
-    <article><img src="art/guard.jpg" alt="An oil painting of a red fox in golden armor with a shield, guarding an old gate by the sea" width="1100" height="619" loading="lazy"><h3>Audit for risky code</h3><p>56 rules look for leaked keys, unsafe commands and weak encryption. Each finding comes with a way to fix it.</p><code>/sightaud</code></article>
-    <article><img src="art/app.png" alt="The app window of Fenvyr" width="1418" height="886" loading="lazy"><h3>Use a window or a terminal</h3><p>Ask about your project or about anything else. Both work the same way, and both work without the internet.</p><code>fenvyr app</code></article>
-  </div>
-</section>
-
-<section class="play" id="play">
-  <div class="words">
-    <h2><i>Pick one up</i> <b>and throw it</b></h2>
-    <div class="chips" role="tablist" aria-label="What Fenvyr does">
-      <button role="tab" type="button" data-toy="fox" aria-selected="true">Ask</button>
-      <button role="tab" type="button" data-toy="fix" aria-selected="false">Fix code</button>
-      <button role="tab" type="button" data-toy="image" aria-selected="false">Draw</button>
-      <button role="tab" type="button" data-toy="video" aria-selected="false">Make a film</button>
-      <button role="tab" type="button" data-toy="audit" aria-selected="false">Audit</button>
-      <button role="tab" type="button" data-toy="offline" aria-selected="false">Stay offline</button>
+<section class="start" id="get-it">
+  <div class="get" id="get">
+    <div class="tabs" role="tablist" aria-label="Your system">
+      <button role="tab" type="button" data-system="windows" aria-selected="true">Windows</button><button role="tab" type="button" data-system="mac" aria-selected="false">macOS</button><button role="tab" type="button" data-system="linux" aria-selected="false">Linux</button><button role="tab" type="button" data-system="npm" aria-selected="false">npm</button>
     </div>
-    <div class="tell" role="tabpanel" aria-live="polite">
-      <h3 id="tell-title">Ask about anything</h3>
-      <p id="tell-text"></p>
-      <code id="tell-code"></code>
-    </div>
+    <div class="line"><code id="command">irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex</code><button type="button" id="copy">Copy</button></div>
+    <p><span id="where">Paste it into PowerShell and press Enter.</span> Or download: <span id="files"><a href="https://github.com/Zubair-hussain/FENVYR/releases/latest">all files</a></span></p>
   </div>
-  <canvas id="toys" aria-label="Six solid objects: a fox, a code sign, a picture, a film, a shield and a lantern. Drag to throw them."></canvas>
 </section>
 
-<section class="films" id="films">
-  <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
-  <h2><i>Eleven short</i> <b>videos</b></h2>
-  <p class="under">Each one shows one thing, recorded from real runs. The longest takes 55 seconds.</p>
+<section class="langs" id="languages">
+  <div class="roll"><ul>
+    <li><b>Rust</b> full checks with cargo</li><li><b>Go</b> full checks with go vet</li><li><b>TypeScript</b> your own tsc</li><li><b>React</b> your own tsc</li><li><b>JavaScript</b> syntax and your tests</li><li><b>Python</b> syntax and your tests</li><li><b>C</b> your own compiler</li><li><b>C++</b> your own compiler</li><li><b>Java</b> your own javac</li><li><b>JSON</b> syntax</li><li><b>C#</b> audit and search</li><li><b>Kotlin</b> audit and search</li><li><b>PHP</b> audit and search</li><li><b>Ruby</b> audit and search</li><li><b>Swift</b> audit and search</li><li><b>Shell</b> audit and search</li>
+  </ul></div>
+  <div><h2>It uses the tools you already trust. They have the last word.</h2><p>Fenvyr asks your own compiler or tests what is wrong, and asks them again after every repair.</p><p><a class="button" href="#how">See how it works</a></p></div>
+</section>
+<div class="dots" aria-hidden="true"></div>
+
+<div class="sea">
+<section id="how">
+  <div class="head"><h2>How Fenvyr repairs an error</h2><p>The model never decides whether its own answer is right. The tool that found the error checks every attempt, and a failed one is taken back.</p></div>
+  <figure class="window">
+    <img src="art/app-1600.webp" srcset="art/app-900.webp 900w, art/app-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 94vw" alt="The Fenvyr app window. Three of four errors in a Rust project are fixed and proved by cargo, with the changed lines on the right" width="1600" height="1000" loading="lazy">
+    <figcaption>A real run on <a href="https://github.com/Zubair-hussain/FENVYR/tree/main/examples/shop">a small Rust project</a>. It fixed three errors and left the fourth alone.</figcaption>
+  </figure>
+  <div class="scroll"><img class="diagram" src="diagrams/repair.svg" alt="Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back" width="1120" height="400" loading="lazy"></div>
+</section>
+</div>
+<div class="dots down" aria-hidden="true"></div>
+
+<section id="errors">
+  <img class="tree" src="art/tree.webp" alt="" width="2400" height="1500" loading="lazy">
+  <div class="head"><h2>Four errors, three repairs</h2><p>These are the results from the picture above. Each one is a real answer from cargo.</p></div>
+  <div class="slips">
+    <article class="slip green" style="--lean:-7deg"><small><b>Fixed</b>main.rs:13</small><h3>Cannot borrow <code>self.items</code> as mutable</h3><pre><del>fn add(&amp;self, name: &amp;str)</del><ins>fn add(&amp;mut self, name: &amp;str)</ins></pre></article>
+    <article class="slip" style="--lean:4deg"><small><b>Fixed</b>main.rs:17</small><h3>A <code>u64</code> cannot be made by summing <code>&amp;u32</code></h3><pre><del>.values().sum();</del><ins>.values().map(|&amp;item| item as u64).sum();</ins></pre></article>
+    <article class="slip" style="--lean:-3deg"><small><b>Fixed</b>main.rs:18</small><h3>Mismatched types</h3><pre><del>sum</del><ins>sum.try_into().unwrap()</ins></pre><p>This stops the program if the total becomes too large, so read a change before you keep it.</p></article>
+    <article class="slip coral" style="--lean:6deg"><small><b>Not fixed</b>main.rs:30</small><h3>Borrow of moved value: <code>cart</code></h3><p>Two attempts caused a new error and one deleted working code. All were taken back, and the file is as it was.</p></article>
+  </div>
+</section>
+
+<section id="features">
+  <div class="head"><h2>What it can do</h2></div>
+  <div class="feature">
+    <div><h3>Work in a window or a terminal</h3><p>Both do the same things. Type <code>/fix</code> to repair a project, <code>/undo</code> to take a change back, or ask a question about your code and see which lines the answer came from.</p><p><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Read the tutorial</a></p></div>
+    <img src="art/terminal-1418.webp" srcset="art/terminal-720.webp 720w, art/terminal-1418.webp 1418w" sizes="(min-width: 900px) 600px, 94vw" alt="The terminal version of Fenvyr after the command /fix, with each changed line in red and green" width="1418" height="1282" loading="lazy">
+  </div>
+  <div class="objects">
+    <div class="thing"><div class="object"><canvas data-object="search" role="img" aria-label="A magnifying glass in 3D. Drag it to turn it"></canvas></div><h3>Search a whole project</h3><p>A ranked search through 11.26 million lines takes 1.4 seconds on a laptop from 2017.</p><p><code>/search where is the token checked</code></p></div>
+    <div class="thing"><div class="object"><canvas data-object="manual" role="img" aria-label="A book in 3D. Drag it to turn it"></canvas></div><h3>Look things up offline</h3><p>18,057 pages of official manuals for 12 languages and platforms are built in, and answers name the page they used.</p><p><code>/docs python for loop</code></p></div>
+    <div class="thing"><div class="object"><canvas data-object="audit" role="img" aria-label="A padlock in 3D. Drag it to turn it"></canvas></div><h3>Audit for risky code</h3><p>56 rules look for leaked keys, unsafe commands and weak encryption. This needs no model.</p><p><code>/sightaud</code></p></div>
+    <div class="thing"><div class="object"><canvas data-object="plugin" role="img" aria-label="A plug in 3D. Drag it to turn it"></canvas></div><h3>Add your own plugins</h3><p>A plugin is a folder with one small file. It adds a prompt for the model or runs a program of yours.</p><p><code>/plugins</code></p></div>
+  </div>
+  <div class="feature flip">
+    <div><h3>Draw pictures and make short films</h3><p>Describe a picture, then change it with one more sentence. Here the night became a morning, and the fox stayed where it was. Four pictures and a title become a film with camera moves, captions and music.</p><p><code>/image a small red fox beside a glowing lantern</code><br><code>/edit make it a golden sunrise</code></p></div>
+    <div class="compare" id="compare"><img src="art/after.webp" alt="The same fox and lantern at sunrise" width="1280" height="720" loading="lazy"><img class="top" src="art/before.webp" alt="A small red fox beside a glowing lantern in a snowy forest at night" width="1280" height="720" loading="lazy"><input type="range" min="0" max="100" value="50" aria-label="Compare the drawing with the edited one"></div>
+  </div>
+</section>
+
+<div class="dots" aria-hidden="true"></div>
+<div class="sea">
+<section id="design">
+  <div class="head"><h2>Everything stays on your computer</h2><p>Two programs work together: the interface, written in Go, and the engine, written in Rust. The engine starts your compilers and talks to a model on the same machine.</p></div>
+  <div class="scroll"><img class="diagram" src="diagrams/architecture.svg" alt="Diagram: the Fenvyr interface sends requests to the Rust engine, which uses your files, your compilers, the offline manuals and a local model, all inside your computer" width="1120" height="560" loading="lazy"></div>
+</section>
+
+<section id="results">
+  <div class="head"><h2>How good is it?</h2><p>We broke 24 small programs in JavaScript, Python, Rust and Go, let Fenvyr repair them and ran a hidden test on each result.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th>Download</th><th>Repaired</th><th>Looked right but was wrong</th></tr></thead>
+    <tbody><tr><td>Qwen2.5-Coder 1.5B, the default</td><td>1.1 GB</td><td><b>20 of 24</b></td><td>2</td></tr><tr><td><a href="https://huggingface.co/zubairH123/fenvyr-coder-0.5b">Fenvyr Coder 0.5B</a>, for small computers</td><td>0.4 GB</td><td><b>18 of 24</b></td><td>1</td></tr></tbody>
+  </table></div>
+  <p class="note">The two rows were measured on different computers in December 2026. The programs are only a few lines long, so real projects are harder. Fenvyr has not been compared with Claude Code, Codex or Cursor, which use far larger models. <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/BENCHMARKS.md">All results and failures</a></p>
+</section>
+</div>
+<div class="dots down" aria-hidden="true"></div>
+
+<section id="install">
+  <div class="head"><h2>How to install Fenvyr</h2><p>One line installs the program in your user folder and downloads the model for code, 1.1 GB. It asks for no password.</p></div>
+  <ol class="steps">
+    <li><h3>Run one line</h3>
+      <dl>
+        <dt>Windows 10 and 11, in PowerShell</dt><dd class="line"><code>irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex</code><button type="button" data-copy>Copy</button></dd>
+        <dt>macOS and Linux, in a terminal</dt><dd class="line"><code>curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh</code><button type="button" data-copy>Copy</button></dd>
+        <dt>Any system with Node.js 18 or newer</dt><dd class="line"><code>npm install -g fenvyr &amp;&amp; fenvyr setup</code><button type="button" data-copy>Copy</button></dd>
+      </dl></li>
+    <li><h3>Open a new terminal and start it in your project</h3><div class="line"><code>fenvyr path/to/your/project</code><button type="button" data-copy>Copy</button></div></li>
+    <li><h3>Ask it to repair something</h3><div class="line"><code>/fix</code><button type="button" data-copy>Copy</button></div></li>
+  </ol>
+  <div class="scroll"><table>
+    <thead><tr><th>System</th><th>Needs</th><th>Tested</th></tr></thead>
+    <tbody><tr><td>Windows 10 and 11, x64</td><td>Nothing else</td><td>Built and used on Windows 10, tested on every release</td></tr><tr><td>macOS, Apple chip</td><td>Nothing else</td><td>Tested on a Mac at GitHub, on every release. <a href="../videos/mac-test.mp4" data-intro="Fenvyr on a Mac">Watch it</a></td></tr><tr><td>macOS, Intel chip</td><td><code>brew install llama.cpp</code></td><td>Built, not run yet</td></tr><tr><td>Linux, x64 and arm64</td><td>Ubuntu 22.04 or similar</td><td>Tested on every release</td></tr></tbody>
+  </table></div>
+  <p class="note">Slow computer? Use the 0.4 GB model. Pictures, videos and chat are 5.3 GB more. Both are in the <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/INSTALL.md">install guide</a>, with updating, removing and building it yourself.</p>
+</section>
+
+<section id="videos">
+  <div class="object clap"><canvas data-object="film" role="img" aria-label="A clapperboard in 3D. Drag it to turn it"></canvas></div>
+  <div class="head"><h2>Eleven short videos</h2><p>Each one shows one thing, recorded from real runs. The longest takes 55 seconds.</p></div>
   <div class="grid"><!-- films -->
-<a class="film-card" href="../videos/01-what-it-is.mp4" data-film><span><img src="posters/01-what-it-is.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:36</time></span><strong>What it is</strong></a>
-<a class="film-card" href="../videos/02-set-up.mp4" data-film><span><img src="posters/02-set-up.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:50</time></span><strong>Set it up</strong></a>
-<a class="film-card" href="../videos/03-find-errors.mp4" data-film><span><img src="posters/03-find-errors.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:35</time></span><strong>Find errors</strong></a>
-<a class="film-card" href="../videos/04-fix-errors.mp4" data-film><span><img src="posters/04-fix-errors.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:40</time></span><strong>Fix errors</strong></a>
-<a class="film-card" href="../videos/05-three-methods.mp4" data-film><span><img src="posters/05-three-methods.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:46</time></span><strong>Three methods</strong></a>
-<a class="film-card" href="../videos/06-audit.mp4" data-film><span><img src="posters/06-audit.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:28</time></span><strong>Audit a project</strong></a>
-<a class="film-card" href="../videos/07-millions-of-lines.mp4" data-film><span><img src="posters/07-millions-of-lines.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:47</time></span><strong>Search millions of lines</strong></a>
-<a class="film-card" href="../videos/08-explain.mp4" data-film><span><img src="posters/08-explain.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:30</time></span><strong>Explain code</strong></a>
-<a class="film-card" href="../videos/09-app-window.mp4" data-film><span><img src="posters/09-app-window.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:34</time></span><strong>The app window</strong></a>
-<a class="film-card" href="../videos/10-pictures-and-videos.mp4" data-film><span><img src="posters/10-pictures-and-videos.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:55</time></span><strong>Pictures and films</strong></a>
-<a class="film-card" href="../videos/11-how-good-is-it.mp4" data-film><span><img src="posters/11-how-good-is-it.jpg" alt="" width="1280" height="720" loading="lazy"><time>0:40</time></span><strong>How good is it?</strong></a>
+<a class="film-card" href="../videos/01-what-it-is.mp4" data-film title="Fenvyr in 36 seconds: a free assistant for code, pictures and films that runs on your own computer."><span><img src="posters/01-what-it-is.jpg" alt="First picture of the video: What it is" width="1280" height="720" loading="lazy" decoding="async"><time>0:36</time></span><strong>What it is</strong></a>
+<a class="film-card" href="../videos/02-set-up.mp4" data-film title="Install Fenvyr on Windows, Mac or Linux with one command."><span><img src="posters/02-set-up.jpg" alt="First picture of the video: Set it up" width="1280" height="720" loading="lazy" decoding="async"><time>0:50</time></span><strong>Set it up</strong></a>
+<a class="film-card" href="../videos/03-find-errors.mp4" data-film title="Find the errors in a project with real compilers."><span><img src="posters/03-find-errors.jpg" alt="First picture of the video: Find errors" width="1280" height="720" loading="lazy" decoding="async"><time>0:35</time></span><strong>Find errors</strong></a>
+<a class="film-card" href="../videos/04-fix-errors.mp4" data-film title="Repair a whole project with one command, and undo it if you wish."><span><img src="posters/04-fix-errors.jpg" alt="First picture of the video: Fix errors" width="1280" height="720" loading="lazy" decoding="async"><time>0:40</time></span><strong>Fix errors</strong></a>
+<a class="film-card" href="../videos/05-three-methods.mp4" data-film title="Fenvyr tries three repair methods in a row and keeps only what passes a check."><span><img src="posters/05-three-methods.jpg" alt="First picture of the video: Three methods" width="1280" height="720" loading="lazy" decoding="async"><time>0:46</time></span><strong>Three methods</strong></a>
+<a class="film-card" href="../videos/06-audit.mp4" data-film title="Find leaked keys and risky code with the /sightaud plugin."><span><img src="posters/06-audit.jpg" alt="First picture of the video: Audit a project" width="1280" height="720" loading="lazy" decoding="async"><time>0:28</time></span><strong>Audit a project</strong></a>
+<a class="film-card" href="../videos/07-millions-of-lines.mp4" data-film title="Search 11.26 million lines of code on an old laptop."><span><img src="posters/07-millions-of-lines.jpg" alt="First picture of the video: Search millions of lines" width="1280" height="720" loading="lazy" decoding="async"><time>0:47</time></span><strong>Search millions of lines</strong></a>
+<a class="film-card" href="../videos/08-explain.mp4" data-film title="Paste an error or point to a line and ask what it means."><span><img src="posters/08-explain.jpg" alt="First picture of the video: Explain code" width="1280" height="720" loading="lazy" decoding="async"><time>0:30</time></span><strong>Explain code</strong></a>
+<a class="film-card" href="../videos/09-app-window.mp4" data-film title="Use Fenvyr in a window instead of a terminal."><span><img src="posters/09-app-window.jpg" alt="First picture of the video: The app window" width="1280" height="720" loading="lazy" decoding="async"><time>0:34</time></span><strong>The app window</strong></a>
+<a class="film-card" href="../videos/10-pictures-and-videos.mp4" data-film title="Draw and edit pictures, and turn them into short films."><span><img src="posters/10-pictures-and-videos.jpg" alt="First picture of the video: Pictures and films" width="1280" height="720" loading="lazy" decoding="async"><time>0:55</time></span><strong>Pictures and films</strong></a>
+<a class="film-card" href="../videos/11-how-good-is-it.mp4" data-film title="The measured results of Fenvyr, good and bad."><span><img src="posters/11-how-good-is-it.jpg" alt="First picture of the video: How good is it?" width="1280" height="720" loading="lazy" decoding="async"><time>0:40</time></span><strong>How good is it?</strong></a>
 <!-- /films --></div>
   <dialog id="cinema" aria-label="Video"><video id="player" controls playsinline preload="none" width="1920" height="1080"></video><div><button type="button" id="prev">Previous</button><strong id="now"></strong><button type="button" id="next">Next</button><button type="button" id="shut">Close</button></div></dialog>
 </section>
 
-<section class="cases" id="cases">
-  <h2><i>Case</i> <b>studies</b></h2>
-  <!-- cases -->
-<a class="case" href="stories/shop.html"><img src="art/lantern.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>Three of four errors fixed, and one honest no</h3><p>A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.</p><u>Read the case study</u></div></a>
-<a class="case" href="stories/eleven-million-lines.html"><img src="art/library.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>Searching eleven million lines on an old laptop</h3><p>35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.</p><u>Read the case study</u></div></a>
-<a class="case" href="stories/the-audit-stopped-us.html"><img src="art/guard.jpg" alt="" width="1100" height="619" loading="lazy"><div><h3>The day our own audit stopped this website</h3><p>Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.</p><u>Read the case study</u></div></a>
-<!-- /cases -->
+<section id="audit">
+  <div class="head"><h2>Try the security audit here</h2><p>These are the 56 rules of <code>/sightaud</code>, the plugin that comes with Fenvyr. Paste some code. It is checked in this page and never leaves your browser.</p></div>
+  <div class="bench">
+    <div class="editor">
+      <div class="tools"><label>Language <select id="lang"></select></label><span>Try: <button type="button" data-sample="python">Python</button><button type="button" data-sample="javascript">JavaScript</button><button type="button" data-sample="c">C</button></span></div>
+      <div class="code"><pre id="gutter" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code to audit"></textarea></div>
+    </div>
+    <div class="report"><p id="count" aria-live="polite"></p><ul id="found"></ul></div>
+  </div>
+  <p class="note">The rules look for known patterns, so a clean result does not prove that code is safe. Fenvyr's own code goes through the same audit on every change: <a href="https://github.com/Zubair-hussain/FENVYR/actions/workflows/security.yml">see the results</a>, or <a href="https://github.com/Zubair-hussain/FENVYR/security/advisories/new">report a hole privately</a>.</p>
 </section>
 
-<section class="blog" id="blog">
-  <h2><i>From the</i> <b>blog</b></h2>
-  <div class="posts"><!-- posts -->
-<a class="post" href="stories/compiles-but-wrong.html"><img src="art/sunrise.jpg" alt="" width="1100" height="619" loading="lazy"><h3>A fix that compiles can still be wrong</h3><p>We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.</p></a>
-<a class="post" href="stories/make-a-film.html"><img src="art/home.jpg" alt="" width="1100" height="619" loading="lazy"><h3>Make a short film from four pictures</h3><p>You need four pictures and one line. On our laptop the film was ready in 22 seconds.</p></a>
-<a class="post" href="stories/before-you-publish.html"><img src="art/night.jpg" alt="" width="1100" height="619" loading="lazy"><h3>Six things to check before you publish your code</h3><p>The moment a repository becomes public, everything in its history does too. Here is what we look for first.</p></a>
-<a class="post" href="stories/why-offline.html"><img src="art/meadow.jpg" alt="" width="1100" height="619" loading="lazy"><h3>Why your assistant should work without the internet</h3><p>A small model on your own computer cannot do everything. It can do more than you may think, and nobody else reads along.</p></a>
+<section id="stories">
+  <div class="head" id="cases"><h2>Case studies</h2></div>
+  <div class="cards"><!-- cases -->
+<a class="card" href="stories/shop.html"><img src="art/shop.jpg" alt="A list of four errors: three fixed and one not fixed" width="1200" height="630" loading="lazy" decoding="async"><h3>Three of four errors fixed, and one honest no</h3><p>A small Rust shop had four errors that stopped it from compiling. Fenvyr repaired three and explained why it left the fourth alone.</p></a>
+<a class="card" href="stories/eleven-million-lines.html"><img src="art/eleven-million-lines.jpg" alt="11,257,815 lines searched in 1.4 seconds" width="1200" height="630" loading="lazy" decoding="async"><h3>Searching eleven million lines on an old laptop</h3><p>35,605 files, 338 MB of code and a laptop from 2017 with 16 GB of memory. A ranked search takes 1.4 seconds.</p></a>
+<a class="card" href="stories/the-audit-stopped-us.html"><img src="art/the-audit-stopped-us.jpg" alt="The audit command and the two problems it found" width="1200" height="630" loading="lazy" decoding="async"><h3>The day our own audit stopped this website</h3><p>Every change to Fenvyr goes through its own security rules. When we uploaded this page, they turned red.</p></a>
+<!-- /cases --></div>
+  <div class="head" id="blog"><h2>From the blog</h2></div>
+  <div class="cards four"><!-- posts -->
+<a class="card" href="stories/compiles-but-wrong.html"><img src="art/compiles-but-wrong.jpg" alt="24 squares: 20 repaired, 2 wrong, 2 left alone" width="1200" height="630" loading="lazy" decoding="async"><h3>A fix that compiles can still be wrong</h3><p>We gave Fenvyr 24 broken programs and judged the repairs with tests it never saw. Two of them looked perfect and were not.</p></a>
+<a class="card" href="stories/make-a-film.html"><img src="art/make-a-film.jpg" alt="Four painted scenes of a fox with a lantern" width="1200" height="630" loading="lazy" decoding="async"><h3>Make a short film from four pictures</h3><p>You need four pictures and one line. On our laptop the film was ready in 22 seconds.</p></a>
+<a class="card" href="stories/before-you-publish.html"><img src="art/before-you-publish.jpg" alt="A command built from text, replaced by a list of arguments" width="1200" height="630" loading="lazy" decoding="async"><h3>Six things to check before you publish your code</h3><p>The moment a repository becomes public, everything in its history does too. Here is what we look for first.</p></a>
+<a class="card" href="stories/why-offline.html"><img src="art/why-offline.jpg" alt="The docs command answering with the wifi off" width="1200" height="630" loading="lazy" decoding="async"><h3>Why your assistant should work without the internet</h3><p>A small model on your own computer cannot do everything. It can do more than you may think, and nobody else reads along.</p></a>
 <!-- /posts --></div>
 </section>
 
-<section class="audit" id="audit">
-  <div class="head">
-    <h2><i>Audit your code</i> <b>right here</b></h2>
-    <p>These are the 56 rules of <code>/sightaud</code>, the plugin that comes with Fenvyr. Paste some code. It is checked in this page and never leaves your browser.</p>
-  </div>
-  <div class="bench">
-    <div class="editor">
-      <div class="tools">
-        <label>Language <select id="lang"></select></label>
-        <span class="samples">Try: <button type="button" data-sample="python">Python</button><button type="button" data-sample="javascript">JavaScript</button><button type="button" data-sample="c">C</button></span>
-      </div>
-      <div class="code"><pre id="gutter" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Code to audit"></textarea></div>
-    </div>
-    <div class="report">
-      <p id="count" aria-live="polite"></p>
-      <ul id="found"></ul>
-    </div>
-  </div>
-  <p class="small-print">The rules look for known patterns. They show you where to look; a clean result does not prove that code is safe. Fenvyr's own code goes through the same audit, a library check and a secret scan on every change. <a href="https://github.com/Zubair-hussain/FENVYR/actions/workflows/security.yml">See the results</a>, or <a href="https://github.com/Zubair-hussain/FENVYR/security/advisories/new">report a hole privately</a>.</p>
+<section id="faq">
+  <div class="head"><h2>Questions and answers</h2></div>
+  <div class="faq"><!-- faq -->
+<div><h3>What is Fenvyr?</h3><p>Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards.</p></div>
+<div><h3>Is Fenvyr free?</h3><p>Yes. The code is under the MIT license, and there is no account, key, trial or paid plan. The models it downloads are open too, under Apache 2.0.</p></div>
+<div><h3>Does it work without the internet?</h3><p>Yes. You need a connection once, to install it and download a model. After that it works offline, including 18,057 pages of official language manuals.</p></div>
+<div><h3>Does my code leave my computer?</h3><p>Fenvyr sends your code nowhere. Its engine only talks to the model running on the same computer. Tools it starts for you, such as cargo, can still download your project's own dependencies.</p></div>
+<div><h3>What computer do I need?</h3><p>A 64-bit computer with 8 GB of memory and 2 GB of free disk space. A graphics card makes answers faster but is optional. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space.</p></div>
+<div><h3>Which programming languages does it support?</h3><p>Rust and Go get full checks. JavaScript and Python get syntax checks and anything your tests catch. TypeScript, React, C, C++ and Java use their own compilers if you have them. The security audit and the search also cover C#, Kotlin, PHP, Ruby, Swift and Shell in part.</p></div>
+<div><h3>Is it as good as Claude Code, Codex or Cursor?</h3><p>It has not been compared with them. They use far larger models and will solve much harder problems. Fenvyr repaired 20 of 24 small test programs with its default model, runs offline and costs nothing.</p></div>
+<div><h3>How do I uninstall it?</h3><p>Delete the folder .fenvyr in your user folder. On macOS and Linux, also delete fenvyr and fenvyr-engine in ~/.local/bin. Pictures and videos you made are in the folder Fenvyr, so keep that one if you want them.</p></div>
+<!-- /faq --></div>
 </section>
 
-<section class="download" id="download">
-  <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
-  <h2><i>Take it</i> <b>home</b></h2>
-  <div class="systems" role="tablist" aria-label="Your system">
-    <button role="tab" type="button" data-system="windows">Windows</button>
-    <button role="tab" type="button" data-system="mac">macOS</button>
-    <button role="tab" type="button" data-system="linux">Linux</button>
-    <button role="tab" type="button" data-system="npm">npm</button>
-  </div>
-  <div class="install" role="tabpanel">
-    <p id="where"></p>
-    <div class="line"><code id="command"></code><button type="button" id="copy">Copy</button></div>
-    <p class="files">Or take the file from GitHub: <span id="files"></span></p>
-    <p class="small-print">This includes the model for code, 1.1 GB. Pictures, films and chat are 5.3 GB more, and optional.</p>
-  </div>
-  <a class="pill" href="https://github.com/Zubair-hussain/FENVYR">See it on GitHub</a>
-</section>
-
-<section class="talk" id="feedback">
-  <div class="banner"><img src="art/painter.jpg" alt="An oil painting of a red fox painting the sea at sunset" width="1100" height="619" loading="lazy"><h2><i>Your</i> <b>feedback</b></h2></div>
+<section id="feedback">
+  <div class="head"><h2>Tell us what you think</h2><p>Both forms open GitHub with your text filled in, so you can read it once more before you send it.</p></div>
   <div class="two">
     <form id="report">
       <h3>Report a problem or suggest an idea</h3>
-      <p>This opens an issue on GitHub with your text filled in. You can read it once more before you send it.</p>
       <div class="pick"><label><input type="radio" name="kind" value="problem" checked> Something is broken</label><label><input type="radio" name="kind" value="idea"> I have an idea</label></div>
       <label>Title <input name="title" required maxlength="120" autocomplete="off"></label>
       <label>What happened, or what you would like <textarea name="text" required rows="5" maxlength="3000"></textarea></label>
-      <button class="pill" type="submit">Continue on GitHub</button>
+      <button class="button" type="submit">Continue on GitHub</button>
     </form>
     <form id="comment">
       <h3>Leave a comment</h3>
-      <p>Comments live in the project's GitHub Discussions, where everybody can answer.</p>
-      <label>Your comment <textarea name="text" required rows="5" maxlength="3000"></textarea></label>
-      <div class="row"><button class="pill" type="submit">Post on GitHub</button><a href="https://github.com/Zubair-hussain/FENVYR/discussions">Read what others wrote</a></div>
+      <label>Your comment <textarea name="text" required rows="8" maxlength="3000"></textarea></label>
+      <div class="row"><button class="button" type="submit">Continue on GitHub</button><a href="https://github.com/Zubair-hussain/FENVYR/discussions">Read what others wrote</a></div>
     </form>
   </div>
 </section>
 </main>
-<a class="float" href="#feedback">Feedback</a>
 
 <footer>
-  <img class="cloud over" src="clouds.webp" alt="" width="1800" height="675" loading="lazy">
-  <p class="share"><span>Know someone who would like this?</span>
-    <button type="button" id="share">Copy the link</button>
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F" rel="noopener" target="_blank">LinkedIn</a>
-    <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F&amp;text=Fenvyr%20fixes%20code%2C%20draws%20pictures%20and%20makes%20films%20on%20your%20own%20computer.%20Free%20and%20open%20source." rel="noopener" target="_blank">X</a></p>
-  <p class="small-print">The pictures were drawn on one laptop with the picture model that Fenvyr uses, and painted over by <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/site/paint.py">a small script</a>. Fenvyr runs open models by Qwen and Black Forest Labs. <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/THIRD_PARTY_NOTICES.md">Credits</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/LICENSE">MIT license</a> · <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Tutorial</a></p>
+  <div class="view" aria-hidden="true"><img data-depth="10" data-drift="-1.5" src="art/clouds-far.webp" alt="" width="2400" height="700" loading="lazy"><img data-depth="24" data-drift="1.5" src="art/clouds-near.webp" alt="" width="2400" height="760" loading="lazy"><img data-depth="14" src="art/trees.webp" alt="" width="2400" height="620" loading="lazy"><img data-depth="4" src="art/ground.webp" alt="" width="2400" height="520" loading="lazy"></div>
+  <div class="links">
+    <div><p><a class="mark" href="#top"><img src="icon.svg" alt="" width="36" height="36">Fenvyr</a></p><p>A free coding assistant that stays on your computer.</p></div>
+    <nav aria-label="Product"><h2>Product</h2><a href="#features">Features</a><a href="#install">Install</a><a href="#videos">Videos</a><a href="#audit">Audit</a></nav>
+    <nav aria-label="Documentation"><h2>Guides</h2><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Tutorial</a><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">How it works</a><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TESTING.md">How it is tested</a><a href="#stories">Blog</a></nav>
+    <nav aria-label="Elsewhere"><h2>Elsewhere</h2><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a><a href="https://www.npmjs.com/package/fenvyr">npm</a><a href="https://huggingface.co/zubairH123/fenvyr-coder-0.5b">Hugging Face</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fzubair-hussain.github.io%2FFENVYR%2F" rel="noopener" target="_blank">Share on LinkedIn</a></nav>
+  </div>
+  <p class="end"><span>Free under the <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/LICENSE">MIT license</a></span><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/THIRD_PARTY_NOTICES.md">Credits</a><a href="llms.txt">llms.txt</a><button type="button" id="share">Copy the link</button></p>
 </footer>
 
-<script>document.documentElement.classList.add("js")</script>
-<script src="data.js"></script>
-<script src="audit.js"></script>
-<script src="examples/bad-code.js"></script>
-<script src="page.js"></script>
-<script src="toys.js"></script>
+<script src="data.js" defer></script>
+<script src="audit.js" defer></script>
+<script src="examples/bad-code.js" defer></script>
+<script src="page.js" defer></script>
+<script src="motion.js" defer></script>
 </body>
 </html>
