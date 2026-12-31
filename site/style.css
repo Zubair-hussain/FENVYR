@@ -100,3 +100,13 @@ article { max-width: 760px; margin: 0 auto; padding: 60px 24px 40px; font-size: 
 ::-webkit-scrollbar { width: 12px; height: 12px; } ::-webkit-scrollbar-track { background: var(--paper); }
 ::-webkit-scrollbar-thumb { background: var(--teal); border: 3px solid var(--paper); border-radius: 8px; } ::-webkit-scrollbar-thumb:hover { background: var(--fox); }
 @supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--teal) var(--paper); } }
+/* Try in the navbar: the same pill as GitHub, with an arrow that keeps nudging forward. */
+.bar nav { align-items: center; }
+.bar nav a[href$="try.html"] { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 99px; background: var(--ink); color: #fff; font-weight: 500; transition: background .2s, border-color .2s; }
+.bar nav a[href$="try.html"]::after { content: "\2192"; content: "\2192" / ""; position: relative; top: 2px; transform: rotate(-90deg); transition: transform .3s ease; }
+.bar nav a[href$="try.html"]:hover, .bar nav a[href$="try.html"]:focus-visible { background: var(--teal); border-color: var(--teal); color: #fff; }
+.bar nav a[href$="try.html"]:hover::after, .bar nav a[href$="try.html"]:focus-visible::after { transform: rotate(0deg); }
+/* Try sits on the right beside GitHub, a size smaller, with a little room between them. */
+.bar nav { flex: 1; }
+.bar nav a[href$="try.html"] { order: 1; margin-left: auto; margin-right: -18px; min-height: 34px; padding: 0 14px; gap: 6px; font-size: 14px; }
+@media (max-width: 760px) { .bar nav a[href$="try.html"] { margin-right: 0; } }
