@@ -1,58 +1,74 @@
 # Fenvyr
 
-**A free assistant that fixes code, draws pictures and makes short videos, with models on your own computer.**
+**A free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your own compilers, repairs them with a model on your computer, and keeps a change only if the same check passes afterwards.**
 
-**[Visit the website](https://zubair-hussain.github.io/FENVYR/)** · **[Watch the 30-second film](https://zubair-hussain.github.io/FENVYR/#film)** · **[Download](https://github.com/Zubair-hussain/FENVYR/releases/latest)**
+[Website](https://zubair-hussain.github.io/FENVYR/) · [How to install](#how-to-install) · [Tutorial](docs/TUTORIAL.md) · [30-second film](https://zubair-hussain.github.io/FENVYR/videos/intro.mp4) · [Download](https://github.com/Zubair-hussain/FENVYR/releases/latest)
 
-![The app window after fixing errors in a Rust project](docs/app.png)
+[![A painted fox beside a laptop, and the text: The coding assistant that runs on your own computer](site/share.jpg)](https://zubair-hussain.github.io/FENVYR/)
 
-![The same work in the terminal](docs/terminal.png)
+- It finds errors with real compilers, and tells you what it could not check.
+- It tries up to four repair methods in a row. `/undo` takes a change back.
+- It answers code questions from 18,057 pages of official manuals, without the internet.
+- `/sightaud` checks a project with 56 security rules and needs no model.
+- A ranked search through 11.26 million lines takes about 1.4 seconds on a laptop from 2017.
+- It draws pictures and turns them into short videos.
+- It is MIT licensed, with no account, key or cloud service.
 
-- **Draws and edits pictures**, up to 4K, and turns them into short videos with captions and music
-- **Finds errors** with real compilers, and always tells you what it could not check
-- **Fixes them** with three methods in a row. If one fails, the next one tries. Only changes that pass a check are kept, and `/undo` takes them back
-- **Grows with plugins**. Two come with it: `/sightaud` checks security with 56 rules and no model, and `/review` reviews a file
-- **Searches millions of lines**: 11.26 million lines in about 1.4 seconds
-- **Talks about anything**, and answers code questions from documentation on your computer, not from the internet
-- **Free**: MIT license, no account, no key, no cloud service
+## How to install
 
-The engine is written in Rust. The interface, a terminal app and an app window, is written in Go.
+### 1. Run one line
 
-## Start
-
-**Windows**, in PowerShell:
+**Windows 10 and 11**, in PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex
 ```
 
-**macOS and Linux**, in a terminal:
+**macOS and Linux**, in a terminal. On a Mac with an Intel chip, run `brew install llama.cpp` first.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh
 ```
 
-**With npm**, on any of them:
+**With npm**, on any system with Node.js 18 or newer:
 
 ```sh
 npm install -g fenvyr
 fenvyr setup
 ```
 
-This installs the program in your user folder and downloads the model for code, 1.1 GB. Then open a new terminal and start it in your project:
+This puts the program in your user folder and downloads the model for code, 1.1 GB. Every file is checked against a known hash, and you are not asked for a password.
+
+### 2. Check it
+
+Open a new terminal, so that it knows the new command:
+
+```sh
+fenvyr --version
+```
+
+### 3. Start it in your project
 
 ```sh
 fenvyr path/to/your/project
 ```
 
-Pictures, videos and chat are 5.3 GB more: see [docs/INSTALL.md](docs/INSTALL.md), which also explains how to build it yourself.
+For a window instead of the terminal, use `fenvyr app path/to/your/project`. Then type `/fix`.
 
-| System | Programs | State |
+![The Fenvyr window after repairing three of four errors in a Rust project, with the changed lines on the right](docs/app.png)
+
+### Update, remove and options
+
+Run the same line again to update. To remove Fenvyr, delete the folder `.fenvyr` in your user folder; on macOS and Linux also delete `fenvyr` and `fenvyr-engine` in `~/.local/bin`. The [install guide](docs/INSTALL.md) has the smaller model for slow computers, pictures and videos (5.3 GB more), settings and building it yourself.
+
+| System | Needs | Tested |
 |---|---|---|
-| Windows 10 and 11, 64-bit | ready-made | Used and tested on Windows 10 |
-| Linux, x64 and arm64 | ready-made | New. Reports are welcome |
-| macOS, Apple chip | ready-made | New. Reports are welcome |
-| macOS, Intel chip | ready-made, with `brew install llama.cpp` first | New. No ready-made picture model runner |
+| Windows 10 and 11, 64-bit | Nothing else | Built and used on Windows 10, tested on every release |
+| macOS, Apple chip | Nothing else | [On a Mac at GitHub](https://zubair-hussain.github.io/FENVYR/videos/mac-test.mp4), on every release |
+| macOS, Intel chip | `brew install llama.cpp` | Built, not run yet |
+| Linux, x64 and arm64 | Ubuntu 22.04 or similar | On every release |
+
+[How Fenvyr is tested](docs/TESTING.md) shows the recordings.
 
 ## Use
 
@@ -103,7 +119,7 @@ The small model has since been replaced by [Fenvyr Coder 0.5B](https://huggingfa
 
 Trying more methods did not raise this score: the first method alone repaired 21. The tasks are only a few lines long, and there are few of them.
 
-It has **not** been compared with Claude, Codex or Cursor. They use far larger models and will solve much harder problems. Fenvyr's strengths are that it is private, free and offline, and that it checks its own work. Full results and the failures are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+It has **not** been compared with Claude, Codex or Cursor. They use far larger models and will solve much harder problems. Fenvyr is private, free and offline, and it checks its own work. Full results and the failures are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 **Know its limits**
 
@@ -117,7 +133,13 @@ It has **not** been compared with Claude, Codex or Cursor. They use far larger m
 
 ## How it works
 
-Compilers find the error, the index finds the related code, the model suggests a change, and the compiler decides whether to keep it. The details are in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
+![Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back](site/diagrams/repair.svg)
+
+Compilers find the error, the index finds the related code, the model suggests a change, and the compiler decides whether to keep it.
+
+![Diagram: the interface sends requests to the Rust engine, which uses your files, your compilers, the offline manuals and a local model, all inside your computer](site/diagrams/architecture.svg)
+
+The engine is written in Rust, and the terminal app and the window in Go. The details are in [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
 ```
 engine/      Rust: index, errors, fixes, plugins, documentation, pictures, videos
@@ -130,6 +152,16 @@ site/        the landing page: open site/index.html in a browser
 videos/      the intro film, eleven lessons, and the scripts that make them
 release/     the Hugging Face dataset and the Kaggle training notebook
 ```
+
+## Questions
+
+**Does my code leave my computer?** Fenvyr sends it nowhere. Tools it starts for you, such as cargo, can still download your project's own dependencies.
+
+**Does it work without the internet?** Yes, after the installation.
+
+**What computer do I need?** 8 GB of memory and 2 GB of disk space. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space. A graphics card is optional.
+
+**Is there a summary for language models?** Yes, in [llms.txt](llms.txt), and all guides in one file at [llms-full.txt](https://zubair-hussain.github.io/FENVYR/llms-full.txt).
 
 ## Contribute
 
