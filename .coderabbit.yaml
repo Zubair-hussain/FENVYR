@@ -1,0 +1,10 @@
+# Automatic review of pull requests. Takes effect once the CodeRabbit app is installed.
+language: en-US
+reviews:
+  profile: assertive
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!docs/languages/**"
+    - "!site/fonts/**"
