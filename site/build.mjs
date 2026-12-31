@@ -96,7 +96,7 @@ ${data({ "@context": "https://schema.org", "@graph": [
   ] })}
 </head>
 <body class="story">
-<header class="bar"><a class="mark" href="../index.html"><img src="../icon.svg" alt="" width="28" height="28">Fenvyr</a><nav aria-label="Page"><a href="../index.html#features">Features</a><a href="../index.html#install">Install</a><a href="../index.html#stories">Blog</a><a href="../index.html#faq">FAQ</a></nav><a class="button" href="${repo}">GitHub</a></header>
+<header class="bar"><a class="mark" href="../index.html"><img src="../icon.svg" alt="" width="28" height="28">Fenvyr</a><nav aria-label="Page"><a href="../try.html">Try</a><a href="../index.html#features">Features</a><a href="../index.html#install">Install</a><a href="../index.html#stories">Blog</a><a href="../index.html#faq">FAQ</a></nav><a class="button" href="${repo}">GitHub</a></header>
 <main>
 <article>
 <h1>${s.title}</h1>
@@ -112,7 +112,7 @@ ${s.body}
 `);
 });
 // For search engines.
-const pages = ["", ...stories.map((s) => `stories/${s.id}.html`)];
+const pages = ["", "try.html", ...stories.map((s) => `stories/${s.id}.html`)];
 // Each page lists its pictures, so that image search finds them.
 const pictures = (p) => [...new Set([...readFileSync(at(p || "index.html"), "utf8").matchAll(/<img [^>]*?src="([^"]+)"[^>]*?alt="[^"]+"/g)].map((m) => new URL(m[1], site + p).href))];
 writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${CHANGED}</lastmod>${pictures(p).map((u) => `<image:image><image:loc>${u}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
@@ -144,6 +144,10 @@ ${faq.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}
 ## Articles
 
 ${stories.map((s) => `- [${s.title}](${site}stories/${s.id}.html): ${plain(s.intro)}`).join("\n")}
+
+## Try it
+
+- [Try page](${site}try.html): a free chat in the browser, with memory and the skills of Claude Code and Codex plugins
 
 ## Optional
 

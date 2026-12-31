@@ -30,6 +30,10 @@ Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It 
 
 Yes. The code is under the MIT license, and there is no account, key, trial or paid plan. The models it downloads are open too, under Apache 2.0.
 
+### Can I try it without installing it?
+
+Yes. The Try page is a free chat with memory and plugins, without an account. It downloads a small model of 398 MB once and runs it inside your browser. That model makes more mistakes than the installed app, which checks its repairs with your compiler.
+
 ### Does it work without the internet?
 
 Yes. You need a connection once, to install it and download a model. After that it works offline, including 18,057 pages of official language manuals.
@@ -63,6 +67,10 @@ Delete the folder .fenvyr in your user folder. On macOS and Linux, also delete f
 - [Make a short film from four pictures](https://zubair-hussain.github.io/FENVYR/stories/make-a-film.html): You need four pictures and one line. On our laptop the film was ready in 22 seconds.
 - [Six things to check before you publish your code](https://zubair-hussain.github.io/FENVYR/stories/before-you-publish.html): The moment a repository becomes public, everything in its history does too. Here is what we look for first.
 - [Why your assistant should work without the internet](https://zubair-hussain.github.io/FENVYR/stories/why-offline.html): A small model on your own computer cannot do everything. It can do more than you may think, and nobody else reads along.
+
+## Try it
+
+- [Try page](https://zubair-hussain.github.io/FENVYR/try.html): a free chat in the browser, with memory and the skills of Claude Code and Codex plugins
 
 ## Optional
 

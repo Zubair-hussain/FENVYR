@@ -27,4 +27,6 @@ Fonts: [Source Serif 4](https://github.com/adobe-fonts/source-serif), copyright 
 
 Movement: [GSAP](https://gsap.com), copyright GreenSock, under its [standard license](https://gsap.com/standard-license), which is free of charge and is not an open-source license. 3D: [three.js](https://threejs.org), MIT. Both are inside [site/motion.js](site/motion.js).
 
+The Try page runs the model with [wllama](https://github.com/ngxson/wllama), copyright 2024 Xuan Son Nguyen, MIT, in [site/run](site/run). It contains [llama.cpp](https://github.com/ggml-org/llama.cpp), MIT.
+
 The fox at the top of the page was drawn with FLUX.2 klein 4B on a laptop and repainted by [site/paint.py](site/paint.py). The landscape and the trees are drawn by [site/landscape.py](site/landscape.py).

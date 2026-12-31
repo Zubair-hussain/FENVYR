@@ -2,6 +2,7 @@
 export default [
   ["What is Fenvyr?", "Fenvyr is a free, open-source coding assistant for Windows, macOS and Linux. It finds errors with your compilers, repairs them with a language model on your own computer, and keeps a change only if the same check passes afterwards."],
   ["Is Fenvyr free?", "Yes. The code is under the MIT license, and there is no account, key, trial or paid plan. The models it downloads are open too, under Apache 2.0."],
+  ["Can I try it without installing it?", "Yes. The Try page is a free chat with memory and plugins, without an account. It downloads a small model of 398 MB once and runs it inside your browser. That model makes more mistakes than the installed app, which checks its repairs with your compiler."],
   ["Does it work without the internet?", "Yes. You need a connection once, to install it and download a model. After that it works offline, including 18,057 pages of official language manuals."],
   ["Does my code leave my computer?", "Fenvyr sends your code nowhere. Its engine only talks to the model running on the same computer. Tools it starts for you, such as cargo, can still download your project's own dependencies."],
   ["What computer do I need?", "A 64-bit computer with 8 GB of memory and 2 GB of free disk space. A graphics card makes answers faster but is optional. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space."],

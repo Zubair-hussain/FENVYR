@@ -75,3 +75,9 @@
   });
   $("#comment").addEventListener("submit", (e) => { e.preventDefault(); const text = new FormData(e.target).get("text").trim(); open("discussions/new", { category: "general", title: text.split("\n")[0].slice(0, 80), body: text }); });
 })();
+
+// The language list: a second copy under the first makes the loop seamless.
+for (const list of document.querySelectorAll(".roll ul")) {
+  for (const item of [...list.children]) { const copy = item.cloneNode(true); copy.setAttribute("aria-hidden", "true"); list.append(copy); }
+  list.classList.add("loop");
+}
