@@ -113,7 +113,9 @@ ${s.body}
 });
 // For search engines.
 const pages = ["", ...stories.map((s) => `stories/${s.id}.html`)];
-writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${CHANGED}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+// Each page lists its pictures, so that image search finds them.
+const pictures = (p) => [...new Set([...readFileSync(at(p || "index.html"), "utf8").matchAll(/<img [^>]*?src="([^"]+)"[^>]*?alt="[^"]+"/g)].map((m) => new URL(m[1], site + p).href))];
+writeFileSync(at("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${pages.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${CHANGED}</lastmod>${pictures(p).map((u) => `<image:image><image:loc>${u}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 // For language models: a short guide, and the whole documentation in one file. See https://llmstxt.org
 const doc = (p) => readFileSync(at(`../${p}`), "utf8").trim(), blob = `${repo}/blob/main/`;
 const docs = [["docs/INSTALL.md", "Install guide", "every system, options, settings, updating and removing"], ["docs/TUTORIAL.md", "Tutorial", "each command with an example"], ["docs/HOW_IT_WORKS.md", "How it works", "the engine, the repair methods, documentation search and safety"], ["docs/BENCHMARKS.md", "Benchmarks", "measured results, failures and what they do not show"], ["docs/TESTING.md", "How it is tested", "tests on Windows, macOS and Linux"]];
@@ -125,8 +127,8 @@ Version ${VERSION}. MIT license. Website: ${site} Source: ${repo}
 
 ## Install
 
-- Windows, in PowerShell: \`irm https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.ps1 | iex\`
-- macOS and Linux: \`curl -fsSL https://raw.githubusercontent.com/Zubair-hussain/FENVYR/main/install.sh | sh\`
+- Windows, in PowerShell: \`irm https://unpkg.com/fenvyr/install.ps1 | iex\`
+- macOS and Linux: \`curl -fsSL https://unpkg.com/fenvyr/install.sh | sh\`
 - With Node.js 18 or newer: \`npm install -g fenvyr && fenvyr setup\`
 - Start: \`fenvyr path/to/your/project\`
 
