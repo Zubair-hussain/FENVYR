@@ -23,6 +23,8 @@ Music: ["Free Uplifting Music"](https://freesound.org/people/Seth_Makes_Sounds/s
 
 ## On the website
 
-Fonts: [Cormorant](https://github.com/CatharsisFonts/Cormorant), copyright 2015 The Cormorant Project Authors, and [Inter](https://github.com/rsms/inter), copyright 2016 The Inter Project Authors. Both under the SIL Open Font License 1.1, in [site/fonts/OFL.txt](site/fonts/OFL.txt).
+Fonts: [Source Serif 4](https://github.com/adobe-fonts/source-serif), copyright 2014 The Source Serif 4 Project Authors, [Geist](https://github.com/vercel/geist-font), copyright 2024 The Geist Project Authors, and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), copyright 2020 The JetBrains Mono Project Authors. All under the SIL Open Font License 1.1, in [site/fonts/OFL.txt](site/fonts/OFL.txt).
 
-The painting at the top of the page was drawn with FLUX.2 klein 4B on a laptop. The clouds are painted by [site/clouds.py](site/clouds.py).
+Movement: [GSAP](https://gsap.com), copyright GreenSock, under its [standard license](https://gsap.com/standard-license), which is free of charge and is not an open-source license. 3D: [three.js](https://threejs.org), MIT. Both are inside [site/motion.js](site/motion.js).
+
+The fox at the top of the page was drawn with FLUX.2 klein 4B on a laptop and repainted by [site/paint.py](site/paint.py). The landscape and the trees are drawn by [site/landscape.py](site/landscape.py).
