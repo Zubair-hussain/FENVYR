@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestACodeWorksOnceAndOnlyForItsOwnRequest in… | Fenvyr</title>
+<meta name="description" content="TestACodeWorksOnceAndOnlyForItsOwnRequest in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testacodeworksonceandonlyforitsownrequest.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestACodeWorksOnceAndOnlyForItsOwnRequest in… | Fenvyr">
+<meta property="og:description" content="TestACodeWorksOnceAndOnlyForItsOwnRequest in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testacodeworksonceandonlyforitsownrequest.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestACodeWorksOnceAndOnlyForItsOwnRequest in…", "description": "TestACodeWorksOnceAndOnlyForItsOwnRequest in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testacodeworksonceandonlyforitsownrequest.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestACodeWorksOnceAndOnlyForItsOwnRequest in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testacodeworksonceandonlyforitsownrequest.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestACodeWorksOnceAndOnlyForItsOwnRequest in…</h1>
+<h2>Signature</h2><pre><code>func TestACodeWorksOnceAndOnlyForItsOwnRequest(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestACodeWorksOnceAndOnlyForItsOwnRequest(t *testing.T) {
+	const body = `{&quot;method&quot;:&quot;errors&quot;}`
+	h := Handler(app(&amp;fake{}), &quot;127.0.0.1:9&quot;, &quot;secret&quot;)
+	send := func(method, path, body, code string) int {
+		r := httptest.NewRequest(method, path, strings.NewReader(body))
+		r.Host = &quot;127.0.0.1:9&quot;
+		r.Header.Set(signHeader, code)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	code := func(age time.Duration) string {
+		r := httptest.NewRequest(&quot;POST&quot;, &quot;/api/call&quot;, nil)
+		sign(r, &quot;secret&quot;, body, age)
+		return r.Header.Get(signHeader)
+	}
+	c := code(0)
+	if send(&quot;POST&quot;, &quot;/api/cancel&quot;, body, c) != 403 || send(&quot;POST&quot;, &quot;/api/call?x=1&quot;, body, c) != 403 {
+		t.Error(&quot;a code worked for another address&quot;)
+	}
+	if send(&quot;POST&quot;, &quot;/api/call&quot;, body, c) != 200 {
+		t.Error(&quot;a good request was refused&quot;)
+	}
+	if send(&quot;POST&quot;, &quot;/api/call&quot;, body, c) != 403 {
+		t.Error(&quot;a code worked twice&quot;)
+	}
+	if send(&quot;POST&quot;, &quot;/api/call&quot;, `{&quot;method&quot;:&quot;fix&quot;}`, code(0)) != 403 {
+		t.Error(&quot;a changed request was accepted&quot;)
+	}
+	if send(&quot;POST&quot;, &quot;/api/call&quot;, body, code(2*time.Minute)) != 403 || send(&quot;POST&quot;, &quot;/api/call&quot;, body, code(-2*time.Minute)) != 403 {
+		t.Error(&quot;a code from another time was accepted&quot;)
+	}
+	for _, bad := range []string{&quot;&quot;, &quot;...&quot;, &quot;secret&quot;, c + &quot;.&quot;, strings.Replace(c, &quot;.&quot;, &quot;.x&quot;, 1)} {
+		if send(&quot;POST&quot;, &quot;/api/call&quot;, body, bad) != 403 {
+			t.Errorf(&quot;%q was accepted&quot;, bad)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L73-L110">ui/internal/webapp/webapp_test.go, lines 73 to 110</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
