@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a_video_can_name_its_pictures in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="a_video_can_name_its_pictures in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-a-video-can-name-its-pictures.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="a_video_can_name_its_pictures in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="a_video_can_name_its_pictures in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-a-video-can-name-its-pictures.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "a_video_can_name_its_pictures in engine/src/create.rs", "description": "a_video_can_name_its_pictures in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-a-video-can-name-its-pictures.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "a_video_can_name_its_pictures in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-a-video-can-name-its-pictures.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>a_video_can_name_its_pictures in engine/src/create.rs</h1>
+<h2>Signature</h2><pre><code>fn a_video_can_name_its_pictures()</code></pre><h2>Source</h2><pre><code>    fn a_video_can_name_its_pictures() {
+        assert_eq!(pictures_in(&quot;20s the way home --pictures a.png, b.png&quot;), (&quot;20s the way home&quot;, Some(&quot;a.png, b.png&quot;)));
+        assert_eq!(pictures_in(&quot;--pictures a.png&quot;), (&quot;my video&quot;, Some(&quot;a.png&quot;)));
+        assert_eq!(pictures_in(&quot;the way home&quot;), (&quot;the way home&quot;, None));
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L344-L348">engine/src/create.rs, lines 344 to 348</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
