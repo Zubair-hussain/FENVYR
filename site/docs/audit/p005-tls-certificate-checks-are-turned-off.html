@@ -18,13 +18,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "P005: TLS certificate checks are turned off", "description": "Audit rule P005 of /sightaud, severity high: TLS certificate checks are turned off. Remove verify=False.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/p005-tls-certificate-checks-are-turned-off.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "P005: TLS certificate checks are turned off", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/p005-tls-certificate-checks-are-turned-off.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Audit rules</p>
 <h1>P005: TLS certificate checks are turned off</h1>
 <p>TLS certificate checks are turned off.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-295.html">CWE-295</a>.</p><h2>How to fix it</h2><p>Remove verify=False.</p><h2>Code the rule reports</h2><pre><code>requests.get(u, verify=False)</code></pre><h2>Code it accepts</h2><pre><code>requests.get(u)</code></pre><p>Language: Python.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p004-yaml-load-can-run-code.html">← P004: yaml.load can run code</a></span><span>165</span><span><a rel="next" href="../audit/p006-web-app-runs-in-debug-mode.html">P006: Web app runs in debug mode →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>
