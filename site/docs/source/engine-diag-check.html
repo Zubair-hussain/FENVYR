@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="check in engine/src/diag.rs. Runs every check that applies. `only` limits it to one file and the build it belongs to. The result can still name other files of that…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-check.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="check in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="check in engine/src/diag.rs. Runs every check that applies. `only` limits it to one file and the build it belongs to. The result can still name other files of that…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-check.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "check in engine/src/diag.rs", "description": "check in engine/src/diag.rs. Runs every check that applies. `only` limits it to one file and the build it belongs to. The result can still name other files of that…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-check.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "check in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-check.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>check in engine/src/diag.rs</h1>
+<p>Runs every check that applies. `only` limits it to one file and the build it belongs to. The result can still name other files of that build, so a fix that breaks a neighbour is noticed.</p><h2>Signature</h2><pre><code>pub fn check(root: &amp;Path, ix: &amp;Index, only: Option&lt;&amp;str&gt;, trusted: bool, progress: &amp;dyn Fn(&amp;str)) -&gt; Report</code></pre><h2>Source</h2><pre><code>pub fn check(root: &amp;Path, ix: &amp;Index, only: Option&lt;&amp;str&gt;, trusted: bool, progress: &amp;dyn Fn(&amp;str)) -&gt; Report {
+    let mut r = Report::default();
+    let files: Vec&lt;(&amp;str, Lang)&gt; = ix.files.iter().filter(|f| f.lang.is_code() &amp;&amp; only.is_none_or(|o| o == f.path)).map(|f| (f.path.as_str(), f.lang)).collect();
+    let of = |ls: &amp;[Lang]| -&gt; Vec&lt;&amp;str&gt; { files.iter().filter(|(_, l)| ls.contains(l)).map(|(p, _)| *p).collect() };
+    use Lang::*;
+
+    progress(&quot;reading files&quot;);
+    r.diagnostics.extend(files.par_iter().filter_map(|(p, l)| builtin(root, p, *l)).collect::&lt;Vec&lt;_&gt;&gt;());
+    if !files.is_empty() { r.ran.push(format!(&quot;built-in syntax checks on {}&quot;, count(files.len(), &quot;&quot;))); }
+
+    let data: Vec&lt;&amp;str&gt; = ix.files.iter().filter(|f| f.path.ends_with(&quot;.json&quot;) &amp;&amp; only.is_none_or(|o| o == f.path)).map(|f| f.path.as_str()).collect();
+    if !data.is_empty() {
+        r.diagnostics.extend(data.par_iter().filter_map(|p| json_error(p, &amp;std::fs::read(root.join(p)).ok()?)).collect::&lt;Vec&lt;_&gt;&gt;());
+        r.ran.push(format!(&quot;JSON syntax on {}&quot;, count(data.len(), &quot;&quot;)));
+    }
+
+    let js = of(&amp;[JavaScript, TypeScript]);
+    if !js.is_empty() { syntax(root, &amp;js, &quot;node&quot;, &amp;[&quot;--no-warnings&quot;, &quot;--experimental-vm-modules&quot;, &quot;-e&quot;, include_str!(&quot;check_js.cjs&quot;)], progress, &amp;mut r); }
+    let py = of(&amp;[Python]);
+    if !py.is_empty() { syntax(root, &amp;py, &quot;python&quot;, &amp;[&quot;-I&quot;, &quot;-S&quot;, &quot;-c&quot;, include_str!(&quot;check_py.py&quot;)], progress, &amp;mut r); }
+
+    let c = of(&amp;[C, Cpp]);
+    let c: Vec&lt;&amp;str&gt; = c.into_iter().filter(|p| !p.ends_with(&quot;.h&quot;) &amp;&amp; !p.ends_with(&quot;.hpp&quot;) &amp;&amp; !p.ends_with(&quot;.hh&quot;) &amp;&amp; !p.ends_with(&quot;.hxx&quot;)).collect();
+    if !c.is_empty() {
+        match [&quot;clang&quot;, &quot;gcc&quot;].iter().find_map(|t| which(t).map(|p| (*t, p))) {
+            Some((name, exe)) =&gt; {
+                progress(&amp;format!(&quot;checking {} with {name}&quot;, count(c.len(), &quot;C and C++ &quot;)));
+                let found: Vec&lt;_&gt; = c.par_iter().flat_map_iter(|p| {
+                    let mut cmd = Command::new(&amp;exe);
+                    cmd.args([&quot;-fsyntax-only&quot;, &quot;-Wall&quot;, &quot;-Wextra&quot;, &quot;-fno-color-diagnostics&quot;].iter().filter(|a| name == &quot;clang&quot; || !a.contains(&quot;color&quot;)));
+                    if root.join(&quot;include&quot;).is_dir() { cmd.arg(&quot;-Iinclude&quot;); }
+                    cmd.arg(p);
+                    run(&amp;mut cmd, root, None, Duration::from_secs(60)).map(|o| parse_gnu(&amp;o.stderr, name, root, &quot;&quot;)).unwrap_or_default()
+                }).collect();
+                r.diagnostics.extend(found);
+                r.ran.push(format!(&quot;{name} on {}&quot;, count(c.len(), &quot;&quot;)));
+            }
+            None =&gt; r.skipped.push(&quot;C and C++ compiler checks: neither clang nor gcc is installed, so only built-in checks ran&quot;.into()),
+        }
+    }
+    let java = of(&amp;[Java]);
+    if !java.is_empty() {
+        match which(&quot;javac&quot;) {
+            Some(exe) =&gt; {
+                progress(&quot;checking with javac&quot;);
+                let out = std::env::temp_dir().join(format!(&quot;fenvyr-javac-{}&quot;, std::process::id()));
+                let _ = std::fs::create_dir_all(&amp;out);
+                let mut cmd = Command::new(exe);
+                cmd.args([&quot;-proc:none&quot;, &quot;-Xlint:all&quot;, &quot;-Xmaxerrs&quot;, &quot;1000&quot;, &quot;-d&quot;]).arg(&amp;out).args(ix.files.iter().filter(|f| f.lang == Java).map(|f| &amp;f.path));
+                if let Ok(o) = run(&amp;mut cmd, root, None, Duration::from_secs(180)) { r.diagnostics.extend(parse_gnu(&amp;o.stderr, &quot;javac&quot;, root, &quot;&quot;)); r.ran.push(&quot;javac&quot;.into()); }
+                let _ = std::fs::remove_dir_all(out);
+            }
+            None =&gt; r.skipped.push(&quot;Java compiler checks: javac is not installed&quot;.into()),
+        }
+    }
+
+    // ---- build checks
+    let near = |marker: &amp;str, langs: &amp;[Lang]| -&gt; Vec&lt;PathBuf&gt; {
+        let mut dirs: Vec&lt;PathBuf&gt; = vec![];
+        for p in of(langs) {
+// … 49 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L77-L185">engine/src/diag.rs, lines 77 to 185</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
