@@ -1,6 +1,6 @@
 # Search
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 ```
 /search where is the login token checked     best matches first
