@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix code that runs but gives the wrong answer | Fenvyr</title>
+<meta name="description" content="Fix code that runs but gives the wrong answer. No compiler can see this kind of mistake, but a test can: Fenvyr runs the command, follows the failure to the code…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-fix-code-that-runs-but-gives-the-wrong-answer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Fix code that runs but gives the wrong answer | Fenvyr">
+<meta property="og:description" content="Fix code that runs but gives the wrong answer. No compiler can see this kind of mistake, but a test can: Fenvyr runs the command, follows the failure to the code…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-fix-code-that-runs-but-gives-the-wrong-answer.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Fix code that runs but gives the wrong answer", "description": "Fix code that runs but gives the wrong answer. No compiler can see this kind of mistake, but a test can: Fenvyr runs the command, follows the failure to the code…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-fix-code-that-runs-but-gives-the-wrong-answer.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Fix code that runs but gives the wrong answer", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-fix-code-that-runs-but-gives-the-wrong-answer.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Fix code that runs but gives the wrong answer</h1>
+<p>No compiler can see this kind of mistake, but a test can:</p>
+<pre><code>/fix run node price.test.js
+/fix run go test ./...
+/fix run python test_calc.py</code></pre>
+<p>Fenvyr runs the command, follows the failure to the code that caused it, and repairs it until the command passes. If fixing one bug uncovers the next, it carries on. If the command never passes, every change is taken back.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Source of this page: docs/TUTORIAL.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
