@@ -106,7 +106,8 @@ async function showFile(file, line) {
 /* ---------- Browser ---------- */
 const web = { url: '', title: '', queue: Promise.resolve(), busy: 0, typed: '', wheel: 0 };
 const bar = el('form', 'bar'), where = el('input'), shot = el('img'), said = el('p', 'none'), screen = el('div', 'screen', said, shot);
-const pane = el('div', 'web', bar, screen);
+const strip = el('div', 'tabs'), pane = el('div', 'web', strip, bar, screen);
+let drawn = '';
 where.placeholder = 'Search or enter an address'; where.spellcheck = false; where.setAttribute('aria-label', 'Address');
 bar.append(tool('left', 'Back', () => act_('back')), tool('right', 'Forward', () => act_('forward')), tool('again', 'Reload', () => act_('reload')), where);
 shot.alt = 'The web page'; shot.draggable = false; screen.tabIndex = 0;
@@ -117,17 +118,29 @@ function act_(doing, more = {}) {
   const job = web.queue.then(async () => {
     const v = await (await api('browser', { method: 'POST', body: JSON.stringify({ do: doing, width: screen.clientWidth, height: screen.clientHeight, ...more }) })).json();
     web.url = v.url == 'about:blank' ? '' : v.url; web.title = v.title;
+    tabStrip(v.tabs || [], v.active);
     shot.src = 'data:image/jpeg;base64,' + v.image; shot.hidden = !web.url; said.hidden = !!web.url; said.textContent = 'Write an address above, or words to search for.'; said.className = 'none';
     if (document.activeElement != where) where.value = web.url;
     return v;
   }).catch(e => { said.textContent = sentence(e.message); said.className = 'none bad'; said.hidden = false }).finally(() => web.busy--);
   web.queue = job; return job;
 }
+/** Draws the tabs again only when they changed, so a click is never lost. */
+function tabStrip(tabs, active) {
+  const now = JSON.stringify([tabs, active]); if (now == drawn) return; drawn = now;
+  strip.replaceChildren(...tabs.map(t => {
+    const name = t.title || t.url || 'New tab';
+    const pick = press('name', () => act_('switch', { tab: t.id }), name); pick.title = t.url || name; if (t.id == active) pick.setAttribute('aria-current', 'page');
+    return el('div', 'tab' + (t.id == active ? ' on' : ''), pick, tool('x', 'Close ' + name, () => act_('close', { tab: t.id })));
+  }), tool('plus', 'New tab', newTab));
+  strip.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+async function newTab() { await act_('newtab'); where.value = ''; where.focus() }
 function browse(to) {
   $('ptitle').textContent = 'Browser'; $('pact').replaceChildren(press('btn', askPage, 'Summarize page'));
   $('pbody').replaceChildren(pane); panel(true);
   if (!web.url) { shot.hidden = true; said.hidden = false; said.textContent = to ? 'Opening…' : 'Write an address above, or words to search for.' }
-  if (to) act_('open', { url: to }); else { if (web.url) act_('look'); where.focus() }
+  if (to) act_('open', { url: to }); else { if (drawn) act_('look'); where.focus() }
 }
 async function askPage() {
   if (run || !web.url) return; const v = await act_('read'); if (!v?.text) return;
@@ -151,7 +164,7 @@ screen.onkeydown = e => {
 };
 screen.onpaste = e => { const t = e.clipboardData.getData('text'); if (web.url && t) { e.preventDefault(); typeIn(t) } };
 // Pages change by themselves, so the picture is taken again while it is on screen.
-setInterval(() => { if (web.url && !web.busy && seen()) act_('look') }, 1000);
+setInterval(() => { if (drawn && !web.busy && seen()) act_('look') }, 1000);
 
 /* ---------- Results ---------- */
 const sev = s => el('span', 'sev ' + ({ critical: 'bad', high: 'bad', error: 'bad', medium: 'warn', warning: 'warn' }[s] || 'mute'), s);
