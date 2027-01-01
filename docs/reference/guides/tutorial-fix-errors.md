@@ -1,6 +1,6 @@
 # Fix errors
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 ```
 /fix                  every error
