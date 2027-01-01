@@ -1,6 +1,6 @@
 # On a real Mac
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Testing
 
 You do not need a Mac to test on one: GitHub lends Macs to public projects for free. This recording was made on 31 December 2026 on macOS 15.8 with an Apple chip. Fenvyr 0.1.2 finds an error in a small Rust program and repairs it, and the program then runs.
 
