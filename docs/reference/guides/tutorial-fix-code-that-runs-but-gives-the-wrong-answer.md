@@ -1,6 +1,6 @@
 # Fix code that runs but gives the wrong answer
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 No compiler can see this kind of mistake, but a test can:
 
