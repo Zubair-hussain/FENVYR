@@ -1,6 +1,6 @@
 # Checkers
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Install
 
 Fenvyr finds more errors when these are installed. It always tells you which checks did not run.
 
