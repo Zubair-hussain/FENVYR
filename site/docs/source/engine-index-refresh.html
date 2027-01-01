@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>refresh in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="refresh in engine/src/index.rs. Brings the index up to date. Only new and changed files are read.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-refresh.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="refresh in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="refresh in engine/src/index.rs. Brings the index up to date. Only new and changed files are read.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-refresh.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "refresh in engine/src/index.rs", "description": "refresh in engine/src/index.rs. Brings the index up to date. Only new and changed files are read.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-refresh.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "refresh in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-refresh.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>refresh in engine/src/index.rs</h1>
+<p>Brings the index up to date. Only new and changed files are read.</p><h2>Signature</h2><pre><code>pub fn refresh(root: &amp;Path, old: Option&lt;Index&gt;, progress: &amp;(dyn Fn(usize, usize) + Sync)) -&gt; Result&lt;(Index, Stats)&gt;</code></pre><h2>Source</h2><pre><code>    pub fn refresh(root: &amp;Path, old: Option&lt;Index&gt;, progress: &amp;(dyn Fn(usize, usize) + Sync)) -&gt; Result&lt;(Index, Stats)&gt; {
+        let mut old = old.or_else(|| Index::load(root)).unwrap_or_default();
+        let (found, skipped) = walk(root);
+        let old_pos: HashMap&lt;String, usize&gt; = old.files.iter().enumerate().map(|(i, f)| (f.path.clone(), i)).collect();
+        let mut old_syms: HashMap&lt;u32, Vec&lt;Symbol&gt;&gt; = HashMap::new();
+        for s in std::mem::take(&amp;mut old.symbols) { old_syms.entry(s.file).or_default().push(s); }
+        let kept = found.iter().filter(|f| old_pos.contains_key(&amp;f.path)).count();
+        let removed = old.files.len() - kept;
+        let vocab = Vocab::new(std::mem::take(&amp;mut old.terms));
+        let done = std::sync::atomic::AtomicUsize::new(0);
+        let total = found.len();
+
+        type Built = (FileRec, Vec&lt;u8&gt;, Vec&lt;Symbol&gt;, bool);
+        let built: Vec&lt;Option&lt;Built&gt;&gt; = found.into_par_iter().map(|f| {
+            let d = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            if d % 2048 == 0 { progress(d, total); }
+            if let Some(&amp;i) = old_pos.get(&amp;f.path) {
+                let o = &amp;old.files[i];
+                if o.size == f.size &amp;&amp; o.mtime == f.mtime {
+                    return Some((o.clone(), old.fwd[i].clone(), old_syms.get(&amp;(i as u32)).cloned().unwrap_or_default(), false));
+                }
+            }
+            let src = std::fs::read(root.join(&amp;f.path)).ok()?;
+            if src[..src.len().min(8192)].contains(&amp;0) { return None; }
+            let mut counts: HashMap&lt;u32, u16&gt; = HashMap::new();
+            let long_words = words(&amp;src, true, |w| { let c = counts.entry(vocab.id(w)).or_default(); *c = c.saturating_add(1); });
+            let mut list: Vec&lt;_&gt; = counts.into_iter().collect();
+            list.sort_unstable();
+            let (mut enc, mut prev) = (Vec::with_capacity(list.len() * 3), 0);
+            for (id, c) in list { put(&amp;mut enc, id - prev); put(&amp;mut enc, c as u32); prev = id; }
+            let syms = symbols_of(&amp;src, f.lang).into_iter().map(|(name, kind, line)| Symbol { name, kind: kind.into(), file: 0, line }).collect();
+            let lines = src.iter().filter(|&amp;&amp;b| b == b&#x27;\n&#x27;).count() as u32 + (src.last().is_some_and(|&amp;b| b != b&#x27;\n&#x27;)) as u32;
+            Some((FileRec { path: f.path, lang: f.lang, size: f.size, mtime: f.mtime, lines, long_words }, enc, syms, true))
+        }).collect();
+
+        let mut ix = Index { version: VERSION, skipped, ..Default::default() };
+        let mut updated = 0;
+        for (rec, enc, syms, fresh) in built.into_iter().flatten() {
+            let id = ix.files.len() as u32;
+            updated += fresh as usize;
+            ix.files.push(rec);
+            ix.fwd.push(enc);
+            ix.symbols.extend(syms.into_iter().map(|s| Symbol { file: id, ..s }));
+        }
+        ix.terms = vocab.into_terms();
+        ix.build_postings();
+        if updated &gt; 0 || removed &gt; 0 || !index_path(root).exists() { ix.save(root)?; }
+        let stats = ix.stats(updated, removed);
+        Ok((ix, stats))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L225-L274">engine/src/index.rs, lines 225 to 274</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
