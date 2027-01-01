@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C008: Predictable temporary file name | Fenvyr</title>
+<meta name="description" content="Audit rule C008 of /sightaud, severity medium: Predictable temporary file name. Use mkstemp.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/audit/c008-predictable-temporary-file-name.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="C008: Predictable temporary file name | Fenvyr">
+<meta property="og:description" content="Audit rule C008 of /sightaud, severity medium: Predictable temporary file name. Use mkstemp.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/audit/c008-predictable-temporary-file-name.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "C008: Predictable temporary file name", "description": "Audit rule C008 of /sightaud, severity medium: Predictable temporary file name. Use mkstemp.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/c008-predictable-temporary-file-name.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "C008: Predictable temporary file name", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/c008-predictable-temporary-file-name.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Audit rules</p>
+<h1>C008: Predictable temporary file name</h1>
+<p>Predictable temporary file name.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-377.html">CWE-377</a>.</p><h2>How to fix it</h2><p>Use mkstemp.</p><h2>Code the rule reports</h2><pre><code>tmpnam(b);</code></pre><h2>Code it accepts</h2><pre><code>mkstemp(b);</code></pre><h2>By language</h2><ul><li><a href="../audit/c008-in-c-c.html">C</a></li><li><a href="../audit/c008-in-c-cpp.html">C++</a></li></ul><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
