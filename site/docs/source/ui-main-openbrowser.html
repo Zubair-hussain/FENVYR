@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openBrowser in ui/main.go | Fenvyr</title>
+<meta name="description" content="openBrowser in ui/main.go. openBrowser prefers a window of its own, without tabs and an address bar.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openbrowser.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="openBrowser in ui/main.go | Fenvyr">
+<meta property="og:description" content="openBrowser in ui/main.go. openBrowser prefers a window of its own, without tabs and an address bar.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openbrowser.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "openBrowser in ui/main.go", "description": "openBrowser in ui/main.go. openBrowser prefers a window of its own, without tabs and an address bar.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openbrowser.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "openBrowser in ui/main.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openbrowser.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>openBrowser in ui/main.go</h1>
+<p>openBrowser prefers a window of its own, without tabs and an address bar.</p><h2>Signature</h2><pre><code>func openBrowser(url string)</code></pre><h2>Source</h2><pre><code>func openBrowser(url string) {
+	for _, p := range []string{
+		filepath.Join(os.Getenv(&quot;ProgramFiles(x86)&quot;), &quot;Microsoft&quot;, &quot;Edge&quot;, &quot;Application&quot;, &quot;msedge.exe&quot;),
+		filepath.Join(os.Getenv(&quot;ProgramFiles&quot;), &quot;Google&quot;, &quot;Chrome&quot;, &quot;Application&quot;, &quot;chrome.exe&quot;),
+		&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot;, &quot;/usr/bin/google-chrome&quot;, &quot;/usr/bin/chromium&quot;,
+	} {
+		if st, err := os.Stat(p); err == nil &amp;&amp; !st.IsDir() &amp;&amp; filepath.IsAbs(p) {
+			if exec.Command(p, &quot;--app=&quot;+url, &quot;--window-size=1360,860&quot;).Start() == nil {
+				return
+			}
+		}
+	}
+	name, args := &quot;xdg-open&quot;, []string{url}
+	switch runtime.GOOS {
+	case &quot;windows&quot;:
+		name, args = &quot;rundll32&quot;, []string{&quot;url.dll,FileProtocolHandler&quot;, url}
+	case &quot;darwin&quot;:
+		name = &quot;open&quot;
+	}
+	_ = exec.Command(name, args...).Start()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L111-L131">ui/main.go, lines 111 to 131</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-main.html">ui/main.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
