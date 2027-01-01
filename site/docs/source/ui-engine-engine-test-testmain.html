@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestMain in ui/internal/engine/engine_test.go | Fenvyr</title>
+<meta name="description" content="TestMain in ui/internal/engine/engine_test.go. The test program doubles as a fake engine when this variable is set.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testmain.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestMain in ui/internal/engine/engine_test.go | Fenvyr">
+<meta property="og:description" content="TestMain in ui/internal/engine/engine_test.go. The test program doubles as a fake engine when this variable is set.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testmain.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestMain in ui/internal/engine/engine_test.go", "description": "TestMain in ui/internal/engine/engine_test.go. The test program doubles as a fake engine when this variable is set.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testmain.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestMain in ui/internal/engine/engine_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testmain.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestMain in ui/internal/engine/engine_test.go</h1>
+<p>The test program doubles as a fake engine when this variable is set.</p><h2>Signature</h2><pre><code>func TestMain(m *testing.M)</code></pre><h2>Source</h2><pre><code>func TestMain(m *testing.M) {
+	if os.Getenv(&quot;FAKE_ENGINE&quot;) == &quot;&quot; {
+		os.Exit(m.Run())
+	}
+	sc := bufio.NewScanner(os.Stdin)
+	for sc.Scan() {
+		var r struct {
+			ID     int
+			Method string
+			Params map[string]any
+		}
+		_ = json.Unmarshal(sc.Bytes(), &amp;r)
+		switch r.Method {
+		case &quot;echo&quot;:
+			fmt.Printf(&quot;{\&quot;id\&quot;:%d,\&quot;event\&quot;:\&quot;progress\&quot;,\&quot;data\&quot;:\&quot;working\&quot;}\nnot json\n{\&quot;id\&quot;:%d,\&quot;result\&quot;:%q}\n&quot;, r.ID, r.ID, r.Params[&quot;text&quot;])
+		case &quot;fail&quot;:
+			fmt.Printf(&quot;{\&quot;id\&quot;:%d,\&quot;error\&quot;:\&quot;no such file\&quot;}\n&quot;, r.ID)
+		case &quot;die&quot;:
+			os.Exit(3)
+		}
+	}
+	os.Exit(0)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine_test.go#L14-L36">ui/internal/engine/engine_test.go, lines 14 to 36</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-engine-engine-test.html">ui/internal/engine/engine_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
