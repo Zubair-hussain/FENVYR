@@ -1,6 +1,6 @@
 # Safety
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 - The engine makes no network requests except to the language model on `127.0.0.1`, which uses a random port and a random key. Tools it runs for you, such as `cargo`, can download your project's dependencies.
 - Builds and commands only run in folders you trusted.
