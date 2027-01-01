@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestChatsAreKept in ui/internal/webapp/webapp_test.go | Fenvyr</title>
+<meta name="description" content="TestChatsAreKept in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testchatsarekept.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestChatsAreKept in ui/internal/webapp/webapp_test.go | Fenvyr">
+<meta property="og:description" content="TestChatsAreKept in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testchatsarekept.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestChatsAreKept in ui/internal/webapp/webapp_test.go", "description": "TestChatsAreKept in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testchatsarekept.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestChatsAreKept in ui/internal/webapp/webapp_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testchatsarekept.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestChatsAreKept in ui/internal/webapp/webapp_test.go</h1>
+<h2>Signature</h2><pre><code>func TestChatsAreKept(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestChatsAreKept(t *testing.T) {
+	t.Setenv(&quot;FENVYR_HOME&quot;, t.TempDir())
+	a := app(&amp;fake{})
+	if w := ask(a, &quot;PUT&quot;, &quot;/api/chat/abcdef123456&quot;, `{&quot;title&quot;:&quot;Fox&quot;,&quot;project&quot;:&quot;p&quot;,&quot;items&quot;:[{&quot;text&quot;:&quot;hi&quot;}]}`); w.Code != 204 {
+		t.Fatal(w.Code, w.Body)
+	}
+	if w := ask(a, &quot;GET&quot;, &quot;/api/home&quot;, &quot;&quot;); !strings.Contains(w.Body.String(), `&quot;title&quot;:&quot;Fox&quot;`) {
+		t.Error(&quot;the chat is not listed&quot;, w.Body)
+	}
+	if w := ask(a, &quot;GET&quot;, &quot;/api/chat/abcdef123456&quot;, &quot;&quot;); !strings.Contains(w.Body.String(), `&quot;text&quot;:&quot;hi&quot;`) {
+		t.Error(&quot;the chat came back without its messages&quot;, w.Body)
+	}
+	ask(a, &quot;DELETE&quot;, &quot;/api/chat/abcdef123456&quot;, &quot;&quot;)
+	if w := ask(a, &quot;GET&quot;, &quot;/api/chat/abcdef123456&quot;, &quot;&quot;); w.Code != 404 {
+		t.Error(&quot;the chat was not deleted&quot;)
+	}
+	for _, id := range []string{&quot;..%2f..%2fx&quot;, &quot;short&quot;, &quot;ABCDEF123456&quot;} {
+		if w := ask(a, &quot;PUT&quot;, &quot;/api/chat/&quot;+id, `{}`); w.Code == 204 {
+			t.Errorf(&quot;%s was accepted as a chat name&quot;, id)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L150-L171">ui/internal/webapp/webapp_test.go, lines 150 to 171</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
