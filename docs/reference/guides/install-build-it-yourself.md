@@ -1,6 +1,6 @@
 # Build it yourself
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Install
 
 You need [Rust](https://rustup.rs) and [Go](https://go.dev/dl).
 
