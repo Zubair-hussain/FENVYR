@@ -1,6 +1,6 @@
 # Finding errors
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 `engine/src/diag.rs`
 
