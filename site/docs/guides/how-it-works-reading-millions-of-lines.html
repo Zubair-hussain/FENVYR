@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading millions of lines | Fenvyr</title>
+<meta name="description" content="Reading millions of lines. engine/src/index.rs Files over 2 MB are skipped and counted. They are nearly always generated. An exact search uses the word list to…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-reading-millions-of-lines.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Reading millions of lines | Fenvyr">
+<meta property="og:description" content="Reading millions of lines. engine/src/index.rs Files over 2 MB are skipped and counted. They are nearly always generated. An exact search uses the word list to…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-reading-millions-of-lines.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Reading millions of lines", "description": "Reading millions of lines. engine/src/index.rs Files over 2 MB are skipped and counted. They are nearly always generated. An exact search uses the word list to…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-reading-millions-of-lines.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Reading millions of lines", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-reading-millions-of-lines.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Reading millions of lines</h1>
+<p><code>engine/src/index.rs</code></p>
+<ol><li>All processor cores read the project at once, following <code>.gitignore</code>.</li><li>For each file it keeps a list of words (with the parts of compound names, so <code>parseHttpHeader</code> is found by <code>header</code>) and the functions and types it defines.</li><li>Everything goes into one file, <code>.fenvyr/index.bin</code>.</li><li>Next time, only files whose size or date changed are read again.</li></ol>
+<p>Files over 2 MB are skipped and counted. They are nearly always generated.</p>
+<p>An exact search uses the word list to rule out files, then reads the remaining ones from disk. What it shows is what the file says now, not a stale copy.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
