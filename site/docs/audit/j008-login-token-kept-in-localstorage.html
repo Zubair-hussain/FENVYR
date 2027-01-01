@@ -18,13 +18,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "J008: Login token kept in localStorage", "description": "Audit rule J008 of /sightaud, severity medium: Login token kept in localStorage. Any script on the page can read it. Use an HttpOnly cookie.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/j008-login-token-kept-in-localstorage.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "J008: Login token kept in localStorage", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/j008-login-token-kept-in-localstorage.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Audit rules</p>
 <h1>J008: Login token kept in localStorage</h1>
 <p>Login token kept in localStorage.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-922.html">CWE-922</a>.</p><h2>How to fix it</h2><p>Any script on the page can read it. Use an HttpOnly cookie.</p><h2>Code the rule reports</h2><pre><code>localStorage.setItem(&#x27;token&#x27;, t)</code></pre><h2>Code it accepts</h2><pre><code>localStorage.setItem(&#x27;theme&#x27;, t)</code></pre><h2>By language</h2><ul><li><a href="../audit/j008-in-javascript-javascript.html">JavaScript</a></li><li><a href="../audit/j008-in-jsx-jsx.html">JSX</a></li><li><a href="../audit/j008-in-typescript-typescript.html">TypeScript</a></li><li><a href="../audit/j008-in-tsx-tsx.html">TSX</a></li></ul><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j007-tls-certificate-checks-are-turned-off.html">← J007: TLS certificate checks are…</a></span><span>158</span><span><a rel="next" href="../audit/j009-link-opens-a-new-tab-without-rel.html">J009: Link opens a new tab… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>
