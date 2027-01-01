@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diff in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="diff in engine/src/fix.rs. Unified diff of one changed region, which is all a fix ever makes.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-diff.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="diff in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="diff in engine/src/fix.rs. Unified diff of one changed region, which is all a fix ever makes.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-diff.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "diff in engine/src/fix.rs", "description": "diff in engine/src/fix.rs. Unified diff of one changed region, which is all a fix ever makes.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-diff.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "diff in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-diff.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>diff in engine/src/fix.rs</h1>
+<p>Unified diff of one changed region, which is all a fix ever makes.</p><h2>Signature</h2><pre><code>pub fn diff(file: &amp;str, a: &amp;str, b: &amp;str) -&gt; String</code></pre><h2>Source</h2><pre><code>pub fn diff(file: &amp;str, a: &amp;str, b: &amp;str) -&gt; String {
+    let (x, y): (Vec&lt;&amp;str&gt;, Vec&lt;&amp;str&gt;) = (a.lines().collect(), b.lines().collect());
+    let pre = x.iter().zip(&amp;y).take_while(|(p, q)| p == q).count();
+    let post = x[pre..].iter().rev().zip(y[pre..].iter().rev()).take_while(|(p, q)| p == q).count();
+    let (from, xe, ye) = (pre.saturating_sub(2), x.len() - post, y.len() - post);
+    let after = post.min(2);
+    let mut s = format!(&quot;--- a/{file}\n+++ b/{file}\n@@ -{},{} +{},{} @@\n&quot;, from + 1, xe + after - from, from + 1, ye + after - from);
+    for l in &amp;x[from..pre] { s += &amp;format!(&quot; {l}\n&quot;); }
+    for l in &amp;x[pre..xe] { s += &amp;format!(&quot;-{l}\n&quot;); }
+    for l in &amp;y[pre..ye] { s += &amp;format!(&quot;+{l}\n&quot;); }
+    for l in &amp;x[xe..xe + after] { s += &amp;format!(&quot; {l}\n&quot;); }
+    s
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L447-L459">engine/src/fix.rs, lines 447 to 459</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
