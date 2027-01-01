@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answering from documentation, not the internet | Fenvyr</title>
+<meta name="description" content="Answering from documentation, not the internet. engine/src/docs.rs looks in five places: the built-in guide (knowledge/errors.md), rustc --explain, go doc, the…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-answering-from-documentation-not-the-internet.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Answering from documentation, not the internet | Fenvyr">
+<meta property="og:description" content="Answering from documentation, not the internet. engine/src/docs.rs looks in five places: the built-in guide (knowledge/errors.md), rustc --explain, go doc, the…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-answering-from-documentation-not-the-internet.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Answering from documentation, not the internet", "description": "Answering from documentation, not the internet. engine/src/docs.rs looks in five places: the built-in guide (knowledge/errors.md), rustc --explain, go doc, the…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-answering-from-documentation-not-the-internet.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Answering from documentation, not the internet", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-answering-from-documentation-not-the-internet.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Answering from documentation, not the internet</h1>
+<p><code>engine/src/docs.rs</code> looks in five places: the built-in guide (<code>knowledge/errors.md</code>), <code>rustc --explain</code>, <code>go doc</code>, the <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/languages">language manuals</a>, and any folder you add.</p>
+<p>The manuals are the official ones, split so that each topic has its own page. <code>release/manuals.py</code> builds them from the projects that write them, and a release carries them in one file, <code>docs/manuals.pack</code>. A question that names a language is answered only from that language. Tutorials and language references come before rare parts.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
