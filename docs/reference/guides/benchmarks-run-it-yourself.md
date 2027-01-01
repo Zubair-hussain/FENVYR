@@ -1,6 +1,6 @@
 # Run it yourself
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Benchmarks
 
 ```
 python bench/run.py --validate
