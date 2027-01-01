@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cargo in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="cargo in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-cargo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="cargo in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="cargo in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-cargo.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "cargo in engine/src/diag.rs", "description": "cargo in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-cargo.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "cargo in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-cargo.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>cargo in engine/src/diag.rs</h1>
+<h2>Signature</h2><pre><code>fn cargo(exe: &amp;Path, dir: &amp;Path, prefix: &amp;str) -&gt; Result&lt;Vec&lt;Diagnostic&gt;&gt;</code></pre><h2>Source</h2><pre><code>fn cargo(exe: &amp;Path, dir: &amp;Path, prefix: &amp;str) -&gt; Result&lt;Vec&lt;Diagnostic&gt;&gt; {
+    let mut cmd = Command::new(exe);
+    cmd.args([&quot;check&quot;, &quot;--workspace&quot;, &quot;--all-targets&quot;, &quot;--message-format=json&quot;, &quot;--quiet&quot;]);
+    if let Some(bin) = exe.parent() { prepend_path(&amp;mut cmd, bin); }
+    let o = run(&amp;mut cmd, dir, None, Duration::from_secs(600))?;
+    if o.timed_out { anyhow::bail!(&quot;took longer than 10 minutes&quot;); }
+    let v: Vec&lt;_&gt; = o.stdout.lines().filter_map(|l| parse_rustc(l, prefix, dir)).collect();
+    // For example a broken Cargo.toml, which has no JSON message.
+    if v.is_empty() &amp;&amp; !o.ok { anyhow::bail!(&quot;{}&quot;, o.stderr.lines().find(|l| l.starts_with(&quot;error&quot;)).unwrap_or(&quot;cargo check failed&quot;)); }
+    Ok(v)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L251-L261">engine/src/diag.rs, lines 251 to 261</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

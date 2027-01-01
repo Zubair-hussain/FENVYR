@@ -5,3 +5,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zubair-hussain.github.io/FENVYR/sitemap.xml
+Sitemap: https://zubair-hussain.github.io/FENVYR/sitemap-docs.xml

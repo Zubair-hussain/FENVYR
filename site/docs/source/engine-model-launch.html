@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>launch in engine/src/model.rs | Fenvyr</title>
+<meta name="description" content="launch in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-launch.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="launch in engine/src/model.rs | Fenvyr">
+<meta property="og:description" content="launch in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-launch.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "launch in engine/src/model.rs", "description": "launch in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-launch.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "launch in engine/src/model.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-launch.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>launch in engine/src/model.rs</h1>
+<h2>Signature</h2><pre><code>fn launch(exe: &amp;std::path::Path, file: &amp;ModelFile, gpu: &amp;str) -&gt; Result&lt;Model&gt;</code></pre><h2>Source</h2><pre><code>    fn launch(exe: &amp;std::path::Path, file: &amp;ModelFile, gpu: &amp;str) -&gt; Result&lt;Model&gt; {
+        let port = std::net::TcpListener::bind(&quot;127.0.0.1:0&quot;)?.local_addr()?.port();
+        let key = random_key();
+        let mut cmd = Command::new(exe);
+        // The key goes through the environment: arguments are visible to other programs.
+        cmd.args([&quot;--host&quot;, &quot;127.0.0.1&quot;, &quot;--port&quot;, &amp;port.to_string(), &quot;-c&quot;, &amp;CONTEXT.to_string(), &quot;-ngl&quot;, gpu, &quot;-np&quot;, &quot;1&quot;, &quot;--no-webui&quot;, &quot;-m&quot;]).arg(&amp;file.path)
+            .env(&quot;LLAMA_API_KEY&quot;, &amp;key).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        // A larger model leaves less room for its memory of the conversation, so that is packed.
+        if file.bytes &gt; 2_000_000_000 { cmd.args([&quot;-fa&quot;, &quot;on&quot;, &quot;-ctk&quot;, &quot;q8_0&quot;, &quot;-ctv&quot;, &quot;q8_0&quot;]); }
+        if gpu != &quot;0&quot; { if let Some(d) = device(exe) { cmd.args([&quot;--device&quot;, &amp;d]); } }
+        no_window(&amp;mut cmd);
+        let child = cmd.spawn().context(&quot;cannot start llama-server&quot;)?;
+        let job = tie_to_us(&amp;child);
+        let agent = ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(5)).timeout_read(Duration::from_secs(180)).build();
+        let mut m = Model { child, _job: job, port, key, name: file.name.clone(), agent };
+        let start = Instant::now();
+        loop {
+            if m.agent.get(&amp;format!(&quot;http://127.0.0.1:{port}/health&quot;)).call().is_ok() { return Ok(m); }
+            if let Some(s) = m.child.try_wait()? { bail!(&quot;the model server stopped while loading ({s})&quot;); }
+            if start.elapsed() &gt; Duration::from_secs(120) { bail!(&quot;the model took longer than 2 minutes to load&quot;); }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L54-L76">engine/src/model.rs, lines 54 to 76</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dimensions in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="dimensions in engine/src/create.rs. Width and height, from the first bytes of a PNG or JPEG.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-dimensions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="dimensions in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="dimensions in engine/src/create.rs. Width and height, from the first bytes of a PNG or JPEG.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-dimensions.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "dimensions in engine/src/create.rs", "description": "dimensions in engine/src/create.rs. Width and height, from the first bytes of a PNG or JPEG.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-dimensions.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "dimensions in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-dimensions.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>dimensions in engine/src/create.rs</h1>
+<p>Width and height, from the first bytes of a PNG or JPEG.</p><h2>Signature</h2><pre><code>pub fn dimensions(p: &amp;Path) -&gt; Result&lt;(u32, u32)&gt;</code></pre><h2>Source</h2><pre><code>pub fn dimensions(p: &amp;Path) -&gt; Result&lt;(u32, u32)&gt; {
+    let mut b = vec![];
+    std::fs::File::open(p).with_context(|| format!(&quot;cannot open {}&quot;, p.display()))?.take(1 &lt;&lt; 20).read_to_end(&amp;mut b)?;
+    let be = |i: usize, n: usize| b.get(i..i + n).map(|s| s.iter().fold(0u32, |a, x| a &lt;&lt; 8 | *x as u32));
+    let got = if b.starts_with(b&quot;\x89PNG&quot;) { be(16, 4).zip(be(20, 4)) } else if b.starts_with(&amp;[0xff, 0xd8]) {
+        let mut i = 2;
+        loop {
+            let (Some(m), Some(n)) = (be(i, 2), be(i + 2, 2)) else { break None };
+            if matches!(m, 0xffc0..=0xffcf) &amp;&amp; !matches!(m, 0xffc4 | 0xffc8 | 0xffcc) { break be(i + 7, 2).zip(be(i + 5, 2)); }
+            if m &amp; 0xff00 != 0xff00 || n &lt; 2 { break None; }
+            i += 2 + n as usize;
+        }
+    } else { None };
+    got.filter(|(w, h)| *w &gt; 0 &amp;&amp; *h &gt; 0).with_context(|| format!(&quot;{} is not a PNG or JPEG picture&quot;, p.display()))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L70-L84">engine/src/create.rs, lines 70 to 84</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

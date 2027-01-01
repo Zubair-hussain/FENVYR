@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>projects in ui/internal/webapp/store.go | Fenvyr</title>
+<meta name="description" content="projects in ui/internal/webapp/store.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-projects.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="projects in ui/internal/webapp/store.go | Fenvyr">
+<meta property="og:description" content="projects in ui/internal/webapp/store.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-projects.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "projects in ui/internal/webapp/store.go", "description": "projects in ui/internal/webapp/store.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-projects.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "projects in ui/internal/webapp/store.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-projects.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>projects in ui/internal/webapp/store.go</h1>
+<h2>Signature</h2><pre><code>func projects() []string</code></pre><h2>Source</h2><pre><code>func projects() []string {
+	var all []string
+	if b, err := os.ReadFile(filepath.Join(dataDir(), &quot;projects.json&quot;)); err == nil {
+		_ = json.Unmarshal(b, &amp;all)
+	}
+	return slices.DeleteFunc(all, func(p string) bool { st, err := os.Stat(p); return err != nil || !st.IsDir() })
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go">ui/internal/webapp/store.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L83-L89">ui/internal/webapp/store.go, lines 83 to 89</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-store.html">ui/internal/webapp/store.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

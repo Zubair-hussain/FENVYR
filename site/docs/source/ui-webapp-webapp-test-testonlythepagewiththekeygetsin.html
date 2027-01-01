@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestOnlyThePageWithTheKeyGetsIn in… | Fenvyr</title>
+<meta name="description" content="TestOnlyThePageWithTheKeyGetsIn in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlythepagewiththekeygetsin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestOnlyThePageWithTheKeyGetsIn in… | Fenvyr">
+<meta property="og:description" content="TestOnlyThePageWithTheKeyGetsIn in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlythepagewiththekeygetsin.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestOnlyThePageWithTheKeyGetsIn in…", "description": "TestOnlyThePageWithTheKeyGetsIn in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlythepagewiththekeygetsin.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestOnlyThePageWithTheKeyGetsIn in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlythepagewiththekeygetsin.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestOnlyThePageWithTheKeyGetsIn in…</h1>
+<h2>Signature</h2><pre><code>func TestOnlyThePageWithTheKeyGetsIn(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestOnlyThePageWithTheKeyGetsIn(t *testing.T) {
+	for _, c := range []struct {
+		host, key, body string
+		code            int
+	}{
+		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;errors&quot;}`, 200},
+		{&quot;127.0.0.1:9&quot;, &quot;wrong&quot;, `{&quot;method&quot;:&quot;errors&quot;}`, 403},
+		{&quot;127.0.0.1:9&quot;, &quot;&quot;, `{&quot;method&quot;:&quot;errors&quot;}`, 403},
+		{&quot;evil.example&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;errors&quot;}`, 403},
+		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;serve&quot;}`, 400},
+		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `nonsense`, 400},
+		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;plugin&quot;,&quot;params&quot;:{&quot;text&quot;:&quot;off review&quot;}}`, 200},
+		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;plugin&quot;,&quot;params&quot;:{&quot;text&quot;:&quot;add C:/x&quot;}}`, 400},
+	} {
+		f := &amp;fake{}
+		w := post(f, c.host, c.key, c.body)
+		if w.Code != c.code || (f.called != &quot;&quot;) != (c.code == 200) {
+			t.Errorf(&quot;%+v: got %d, called %q&quot;, c, w.Code, f.called)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L51-L71">ui/internal/webapp/webapp_test.go, lines 51 to 71</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sarif in engine/src/audit.rs | Fenvyr</title>
+<meta name="description" content="sarif in engine/src/audit.rs. SARIF, the format GitHub code scanning reads.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-sarif.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="sarif in engine/src/audit.rs | Fenvyr">
+<meta property="og:description" content="sarif in engine/src/audit.rs. SARIF, the format GitHub code scanning reads.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-sarif.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "sarif in engine/src/audit.rs", "description": "sarif in engine/src/audit.rs. SARIF, the format GitHub code scanning reads.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-sarif.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "sarif in engine/src/audit.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-sarif.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>sarif in engine/src/audit.rs</h1>
+<p>SARIF, the format GitHub code scanning reads.</p><h2>Signature</h2><pre><code>pub fn sarif(a: &amp;Audit, rules: &amp;[Rule]) -&gt; serde_json::Value</code></pre><h2>Source</h2><pre><code>pub fn sarif(a: &amp;Audit, rules: &amp;[Rule]) -&gt; serde_json::Value {
+    let level = |s: &amp;str| match s { &quot;critical&quot; | &quot;high&quot; =&gt; &quot;error&quot;, &quot;medium&quot; =&gt; &quot;warning&quot;, _ =&gt; &quot;note&quot; };
+    json!({ &quot;version&quot;: &quot;2.1.0&quot;, &quot;$schema&quot;: &quot;https://json.schemastore.org/sarif-2.1.0.json&quot;, &quot;runs&quot;: [{
+        &quot;tool&quot;: { &quot;driver&quot;: { &quot;name&quot;: &quot;Fenvyr sightaud&quot;, &quot;version&quot;: env!(&quot;CARGO_PKG_VERSION&quot;),
+            &quot;rules&quot;: rules.iter().map(|r| json!({ &quot;id&quot;: r.id, &quot;shortDescription&quot;: { &quot;text&quot;: r.title }, &quot;help&quot;: { &quot;text&quot;: r.fix }, &quot;properties&quot;: { &quot;tags&quot;: [format!(&quot;external/cwe/cwe-{:03}&quot;, r.cwe)] } })).collect::&lt;Vec&lt;_&gt;&gt;() } },
+        &quot;results&quot;: a.findings.iter().map(|f| json!({ &quot;ruleId&quot;: f.rule, &quot;level&quot;: level(&amp;f.severity), &quot;message&quot;: { &quot;text&quot;: format!(&quot;{}. {}&quot;, f.title, f.fix) },
+            &quot;locations&quot;: [{ &quot;physicalLocation&quot;: { &quot;artifactLocation&quot;: { &quot;uri&quot;: f.file }, &quot;region&quot;: { &quot;startLine&quot;: f.line } } }] })).collect::&lt;Vec&lt;_&gt;&gt;() }] })
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L111-L118">engine/src/audit.rs, lines 111 to 118</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trace in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="trace in engine/src/diag.rs. Pulls every file:line out of a pasted error, panic or stack trace and matches it to a file in the project.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-trace.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="trace in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="trace in engine/src/diag.rs. Pulls every file:line out of a pasted error, panic or stack trace and matches it to a file in the project.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-trace.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "trace in engine/src/diag.rs", "description": "trace in engine/src/diag.rs. Pulls every file:line out of a pasted error, panic or stack trace and matches it to a file in the project.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-trace.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "trace in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-trace.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>trace in engine/src/diag.rs</h1>
+<p>Pulls every file:line out of a pasted error, panic or stack trace and matches it to a file in the project.</p><h2>Signature</h2><pre><code>pub fn trace(root: &amp;Path, ix: &amp;Index, text: &amp;str) -&gt; Vec&lt;Frame&gt;</code></pre><h2>Source</h2><pre><code>pub fn trace(root: &amp;Path, ix: &amp;Index, text: &amp;str) -&gt; Vec&lt;Frame&gt; {
+    static RE: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(
+        r#&quot;File &quot;([^&quot;]+)&quot;, line (\d+)|((?:[A-Za-z]:)?[\w@%+~ ./\\-]*[\w-]+\.(?:rs|go|tsx?|jsx?|mjs|cjs|mts|py|cpp|cc|cxx|c|hpp|h|java|cs|kt|swift|php|rb))(?::(\d+)|\((\d+)|:line (\d+)| on line (\d+))&quot;#).unwrap());
+    let mut out: Vec&lt;Frame&gt; = vec![];
+    for c in RE.captures_iter(text) {
+        let raw = c.get(1).or(c.get(3)).map_or(&quot;&quot;, |m| m.as_str()).trim().replace(&#x27;\\&#x27;, &quot;/&quot;);
+        let raw = raw.rsplit(&quot;at &quot;).next().unwrap_or(&amp;raw).trim_start_matches(&quot;./&quot;);
+        let Some(line) = [2, 4, 5, 6, 7].iter().find_map(|&amp;i| c.get(i)).and_then(|m| m.as_str().parse().ok()) else { continue };
+        // Longest matching path ending wins, so src/a.rs beats other/a.rs.
+        let best = ix.files.iter().filter(|f| raw == f.path || raw.ends_with(&amp;format!(&quot;/{}&quot;, f.path)) || f.path.ends_with(&amp;format!(&quot;/{raw}&quot;)))
+            .max_by_key(|f| (raw == f.path, f.path.len()));
+        let (file, in_project) = best.map_or((raw.to_string(), false), |f| (f.path.clone(), true));
+        let text = if in_project { read_text(&amp;root.join(&amp;file)).ok().and_then(|t| t.lines().nth((line as usize).saturating_sub(1)).map(clip)).unwrap_or_default() } else { String::new() };
+        let f = Frame { file, line, in_project, text };
+        if !out.contains(&amp;f) { out.push(f); }
+    }
+    out
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L367-L384">engine/src/diag.rs, lines 367 to 384</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

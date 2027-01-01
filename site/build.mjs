@@ -136,6 +136,7 @@ Version ${VERSION}. MIT license. Website: ${site} Source: ${repo}
 
 ${docs.map(([p, name, about]) => `- [${name}](${blob}${p}): ${about}`).join("\n")}
 - [Everything in one file](${site}llms-full.txt): the documents above as plain text
+- [Documentation pages](${site}docs/llms.txt): every command, setting, audit rule, error and source file, one line each
 
 ## Questions and answers
 

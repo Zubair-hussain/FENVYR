@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>end_group in engine/src/proc.rs | Fenvyr</title>
+<meta name="description" content="end_group in engine/src/proc.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-end-group.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="end_group in engine/src/proc.rs | Fenvyr">
+<meta property="og:description" content="end_group in engine/src/proc.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-end-group.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "end_group in engine/src/proc.rs", "description": "end_group in engine/src/proc.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-end-group.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "end_group in engine/src/proc.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-end-group.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>end_group in engine/src/proc.rs</h1>
+<h2>Signature</h2><pre><code>pub fn end_group(child: &amp;Child)</code></pre><h2>Source</h2><pre><code>pub fn end_group(child: &amp;Child) {
+    let _ = Command::new(&quot;kill&quot;).args([&quot;-9&quot;, &quot;--&quot;, &amp;format!(&quot;-{}&quot;, child.id())]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs">engine/src/proc.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L82-L84">engine/src/proc.rs, lines 82 to 84</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-proc.html">engine/src/proc.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

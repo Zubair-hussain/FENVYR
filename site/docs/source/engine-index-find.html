@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="find in engine/src/index.rs. Exact text or regex search. Text searches use the index to skip files that cannot match; every reported line is read from disk.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-find.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="find in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="find in engine/src/index.rs. Exact text or regex search. Text searches use the index to skip files that cannot match; every reported line is read from disk.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-find.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "find in engine/src/index.rs", "description": "find in engine/src/index.rs. Exact text or regex search. Text searches use the index to skip files that cannot match; every reported line is read from disk.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-find.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "find in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-find.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>find in engine/src/index.rs</h1>
+<p>Exact text or regex search. Text searches use the index to skip files that cannot match; every reported line is read from disk.</p><h2>Signature</h2><pre><code>pub fn find(&amp;self, root: &amp;Path, pattern: &amp;str, is_regex: bool, limit: usize) -&gt; Result&lt;Vec&lt;Hit&gt;&gt;</code></pre><h2>Source</h2><pre><code>    pub fn find(&amp;self, root: &amp;Path, pattern: &amp;str, is_regex: bool, limit: usize) -&gt; Result&lt;Vec&lt;Hit&gt;&gt; {
+        let re = Regex::new(&amp;if is_regex { pattern.to_string() } else { regex::escape(pattern) }).context(&quot;that is not a valid regular expression&quot;)?;
+        let files: Vec&lt;u32&gt; = match (!is_regex).then(|| self.candidates(pattern)).flatten() {
+            Some(c) =&gt; c,
+            None =&gt; (0..self.files.len() as u32).collect(),
+        };
+        let mut out = vec![];
+        // In chunks, so a common word in a huge project stops early.
+        for chunk in files.chunks(512) {
+            let mut hits: Vec&lt;Hit&gt; = chunk.par_iter().flat_map_iter(|&amp;f| {
+                let path = &amp;self.files[f as usize].path;
+                let text = read_text(&amp;root.join(path)).unwrap_or_default();
+                if !re.is_match(&amp;text) { return vec![]; }
+                text.lines().enumerate().filter(|(_, l)| re.is_match(l)).take(limit)
+                    .map(|(i, l)| Hit { file: path.clone(), line: i as u32 + 1, text: clip(l), score: 1.0 }).collect()
+            }).collect();
+            out.append(&amp;mut hits);
+            if out.len() &gt;= limit { break; }
+        }
+        out.truncate(limit);
+        Ok(out)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L368-L389">engine/src/index.rs, lines 368 to 389</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

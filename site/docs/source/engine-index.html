@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>engine/src/index.rs: source of Fenvyr</title>
+<meta name="description" content="engine/src/index.rs in Fenvyr. Project index: which words appear in which files, and where symbols live. Each file keeps a compact list of (term, count) pairs. The…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="engine/src/index.rs: source of Fenvyr">
+<meta property="og:description" content="engine/src/index.rs in Fenvyr. Project index: which words appear in which files, and where symbols live. Each file keeps a compact list of (term, count) pairs. The…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "engine/src/index.rs: source of Fenvyr", "description": "engine/src/index.rs in Fenvyr. Project index: which words appear in which files, and where symbols live. Each file keeps a compact list of (term, count) pairs. The…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "engine/src/index.rs: source of Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source files</p>
+<h1>engine/src/index.rs: source of Fenvyr</h1>
+<p>Project index: which words appear in which files, and where symbols live.  Each file keeps a compact list of (term, count) pairs. The inverted lists used for ranking are rebuilt from those in memory, so a changed file can be replaced on its own without touching the rest of the index.</p><h2>Functions</h2><ul><li><a href="../source/engine-index-new.html"><code>new</code></a> </li><li><a href="../source/engine-index-id.html"><code>id</code></a> </li><li><a href="../source/engine-index-into-terms.html"><code>into_terms</code></a> </li><li><a href="../source/engine-index-shard.html"><code>shard</code></a> </li><li><a href="../source/engine-index-words.html"><code>words</code></a> Calls `f` with every identifier-like word, lowercased, plus the parts of compound names: `parseHttpHeader` also yields…</li><li><a href="../source/engine-index-put.html"><code>put</code></a> </li><li><a href="../source/engine-index-get.html"><code>get</code></a> </li><li><a href="../source/engine-index-decode.html"><code>decode</code></a> </li><li><a href="../source/engine-index-symbols-of.html"><code>symbols_of</code></a> </li><li><a href="../source/engine-index-index-path.html"><code>index_path</code></a> </li><li><a href="../source/engine-index-state-dir.html"><code>state_dir</code></a> Creates `.fenvyr/` with a .gitignore, so the index is never committed.</li><li><a href="../source/engine-index-walk.html"><code>walk</code></a> </li><li><a href="../source/engine-index-load.html"><code>load</code></a> </li><li><a href="../source/engine-index-refresh.html"><code>refresh</code></a> Brings the index up to date. Only new and changed files are read.</li><li><a href="../source/engine-index-save.html"><code>save</code></a> </li><li><a href="../source/engine-index-build-postings.html"><code>build_postings</code></a> </li><li><a href="../source/engine-index-stats.html"><code>stats</code></a> </li><li><a href="../source/engine-index-posting.html"><code>posting</code></a> </li><li><a href="../source/engine-index-search.html"><code>search</code></a> Ranked search: the best line of each of the best-matching files.</li><li><a href="../source/engine-index-defines.html"><code>defines</code></a> </li><li><a href="../source/engine-index-find.html"><code>find</code></a> Exact text or regex search. Text searches use the index to skip files that cannot match; every reported line is read…</li><li><a href="../source/engine-index-candidates.html"><code>candidates</code></a> </li><li><a href="../source/engine-index-symbol.html"><code>symbol</code></a> </li><li><a href="../source/engine-index-enclosing.html"><code>enclosing</code></a> The symbol whose body most likely contains this line.</li><li><a href="../source/engine-index-read-text.html"><code>read_text</code></a> </li><li><a href="../source/engine-index-clip.html"><code>clip</code></a> </li><li><a href="../source/engine-index-project.html"><code>project</code></a> </li><li><a href="../source/engine-index-build.html"><code>build</code></a> </li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs on GitHub</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>score in engine/src/docs.rs | Fenvyr</title>
+<meta name="description" content="score in engine/src/docs.rs. How well one part of a page answers the question. None if it is about something else.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-score.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="score in engine/src/docs.rs | Fenvyr">
+<meta property="og:description" content="score in engine/src/docs.rs. How well one part of a page answers the question. None if it is about something else.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-score.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "score in engine/src/docs.rs", "description": "score in engine/src/docs.rs. How well one part of a page answers the question. None if it is about something else.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-score.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "score in engine/src/docs.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-score.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>score in engine/src/docs.rs</h1>
+<p>How well one part of a page answers the question. None if it is about something else.</p><h2>Signature</h2><pre><code>fn score(name: &amp;str, title: &amp;str, lead: bool, low: &amp;str, terms: &amp;[String], lang: Option&lt;&amp;str&gt;) -&gt; Option&lt;f32&gt;</code></pre><h2>Source</h2><pre><code>fn score(name: &amp;str, title: &amp;str, lead: bool, low: &amp;str, terms: &amp;[String], lang: Option&lt;&amp;str&gt;) -&gt; Option&lt;f32&gt; {
+    let counts: Vec&lt;usize&gt; = terms.iter().map(|t| count(low, t)).collect();
+    let hit = counts.iter().filter(|c| **c &gt; 0).count();
+    if hit == 0 || hit * 2 &lt; terms.len() { return None; }
+    let title = title.to_lowercase();
+    let last = title.rsplit(&quot;: &quot;).next().unwrap_or(&quot;&quot;);
+    let split = |t: &amp;str| -&gt; Vec&lt;String&gt; { t.split(|c: char| !c.is_alphanumeric() &amp;&amp; c != &#x27;_&#x27;).filter(|w| !w.is_empty()).map(stem).collect() };
+    let (all, own) = (split(&amp;title), split(last));
+    // The heading itself says more than the title of the page it is on.
+    let named: f32 = terms.iter().map(|t| if own.contains(t) { 1.0 } else if own.iter().any(|w| same(t).contains(&amp;w.as_str())) { 0.7 } else if all.contains(t) { 0.5 } else { 0.0 }).sum();
+    // &quot;read file&quot; is also the heading readFile.
+    let joined = terms.concat();
+    let named = if terms.len() &gt; 1 &amp;&amp; own.iter().any(|w| *w == joined) { terms.len() as f32 } else { named };
+    let own: Vec&lt;_&gt; = own.iter().filter(|w| !matches!(w.as_str(), &quot;a&quot; | &quot;an&quot; | &quot;the&quot; | &quot;of&quot; | &quot;to&quot; | &quot;with&quot; | &quot;and&quot; | &quot;in&quot;)).collect();
+    let exact = (named / own.len().max(1) as f32).min(1.0);
+    let mut path = name.split(&#x27;/&#x27;);
+    let top = path.next().unwrap_or(&quot;&quot;);
+    let place = match lang { Some(l) if l == top =&gt; 3.0, Some(l) if related(l, top) =&gt; 1.0, Some(l) if l == &quot;nodejs&quot; &amp;&amp; top == &quot;javascript&quot; =&gt; 0.0, Some(_) if MANUALS.contains(&amp;top) =&gt; return None, _ =&gt; 0.0 };
+    // To learn something, the tutorial and the language reference come before the special parts.
+    let kind = match path.next().unwrap_or(&quot;&quot;) {
+        &quot;tutorial&quot; | &quot;book&quot; | &quot;examples&quot; | &quot;guide&quot; | &quot;statements&quot; | &quot;handbook-v2&quot; | &quot;learn&quot; | &quot;specification&quot; =&gt; 2.0, &quot;reference&quot; | &quot;operators&quot; | &quot;guidelines&quot; | &quot;effective-go&quot; =&gt; 1.5,
+        &quot;c-api&quot; | &quot;compiler&quot; | &quot;clang&quot; | &quot;extending&quot; =&gt; -2.0, &quot;errors&quot; | &quot;checks&quot; | &quot;mistakes&quot; | &quot;rules&quot; | &quot;faq&quot; | &quot;howto&quot; =&gt; -0.5, _ =&gt; 0.5,
+    };
+    let often: f32 = counts.iter().map(|c| (1.0 + *c as f32).ln().min(2.5)).sum::&lt;f32&gt;() / terms.len() as f32;
+    // The start of a page on the subject comes before a part of one. Long pages are kept in
+    // several files, and those have the name of the whole page in front of a &quot;: &quot;.
+    let start = if lead &amp;&amp; named &gt; 0.0 { 1.5 } else { 0.0 };
+    Some(start + hit as f32 / terms.len() as f32 * 3.0 + named * 2.0 + exact * 3.0 + often + place + kind)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs">engine/src/docs.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs#L135-L163">engine/src/docs.rs, lines 135 to 163</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-docs.html">engine/src/docs.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

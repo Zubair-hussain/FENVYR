@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C005: scanf %s has no width limit | Fenvyr</title>
+<meta name="description" content="Audit rule C005 of /sightaud, severity medium: scanf %s has no width limit. Give a width one smaller than the buffer, such as %63s.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/audit/c005-scanf-s-has-no-width-limit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="C005: scanf %s has no width limit | Fenvyr">
+<meta property="og:description" content="Audit rule C005 of /sightaud, severity medium: scanf %s has no width limit. Give a width one smaller than the buffer, such as %63s.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/audit/c005-scanf-s-has-no-width-limit.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "C005: scanf %s has no width limit", "description": "Audit rule C005 of /sightaud, severity medium: scanf %s has no width limit. Give a width one smaller than the buffer, such as %63s.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/c005-scanf-s-has-no-width-limit.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "C005: scanf %s has no width limit", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/c005-scanf-s-has-no-width-limit.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Audit rules</p>
+<h1>C005: scanf %s has no width limit</h1>
+<p>scanf %s has no width limit.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-120.html">CWE-120</a>.</p><h2>How to fix it</h2><p>Give a width one smaller than the buffer, such as %63s.</p><h2>Code the rule reports</h2><pre><code>scanf(&quot;%s&quot;, buf);</code></pre><h2>Code it accepts</h2><pre><code>scanf(&quot;%63s&quot;, buf);</code></pre><h2>By language</h2><ul><li><a href="../audit/c005-in-c-c.html">C</a></li><li><a href="../audit/c005-in-c-cpp.html">C++</a></li></ul><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

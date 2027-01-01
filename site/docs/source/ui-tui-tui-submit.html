@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>submit in ui/internal/tui/tui.go | Fenvyr</title>
+<meta name="description" content="submit in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-submit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="submit in ui/internal/tui/tui.go | Fenvyr">
+<meta property="og:description" content="submit in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-submit.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "submit in ui/internal/tui/tui.go", "description": "submit in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-submit.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "submit in ui/internal/tui/tui.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-submit.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>submit in ui/internal/tui/tui.go</h1>
+<h2>Signature</h2><pre><code>func (m *Model) submit(text string) tea.Cmd</code></pre><h2>Source</h2><pre><code>func (m *Model) submit(text string) tea.Cmd {
+	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang(&quot;❯ &quot;, first(text, 12), m.w-2)))
+	defer m.layout(true)
+	if !strings.HasPrefix(text, &quot;/&quot;) {
+		if pastedError.MatchString(text) {
+			return m.call(&quot;explain&quot;, map[string]any{&quot;text&quot;: text})
+		}
+		return m.call(&quot;talk&quot;, map[string]any{&quot;text&quot;: text})
+	}
+	name, rest, _ := strings.Cut(text, &quot; &quot;)
+	rest = strings.TrimSpace(rest)
+	args := map[string]any{&quot;text&quot;: rest}
+	switch name {
+	case &quot;/quit&quot;, &quot;/exit&quot;:
+		return tea.Quit
+	case &quot;/clear&quot;:
+		m.log = nil
+	case &quot;/help&quot;:
+		var b strings.Builder
+		for _, c := range m.commands() {
+			fmt.Fprintf(&amp;b, &quot;  %s %s\n&quot;, title.Render(fmt.Sprintf(&quot;%-10s&quot;, c.name)), fmt.Sprintf(&quot;%-28s %s&quot;, c.args, dim.Render(c.about)))
+		}
+		b.WriteString(dim.Render(&quot;\n  Enter sends, Alt+Enter adds a line, Page Up scrolls, Esc stops, Ctrl+C leaves.&quot;))
+		m.log = append(m.log, b.String())
+	case &quot;/model&quot;:
+		m.model = rest
+		if rest == &quot;&quot; {
+			m.log = append(m.log, &quot;The largest installed model will be used.&quot;)
+		} else {
+			m.log = append(m.log, &quot;Using &quot;+clean(rest)+&quot; from the next question on.&quot;)
+		}
+	case &quot;/fix&quot;:
+		if rest == &quot;&quot; || rest == &quot;all&quot; {
+			return m.call(&quot;fix&quot;, map[string]any{&quot;all&quot;: true})
+		}
+		if cmd, ok := strings.CutPrefix(rest, &quot;run &quot;); ok {
+			return m.call(&quot;fix&quot;, map[string]any{&quot;run&quot;: strings.Trim(strings.TrimSpace(cmd), `&quot;`)})
+		}
+		return m.call(&quot;fix&quot;, args)
+	case &quot;/errors&quot;, &quot;/undo&quot;, &quot;/image&quot;, &quot;/edit&quot;, &quot;/video&quot;, &quot;/chat&quot;, &quot;/new&quot;, &quot;/plugins&quot;, &quot;/plugin&quot;, &quot;/explain&quot;, &quot;/search&quot;, &quot;/find&quot;, &quot;/symbol&quot;, &quot;/docs&quot;, &quot;/index&quot;, &quot;/models&quot;, &quot;/trust&quot;, &quot;/untrust&quot;:
+		return m.call(name[1:], args)
+	default:
+		for _, c := range m.plugins {
+			if c.name == name {
+				return m.call(&quot;plugin_run&quot;, map[string]any{&quot;command&quot;: name[1:], &quot;text&quot;: rest})
+			}
+		}
+		m.log = append(m.log, &quot;There is no command &quot;+clean(name)+&quot;. Type /help to see them all.&quot;)
+	}
+	return nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L451-L501">ui/internal/tui/tui.go, lines 451 to 501</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

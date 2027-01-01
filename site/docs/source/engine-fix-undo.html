@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>undo in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="undo in engine/src/fix.rs. Takes back the newest fix, unless the file was edited since.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-undo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="undo in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="undo in engine/src/fix.rs. Takes back the newest fix, unless the file was edited since.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-undo.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "undo in engine/src/fix.rs", "description": "undo in engine/src/fix.rs. Takes back the newest fix, unless the file was edited since.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-undo.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "undo in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-undo.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>undo in engine/src/fix.rs</h1>
+<p>Takes back the newest fix, unless the file was edited since.</p><h2>Signature</h2><pre><code>pub fn undo(root: &amp;Path) -&gt; Result&lt;Vec&lt;String&gt;&gt;</code></pre><h2>Source</h2><pre><code>pub fn undo(root: &amp;Path) -&gt; Result&lt;Vec&lt;String&gt;&gt; {
+    let dir = backups(root).pop().context(&quot;there is no fix to undo&quot;)?;
+    let list: Vec&lt;Saved&gt; = serde_json::from_slice(&amp;std::fs::read(dir.join(&quot;files.json&quot;))?)?;
+    for s in &amp;list {
+        if std::fs::read(root.join(&amp;s.file)).map(|b| hash(&amp;b)).ok() != Some(s.after) { bail!(&quot;{} was edited after the fix, so it was left alone. The old version is in {}&quot;, s.file, dir.display()); }
+    }
+    Backup { dir }.restore(root)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L437-L444">engine/src/fix.rs, lines 437 to 444</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

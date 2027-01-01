@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testresultsandproblemsareshown.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testresultsandproblemsareshown.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go", "description": "TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testresultsandproblemsareshown.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testresultsandproblemsareshown.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestResultsAndProblemsAreShown in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestResultsAndProblemsAreShown(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestResultsAndProblemsAreShown(t *testing.T) {
+	f := &amp;fake{reply: `{&quot;diagnostics&quot;:[{&quot;file&quot;:&quot;a.go&quot;,&quot;line&quot;:3,&quot;col&quot;:1,&quot;severity&quot;:&quot;error&quot;,&quot;message&quot;:&quot;undefined: x&quot;}],&quot;ran&quot;:[&quot;go in .&quot;],&quot;skipped&quot;:[&quot;tsc: missing&quot;]}`}
+	m := screen(t, f)
+	enter(m, &quot;/errors&quot;)
+	out := ansi.Strip(m.View())
+	for _, want := range []string{&quot;a.go:3&quot;, &quot;undefined: x&quot;, &quot;1 error, 0 warnings&quot;, &quot;not checked tsc: missing&quot;, &quot;/trust&quot;} {
+		if !strings.Contains(out, want) {
+			t.Errorf(&quot;%q is missing from\n%s&quot;, want, out)
+		}
+	}
+	f.err = errors.New(&quot;disk full&quot;)
+	enter(m, &quot;/index&quot;)
+	if !strings.Contains(ansi.Strip(m.View()), &quot;disk full&quot;) {
+		t.Error(&quot;the error is not shown&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L86-L101">ui/internal/tui/tui_test.go, lines 86 to 101</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

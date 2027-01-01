@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picture_in in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="picture_in in engine/src/serve.rs. `/edit fox.png make it snow`, or `/edit make it snow` for the newest picture.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-picture-in.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="picture_in in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="picture_in in engine/src/serve.rs. `/edit fox.png make it snow`, or `/edit make it snow` for the newest picture.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-picture-in.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "picture_in in engine/src/serve.rs", "description": "picture_in in engine/src/serve.rs. `/edit fox.png make it snow`, or `/edit make it snow` for the newest picture.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-picture-in.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "picture_in in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-picture-in.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>picture_in in engine/src/serve.rs</h1>
+<p>`/edit fox.png make it snow`, or `/edit make it snow` for the newest picture.</p><h2>Signature</h2><pre><code>fn picture_in(&amp;self, text: &amp;str) -&gt; Result&lt;(PathBuf, String)&gt;</code></pre><h2>Source</h2><pre><code>    fn picture_in(&amp;self, text: &amp;str) -&gt; Result&lt;(PathBuf, String)&gt; {
+        let quoted = text.strip_prefix(&#x27;&quot;&#x27;).and_then(|t| t.split_once(&#x27;&quot;&#x27;));
+        if let Some((name, wish)) = quoted.or_else(|| text.split_once(&#x27; &#x27;)) {
+            if create::is_picture(Path::new(name)) {
+                let p = [self.root.join(name), create::gallery().join(name)].into_iter().find(|p| p.is_file()).with_context(|| format!(&quot;there is no picture called {name} here or in {}&quot;, create::gallery().display()))?;
+                if wish.trim().is_empty() { bail!(&quot;say what to change in {name}&quot;); }
+                return Ok((p, wish.trim().into()));
+            }
+        }
+        Ok((create::newest_picture().context(&quot;there is no picture to edit yet. Make one with /image, or name a file: /edit photo.jpg make it snow&quot;)?, text.into()))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L202-L212">engine/src/serve.rs, lines 202 to 212</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

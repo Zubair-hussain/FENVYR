@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>from_path in engine/src/lang.rs | Fenvyr</title>
+<meta name="description" content="from_path in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-from-path.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="from_path in engine/src/lang.rs | Fenvyr">
+<meta property="og:description" content="from_path in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-from-path.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "from_path in engine/src/lang.rs", "description": "from_path in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-from-path.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "from_path in engine/src/lang.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-from-path.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>from_path in engine/src/lang.rs</h1>
+<h2>Signature</h2><pre><code>pub fn from_path(path: &amp;str) -&gt; Option&lt;Lang&gt;</code></pre><h2>Source</h2><pre><code>    pub fn from_path(path: &amp;str) -&gt; Option&lt;Lang&gt; {
+        let name = path.rsplit([&#x27;/&#x27;, &#x27;\\&#x27;]).next().unwrap_or(path);
+        if name == &quot;Dockerfile&quot; || name == &quot;Makefile&quot; {
+            return Some(Text);
+        }
+        let ext = name.rsplit_once(&#x27;.&#x27;)?.1.to_ascii_lowercase();
+        Some(match ext.as_str() {
+            &quot;c&quot; | &quot;h&quot; =&gt; C,
+            &quot;cc&quot; | &quot;cpp&quot; | &quot;cxx&quot; | &quot;c++&quot; | &quot;hpp&quot; | &quot;hh&quot; | &quot;hxx&quot; | &quot;ipp&quot; =&gt; Cpp,
+            &quot;rs&quot; =&gt; Rust,
+            &quot;go&quot; =&gt; Go,
+            &quot;js&quot; | &quot;mjs&quot; | &quot;cjs&quot; =&gt; JavaScript,
+            &quot;jsx&quot; =&gt; Jsx,
+            &quot;ts&quot; | &quot;mts&quot; | &quot;cts&quot; =&gt; TypeScript,
+            &quot;tsx&quot; =&gt; Tsx,
+            &quot;py&quot; | &quot;pyi&quot; =&gt; Python,
+            &quot;java&quot; =&gt; Java,
+            &quot;cs&quot; =&gt; CSharp,
+            &quot;kt&quot; | &quot;kts&quot; =&gt; Kotlin,
+            &quot;swift&quot; =&gt; Swift,
+            &quot;php&quot; =&gt; Php,
+            &quot;rb&quot; =&gt; Ruby,
+            &quot;sh&quot; | &quot;bash&quot; =&gt; Shell,
+            &quot;sql&quot; =&gt; Sql,
+            &quot;html&quot; | &quot;htm&quot; | &quot;vue&quot; | &quot;svelte&quot; =&gt; Html,
+            &quot;css&quot; | &quot;scss&quot; | &quot;less&quot; =&gt; Css,
+            &quot;json&quot; =&gt; Json,
+            &quot;yml&quot; | &quot;yaml&quot; =&gt; Yaml,
+            &quot;toml&quot; =&gt; Toml,
+            &quot;md&quot; | &quot;mdx&quot; =&gt; Markdown,
+            &quot;txt&quot; | &quot;env&quot; | &quot;ini&quot; | &quot;cfg&quot; | &quot;conf&quot; | &quot;properties&quot; =&gt; Text,
+            _ =&gt; return None,
+        })
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/lang.rs#L18-L51">engine/src/lang.rs, lines 18 to 51</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-lang.html">engine/src/lang.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

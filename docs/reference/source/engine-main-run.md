@@ -1,0 +1,64 @@
+# run in engine/src/main.rs
+
+[Documentation](../README.md) · Source reference
+
+## Signature
+
+```
+fn run(args: Vec<String>) -> anyhow::Result<i32>
+```
+
+## Source
+
+```
+fn run(args: Vec<String>) -> anyhow::Result<i32> {
+    let (mut root, mut as_json, mut words, mut p) = (".".to_string(), false, Vec::<String>::new(), Map::new());
+    let mut it = args.into_iter();
+    while let Some(a) = it.next() {
+        let mut val = |name: &str| it.next().ok_or_else(|| anyhow::anyhow!("{name} needs a value"));
+        match a.as_str() {
+            "--root" => root = val("--root")?,
+            "--json" => as_json = true,
+            "--limit" => { p.insert("limit".into(), val("--limit")?.parse::<u64>().map_err(|_| anyhow::anyhow!("--limit needs a number"))?.into()); }
+            "--seconds" | "--seed" => { p.insert(a[2..].into(), val(&a)?.parse::<i64>().map_err(|_| anyhow::anyhow!("{a} needs a number"))?.into()); }
+            "--shape" | "--music" | "--pictures" | "--model" | "--methods" | "--run" | "--at" | "--format" | "--fail-on" | "--add" => { let v = val(&a)?; p.insert(a[2..].replace('-', "_"), v.into()); }
+            "--four-k" | "--no-captions" | "--regex" | "--all" | "--tests" | "--no-model" => { p.insert(a[2..].replace('-', "_"), true.into()); }
+            "-h" | "--help" | "help" => { out!("\n", "{HELP}"); return Ok(0); }
+            "--version" => { out!("\n", "fenvyr-engine {}", env!("CARGO_PKG_VERSION")); return Ok(0); }
+            s if s.starts_with("--") => anyhow::bail!("unknown option {s}. Run with --help to see them all"),
+            _ => words.push(a),
+        }
+    }
+    if words.is_empty() { out!("\n", "{HELP}"); return Ok(0); }
+    let cmd = words.remove(0);
+    let mut text = words.join(" ");
+    if text == "-" { text.clear(); std::io::stdin().read_to_string(&mut text)?; }
+    p.insert("text".into(), text.into());
+    let mut engine = serve::Engine::new(&root, Arc::new(AtomicBool::new(false)))?;
+    if cmd == "serve" { return serve::serve(engine).map(|_| 0); }
+
+    let quiet = as_json;
+    let (streamed, told) = (AtomicBool::new(false), AtomicBool::new(false));
+    let r = engine.call(&cmd, &Value::Object(p.clone()), &|event, v| match event {
+        "progress" if !quiet => note!("  {}", v.as_str().unwrap_or("")),
+        "facts" if !quiet => { out!("", "{}", render("facts", &v, &p, false)); told.store(true, Ordering::Relaxed); }
+        "token" if !quiet && !streamed.load(Ordering::Relaxed) && told.load(Ordering::Relaxed) => { out!("", "The model's view (it can be wrong):\n{}", v.as_str().unwrap_or("")); streamed.store(true, Ordering::Relaxed); }
+        "token" if !quiet => { out!("", "{}", v.as_str().unwrap_or("")); streamed.store(true, Ordering::Relaxed); }
+        _ => {}
+    })?;
+    if as_json { out!("\n", "{}", serde_json::to_string_pretty(&r)?); } else { out!("", "{}", render(r["as"].as_str().unwrap_or(&cmd), &r, &p, streamed.load(Ordering::Relaxed))); }
+
+    Ok(match cmd.as_str() {
+        "errors" => r["diagnostics"].as_array().is_some_and(|a| a.iter().any(|d| d["severity"] == "error")) as i32,
+        "fix" => (r["fixed"] != r["total"]) as i32,
+        _ if r["as"] == "sightaud" => p.get("fail_on").and_then(|s| s.as_str()).is_some_and(|s| r["findings"].as_array().is_some_and(|a| a.iter().any(|f| audit::rank(f["severity"].as_str().unwrap_or("")) <= audit::rank(s)))) as i32,
+        _ => 0,
+    })
+}
+```
+
+[engine/src/main.rs, lines 60 to 103](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L60-L103)
+
+## See also
+
+- [engine/src/main.rs](../source/engine-main.md)

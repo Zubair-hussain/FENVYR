@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>summary in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="summary in engine/src/fix.rs. Command output without the runtime&#x27;s own stack frames.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-summary.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="summary in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="summary in engine/src/fix.rs. Command output without the runtime&#x27;s own stack frames.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-summary.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "summary in engine/src/fix.rs", "description": "summary in engine/src/fix.rs. Command output without the runtime's own stack frames.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-summary.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "summary in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-summary.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>summary in engine/src/fix.rs</h1>
+<p>Command output without the runtime&#x27;s own stack frames.</p><h2>Signature</h2><pre><code>fn summary(out: &amp;str) -&gt; String</code></pre><h2>Source</h2><pre><code>fn summary(out: &amp;str) -&gt; String {
+    let keep: Vec&lt;&amp;str&gt; = out.lines().map(|l| l.trim_end()).filter(|l| !l.trim().is_empty() &amp;&amp; ![&quot;node:internal&quot;, &quot;Node.js v&quot;, &quot;at Module.&quot;, &quot;at Object.&lt;anonymous&gt;&quot;, &quot;at wrapModuleLoad&quot;, &quot;RUST_BACKTRACE&quot;, &quot;generatedMessage&quot;, &quot;diff: &#x27;simple&#x27;&quot;, &quot;throw new AssertionError&quot;, &quot;node:assert:&quot;, &quot;code: &#x27;ERR_&quot;].iter().any(|x| l.contains(x))).collect();
+    let part = if out.contains(&quot;Traceback (most recent call last)&quot;) { &amp;keep[keep.len().saturating_sub(12)..] } else { &amp;keep[..keep.len().min(16)] };
+    let first = error_line(out);
+    let body: String = part.join(&quot;\n&quot;).chars().take(1000).collect();
+    if first.is_empty() || body.starts_with(&amp;first) { body } else { format!(&quot;{first}\n{body}&quot;) }
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L294-L300">engine/src/fix.rs, lines 294 to 300</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

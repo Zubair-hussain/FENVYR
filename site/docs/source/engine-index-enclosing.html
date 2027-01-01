@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enclosing in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="enclosing in engine/src/index.rs. The symbol whose body most likely contains this line.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-enclosing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="enclosing in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="enclosing in engine/src/index.rs. The symbol whose body most likely contains this line.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-enclosing.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "enclosing in engine/src/index.rs", "description": "enclosing in engine/src/index.rs. The symbol whose body most likely contains this line.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-enclosing.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "enclosing in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-enclosing.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>enclosing in engine/src/index.rs</h1>
+<p>The symbol whose body most likely contains this line.</p><h2>Signature</h2><pre><code>pub fn enclosing(&amp;self, path: &amp;str, line: u32) -&gt; Option&lt;&amp;Symbol&gt;</code></pre><h2>Source</h2><pre><code>    pub fn enclosing(&amp;self, path: &amp;str, line: u32) -&gt; Option&lt;&amp;Symbol&gt; {
+        let f = self.files.binary_search_by(|r| r.path.as_str().cmp(path)).ok()? as u32;
+        let i = self.symbols.partition_point(|s| (s.file, s.line) &lt;= (f, line));
+        i.checked_sub(1).map(|i| &amp;self.symbols[i]).filter(|s| s.file == f)
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L412-L416">engine/src/index.rs, lines 412 to 416</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

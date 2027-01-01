@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>realloc result overwrites the only pointer in C | Fenvyr</title>
+<meta name="description" content="realloc result overwrites the only pointer in C: how audit rule C006 finds it, why it is rated medium, and how to fix it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/audit/c006-realloc-result-overwrites-the-only-pointer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="realloc result overwrites the only pointer in C | Fenvyr">
+<meta property="og:description" content="realloc result overwrites the only pointer in C: how audit rule C006 finds it, why it is rated medium, and how to fix it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/audit/c006-in-c-c.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "realloc result overwrites the only pointer in C", "description": "realloc result overwrites the only pointer in C: how audit rule C006 finds it, why it is rated medium, and how to fix it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/c006-in-c-c.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "realloc result overwrites the only pointer in C", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/c006-in-c-c.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Audit rules for C</p>
+<h1>realloc result overwrites the only pointer in C</h1>
+<p>Rule C006 reads C files (.c, .h).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-401.html">CWE-401</a>.</p><h2>How to fix it</h2><p>Store it in a temporary first, or the memory leaks when realloc fails.</p><h2>Code the rule reports</h2><pre><code>p = realloc(p, n);</code></pre><h2>Code it accepts</h2><pre><code>t = realloc(p, n);</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
+<h2>See also</h2><ul><li><a href="../audit/c006-realloc-result-overwrites-the-only-pointer.html">Rule C006</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

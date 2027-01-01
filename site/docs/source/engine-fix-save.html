@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>save in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="save in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-save.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="save in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="save in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-save.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "save in engine/src/fix.rs", "description": "save in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-save.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "save in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-save.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>save in engine/src/fix.rs</h1>
+<h2>Signature</h2><pre><code>fn save(root: &amp;Path, changes: &amp;[(String, Vec&lt;u8&gt;, Vec&lt;u8&gt;)]) -&gt; Result&lt;Backup&gt;</code></pre><h2>Source</h2><pre><code>    fn save(root: &amp;Path, changes: &amp;[(String, Vec&lt;u8&gt;, Vec&lt;u8&gt;)]) -&gt; Result&lt;Backup&gt; {
+        let base = state_dir(root)?.join(&quot;backups&quot;);
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos();
+        let dir = base.join(format!(&quot;{now:030}&quot;));
+        std::fs::create_dir_all(&amp;dir)?;
+        for (i, (_, old, _)) in changes.iter().enumerate() { std::fs::write(dir.join(i.to_string()), old)?; }
+        let list: Vec&lt;Saved&gt; = changes.iter().map(|(f, _, new)| Saved { file: f.clone(), after: hash(new) }).collect();
+        std::fs::write(dir.join(&quot;files.json&quot;), serde_json::to_vec(&amp;list)?)?;
+        Ok(Backup { dir })
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L416-L425">engine/src/fix.rs, lines 416 to 425</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

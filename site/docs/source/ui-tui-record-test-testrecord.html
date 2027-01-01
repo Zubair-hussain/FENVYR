@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestRecord in ui/internal/tui/record_test.go | Fenvyr</title>
+<meta name="description" content="TestRecord in ui/internal/tui/record_test.go. TestRecord is a tool, not a check: it uses the real interface and engine, and saves every screen for pictures and…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-record-test-testrecord.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestRecord in ui/internal/tui/record_test.go | Fenvyr">
+<meta property="og:description" content="TestRecord in ui/internal/tui/record_test.go. TestRecord is a tool, not a check: it uses the real interface and engine, and saves every screen for pictures and…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-record-test-testrecord.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestRecord in ui/internal/tui/record_test.go", "description": "TestRecord in ui/internal/tui/record_test.go. TestRecord is a tool, not a check: it uses the real interface and engine, and saves every screen for pictures and…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-record-test-testrecord.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestRecord in ui/internal/tui/record_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-record-test-testrecord.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestRecord in ui/internal/tui/record_test.go</h1>
+<p>TestRecord is a tool, not a check: it uses the real interface and engine, and saves every screen for pictures and videos. See videos/terminal.py.  	FENVYR_RECORD=out.json FENVYR_ROOT=folder FENVYR_SIZE=100x30 FENVYR_TYPE=&quot;/fix\n/image a fox&quot;</p><h2>Signature</h2><pre><code>func TestRecord(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestRecord(t *testing.T) {
+	out := os.Getenv(&quot;FENVYR_RECORD&quot;)
+	if out == &quot;&quot; {
+		t.Skip(&quot;only for making pictures and videos&quot;)
+	}
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	lipgloss.SetHasDarkBackground(true)
+	c, err := engine.Start(os.Getenv(&quot;FENVYR_ROOT&quot;))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	cols, rows, _ := strings.Cut(os.Getenv(&quot;FENVYR_SIZE&quot;), &quot;x&quot;)
+	w, _ := strconv.Atoi(cols)
+	h, _ := strconv.Atoi(rows)
+	type frame struct {
+		At     float64 `json:&quot;at&quot;`
+		Screen string  `json:&quot;screen&quot;`
+	}
+	var (
+		mu     sync.Mutex
+		frames []frame
+		do     func(tea.Cmd)
+		start  = time.Now()
+		m      = New(c, os.Getenv(&quot;FENVYR_SHOW&quot;))
+	)
+	update := func(msg tea.Msg) {
+		mu.Lock()
+		_, cmd := m.Update(msg)
+		// Drawing takes minutes, so long waits keep one screen every two seconds.
+		now := time.Since(start).Seconds()
+		long := m.busy != &quot;&quot; &amp;&amp; time.Since(m.started) &gt; 6*time.Second &amp;&amp; len(frames) &gt; 0 &amp;&amp; now-frames[len(frames)-1].At &lt; 2
+		if v := m.View(); !long &amp;&amp; (len(frames) == 0 || frames[len(frames)-1].Screen != v) {
+			frames = append(frames, frame{now, v})
+		}
+		mu.Unlock()
+		do(cmd)
+	}
+	do = func(cmd tea.Cmd) {
+		if cmd == nil {
+			return
+		}
+		go func() {
+			switch msg := cmd().(type) {
+			case nil:
+			case tea.BatchMsg:
+				for _, c := range msg {
+					do(c)
+				}
+			default:
+				update(msg)
+			}
+		}()
+	}
+	m.send = update
+	idle := func() {
+		for {
+			time.Sleep(150 * time.Millisecond)
+			mu.Lock()
+			busy := m.busy != &quot;&quot;
+// … 26 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/record_test.go#L23-L108">ui/internal/tui/record_test.go, lines 23 to 108</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-record-test.html">ui/internal/tui/record_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fix in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="fix in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-fix.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="fix in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="fix in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-fix.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "fix in engine/src/serve.rs", "description": "fix in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-fix.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "fix in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-fix.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>fix in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>fn fix(&amp;mut self, p: &amp;Value, text: &amp;str, trusted: bool, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn fix(&amp;mut self, p: &amp;Value, text: &amp;str, trusted: bool, emit: Emit) -&gt; Result&lt;Value&gt; {
+        let progress = |s: &amp;str| emit(&quot;progress&quot;, json!(s));
+        let methods: Vec&lt;String&gt; = p[&quot;methods&quot;].as_str().unwrap_or(&quot;&quot;).split(&#x27;,&#x27;).map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect();
+        if let Some(m) = methods.iter().find(|m| !fix::METHODS.contains(&amp;m.as_str())) { bail!(&quot;unknown method {m}. Choose from {}&quot;, fix::METHODS.join(&quot;, &quot;)); }
+        let argv: Vec&lt;String&gt; = p[&quot;run&quot;].as_str().unwrap_or(&quot;&quot;).split_whitespace().map(String::from).collect();
+        let limit = p[&quot;limit&quot;].as_u64().unwrap_or(20) as usize;
+        let mut results: Vec&lt;Outcome&gt; = vec![];
+
+        // Find the problem before loading a model, which takes seconds.
+        let mut command_output = String::new();
+        let mut before = None;
+        let mut queue: Vec&lt;Diagnostic&gt; = vec![];
+        if !argv.is_empty() {
+            if !trusted { bail!(&quot;running a command needs trust. Run `trust` in this folder first&quot;); }
+            progress(&amp;format!(&quot;running {}&quot;, argv.join(&quot; &quot;)));
+            let o = fix::run_command(&amp;self.root, &amp;argv)?;
+            if o.ok { return Ok(json!({ &quot;results&quot;: [], &quot;fixed&quot;: 0, &quot;total&quot;: 0, &quot;message&quot;: &quot;the command already passes&quot; })); }
+            command_output = format!(&quot;{}\n{}&quot;, o.stdout, o.stderr);
+        } else {
+            let place = if p[&quot;all&quot;] == true { None } else { Some(self.place(text).with_context(|| match split_place(text) {
+                Some((f, _)) =&gt; format!(&quot;{f} is not a source file in this project&quot;),
+                None =&gt; &quot;say what to fix: FILE:LINE, --all, or --run \&quot;command\&quot;&quot;.into(),
+            })?) };
+            let r = diag::check(&amp;self.root, self.ix.as_ref().unwrap(), place.as_ref().map(|x| x.0.as_str()), trusted, &amp;progress);
+            queue = match &amp;place {
+                Some((f, l)) =&gt; r.diagnostics.iter().filter(|d| d.file == *f).min_by_key(|d| (d.line.abs_diff(*l), !d.is_error())).filter(|d| d.line.abs_diff(*l) &lt;= 3).cloned().into_iter().collect(),
+                None =&gt; r.diagnostics.iter().filter(|d| d.is_error()).cloned().collect(),
+            };
+            if let (Some((f, l)), true) = (&amp;place, queue.is_empty()) { bail!(&quot;no checker reports a problem near {f}:{l}. If it fails when it runs, use --run \&quot;command\&quot;&quot;); }
+            before = Some(r);
+        }
+        if (!argv.is_empty() || !queue.is_empty()) &amp;&amp; p[&quot;no_model&quot;] != true &amp;&amp; methods.iter().any(|m| m != &quot;compiler&quot;) | methods.is_empty() {
+            let all_easy = !queue.is_empty() &amp;&amp; queue.iter().all(|d| !d.edits.is_empty());
+            if !all_easy { if let Err(e) = self.load_model(p, emit) { progress(&amp;format!(&quot;no model: {e:#}&quot;)); } }
+        }
+
+        if !argv.is_empty() {
+            let made = fix::backups(&amp;self.root);
+            let mut originals: Vec&lt;(String, Vec&lt;u8&gt;)&gt; = vec![];
+            let mut passed = false;
+            // Each round repairs one failure. Nothing is kept unless the last one passes.
+            for round in 0..5 {
+                let f = Fixer { root: &amp;self.root, ix: self.ix.as_ref().unwrap(), model: self.model.as_ref(), trusted, cancel: &amp;self.cancel, progress: &amp;progress, methods: methods.clone() };
+                let found = f.locate(&amp;command_output).and_then(|mut t| {
+                    if let (Some(at), 0) = (p[&quot;at&quot;].as_str(), round) { let (file, line) = self.place(at).context(&quot;--at needs FILE:LINE inside this project&quot;)?; t.file = file; t.line = line; t.text.clear(); }
+                    Ok(t)
+                });
+                let t = match found { Ok(t) =&gt; t, Err(e) if round == 0 =&gt; return Err(e), Err(_) =&gt; break };
+                progress(&amp;format!(&quot;the failure leads to {}:{}&quot;, t.file, t.line));
+                if !originals.iter().any(|(f, _)| *f == t.file) { originals.push((t.file.clone(), std::fs::read(self.root.join(&amp;t.file))?)); }
+                let o = f.fix(&amp;t, &amp;Goal::Command { argv: argv.clone(), before: f.failure(&amp;command_output) });
+                let ok = matches!(&amp;o, Ok(o) if o.fixed);
+                let stop = match o { Ok(o) =&gt; { results.push(o); None } Err(e) =&gt; Some(e) };
+                let now = fix::run_command(&amp;self.root, &amp;argv);
+                if ok { if let Ok(n) = &amp;now { if n.ok { passed = true; break; } } }
+                if !ok || now.is_err() {
+                    for (f, old) in &amp;originals { std::fs::write(self.root.join(f), old)?; }
+                    for d in fix::backups(&amp;self.root).iter().filter(|d| !made.contains(d)) { let _ = std::fs::remove_dir_all(d); }
+                    if let Some(e) = stop { return Err(e); }
+                    break;
+// … 39 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L265-L363">engine/src/serve.rs, lines 265 to 363</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ok in engine/src/lang.rs | Fenvyr</title>
+<meta name="description" content="ok in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-ok.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="ok in engine/src/lang.rs | Fenvyr">
+<meta property="og:description" content="ok in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-ok.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ok in engine/src/lang.rs", "description": "ok in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-ok.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "ok in engine/src/lang.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-ok.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>ok in engine/src/lang.rs</h1>
+<h2>Signature</h2><pre><code>fn ok(s: &amp;str, l: Lang)</code></pre><h2>Source</h2><pre><code>    fn ok(s: &amp;str, l: Lang) {
+        let x = lex(s.as_bytes(), l);
+        assert_eq!(x.unterminated, None, &quot;{s}&quot;);
+        assert_eq!(bracket_error(s.as_bytes(), &amp;x), None, &quot;{s}&quot;);
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/lang.rs#L319-L323">engine/src/lang.rs, lines 319 to 323</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-lang.html">engine/src/lang.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

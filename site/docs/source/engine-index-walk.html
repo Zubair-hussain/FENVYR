@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>walk in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="walk in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-walk.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="walk in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="walk in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-walk.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "walk in engine/src/index.rs", "description": "walk in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-walk.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "walk in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-walk.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>walk in engine/src/index.rs</h1>
+<h2>Signature</h2><pre><code>fn walk(root: &amp;Path) -&gt; (Vec&lt;Found&gt;, u32)</code></pre><h2>Source</h2><pre><code>fn walk(root: &amp;Path) -&gt; (Vec&lt;Found&gt;, u32) {
+    let (tx, rx) = std::sync::mpsc::channel();
+    let skipped = std::sync::atomic::AtomicU32::new(0);
+    ignore::WalkBuilder::new(root)
+        .require_git(false)
+        .filter_entry(|e| !(e.depth() &gt; 0 &amp;&amp; e.file_type().is_some_and(|t| t.is_dir()) &amp;&amp; e.file_name().to_str().is_some_and(|n| SKIP_DIRS.contains(&amp;n))))
+        .threads(rayon::current_num_threads())
+        .build_parallel()
+        .run(|| {
+            let (tx, skipped) = (tx.clone(), &amp;skipped);
+            Box::new(move |e| {
+                let Ok(e) = e else { return ignore::WalkState::Continue };
+                if !e.file_type().is_some_and(|t| t.is_file()) { return ignore::WalkState::Continue; }
+                let rel = e.path().strip_prefix(root).unwrap_or(e.path()).to_string_lossy().replace(&#x27;\\&#x27;, &quot;/&quot;);
+                if let (Some(lang), Ok(md)) = (Lang::from_path(&amp;rel), e.metadata()) {
+                    if md.len() &gt; MAX_FILE { skipped.fetch_add(1, std::sync::atomic::Ordering::Relaxed); return ignore::WalkState::Continue; }
+                    let mtime = md.modified().ok().and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map_or(0, |d| d.as_nanos() as u64);
+                    let _ = tx.send(Found { path: rel, lang, size: md.len(), mtime });
+                }
+                ignore::WalkState::Continue
+            })
+        });
+    drop(tx);
+    let mut v: Vec&lt;_&gt; = rx.into_iter().collect();
+    v.sort_by(|a, b| a.path.cmp(&amp;b.path));
+    (v, skipped.into_inner())
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L187-L213">engine/src/index.rs, lines 187 to 213</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

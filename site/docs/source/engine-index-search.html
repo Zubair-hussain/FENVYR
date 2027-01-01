@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>search in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="search in engine/src/index.rs. Ranked search: the best line of each of the best-matching files.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-search.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="search in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="search in engine/src/index.rs. Ranked search: the best line of each of the best-matching files.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-search.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "search in engine/src/index.rs", "description": "search in engine/src/index.rs. Ranked search: the best line of each of the best-matching files.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-search.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "search in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-search.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>search in engine/src/index.rs</h1>
+<p>Ranked search: the best line of each of the best-matching files.</p><h2>Signature</h2><pre><code>pub fn search(&amp;self, root: &amp;Path, query: &amp;str, limit: usize) -&gt; Vec&lt;Hit&gt;</code></pre><h2>Source</h2><pre><code>    pub fn search(&amp;self, root: &amp;Path, query: &amp;str, limit: usize) -&gt; Vec&lt;Hit&gt; {
+        let mut terms: Vec&lt;String&gt; = vec![];
+        words(query.as_bytes(), true, |w| if !STOP.contains(&amp;w) &amp;&amp; !terms.iter().any(|t| t == w) { terms.push(w.to_string()) });
+        let n = self.files.len() as f32;
+        let mut scores: HashMap&lt;u32, f32&gt; = HashMap::new();
+        for t in &amp;terms {
+            let Some(&amp;id) = self.postings.by_name.get(t) else { continue };
+            let list = self.posting(id);
+            let idf = (1.0 + (n - list.len() as f32 + 0.5) / (list.len() as f32 + 0.5)).ln();
+            for &amp;(f, c) in list {
+                let c = c as f32;
+                let norm = 0.25 + 0.75 * self.postings.lens[f as usize] as f32 / self.postings.avg_len.max(1.0);
+                *scores.entry(f).or_default() += idf * c * 2.2 / (c + 1.2 * norm);
+            }
+            // A file that defines the word matters more than one that mentions it.
+            for &amp;s in self.postings.symbols.get(t).into_iter().flatten().take(200) {
+                *scores.entry(self.symbols[s as usize].file).or_default() += idf * 2.0;
+            }
+        }
+        for (f, s) in scores.iter_mut() { if !self.files[*f as usize].lang.is_code() { *s *= 0.6; } }
+        let mut top: Vec&lt;_&gt; = scores.into_iter().collect();
+        top.sort_by(|a, b| b.1.total_cmp(&amp;a.1).then(a.0.cmp(&amp;b.0)));
+        top.truncate(limit);
+        top.par_iter().filter_map(|&amp;(f, score)| {
+            let path = &amp;self.files[f as usize].path;
+            let text = read_text(&amp;root.join(path)).ok()?;
+            let (mut best, mut best_n) = ((1, &quot;&quot;), 0);
+            for (i, l) in text.lines().enumerate() {
+                let low = l.to_ascii_lowercase();
+                let mut hits = terms.iter().filter(|t| low.contains(t.as_str())).count() * 2;
+                if hits &gt; 0 &amp;&amp; self.defines(f, i as u32 + 1) { hits += 1; }
+                if hits &gt; best_n { best = (i + 1, l); best_n = hits; }
+            }
+            Some(Hit { file: path.clone(), line: best.0 as u32, text: clip(best.1), score })
+        }).collect()
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L324-L359">engine/src/index.rs, lines 324 to 359</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

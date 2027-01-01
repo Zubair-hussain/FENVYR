@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>relative in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="relative in engine/src/diag.rs. Project-relative path, or None for files outside the project.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-relative.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="relative in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="relative in engine/src/diag.rs. Project-relative path, or None for files outside the project.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-relative.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "relative in engine/src/diag.rs", "description": "relative in engine/src/diag.rs. Project-relative path, or None for files outside the project.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-relative.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "relative in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-relative.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>relative in engine/src/diag.rs</h1>
+<p>Project-relative path, or None for files outside the project.</p><h2>Signature</h2><pre><code>fn relative(p: &amp;str, root: &amp;Path, prefix: &amp;str) -&gt; Option&lt;String&gt;</code></pre><h2>Source</h2><pre><code>fn relative(p: &amp;str, root: &amp;Path, prefix: &amp;str) -&gt; Option&lt;String&gt; {
+    let p = p.trim().replace(&#x27;\\&#x27;, &quot;/&quot;);
+    if Path::new(&amp;p).is_absolute() || p.starts_with(&#x27;/&#x27;) {
+        let strip = |s: String| s.trim_start_matches(&quot;//?/&quot;).to_string();
+        let r = strip(root.to_string_lossy().replace(&#x27;\\&#x27;, &quot;/&quot;));
+        let (pl, rl) = if cfg!(windows) { (p.to_lowercase(), r.to_lowercase()) } else { (p.clone(), r.clone()) };
+        return pl.strip_prefix(&amp;rl).filter(|x| x.starts_with(&#x27;/&#x27;)).map(|x| p[p.len() - x.len() + 1..].to_string());
+    }
+    let mut parts: Vec&lt;&amp;str&gt; = prefix.split(&#x27;/&#x27;).filter(|s| !s.is_empty()).collect();
+    for s in p.split(&#x27;/&#x27;) { match s { &quot;.&quot; | &quot;&quot; =&gt; {} &quot;..&quot; =&gt; { parts.pop()?; } s =&gt; parts.push(s) } }
+    Some(parts.join(&quot;/&quot;))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L347-L358">engine/src/diag.rs, lines 347 to 358</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

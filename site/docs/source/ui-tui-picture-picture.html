@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>picture in ui/internal/tui/picture.go | Fenvyr</title>
+<meta name="description" content="picture in ui/internal/tui/picture.go. picture draws a file with coloured half blocks: each character shows two pixels, one above the other. It returns &quot;&quot; when the…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-picture-picture.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="picture in ui/internal/tui/picture.go | Fenvyr">
+<meta property="og:description" content="picture in ui/internal/tui/picture.go. picture draws a file with coloured half blocks: each character shows two pixels, one above the other. It returns &quot;&quot; when the…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-picture-picture.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "picture in ui/internal/tui/picture.go", "description": "picture in ui/internal/tui/picture.go. picture draws a file with coloured half blocks: each character shows two pixels, one above the other. It returns \"\" when the…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-picture-picture.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "picture in ui/internal/tui/picture.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-picture-picture.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>picture in ui/internal/tui/picture.go</h1>
+<p>picture draws a file with coloured half blocks: each character shows two pixels, one above the other. It returns &quot;&quot; when the file cannot be read.</p><h2>Signature</h2><pre><code>func picture(path string, cols, rows int) string</code></pre><h2>Source</h2><pre><code>func picture(path string, cols, rows int) string {
+	f, err := os.Open(path)
+	if err != nil {
+		return &quot;&quot;
+	}
+	defer f.Close()
+	img, _, err := image.Decode(f)
+	if err != nil {
+		return &quot;&quot;
+	}
+	b := img.Bounds()
+	w, h := cols, cols*b.Dy()/max(b.Dx(), 1)
+	if h &gt; rows*2 {
+		w, h = rows*2*b.Dx()/max(b.Dy(), 1), rows*2
+	}
+	h -= h % 2
+	if w &lt; 2 || h &lt; 2 {
+		return &quot;&quot;
+	}
+	at := func(x, y int) [3]uint32 {
+		// The average of a few points in the square: enough to stop shimmer.
+		var c [3]uint32
+		for i := range 4 {
+			for j := range 4 {
+				px := b.Min.X + (x*8+i*2+1)*b.Dx()/(w*8)
+				py := b.Min.Y + (y*8+j*2+1)*b.Dy()/(h*8)
+				r, g, bl, _ := img.At(px, py).RGBA()
+				c[0], c[1], c[2] = c[0]+r&gt;&gt;8, c[1]+g&gt;&gt;8, c[2]+bl&gt;&gt;8
+			}
+		}
+		return [3]uint32{c[0] / 16, c[1] / 16, c[2] / 16}
+	}
+	var s strings.Builder
+	for y := 0; y &lt; h; y += 2 {
+		for x := range w {
+			u, d := at(x, y), at(x, y+1)
+			fmt.Fprintf(&amp;s, &quot;\x1b[38;2;%d;%d;%dm\x1b[48;2;%d;%d;%dm▀&quot;, u[0], u[1], u[2], d[0], d[1], d[2])
+		}
+		s.WriteString(&quot;\x1b[0m\n&quot;)
+	}
+	return s.String()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/picture.go#L14-L55">ui/internal/tui/picture.go, lines 14 to 55</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-picture.html">ui/internal/tui/picture.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

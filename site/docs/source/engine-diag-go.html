@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="go in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-go.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="go in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="go in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-go.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "go in engine/src/diag.rs", "description": "go in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-go.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "go in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-go.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>go in engine/src/diag.rs</h1>
+<h2>Signature</h2><pre><code>fn go(exe: &amp;Path, dir: &amp;Path, root: &amp;Path, prefix: &amp;str) -&gt; Result&lt;Vec&lt;Diagnostic&gt;&gt;</code></pre><h2>Source</h2><pre><code>fn go(exe: &amp;Path, dir: &amp;Path, root: &amp;Path, prefix: &amp;str) -&gt; Result&lt;Vec&lt;Diagnostic&gt;&gt; {
+    let go = |args: &amp;[&amp;str]| { let mut c = Command::new(exe); c.args(args).env(&quot;GOTOOLCHAIN&quot;, &quot;local&quot;); run(&amp;mut c, dir, None, Duration::from_secs(300)) };
+    let null = if cfg!(windows) { &quot;NUL&quot; } else { &quot;/dev/null&quot; };
+    let b = go(&amp;[&quot;build&quot;, &quot;-gcflags=-e&quot;, &quot;-o&quot;, null, &quot;./...&quot;])?;
+    if b.timed_out { anyhow::bail!(&quot;took longer than 5 minutes&quot;); }
+    let mut v = parse_gnu(&amp;b.stderr, &quot;go&quot;, root, prefix);
+    if v.is_empty() {
+        // vet also type-checks tests, and finds mistakes that still compile.
+        let o = go(&amp;[&quot;vet&quot;, &quot;./...&quot;])?;
+        v = parse_gnu(&amp;o.stderr, &quot;go vet&quot;, root, prefix);
+        let compile = [&quot;undefined:&quot;, &quot;cannot use&quot;, &quot;declared and not used&quot;, &quot;imported and not used&quot;, &quot;missing return&quot;, &quot;expected &quot;];
+        for d in v.iter_mut() { if !compile.iter().any(|c| d.message.contains(c)) { d.severity = &quot;warning&quot;.into(); } }
+        if v.is_empty() &amp;&amp; !b.ok { anyhow::bail!(&quot;{}&quot;, b.stderr.lines().find(|l| !l.starts_with(&#x27;#&#x27;)).unwrap_or(&quot;go build failed&quot;)); }
+    }
+    Ok(v)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L298-L313">engine/src/diag.rs, lines 298 to 313</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

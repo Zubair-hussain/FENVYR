@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brackets_must_balance in engine/src/lang.rs | Fenvyr</title>
+<meta name="description" content="brackets_must_balance in engine/src/lang.rs. Languages where every bracket in code must be closed. JSX text, shell `case x)` and PHP&#x27;s embedded HTML would all give…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-brackets-must-balance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="brackets_must_balance in engine/src/lang.rs | Fenvyr">
+<meta property="og:description" content="brackets_must_balance in engine/src/lang.rs. Languages where every bracket in code must be closed. JSX text, shell `case x)` and PHP&#x27;s embedded HTML would all give…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-brackets-must-balance.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "brackets_must_balance in engine/src/lang.rs", "description": "brackets_must_balance in engine/src/lang.rs. Languages where every bracket in code must be closed. JSX text, shell `case x)` and PHP's embedded HTML would all give…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-brackets-must-balance.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "brackets_must_balance in engine/src/lang.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-brackets-must-balance.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>brackets_must_balance in engine/src/lang.rs</h1>
+<p>Languages where every bracket in code must be closed. JSX text, shell `case x)` and PHP&#x27;s embedded HTML would all give false alarms.</p><h2>Signature</h2><pre><code>pub fn brackets_must_balance(self) -&gt; bool</code></pre><h2>Source</h2><pre><code>    pub fn brackets_must_balance(self) -&gt; bool {
+        matches!(self, C | Cpp | Rust | Go | JavaScript | TypeScript | Python | Java | CSharp | Kotlin)
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/lang.rs#L75-L77">engine/src/lang.rs, lines 75 to 77</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-lang.html">engine/src/lang.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

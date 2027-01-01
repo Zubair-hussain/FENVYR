@@ -91,6 +91,8 @@ Run the same line again to update. To remove Fenvyr, delete the folder `.fenvyr`
 
 `fenvyr app` opens the same thing in a window. Every command also works in scripts: `fenvyr sightaud --fail-on high`.
 
+Every command, setting, audit rule, error and source file has its own page in [the documentation](docs/reference/README.md).
+
 New here? Follow the [tutorial](docs/TUTORIAL.md), or watch the eleven short [videos](videos). They were recorded from real runs on the projects in [`examples`](examples).
 
 ## Languages

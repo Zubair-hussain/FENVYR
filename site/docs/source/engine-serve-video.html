@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>video in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="video in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-video.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="video in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="video in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-video.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "video in engine/src/serve.rs", "description": "video in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-video.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "video in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-video.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>video in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>fn video(&amp;mut self, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn video(&amp;mut self, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt; {
+        let start = Instant::now();
+        let progress = |s: &amp;str| emit(&quot;progress&quot;, json!(s));
+        let (text, listed) = create::pictures_in(text);
+        static LONG: std::sync::LazyLock&lt;regex::Regex&gt; = std::sync::LazyLock::new(|| regex::Regex::new(r&quot;(?i)\b(\d{1,2})[\s-]*(?:s|sec|secs|seconds?)\b&quot;).unwrap());
+        let seconds = p[&quot;seconds&quot;].as_f64().or_else(|| LONG.captures(text).and_then(|c| c[1].parse().ok())).unwrap_or(15.0);
+        if !(4.0..=60.0).contains(&amp;seconds) { bail!(&quot;a video can be 4 to 60 seconds long&quot;); }
+        let find = |f: &amp;str| [self.root.join(f), create::gallery().join(f)].into_iter().find(|p| p.is_file()).with_context(|| format!(&quot;there is no file called {f}&quot;));
+        let music = match p[&quot;music&quot;].as_str() { Some(m) =&gt; Some(find(m)?), None =&gt; None };
+        let mut shots = vec![];
+        if let Some(list) = p[&quot;pictures&quot;].as_str().or(listed) {
+            for f in list.split(&#x27;,&#x27;).map(|f| f.trim()).filter(|f| !f.is_empty()) { shots.push(create::Shot { picture: find(f)?, caption: String::new() }); }
+        } else {
+            let k = create::kit()?;
+            let n = (seconds / 5.0).round().clamp(2.0, 12.0) as usize;
+            self.load_for(p, false, emit)?;
+            progress(&quot;writing the story&quot;);
+            let schema = json!({ &quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: { &quot;look&quot;: { &quot;type&quot;: &quot;string&quot; }, &quot;shots&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;minItems&quot;: n, &quot;maxItems&quot;: n, &quot;items&quot;: { &quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: { &quot;picture&quot;: { &quot;type&quot;: &quot;string&quot; }, &quot;caption&quot;: { &quot;type&quot;: &quot;string&quot; } }, &quot;required&quot;: [&quot;picture&quot;, &quot;caption&quot;] } } }, &quot;required&quot;: [&quot;look&quot;, &quot;shots&quot;] });
+            let ask = format!(&quot;Plan a short film of exactly {n} shots about: {text}\n\n\&quot;look\&quot; is one visual style shared by every shot (light, colours, medium), in under 20 words. For each shot, \&quot;picture\&quot; describes one still picture in one or two plain sentences: the subject, the place, the light. Repeat what a character or place looks like in every shot, because each picture is drawn separately. Never ask for writing inside a picture. \&quot;caption\&quot; is what appears on screen: at most 8 words. Together the captions tell a small story with a beginning, a turn and an end.&quot;);
+            let (a, _) = self.model.as_ref().context(&quot;no model is loaded&quot;)?.chat_with(&amp;[(&quot;user&quot;, ask)], 0.7, 1500, json!({ &quot;chat_template_kwargs&quot;: { &quot;enable_thinking&quot;: false }, &quot;seed&quot;: -1, &quot;response_format&quot;: { &quot;type&quot;: &quot;json_schema&quot;, &quot;json_schema&quot;: { &quot;name&quot;: &quot;film&quot;, &quot;schema&quot;: schema } } }), &amp;self.cancel, &amp;mut |_| {})?;
+            let plan: Value = serde_json::from_str(a.trim()).context(&quot;the model did not write a usable plan. Try again, or describe the video in more detail&quot;)?;
+            self.model = None;
+            create::settle();
+            let look = plan[&quot;look&quot;].as_str().unwrap_or(&quot;&quot;);
+            for (i, s) in plan[&quot;shots&quot;].as_array().into_iter().flatten().enumerate() {
+                let caption = s[&quot;caption&quot;].as_str().unwrap_or(&quot;&quot;).to_string();
+                let out = create::name_for(&amp;format!(&quot;{text} shot {}&quot;, i + 1).split_whitespace().rev().take(6).collect::&lt;Vec&lt;_&gt;&gt;().into_iter().rev().collect::&lt;Vec&lt;_&gt;&gt;().join(&quot; &quot;), &quot;png&quot;)?;
+                create::draw(&amp;k, &amp;create::Drawing { prompt: &amp;format!(&quot;{} {look}&quot;, s[&quot;picture&quot;].as_str().unwrap_or(text)), size: create::size(p[&quot;shape&quot;].as_str().unwrap_or_else(|| create::shape_in(text)))?, from: &amp;[], seed: 7 + i as i64, four_k: false }, &amp;out, &amp;self.cancel, &amp;|m| emit(&quot;progress&quot;, json!(format!(&quot;picture {} of {n}: {m}&quot;, i + 1))))?;
+                emit(&quot;shot&quot;, json!({ &quot;name&quot;: out.file_name().map(|n| n.to_string_lossy()), &quot;caption&quot;: caption }));
+                shots.push(create::Shot { picture: out, caption: if p[&quot;no_captions&quot;] == true { String::new() } else { caption } });
+            }
+        }
+        let out = create::name_for(text, &quot;mp4&quot;)?;
+        create::film(&amp;shots, seconds, &amp;out, music.as_deref(), &amp;self.cancel, &amp;progress)?;
+        Ok(json!({ &quot;file&quot;: out, &quot;name&quot;: out.file_name().map(|n| n.to_string_lossy()), &quot;video&quot;: true, &quot;length&quot;: seconds, &quot;shots&quot;: shots.iter().map(|s| json!({ &quot;file&quot;: s.picture, &quot;caption&quot;: s.caption })).collect::&lt;Vec&lt;_&gt;&gt;(), &quot;seconds&quot;: start.elapsed().as_secs_f64(), &quot;as&quot;: &quot;video&quot; }))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L228-L263">engine/src/serve.rs, lines 228 to 263</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

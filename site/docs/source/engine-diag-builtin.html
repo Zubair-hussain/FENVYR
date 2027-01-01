@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>builtin in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="builtin in engine/src/diag.rs. Unclosed strings, comments and brackets. Needs no toolchain at all.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-builtin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="builtin in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="builtin in engine/src/diag.rs. Unclosed strings, comments and brackets. Needs no toolchain at all.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-builtin.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "builtin in engine/src/diag.rs", "description": "builtin in engine/src/diag.rs. Unclosed strings, comments and brackets. Needs no toolchain at all.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-builtin.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "builtin in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-builtin.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>builtin in engine/src/diag.rs</h1>
+<p>Unclosed strings, comments and brackets. Needs no toolchain at all.</p><h2>Signature</h2><pre><code>pub fn builtin(root: &amp;Path, path: &amp;str, lang: Lang) -&gt; Option&lt;Diagnostic&gt;</code></pre><h2>Source</h2><pre><code>pub fn builtin(root: &amp;Path, path: &amp;str, lang: Lang) -&gt; Option&lt;Diagnostic&gt; {
+    let src = std::fs::read(root.join(path)).ok()?;
+    let x = lex(&amp;src, lang);
+    let conditional = matches!(lang, Lang::C | Lang::Cpp | Lang::CSharp) &amp;&amp; src.windows(3).any(|w| w == b&quot;#if&quot;);
+    let (at, msg) = match x.unterminated {
+        Some((at, m)) =&gt; (at, m.to_string()),
+        None if lang.brackets_must_balance() &amp;&amp; !conditional =&gt; bracket_error(&amp;src, &amp;x)?,
+        None =&gt; return None,
+    };
+    let start = src[..at].iter().rposition(|&amp;b| b == b&#x27;\n&#x27;).map_or(0, |p| p + 1);
+    Some(diag(path, line_of(&amp;src, at) as u32, (at - start) as u32 + 1, &quot;error&quot;, msg, &quot;fenvyr&quot;))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L192-L203">engine/src/diag.rs, lines 192 to 203</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

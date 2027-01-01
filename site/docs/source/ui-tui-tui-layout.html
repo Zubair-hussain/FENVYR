@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout in ui/internal/tui/tui.go | Fenvyr</title>
+<meta name="description" content="layout in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-layout.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="layout in ui/internal/tui/tui.go | Fenvyr">
+<meta property="og:description" content="layout in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-layout.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "layout in ui/internal/tui/tui.go", "description": "layout in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-layout.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "layout in ui/internal/tui/tui.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-layout.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>layout in ui/internal/tui/tui.go</h1>
+<h2>Signature</h2><pre><code>func (m *Model) layout(bottom bool)</code></pre><h2>Source</h2><pre><code>func (m *Model) layout(bottom bool) {
+	if !m.ready {
+		return
+	}
+	// The input grows with what is typed, up to eight lines.
+	m.input.SetHeight(min(max(strings.Count(ansi.Wrap(m.input.Value(), max(m.w-4, 1), &quot; &quot;), &quot;\n&quot;)+1, 1), min(8, max(m.h/3, 1))))
+	m.view.Width = m.w
+	m.view.Height = max(m.h-strings.Count(m.foot(), &quot;\n&quot;)-1, 1)
+	parts := append([]string{m.welcome()}, m.log...)
+	if m.stream.Len() &gt; 0 {
+		parts = append(parts, hang(&quot;● &quot;, clean(m.stream.String()), m.w))
+	}
+	m.view.SetContent(ansi.Wrap(strings.Join(parts, &quot;\n\n&quot;), max(m.w, 1), &quot; &quot;))
+	if bottom {
+		m.view.GotoBottom()
+	}
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L576-L592">ui/internal/tui/tui.go, lines 576 to 592</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

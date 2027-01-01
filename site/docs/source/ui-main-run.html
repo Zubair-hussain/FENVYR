@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>run in ui/main.go | Fenvyr</title>
+<meta name="description" content="run in ui/main.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-run.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="run in ui/main.go | Fenvyr">
+<meta property="og:description" content="run in ui/main.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-run.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "run in ui/main.go", "description": "run in ui/main.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-run.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "run in ui/main.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-run.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>run in ui/main.go</h1>
+<h2>Signature</h2><pre><code>func run(args []string) error</code></pre><h2>Source</h2><pre><code>func run(args []string) error {
+	first := &quot;&quot;
+	if len(args) &gt; 0 {
+		first = args[0]
+	}
+	if first == &quot;-h&quot; || first == &quot;--help&quot; || first == &quot;help&quot; {
+		fmt.Println(usage)
+		return nil
+	}
+	// A word that is not a folder may be the command of a plugin.
+	if word.MatchString(first) &amp;&amp; first != &quot;app&quot; {
+		if st, err := os.Stat(first); err != nil || !st.IsDir() {
+			direct[first] = true
+		}
+	}
+	if direct[first] || first == &quot;--root&quot; || first == &quot;--json&quot; {
+		path, err := engine.Path()
+		if err != nil {
+			return err
+		}
+		cmd := exec.Command(path, args...)
+		cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+		return cmd.Run()
+	}
+	app := first == &quot;app&quot;
+	if app {
+		args = args[1:]
+	}
+	if len(args) &gt; 1 {
+		return fmt.Errorf(&quot;unknown command %q. Run fenvyr --help&quot;, args[0])
+	}
+	root := &quot;.&quot;
+	if len(args) == 1 {
+		root = args[0]
+	}
+	root, err := filepath.Abs(root)
+	if err != nil {
+		return err
+	}
+	if st, err := os.Stat(root); err != nil || !st.IsDir() {
+		return fmt.Errorf(&quot;%s is not a folder or a command. Run fenvyr --help&quot;, root)
+	}
+	c, err := engine.Start(root)
+	if err != nil {
+		return err
+	}
+	if !app {
+		defer c.Close()
+		return tui.Run(c, root)
+	}
+	window := webapp.New(c, root, func(root string) (webapp.Engine, error) { return engine.Start(root) })
+	defer window.Close()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	return webapp.Serve(ctx, window, os.Getenv(&quot;FENVYR_PORT&quot;), func(url string) {
+		fmt.Printf(&quot;Fenvyr is open at\n\n  %s\n\nKeep this window open. Press Ctrl+C to stop.\n&quot;, url)
+		if os.Getenv(&quot;FENVYR_NO_BROWSER&quot;) == &quot;&quot; {
+			openBrowser(url)
+		}
+	})
+// … 1 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L48-L108">ui/main.go, lines 48 to 108</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-main.html">ui/main.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>locate in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="locate in engine/src/fix.rs. Turns the output of a failing command into a place to start fixing.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-locate.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="locate in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="locate in engine/src/fix.rs. Turns the output of a failing command into a place to start fixing.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-locate.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "locate in engine/src/fix.rs", "description": "locate in engine/src/fix.rs. Turns the output of a failing command into a place to start fixing.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-locate.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "locate in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-locate.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>locate in engine/src/fix.rs</h1>
+<p>Turns the output of a failing command into a place to start fixing.</p><h2>Signature</h2><pre><code>pub fn locate(&amp;self, output: &amp;str) -&gt; Result&lt;Diagnostic&gt;</code></pre><h2>Source</h2><pre><code>    pub fn locate(&amp;self, output: &amp;str) -&gt; Result&lt;Diagnostic&gt; {
+        let message = summary(output);
+        // What the test expected is often the only clue to a logic mistake.
+        let tests: Vec&lt;String&gt; = trace(self.root, self.ix, output).into_iter().filter(|f| f.in_project &amp;&amp; !f.text.is_empty() &amp;&amp; is_test(&amp;f.file, &amp;f.text)).map(|f| format!(&quot;this must hold: {}&quot;, f.text)).take(3).collect();
+        let help = tests.join(&quot;\n&quot;);
+        let mk = |file: &amp;str, line: u32| Diagnostic { file: file.into(), line, col: 1, severity: &quot;error&quot;.into(), code: String::new(), message: message.clone(), source: &quot;command&quot;.into(), help: help.clone(), edits: vec![],
+            text: read_text(&amp;self.root.join(file)).ok().and_then(|t| t.lines().nth(line as usize - 1).map(|l| l.trim().to_string())).unwrap_or_default() };
+        let mut frames: Vec&lt;_&gt; = trace(self.root, self.ix, output).into_iter().filter(|f| f.in_project &amp;&amp; f.line &gt; 0).collect();
+        // Python prints the innermost call last, the others print it first.
+        if output.contains(&quot;Traceback (most recent call last)&quot;) { frames.reverse(); }
+        if let Some(f) = frames.iter().find(|f| !is_test(&amp;f.file, &amp;f.text)) { return Ok(mk(&amp;f.file, f.line)); }
+        // A failed test names the test, not the bug: follow it to the code it calls.
+        for f in &amp;frames {
+            let src = read_text(&amp;self.root.join(&amp;f.file)).unwrap_or_default();
+            let near: Vec&lt;&amp;str&gt; = src.lines().skip((f.line as usize).saturating_sub(12)).take(14).collect();
+            let mut names = vec![];
+            for l in near.iter().rev() { words(l.as_bytes(), false, |w| if !names.contains(&amp;w.to_string()) { names.push(w.to_string()) }); }
+            for n in names { if let Some((s, file)) = self.ix.symbol(&amp;n, 5).into_iter().find(|(s, file)| s.kind == &quot;function&quot; &amp;&amp; !is_test(file, &quot;&quot;)) { return Ok(mk(file, s.line)); } }
+        }
+        bail!(&quot;the output does not name a file in this project. Say where to look with --at file:line&quot;)
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L250-L270">engine/src/fix.rs, lines 250 to 270</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

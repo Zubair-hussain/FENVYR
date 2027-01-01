@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>run_command in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="run_command in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-run-command.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="run_command in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="run_command in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-run-command.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "run_command in engine/src/fix.rs", "description": "run_command in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-run-command.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "run_command in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-run-command.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>run_command in engine/src/fix.rs</h1>
+<h2>Signature</h2><pre><code>pub fn run_command(root: &amp;Path, argv: &amp;[String]) -&gt; Result&lt;crate::proc::Output&gt;</code></pre><h2>Source</h2><pre><code>pub fn run_command(root: &amp;Path, argv: &amp;[String]) -&gt; Result&lt;crate::proc::Output&gt; {
+    let exe = which(&amp;argv[0]).with_context(|| format!(&quot;{} was not found&quot;, argv[0]))?;
+    let o = run(Command::new(exe).args(&amp;argv[1..]).env(&quot;GOTOOLCHAIN&quot;, &quot;local&quot;), root, None, Duration::from_secs(120))?;
+    if o.timed_out { bail!(&quot;`{}` ran for more than 2 minutes&quot;, argv.join(&quot; &quot;)); }
+    Ok(o)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L278-L283">engine/src/fix.rs, lines 278 to 283</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

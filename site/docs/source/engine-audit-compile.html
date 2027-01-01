@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>compile in engine/src/audit.rs | Fenvyr</title>
+<meta name="description" content="compile in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-compile.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="compile in engine/src/audit.rs | Fenvyr">
+<meta property="og:description" content="compile in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-compile.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "compile in engine/src/audit.rs", "description": "compile in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-compile.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "compile in engine/src/audit.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-compile.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>compile in engine/src/audit.rs</h1>
+<h2>Signature</h2><pre><code>pub fn compile(rules: &amp;[Rule]) -&gt; Result&lt;Vec&lt;Compiled&gt;&gt;</code></pre><h2>Source</h2><pre><code>pub fn compile(rules: &amp;[Rule]) -&gt; Result&lt;Vec&lt;Compiled&gt;&gt; {
+    rules.par_iter().map(|r| {
+        if !matches!(r.severity.as_str(), &quot;critical&quot; | &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;) { bail!(&quot;rule {}: severity must be critical, high, medium or low&quot;, r.id); }
+        if !matches!(r.on.as_str(), &quot;code&quot; | &quot;text&quot;) { bail!(&quot;rule {}: match must be code or text&quot;, r.id); }
+        Ok(Compiled {
+            re: Regex::new(&amp;format!(&quot;(?m){}&quot;, r.pattern)).with_context(|| format!(&quot;rule {}: the pattern is not valid&quot;, r.id))?,
+            unless: if r.unless.is_empty() { None } else { Some(Regex::new(&amp;r.unless).with_context(|| format!(&quot;rule {}: \&quot;unless\&quot; is not valid&quot;, r.id))?) },
+            rule: r.clone(),
+        })
+    }).collect()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L50-L60">engine/src/audit.rs, lines 50 to 60</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

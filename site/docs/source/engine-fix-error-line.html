@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>error_line in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="error_line in engine/src/fix.rs. The line that names the error. Python puts it last, the others first.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-error-line.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="error_line in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="error_line in engine/src/fix.rs. The line that names the error. Python puts it last, the others first.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-error-line.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "error_line in engine/src/fix.rs", "description": "error_line in engine/src/fix.rs. The line that names the error. Python puts it last, the others first.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-error-line.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "error_line in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-error-line.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>error_line in engine/src/fix.rs</h1>
+<p>The line that names the error. Python puts it last, the others first.</p><h2>Signature</h2><pre><code>pub fn error_line(out: &amp;str) -&gt; String</code></pre><h2>Source</h2><pre><code>pub fn error_line(out: &amp;str) -&gt; String {
+    static RE: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;(?i)^\s*(?:\w*\.)*\w*(?:error|exception)\b(?:\s*\[[^\]]*\])?\s*:?|panicked at|^panic:|^\s*\S+_test\.go:\d+:|assertion|^fatal&quot;).unwrap());
+    let mut hits = out.lines().filter(|l| RE.is_match(l) &amp;&amp; !l.contains(&quot;node:internal&quot;) &amp;&amp; !l.trim_start().starts_with(&quot;throw &quot;));
+    let hit = if out.contains(&quot;Traceback (most recent call last)&quot;) { hits.next_back() } else { hits.next() };
+    hit.unwrap_or(&quot;&quot;).trim().to_string()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L286-L291">engine/src/fix.rs, lines 286 to 291</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

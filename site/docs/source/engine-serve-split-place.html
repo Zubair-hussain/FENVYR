@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split_place in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="split_place in engine/src/serve.rs. Reads FILE:LINE, and FILE:LINE:COLUMN as the list of errors prints it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-split-place.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="split_place in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="split_place in engine/src/serve.rs. Reads FILE:LINE, and FILE:LINE:COLUMN as the list of errors prints it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-split-place.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "split_place in engine/src/serve.rs", "description": "split_place in engine/src/serve.rs. Reads FILE:LINE, and FILE:LINE:COLUMN as the list of errors prints it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-split-place.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "split_place in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-split-place.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>split_place in engine/src/serve.rs</h1>
+<p>Reads FILE:LINE, and FILE:LINE:COLUMN as the list of errors prints it.</p><h2>Signature</h2><pre><code>fn split_place(s: &amp;str) -&gt; Option&lt;(String, u32)&gt;</code></pre><h2>Source</h2><pre><code>fn split_place(s: &amp;str) -&gt; Option&lt;(String, u32)&gt; {
+    let (f, l) = s.trim().rsplit_once(&#x27;:&#x27;)?;
+    let l: u32 = l.parse().ok()?;
+    let (f, l) = f.rsplit_once(&#x27;:&#x27;).and_then(|(f, n)| Some((f, n.parse().ok()?))).unwrap_or((f, l));
+    Some((f.replace(&#x27;\\&#x27;, &quot;/&quot;).trim_start_matches(&quot;./&quot;).to_string(), l))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L434-L439">engine/src/serve.rs, lines 434 to 439</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_postings in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="build_postings in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-build-postings.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="build_postings in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="build_postings in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-build-postings.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "build_postings in engine/src/index.rs", "description": "build_postings in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-build-postings.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "build_postings in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-build-postings.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>build_postings in engine/src/index.rs</h1>
+<h2>Signature</h2><pre><code>fn build_postings(&amp;mut self)</code></pre><h2>Source</h2><pre><code>    fn build_postings(&amp;mut self) {
+        let mut offsets = vec![0u32; self.terms.len() + 1];
+        for f in &amp;self.fwd { for (t, _) in decode(f) { if let Some(o) = offsets.get_mut(t as usize + 1) { *o += 1; } } }
+        for i in 1..offsets.len() { offsets[i] += offsets[i - 1]; }
+        let mut next = offsets.clone();
+        let mut entries = vec![(0u32, 0u16); *offsets.last().unwrap_or(&amp;0) as usize];
+        let mut lens = Vec::with_capacity(self.fwd.len());
+        for (i, f) in self.fwd.iter().enumerate() {
+            let mut len = 0;
+            for (t, c) in decode(f) {
+                if (t as usize) &lt; self.terms.len() { entries[next[t as usize] as usize] = (i as u32, c); next[t as usize] += 1; len += c as u32; }
+            }
+            lens.push(len);
+        }
+        let mut symbols: HashMap&lt;String, Vec&lt;u32&gt;&gt; = HashMap::new();
+        for (i, s) in self.symbols.iter().enumerate() { symbols.entry(s.name.to_lowercase()).or_default().push(i as u32); }
+        self.postings = Postings {
+            avg_len: lens.iter().map(|&amp;l| l as f64).sum::&lt;f64&gt;() as f32 / lens.len().max(1) as f32,
+            by_name: self.terms.iter().enumerate().map(|(i, t)| (t.clone(), i as u32)).collect(),
+            offsets, entries, lens, symbols,
+        };
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L284-L305">engine/src/index.rs, lines 284 to 305</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

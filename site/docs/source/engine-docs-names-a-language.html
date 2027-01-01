@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>names_a_language in engine/src/docs.rs | Fenvyr</title>
+<meta name="description" content="names_a_language in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-names-a-language.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="names_a_language in engine/src/docs.rs | Fenvyr">
+<meta property="og:description" content="names_a_language in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-names-a-language.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "names_a_language in engine/src/docs.rs", "description": "names_a_language in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-names-a-language.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "names_a_language in engine/src/docs.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-names-a-language.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>names_a_language in engine/src/docs.rs</h1>
+<h2>Signature</h2><pre><code>fn names_a_language(query: &amp;str) -&gt; bool</code></pre><h2>Source</h2><pre><code>fn names_a_language(query: &amp;str) -&gt; bool {
+    // The ending of a file name, as in b.js:2, names no language.
+    let low = query.to_lowercase().replace(&quot;c++&quot;, &quot;cpp&quot;).replace(&quot;node.js&quot;, &quot;nodejs&quot;);
+    let low = low.split_whitespace().filter(|w| !w.trim_end_matches([&#x27;.&#x27;, &#x27;?&#x27;, &#x27;!&#x27;, &#x27;,&#x27;]).contains(&#x27;.&#x27;)).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot; &quot;);
+    let w: Vec&lt;String&gt; = low.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).map(Into::into).collect();
+    // &quot;go&quot; is an everyday word, so it needs a word before it that makes it the language.
+    let go = w.windows(2).any(|p| p[1] == &quot;go&quot; &amp;&amp; matches!(p[0].as_str(), &quot;in&quot; | &quot;a&quot; | &quot;of&quot; | &quot;with&quot;));
+    w.len() &lt;= 14 &amp;&amp; w.iter().any(|t| if t == &quot;go&quot; { go } else { meant(std::slice::from_ref(t), None).is_some() })
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs">engine/src/docs.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs#L53-L61">engine/src/docs.rs, lines 53 to 61</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-docs.html">engine/src/docs.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

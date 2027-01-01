@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testeverylinefitsthewindow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testeverylinefitsthewindow.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go", "description": "TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testeverylinefitsthewindow.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testeverylinefitsthewindow.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestEveryLineFitsTheWindow in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestEveryLineFitsTheWindow(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestEveryLineFitsTheWindow(t *testing.T) {
+	for _, size := range [][2]int{{80, 24}, {40, 12}, {120, 40}} {
+		f := &amp;fake{reply: `{&quot;hits&quot;:[{&quot;file&quot;:&quot;` + strings.Repeat(&quot;long/&quot;, 40) + `a.go&quot;,&quot;line&quot;:3,&quot;text&quot;:&quot;` + strings.Repeat(&quot;word &quot;, 60) + `&quot;}]}`}
+		m := screen(t, f)
+		m.Update(tea.WindowSizeMsg{Width: size[0], Height: size[1]})
+		enter(m, &quot;/search x&quot;)
+		m.input.SetValue(&quot;/&quot;)
+		m.layout(true)
+		lines := strings.Split(m.View(), &quot;\n&quot;)
+		if len(lines) &gt; size[1] {
+			t.Errorf(&quot;%v: %d lines&quot;, size, len(lines))
+		}
+		for _, l := range lines {
+			if w := ansi.StringWidth(l); w &gt; size[0] {
+				t.Errorf(&quot;%v: line is %d wide: %q&quot;, size, w, ansi.Strip(l))
+			}
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L103-L121">ui/internal/tui/tui_test.go, lines 103 to 121</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

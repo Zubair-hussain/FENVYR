@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing errors: one method, then the next | Fenvyr</title>
+<meta name="description" content="Fixing errors: one method, then the next. engine/src/fix.rs Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-fixing-errors-one-method-then-the-next.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Fixing errors: one method, then the next | Fenvyr">
+<meta property="og:description" content="Fixing errors: one method, then the next. engine/src/fix.rs Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-fixing-errors-one-method-then-the-next.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Fixing errors: one method, then the next", "description": "Fixing errors: one method, then the next. engine/src/fix.rs Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-fixing-errors-one-method-then-the-next.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Fixing errors: one method, then the next", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-fixing-errors-one-method-then-the-next.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Fixing errors: one method, then the next</h1>
+<p><code>engine/src/fix.rs</code></p>
+<p><img src="https://github.com/Zubair-hussain/FENVYR/raw/main/site/diagrams/repair.svg" alt="Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back" loading="lazy"></p>
+<div class=scroll><table><tr><th>Method</th><th>What it does</th><th>Similar in spirit to</th></tr><tr><td><code>compiler</code></td><td>Applies the fix the compiler marked as safe. No model</td><td>IDE quick fixes</td></tr><tr><td><code>patch</code></td><td>Shows the model the error and a few lines around it</td><td>Small patch edits</td></tr><tr><td><code>context</code></td><td>Adds the whole function, related definitions from the index, and the offline guide</td><td>Editors that search the codebase first</td></tr><tr><td><code>loop</code></td><td>The model explains the cause, tries, reads why the try failed, and tries again, three times</td><td>Agents that work in a loop</td></tr></table></div>
+<p>Coding tools such as Claude Code, Codex and Cursor are known for these general ideas. Fenvyr does not contain their code or call their services: every method here is its own, and all of them use the model on your computer.</p>
+<p>After <strong>every</strong> attempt the change is written to disk and checked by the same tool that found the error. It is taken back if:</p>
+<ul><li>the error is still there, or a new one appears in the changed lines</li><li>it deletes working code, or rewrites far more than needed</li><li>it hides the problem, with <code>@ts-ignore</code>, <code>as any</code>, <code>#[allow]</code>, <code>todo!()</code> and similar</li></ul>
+<p>The old version is saved first, so <code>/undo</code> works even after a crash. It refuses to overwrite a file you have edited since.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

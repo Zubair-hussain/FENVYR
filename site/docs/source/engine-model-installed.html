@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>installed in engine/src/model.rs | Fenvyr</title>
+<meta name="description" content="installed in engine/src/model.rs. Installed models, smallest first.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-installed.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="installed in engine/src/model.rs | Fenvyr">
+<meta property="og:description" content="installed in engine/src/model.rs. Installed models, smallest first.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-installed.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "installed in engine/src/model.rs", "description": "installed in engine/src/model.rs. Installed models, smallest first.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-installed.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "installed in engine/src/model.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-installed.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>installed in engine/src/model.rs</h1>
+<p>Installed models, smallest first.</p><h2>Signature</h2><pre><code>pub fn installed() -&gt; Vec&lt;ModelFile&gt;</code></pre><h2>Source</h2><pre><code>pub fn installed() -&gt; Vec&lt;ModelFile&gt; {
+    let mut v: Vec&lt;ModelFile&gt; = std::fs::read_dir(app_dir().join(&quot;models&quot;)).into_iter().flatten().flatten()
+        .filter(|e| e.path().extension().is_some_and(|x| x == &quot;gguf&quot;))
+        .map(|e| ModelFile { name: e.path().file_stem().unwrap_or_default().to_string_lossy().into(), bytes: e.metadata().map_or(0, |m| m.len()), path: e.path() }).collect();
+    v.sort_by_key(|m| m.bytes);
+    v
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L18-L24">engine/src/model.rs, lines 18 to 24</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>image in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="image in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-image.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="image in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="image in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-image.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "image in engine/src/serve.rs", "description": "image in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-image.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "image in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-image.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>image in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>fn image(&amp;mut self, p: &amp;Value, text: &amp;str, from: &amp;[PathBuf], emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn image(&amp;mut self, p: &amp;Value, text: &amp;str, from: &amp;[PathBuf], emit: Emit) -&gt; Result&lt;Value&gt; {
+        let start = Instant::now();
+        let k = create::kit()?;
+        // Both models do not fit on a small graphics card at once.
+        if self.model.take().is_some() { create::settle(); }
+        let size = match from.first() { Some(f) =&gt; create::edit_size(f)?, None =&gt; create::size(p[&quot;shape&quot;].as_str().unwrap_or_else(|| create::shape_in(text)))? };
+        let four_k = p[&quot;four_k&quot;] == true || (from.is_empty() &amp;&amp; regex::Regex::new(r&quot;(?i)\b4k\b&quot;).unwrap().is_match(text));
+        let seed = p[&quot;seed&quot;].as_i64().unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(7, |d| d.subsec_nanos() as i64));
+        let out = create::name_for(text, &quot;png&quot;)?;
+        create::draw(&amp;k, &amp;create::Drawing { prompt: text, size, from, seed, four_k }, &amp;out, &amp;self.cancel, &amp;|s| emit(&quot;progress&quot;, json!(s)))?;
+        let (w, h) = create::dimensions(&amp;out)?;
+        Ok(json!({ &quot;file&quot;: out, &quot;name&quot;: out.file_name().map(|n| n.to_string_lossy()), &quot;width&quot;: w, &quot;height&quot;: h, &quot;seed&quot;: seed, &quot;seconds&quot;: start.elapsed().as_secs_f64(), &quot;from&quot;: from.first(), &quot;as&quot;: &quot;image&quot; }))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L214-L226">engine/src/serve.rs, lines 214 to 226</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

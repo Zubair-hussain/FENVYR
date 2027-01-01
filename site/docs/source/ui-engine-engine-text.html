@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text in ui/internal/engine/engine.go | Fenvyr</title>
+<meta name="description" content="Text in ui/internal/engine/engine.go. Text returns the event&#x27;s data when it is a plain string.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-text.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Text in ui/internal/engine/engine.go | Fenvyr">
+<meta property="og:description" content="Text in ui/internal/engine/engine.go. Text returns the event&#x27;s data when it is a plain string.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-text.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Text in ui/internal/engine/engine.go", "description": "Text in ui/internal/engine/engine.go. Text returns the event's data when it is a plain string.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-text.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Text in ui/internal/engine/engine.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-text.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Text in ui/internal/engine/engine.go</h1>
+<p>Text returns the event&#x27;s data when it is a plain string.</p><h2>Signature</h2><pre><code>func (e Event) Text() string</code></pre><h2>Source</h2><pre><code>func (e Event) Text() string {
+	var s string
+	_ = json.Unmarshal(e.Data, &amp;s)
+	return s
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go#L24-L28">ui/internal/engine/engine.go, lines 24 to 28</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-engine-engine.html">ui/internal/engine/engine.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

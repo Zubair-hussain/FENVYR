@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>parse_rustc in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="parse_rustc in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-parse-rustc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="parse_rustc in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="parse_rustc in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-parse-rustc.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "parse_rustc in engine/src/diag.rs", "description": "parse_rustc in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-parse-rustc.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "parse_rustc in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-parse-rustc.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>parse_rustc in engine/src/diag.rs</h1>
+<h2>Signature</h2><pre><code>fn parse_rustc(line: &amp;str, prefix: &amp;str, dir: &amp;Path) -&gt; Option&lt;Diagnostic&gt;</code></pre><h2>Source</h2><pre><code>fn parse_rustc(line: &amp;str, prefix: &amp;str, dir: &amp;Path) -&gt; Option&lt;Diagnostic&gt; {
+    let v: Value = serde_json::from_str(line).ok()?;
+    let m = &amp;v[&quot;message&quot;];
+    let level = m[&quot;level&quot;].as_str()?;
+    if !matches!(level, &quot;error&quot; | &quot;warning&quot;) { return None; }
+    let span = m[&quot;spans&quot;].as_array()?.iter().find(|s| s[&quot;is_primary&quot;] == true)?;
+    let name = span[&quot;file_name&quot;].as_str()?.replace(&#x27;\\&#x27;, &quot;/&quot;);
+    if Path::new(&amp;name).is_absolute() { return None; }
+    let mut d = diag(&amp;format!(&quot;{prefix}{name}&quot;), span[&quot;line_start&quot;].as_u64()? as u32, span[&quot;column_start&quot;].as_u64()? as u32, level, m[&quot;message&quot;].as_str()?, &quot;cargo&quot;);
+    d.code = m[&quot;code&quot;][&quot;code&quot;].as_str().unwrap_or(&quot;&quot;).into();
+    if let Some(l) = span[&quot;label&quot;].as_str() { d.help = l.into(); }
+    for c in m[&quot;children&quot;].as_array()? {
+        let text = c[&quot;message&quot;].as_str().unwrap_or(&quot;&quot;);
+        if matches!(c[&quot;level&quot;].as_str(), Some(&quot;help&quot; | &quot;note&quot;)) &amp;&amp; !text.starts_with(&#x27;`&#x27;) &amp;&amp; d.help.len() &lt; 400 {
+            if !d.help.is_empty() { d.help.push_str(&quot;; &quot;); }
+            d.help.push_str(text);
+        }
+        if !d.edits.is_empty() { continue; }
+        for s in c[&quot;spans&quot;].as_array().into_iter().flatten() {
+            if s[&quot;suggestion_applicability&quot;] == &quot;MachineApplicable&quot; {
+                let f = s[&quot;file_name&quot;].as_str()?.replace(&#x27;\\&#x27;, &quot;/&quot;);
+                if Path::new(&amp;f).is_absolute() || !dir.join(&amp;f).is_file() { d.edits.clear(); break; }
+                d.edits.push(Edit { file: format!(&quot;{prefix}{f}&quot;), start: s[&quot;byte_start&quot;].as_u64()? as usize, end: s[&quot;byte_end&quot;].as_u64()? as usize, text: s[&quot;suggested_replacement&quot;].as_str()?.into() });
+            }
+        }
+    }
+    Some(d)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L269-L296">engine/src/diag.rs, lines 269 to 296</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

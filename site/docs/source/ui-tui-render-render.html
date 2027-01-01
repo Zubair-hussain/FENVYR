@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>render in ui/internal/tui/render.go | Fenvyr</title>
+<meta name="description" content="render in ui/internal/tui/render.go. render turns an engine result into text for the transcript.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-render.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="render in ui/internal/tui/render.go | Fenvyr">
+<meta property="og:description" content="render in ui/internal/tui/render.go. render turns an engine result into text for the transcript.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-render.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "render in ui/internal/tui/render.go", "description": "render in ui/internal/tui/render.go. render turns an engine result into text for the transcript.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-render.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "render in ui/internal/tui/render.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-render.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>render in ui/internal/tui/render.go</h1>
+<p>render turns an engine result into text for the transcript.</p><h2>Signature</h2><pre><code>func render(method string, raw json.RawMessage, streamed bool) string</code></pre><h2>Source</h2><pre><code>func render(method string, raw json.RawMessage, streamed bool) string {
+	var r result
+	if err := json.Unmarshal(raw, &amp;r); err != nil {
+		return red.Render(&quot;The engine sent something this version cannot read: &quot; + err.Error())
+	}
+	var b strings.Builder
+	p := func(f string, a ...any) { fmt.Fprintf(&amp;b, f+&quot;\n&quot;, a...) }
+	switch method {
+	case &quot;index&quot;:
+		p(&quot;%s %s, %s, %s in %.2fs&quot;, green.Render(&quot;Indexed&quot;), plural(string(r.Files), &quot;file&quot;), plural(fmt.Sprint(r.Lines), &quot;line&quot;), plural(string(r.Symbols), &quot;symbol&quot;), r.Seconds)
+		for i, l := range r.Languages {
+			if i == 8 {
+				break
+			}
+			p(&quot;    %-12v %.0f lines&quot;, l[0], l[1])
+		}
+	case &quot;search&quot;, &quot;find&quot;:
+		for _, h := range r.Hits {
+			p(&quot;%s  %s&quot;, h.place(), clean(h.Text))
+		}
+		if len(r.Hits) == 0 {
+			p(&quot;Nothing found.&quot;)
+		}
+	case &quot;symbol&quot;:
+		var s []struct {
+			place
+			Name, Kind string
+		}
+		_ = json.Unmarshal(r.Symbols, &amp;s)
+		for _, h := range s {
+			p(&quot;%s  %s %s&quot;, h.place, dim.Render(h.Kind), clean(h.Name))
+		}
+		if len(s) == 0 {
+			p(&quot;Nothing found.&quot;)
+		}
+	case &quot;errors&quot;:
+		errs := 0
+		for i, d := range r.Diagnostics {
+			if d.Severity == &quot;error&quot; {
+				errs++
+			}
+			if i &gt;= 40 {
+				continue
+			}
+			p(&quot;%s  %s: %s %s&quot;, d.place, severity(d.Severity), clean(d.Message), dim.Render(clean(d.Code)))
+			if d.Text != &quot;&quot; {
+				p(&quot;    %s&quot;, dim.Render(clean(d.Text)))
+			}
+			if d.Help != &quot;&quot; {
+				p(&quot;    help: %s&quot;, first(d.Help, 2))
+			}
+		}
+		if n := len(r.Diagnostics) - 40; n &gt; 0 {
+			p(&quot;... and %d more&quot;, n)
+		}
+		p(&quot;%s, %s&quot;, bold.Render(many(errs, &quot;error&quot;)), many(len(r.Diagnostics)-errs, &quot;warning&quot;))
+		for _, s := range r.Ran {
+			p(&quot;    %s %s&quot;, green.Render(&quot;checked&quot;), clean(s))
+		}
+		var skipped []string
+// … 84 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L224-L367">ui/internal/tui/render.go, lines 224 to 367</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-render.html">ui/internal/tui/render.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

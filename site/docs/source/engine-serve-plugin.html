@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plugin in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="plugin in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-plugin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="plugin in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="plugin in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-plugin.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "plugin in engine/src/serve.rs", "description": "plugin in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-plugin.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "plugin in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-plugin.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>plugin in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>fn plugin(&amp;mut self, g: &amp;plugin::Plugin, p: &amp;Value, text: &amp;str, start: Instant, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn plugin(&amp;mut self, g: &amp;plugin::Plugin, p: &amp;Value, text: &amp;str, start: Instant, emit: Emit) -&gt; Result&lt;Value&gt; {
+        match g.about.kind.as_str() {
+            &quot;audit&quot; =&gt; {
+                self.refresh(emit)?;
+                // /sightaud runs the rules of every audit plugin that is on. Another audit command runs its own.
+                let mut rules = vec![];
+                for q in plugin::all().iter().filter(|q| q.on &amp;&amp; q.about.kind == &quot;audit&quot; &amp;&amp; (g.about.name == &quot;sightaud&quot; || q.about.name == g.about.name)) { rules.extend(audit::parse(&amp;q.rules_json)?); }
+                let a = audit::audit(&amp;rules, &amp;self.root, self.ix.as_ref().unwrap(), Some(text), p[&quot;tests&quot;] == true)?;
+                if a.files == 0 { bail!(&quot;there are no source files in {}&quot;, if text.is_empty() { &quot;this folder&quot; } else { text }); }
+                let mut v = json!(a);
+                match p[&quot;format&quot;].as_str() { Some(&quot;md&quot;) =&gt; v[&quot;markdown&quot;] = json!(audit::markdown(&amp;a)), Some(&quot;sarif&quot;) =&gt; v[&quot;sarif&quot;] = audit::sarif(&amp;a, &amp;rules), _ =&gt; {} }
+                v[&quot;seconds&quot;] = json!(start.elapsed().as_secs_f64());
+                v[&quot;as&quot;] = json!(&quot;sightaud&quot;);
+                Ok(v)
+            }
+            &quot;prompt&quot; =&gt; {
+                self.refresh(emit)?;
+                let mut prompt = g.about.prompt.replace(&quot;{text}&quot;, text);
+                let mut sources = vec![];
+                if prompt.contains(&quot;{file}&quot;) {
+                    let (f, _) = self.place(&amp;format!(&quot;{}:1&quot;, text.trim())).with_context(|| format!(&quot;name a source file in this project, such as: /{} src/main.rs&quot;, g.about.command))?;
+                    let src = read_text(&amp;self.root.join(&amp;f))?;
+                    let shown: String = src.lines().enumerate().map(|(i, l)| format!(&quot;{} {l}\n&quot;, i + 1)).collect::&lt;String&gt;().chars().take(14000).collect();
+                    if shown.len() &lt; src.len() { emit(&quot;progress&quot;, json!(&quot;the file is long: only its first part is read&quot;)); }
+                    prompt = prompt.replace(&quot;{file}&quot;, &amp;format!(&quot;{f}, with line numbers:\n```\n{shown}```&quot;));
+                    sources.push(f);
+                }
+                self.load_model(p, emit)?;
+                let system = if g.about.system.is_empty() { &quot;You are Fenvyr, a careful assistant that runs on the user&#x27;s own computer.&quot; } else { &amp;g.about.system };
+                let (a, u) = self.say(system, prompt, 700, emit)?;
+                Ok(json!({ &quot;answer&quot;: a, &quot;sources&quot;: sources, &quot;usage&quot;: u, &quot;as&quot;: &quot;ask&quot; }))
+            }
+            _ =&gt; {
+                let dir = g.dir.to_string_lossy().replace(&#x27;\\&#x27;, &quot;/&quot;);
+                let argv: Vec&lt;String&gt; = g.about.run.iter().map(|a| a.replace(&quot;{plugin}&quot;, &amp;dir)).collect();
+                let exe = if Path::new(&amp;argv[0]).is_absolute() { PathBuf::from(&amp;argv[0]) } else { crate::proc::which(&amp;argv[0]).with_context(|| format!(&quot;the plugin needs {}, which is not installed&quot;, argv[0]))? };
+                emit(&quot;progress&quot;, json!(format!(&quot;running the plugin {}&quot;, g.about.name)));
+                let o = crate::proc::run(std::process::Command::new(exe).args(&amp;argv[1..]), &amp;self.root, Some(&amp;json!({ &quot;text&quot;: text, &quot;root&quot;: self.root }).to_string()), std::time::Duration::from_secs(300))?;
+                if o.timed_out { bail!(&quot;the plugin took longer than 5 minutes&quot;); }
+                if !o.ok { bail!(&quot;the plugin failed: {}&quot;, o.stderr.trim().chars().take(600).collect::&lt;String&gt;()); }
+                Ok(json!({ &quot;answer&quot;: o.stdout.trim(), &quot;sources&quot;: [], &quot;as&quot;: &quot;ask&quot; }))
+            }
+        }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L130-L173">engine/src/serve.rs, lines 130 to 173</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

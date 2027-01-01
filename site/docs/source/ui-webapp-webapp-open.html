@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open in ui/internal/webapp/webapp.go | Fenvyr</title>
+<meta name="description" content="open in ui/internal/webapp/webapp.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-open.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="open in ui/internal/webapp/webapp.go | Fenvyr">
+<meta property="og:description" content="open in ui/internal/webapp/webapp.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-open.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "open in ui/internal/webapp/webapp.go", "description": "open in ui/internal/webapp/webapp.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-open.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "open in ui/internal/webapp/webapp.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-open.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>open in ui/internal/webapp/webapp.go</h1>
+<h2>Signature</h2><pre><code>func (a *App) open(root string) error</code></pre><h2>Source</h2><pre><code>func (a *App) open(root string) error {
+	root = strings.Trim(strings.TrimSpace(root), `&quot;`)
+	if !filepath.IsAbs(root) {
+		return errors.New(`write the full path of the folder, such as C:\code\shop`)
+	}
+	root = filepath.Clean(root)
+	if st, err := os.Stat(root); err != nil || !st.IsDir() {
+		return fmt.Errorf(&quot;there is no folder at %s&quot;, root)
+	}
+	e, err := a.start(root)
+	if err != nil {
+		return err
+	}
+	a.mu.Lock()
+	old := a.engine
+	a.engine, a.root = e, root
+	a.mu.Unlock()
+	old.Cancel()
+	if c, ok := old.(interface{ Close() }); ok {
+		c.Close()
+	}
+	remember(root)
+	return nil
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L62-L85">ui/internal/webapp/webapp.go, lines 62 to 85</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp.html">ui/internal/webapp/webapp.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

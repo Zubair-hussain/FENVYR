@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>run in engine/src/main.rs | Fenvyr</title>
+<meta name="description" content="run in engine/src/main.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-run.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="run in engine/src/main.rs | Fenvyr">
+<meta property="og:description" content="run in engine/src/main.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-run.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "run in engine/src/main.rs", "description": "run in engine/src/main.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-run.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "run in engine/src/main.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-run.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>run in engine/src/main.rs</h1>
+<h2>Signature</h2><pre><code>fn run(args: Vec&lt;String&gt;) -&gt; anyhow::Result&lt;i32&gt;</code></pre><h2>Source</h2><pre><code>fn run(args: Vec&lt;String&gt;) -&gt; anyhow::Result&lt;i32&gt; {
+    let (mut root, mut as_json, mut words, mut p) = (&quot;.&quot;.to_string(), false, Vec::&lt;String&gt;::new(), Map::new());
+    let mut it = args.into_iter();
+    while let Some(a) = it.next() {
+        let mut val = |name: &amp;str| it.next().ok_or_else(|| anyhow::anyhow!(&quot;{name} needs a value&quot;));
+        match a.as_str() {
+            &quot;--root&quot; =&gt; root = val(&quot;--root&quot;)?,
+            &quot;--json&quot; =&gt; as_json = true,
+            &quot;--limit&quot; =&gt; { p.insert(&quot;limit&quot;.into(), val(&quot;--limit&quot;)?.parse::&lt;u64&gt;().map_err(|_| anyhow::anyhow!(&quot;--limit needs a number&quot;))?.into()); }
+            &quot;--seconds&quot; | &quot;--seed&quot; =&gt; { p.insert(a[2..].into(), val(&amp;a)?.parse::&lt;i64&gt;().map_err(|_| anyhow::anyhow!(&quot;{a} needs a number&quot;))?.into()); }
+            &quot;--shape&quot; | &quot;--music&quot; | &quot;--pictures&quot; | &quot;--model&quot; | &quot;--methods&quot; | &quot;--run&quot; | &quot;--at&quot; | &quot;--format&quot; | &quot;--fail-on&quot; | &quot;--add&quot; =&gt; { let v = val(&amp;a)?; p.insert(a[2..].replace(&#x27;-&#x27;, &quot;_&quot;), v.into()); }
+            &quot;--four-k&quot; | &quot;--no-captions&quot; | &quot;--regex&quot; | &quot;--all&quot; | &quot;--tests&quot; | &quot;--no-model&quot; =&gt; { p.insert(a[2..].replace(&#x27;-&#x27;, &quot;_&quot;), true.into()); }
+            &quot;-h&quot; | &quot;--help&quot; | &quot;help&quot; =&gt; { out!(&quot;\n&quot;, &quot;{HELP}&quot;); return Ok(0); }
+            &quot;--version&quot; =&gt; { out!(&quot;\n&quot;, &quot;fenvyr-engine {}&quot;, env!(&quot;CARGO_PKG_VERSION&quot;)); return Ok(0); }
+            s if s.starts_with(&quot;--&quot;) =&gt; anyhow::bail!(&quot;unknown option {s}. Run with --help to see them all&quot;),
+            _ =&gt; words.push(a),
+        }
+    }
+    if words.is_empty() { out!(&quot;\n&quot;, &quot;{HELP}&quot;); return Ok(0); }
+    let cmd = words.remove(0);
+    let mut text = words.join(&quot; &quot;);
+    if text == &quot;-&quot; { text.clear(); std::io::stdin().read_to_string(&amp;mut text)?; }
+    p.insert(&quot;text&quot;.into(), text.into());
+    let mut engine = serve::Engine::new(&amp;root, Arc::new(AtomicBool::new(false)))?;
+    if cmd == &quot;serve&quot; { return serve::serve(engine).map(|_| 0); }
+
+    let quiet = as_json;
+    let (streamed, told) = (AtomicBool::new(false), AtomicBool::new(false));
+    let r = engine.call(&amp;cmd, &amp;Value::Object(p.clone()), &amp;|event, v| match event {
+        &quot;progress&quot; if !quiet =&gt; note!(&quot;  {}&quot;, v.as_str().unwrap_or(&quot;&quot;)),
+        &quot;facts&quot; if !quiet =&gt; { out!(&quot;&quot;, &quot;{}&quot;, render(&quot;facts&quot;, &amp;v, &amp;p, false)); told.store(true, Ordering::Relaxed); }
+        &quot;token&quot; if !quiet &amp;&amp; !streamed.load(Ordering::Relaxed) &amp;&amp; told.load(Ordering::Relaxed) =&gt; { out!(&quot;&quot;, &quot;The model&#x27;s view (it can be wrong):\n{}&quot;, v.as_str().unwrap_or(&quot;&quot;)); streamed.store(true, Ordering::Relaxed); }
+        &quot;token&quot; if !quiet =&gt; { out!(&quot;&quot;, &quot;{}&quot;, v.as_str().unwrap_or(&quot;&quot;)); streamed.store(true, Ordering::Relaxed); }
+        _ =&gt; {}
+    })?;
+    if as_json { out!(&quot;\n&quot;, &quot;{}&quot;, serde_json::to_string_pretty(&amp;r)?); } else { out!(&quot;&quot;, &quot;{}&quot;, render(r[&quot;as&quot;].as_str().unwrap_or(&amp;cmd), &amp;r, &amp;p, streamed.load(Ordering::Relaxed))); }
+
+    Ok(match cmd.as_str() {
+        &quot;errors&quot; =&gt; r[&quot;diagnostics&quot;].as_array().is_some_and(|a| a.iter().any(|d| d[&quot;severity&quot;] == &quot;error&quot;)) as i32,
+        &quot;fix&quot; =&gt; (r[&quot;fixed&quot;] != r[&quot;total&quot;]) as i32,
+        _ if r[&quot;as&quot;] == &quot;sightaud&quot; =&gt; p.get(&quot;fail_on&quot;).and_then(|s| s.as_str()).is_some_and(|s| r[&quot;findings&quot;].as_array().is_some_and(|a| a.iter().any(|f| audit::rank(f[&quot;severity&quot;].as_str().unwrap_or(&quot;&quot;)) &lt;= audit::rank(s)))) as i32,
+        _ =&gt; 0,
+    })
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L60-L103">engine/src/main.rs, lines 60 to 103</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-main.html">engine/src/main.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

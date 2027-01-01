@@ -7,3 +7,6 @@
 site/run/** -text linguist-vendored
 # The original manuals, not code of this project
 docs/languages/** linguist-documentation
+# Made by scripts/build_docs.py
+docs/reference/** linguist-documentation
+site/docs/** linguist-documentation

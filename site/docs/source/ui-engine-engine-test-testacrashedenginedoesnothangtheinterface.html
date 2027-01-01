@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestACrashedEngineDoesNotHangTheInterface in… | Fenvyr</title>
+<meta name="description" content="TestACrashedEngineDoesNotHangTheInterface in ui/internal/engine/engine_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testacrashedenginedoesnothangtheinterface.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestACrashedEngineDoesNotHangTheInterface in… | Fenvyr">
+<meta property="og:description" content="TestACrashedEngineDoesNotHangTheInterface in ui/internal/engine/engine_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testacrashedenginedoesnothangtheinterface.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestACrashedEngineDoesNotHangTheInterface in…", "description": "TestACrashedEngineDoesNotHangTheInterface in ui/internal/engine/engine_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testacrashedenginedoesnothangtheinterface.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestACrashedEngineDoesNotHangTheInterface in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-test-testacrashedenginedoesnothangtheinterface.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestACrashedEngineDoesNotHangTheInterface in…</h1>
+<h2>Signature</h2><pre><code>func TestACrashedEngineDoesNotHangTheInterface(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestACrashedEngineDoesNotHangTheInterface(t *testing.T) {
+	c := fake(t)
+	if _, err := c.Call(&quot;die&quot;, nil, nil); err == nil {
+		t.Fatal(&quot;expected an error&quot;)
+	}
+	if _, err := c.Call(&quot;echo&quot;, nil, nil); err == nil {
+		t.Fatal(&quot;expected later calls to fail too&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine_test.go#L78-L86">ui/internal/engine/engine_test.go, lines 78 to 86</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-engine-engine-test.html">ui/internal/engine/engine_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

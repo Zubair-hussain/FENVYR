@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>compiler in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="compiler in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-compiler.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="compiler in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="compiler in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-compiler.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "compiler in engine/src/fix.rs", "description": "compiler in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-compiler.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "compiler in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-compiler.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>compiler in engine/src/fix.rs</h1>
+<h2>Signature</h2><pre><code>fn compiler(&amp;self, t: &amp;Diagnostic, goal: &amp;Goal) -&gt; Result&lt;(String, String, String)&gt;</code></pre><h2>Source</h2><pre><code>    fn compiler(&amp;self, t: &amp;Diagnostic, goal: &amp;Goal) -&gt; Result&lt;(String, String, String)&gt; {
+        let mut files: HashMap&lt;&amp;str, Vec&lt;&amp;Edit&gt;&gt; = HashMap::new();
+        for e in &amp;t.edits { files.entry(&amp;e.file).or_default().push(e); }
+        let mut changes = vec![];
+        for (f, mut edits) in files {
+            let old = std::fs::read(self.root.join(f))?;
+            let mut new = old.clone();
+            edits.sort_by_key(|e| std::cmp::Reverse(e.start));
+            for e in edits {
+                if e.start &gt; e.end || e.end &gt; new.len() { bail!(&quot;the compiler&#x27;s fix does not match the file any more&quot;); }
+                new.splice(e.start..e.end, e.text.bytes());
+            }
+            changes.push((f.to_string(), old, new));
+        }
+        self.try_change(t, goal, changes, None)
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L113-L128">engine/src/fix.rs, lines 113 to 128</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

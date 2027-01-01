@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the tests yourself | Fenvyr</title>
+<meta name="description" content="Run the tests yourself. Each change also goes through these tests on Windows, macOS and Ubuntu, and through Fenvyr&#x27;s own security audit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/testing-run-the-tests-yourself.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Run the tests yourself | Fenvyr">
+<meta property="og:description" content="Run the tests yourself. Each change also goes through these tests on Windows, macOS and Ubuntu, and through Fenvyr&#x27;s own security audit.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/testing-run-the-tests-yourself.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Run the tests yourself", "description": "Run the tests yourself. Each change also goes through these tests on Windows, macOS and Ubuntu, and through Fenvyr's own security audit.", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/testing-run-the-tests-yourself.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Run the tests yourself", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/testing-run-the-tests-yourself.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Run the tests yourself</h1>
+<div class=scroll><table><tr><th>Part</th><th>Command</th></tr><tr><td>Engine</td><td><code>cd engine &amp;&amp; cargo test</code></td></tr><tr><td>Interface</td><td><code>cd ui &amp;&amp; go test ./...</code></td></tr><tr><td>The programs together</td><td><code>sh scripts/try.sh</code></td></tr><tr><td>Website</td><td><code>node site/build.mjs &amp;&amp; python site/test.py</code></td></tr></table></div>
+<p>Each change also goes through these tests on Windows, macOS and Ubuntu, and through <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/.github/workflows/security.yml">Fenvyr's own security audit</a>.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TESTING.md">Source of this page: docs/TESTING.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

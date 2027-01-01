@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>serve in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="serve in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-serve.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="serve in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="serve in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-serve.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "serve in engine/src/serve.rs", "description": "serve in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-serve.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "serve in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-serve.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>serve in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>pub fn serve(mut engine: Engine) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>pub fn serve(mut engine: Engine) -&gt; Result&lt;()&gt; {
+    let cancel = engine.cancel.clone();
+    let out = Arc::new(Mutex::new(std::io::stdout()));
+    let write = |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, &quot;{v}&quot;); let _ = o.flush(); };
+    let (tx, rx) = std::sync::mpsc::channel::&lt;Value&gt;();
+    // Reading on its own thread lets &quot;cancel&quot; arrive while a call is running.
+    let stop = cancel.clone();
+    std::thread::spawn(move || {
+        for line in std::io::stdin().lock().lines().map_while(|l| l.ok()) {
+            match serde_json::from_str::&lt;Value&gt;(&amp;line) {
+                Ok(v) if v[&quot;method&quot;] == &quot;cancel&quot; =&gt; stop.store(true, Ordering::Relaxed),
+                Ok(v) =&gt; { if tx.send(v).is_err() { break; } }
+                Err(e) =&gt; { let _ = tx.send(json!({ &quot;id&quot;: null, &quot;bad&quot;: e.to_string() })); }
+            }
+        }
+        stop.store(true, Ordering::Relaxed);
+    });
+    for req in rx {
+        cancel.store(false, Ordering::Relaxed);
+        let id = req[&quot;id&quot;].clone();
+        if let Some(b) = req[&quot;bad&quot;].as_str() { write(json!({ &quot;id&quot;: id, &quot;error&quot;: format!(&quot;that is not valid JSON: {b}&quot;) })); continue; }
+        let emit = |e: &amp;str, v: Value| write(json!({ &quot;id&quot;: id, &quot;event&quot;: e, &quot;data&quot;: v }));
+        // One bad file must not end the session.
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| engine.call(req[&quot;method&quot;].as_str().unwrap_or(&quot;&quot;), &amp;req[&quot;params&quot;], &amp;emit)));
+        match r {
+            Ok(Ok(v)) =&gt; write(json!({ &quot;id&quot;: id, &quot;result&quot;: v })),
+            Ok(Err(e)) =&gt; write(json!({ &quot;id&quot;: id, &quot;error&quot;: format!(&quot;{e:#}&quot;) })),
+            Err(_) =&gt; { engine.ix = None; write(json!({ &quot;id&quot;: id, &quot;error&quot;: &quot;the engine hit a bug on this request. It is still running&quot; })) }
+        }
+    }
+    Ok(())
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L441-L472">engine/src/serve.rs, lines 441 to 472</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

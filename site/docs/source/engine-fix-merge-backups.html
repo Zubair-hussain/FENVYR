@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>merge_backups in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="merge_backups in engine/src/fix.rs. Makes several steps one undoable change.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-merge-backups.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="merge_backups in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="merge_backups in engine/src/fix.rs. Makes several steps one undoable change.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-merge-backups.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "merge_backups in engine/src/fix.rs", "description": "merge_backups in engine/src/fix.rs. Makes several steps one undoable change.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-merge-backups.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "merge_backups in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-merge-backups.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>merge_backups in engine/src/fix.rs</h1>
+<p>Makes several steps one undoable change.</p><h2>Signature</h2><pre><code>pub fn merge_backups(root: &amp;Path, originals: &amp;[(String, Vec&lt;u8&gt;)], since: &amp;[std::path::PathBuf]) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>pub fn merge_backups(root: &amp;Path, originals: &amp;[(String, Vec&lt;u8&gt;)], since: &amp;[std::path::PathBuf]) -&gt; Result&lt;()&gt; {
+    let changes = originals.iter().map(|(f, old)| Ok((f.clone(), old.clone(), std::fs::read(root.join(f))?))).collect::&lt;Result&lt;Vec&lt;_&gt;&gt;&gt;()?;
+    Backup::save(root, &amp;changes)?;
+    for d in since { let _ = std::fs::remove_dir_all(d); }
+    Ok(())
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L303-L308">engine/src/fix.rs, lines 303 to 308</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

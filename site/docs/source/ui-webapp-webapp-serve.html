@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serve in ui/internal/webapp/webapp.go | Fenvyr</title>
+<meta name="description" content="Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends. ready receives the address to open.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Serve in ui/internal/webapp/webapp.go | Fenvyr">
+<meta property="og:description" content="Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends. ready receives the address to open.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Serve in ui/internal/webapp/webapp.go", "description": "Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends. ready receives the address to open.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Serve in ui/internal/webapp/webapp.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Serve in ui/internal/webapp/webapp.go</h1>
+<p>Serve runs until ctx ends. ready receives the address to open.</p><h2>Signature</h2><pre><code>func Serve(ctx context.Context, a *App, port string, ready func(url string)) error</code></pre><h2>Source</h2><pre><code>func Serve(ctx context.Context, a *App, port string, ready func(url string)) error {
+	l, err := net.Listen(&quot;tcp&quot;, net.JoinHostPort(&quot;127.0.0.1&quot;, port))
+	if err != nil {
+		return err
+	}
+	b := make([]byte, 24)
+	if _, err := rand.Read(b); err != nil {
+		return err
+	}
+	key, host := hex.EncodeToString(b), l.Addr().String()
+	srv := &amp;http.Server{Handler: Handler(a, host, key), ReadHeaderTimeout: 5 * time.Second}
+	go func() {
+		&lt;-ctx.Done()
+		_ = srv.Close()
+	}()
+	// After the #, so the key is never part of a request or a log.
+	ready(&quot;http://&quot; + host + &quot;/#&quot; + key)
+	if err := srv.Serve(l); !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	return nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L303-L324">ui/internal/webapp/webapp.go, lines 303 to 324</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp.html">ui/internal/webapp/webapp.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

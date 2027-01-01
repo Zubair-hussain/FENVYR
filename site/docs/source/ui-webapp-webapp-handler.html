@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handler in ui/internal/webapp/webapp.go | Fenvyr</title>
+<meta name="description" content="Handler in ui/internal/webapp/webapp.go. Handler checks every request twice. Its one-time code (see sign.go) stops other programs and web pages from using the…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-handler.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Handler in ui/internal/webapp/webapp.go | Fenvyr">
+<meta property="og:description" content="Handler in ui/internal/webapp/webapp.go. Handler checks every request twice. Its one-time code (see sign.go) stops other programs and web pages from using the…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-handler.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Handler in ui/internal/webapp/webapp.go", "description": "Handler in ui/internal/webapp/webapp.go. Handler checks every request twice. Its one-time code (see sign.go) stops other programs and web pages from using the…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-handler.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Handler in ui/internal/webapp/webapp.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-handler.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Handler in ui/internal/webapp/webapp.go</h1>
+<p>Handler checks every request twice. Its one-time code (see sign.go) stops other programs and web pages from using the engine; the host check stops a website from pointing its own name at this address.</p><h2>Signature</h2><pre><code>func Handler(a *App, host, key string) http.Handler</code></pre><h2>Source</h2><pre><code>func Handler(a *App, host, key string) http.Handler {
+	mux, guard := http.NewServeMux(), newGuard(key)
+	for path, kind := range map[string]string{&quot;index.html&quot;: &quot;text/html&quot;, &quot;app.css&quot;: &quot;text/css&quot;, &quot;app.js&quot;: &quot;text/javascript&quot;} {
+		body, _ := files.ReadFile(path)
+		at := &quot;GET /&quot; + path
+		if path == &quot;index.html&quot; {
+			at = &quot;GET /{$}&quot;
+		}
+		mux.HandleFunc(at, func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set(&quot;Content-Type&quot;, kind+&quot;; charset=utf-8&quot;)
+			_, _ = w.Write(body)
+		})
+	}
+	handle := func(at string, h http.HandlerFunc) {
+		mux.HandleFunc(at, func(w http.ResponseWriter, r *http.Request) {
+			if err := guard.check(w, r); err != nil {
+				http.Error(w, err.Error(), http.StatusForbidden)
+				return
+			}
+			h(w, r)
+		})
+	}
+	handle(&quot;GET /api/home&quot;, func(w http.ResponseWriter, _ *http.Request) {
+		_, root := a.now()
+		send(w, map[string]any{&quot;root&quot;: root, &quot;projects&quot;: projects(), &quot;chats&quot;: chats(), &quot;gallery&quot;: gallery()})
+	})
+	handle(&quot;POST /api/open&quot;, func(w http.ResponseWriter, r *http.Request) {
+		var req struct{ Path string }
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1&lt;&lt;16)).Decode(&amp;req); err != nil {
+			fail(w, err)
+			return
+		}
+		if err := a.open(req.Path); err != nil {
+			fail(w, err)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	handle(&quot;GET /api/chat/{id}&quot;, func(w http.ResponseWriter, r *http.Request) {
+		path, err := chatPath(r.PathValue(&quot;id&quot;))
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		b, err := os.ReadFile(path)
+		if err != nil {
+			http.Error(w, &quot;that chat is not there any more&quot;, http.StatusNotFound)
+			return
+		}
+		w.Header().Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+		_, _ = w.Write(b)
+	})
+	handle(&quot;PUT /api/chat/{id}&quot;, func(w http.ResponseWriter, r *http.Request) {
+		var c chat
+		path, err := chatPath(r.PathValue(&quot;id&quot;))
+		if err == nil {
+			err = json.NewDecoder(http.MaxBytesReader(w, r.Body, 16&lt;&lt;20)).Decode(&amp;c)
+		}
+		if err == nil {
+			c.ID, c.Updated = r.PathValue(&quot;id&quot;), time.Now()
+// … 115 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L109-L283">ui/internal/webapp/webapp.go, lines 109 to 283</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp.html">ui/internal/webapp/webapp.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

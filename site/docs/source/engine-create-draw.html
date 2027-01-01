@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>draw in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="draw in engine/src/create.rs. Draws a new picture, or changes the ones in `from`.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-draw.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="draw in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="draw in engine/src/create.rs. Draws a new picture, or changes the ones in `from`.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-draw.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "draw in engine/src/create.rs", "description": "draw in engine/src/create.rs. Draws a new picture, or changes the ones in `from`.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-draw.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "draw in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-draw.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>draw in engine/src/create.rs</h1>
+<p>Draws a new picture, or changes the ones in `from`.</p><h2>Signature</h2><pre><code>pub fn draw(k: &amp;Kit, d: &amp;Drawing, out: &amp;Path, cancel: &amp;AtomicBool, progress: Progress) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>pub fn draw(k: &amp;Kit, d: &amp;Drawing, out: &amp;Path, cancel: &amp;AtomicBool, progress: Progress) -&gt; Result&lt;()&gt; {
+    static STEP: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;(\d+)/(\d+)\s+-\s+([\d.]+\s*(?:s/it|it/s))&quot;).unwrap());
+    let part = out.with_extension(&quot;part.png&quot;);
+    let device = backend(&amp;k.exe);
+    // Windows resets a card that hangs. A second try then hands work over one piece
+    // at a time and leaves 0.9 GB of the card&#x27;s memory to other programs.
+    for turn in 0..2 {
+        let mut c = Command::new(&amp;k.exe);
+        if turn &gt; 0 { c.env(&quot;GGML_VK_SERIALIZE_SUBMISSIONS&quot;, &quot;1&quot;).env(&quot;GGML_VK_DISABLE_ASYNC&quot;, &quot;1&quot;); }
+        c.arg(&quot;--diffusion-model&quot;).arg(&amp;k.draw).arg(&quot;--vae&quot;).arg(&amp;k.vae).arg(&quot;--llm&quot;).arg(&amp;k.text)
+            .args([&quot;--cfg-scale&quot;, &quot;1.0&quot;, &quot;--steps&quot;, &quot;4&quot;, &quot;--offload-to-cpu&quot;, &quot;--diffusion-fa&quot;, &quot;--vae-tiling&quot;, &quot;-W&quot;, &amp;d.size.0.to_string(), &quot;-H&quot;, &amp;d.size.1.to_string(), &quot;-s&quot;, &amp;d.seed.to_string()]);
+        if turn &gt; 0 { c.args([&quot;--disable-prefetch&quot;, &quot;--max-vram&quot;, &quot;-0.9&quot;]); }
+        if let Some(b) = &amp;device { c.args([&quot;--backend&quot;, b]); }
+        for f in d.from { c.arg(&quot;-r&quot;).arg(f); }
+        c.arg(&quot;-p&quot;).arg(d.prompt).arg(&quot;-o&quot;).arg(&amp;part);
+        progress(if turn &gt; 0 { &quot;trying again, more gently&quot; } else if d.from.is_empty() { &quot;loading the picture model&quot; } else { &quot;reading the picture&quot; });
+        let drawn = std::cell::Cell::new(false);
+        let r = follow(&amp;mut c, Duration::from_secs(1800), cancel, &amp;mut |l| {
+            if l.contains(&quot;sampling started&quot;) { progress(&quot;drawing, step 1 of 4&quot;); }
+            // Loading and the tiles of the finished picture print the same kind of line.
+            if let Some(m) = STEP.captures(l) {
+                // A line comes when a step is done, so the next one is running.
+                if &amp;m[2] == &quot;4&quot; { match &amp;m[1] { &quot;1&quot; =&gt; progress(&quot;drawing, step 2 of 4&quot;), &quot;2&quot; =&gt; progress(&quot;drawing, step 3 of 4&quot;), &quot;3&quot; =&gt; progress(&quot;drawing, step 4 of 4&quot;), _ =&gt; drawn.set(true) } }
+                else if drawn.get() { progress(&amp;format!(&quot;turning it into pixels, {} of {}&quot;, &amp;m[1], &amp;m[2])); }
+            }
+        });
+        let Err(e) = r else { break };
+        let _ = std::fs::remove_file(&amp;part);
+        if !card_stopped(&amp;e.to_string()) || cancel.load(Ordering::Relaxed) { return Err(e); }
+        if turn &gt; 0 { bail!(&quot;the graphics card stopped twice while drawing. Close other programs that use it, such as games, videos and browser tabs, and try again. If it keeps stopping, restart the computer&quot;); }
+        progress(&quot;the graphics card stopped, waiting a moment&quot;);
+        std::thread::sleep(Duration::from_secs(6));
+    }
+    settle();
+    if !part.is_file() { bail!(&quot;the picture model finished without writing a picture&quot;); }
+    if d.four_k {
+        progress(&quot;enlarging to 4K&quot;);
+        let long = if d.size.0 &gt;= d.size.1 { &quot;3840:-2&quot; } else { &quot;-2:3840&quot; };
+        let big = out.with_extension(&quot;4k.png&quot;);
+        follow(Command::new(ffmpeg()?).args([&quot;-y&quot;, &quot;-loglevel&quot;, &quot;error&quot;, &quot;-i&quot;]).arg(&amp;part).args([&quot;-vf&quot;, &amp;format!(&quot;scale={long}:flags=lanczos,unsharp=5:5:0.45:5:5:0&quot;), &quot;-frames:v&quot;, &quot;1&quot;]).arg(&amp;big), Duration::from_secs(120), cancel, &amp;mut |_| {})?;
+        std::fs::rename(&amp;big, out)?;
+        let _ = std::fs::remove_file(&amp;part);
+    } else { std::fs::rename(&amp;part, out)?; }
+    Ok(())
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L137-L181">engine/src/create.rs, lines 137 to 181</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

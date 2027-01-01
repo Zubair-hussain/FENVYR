@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>go_imports in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="go_imports in engine/src/fix.rs. Adds missing standard library imports. The model only sees part of the file, so it cannot do this itself, and Go refuses to build…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-go-imports.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="go_imports in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="go_imports in engine/src/fix.rs. Adds missing standard library imports. The model only sees part of the file, so it cannot do this itself, and Go refuses to build…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-go-imports.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "go_imports in engine/src/fix.rs", "description": "go_imports in engine/src/fix.rs. Adds missing standard library imports. The model only sees part of the file, so it cannot do this itself, and Go refuses to build…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-go-imports.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "go_imports in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-go-imports.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>go_imports in engine/src/fix.rs</h1>
+<p>Adds missing standard library imports. The model only sees part of the file, so it cannot do this itself, and Go refuses to build without them.</p><h2>Signature</h2><pre><code>fn go_imports(src: &amp;str, eol: &amp;str) -&gt; String</code></pre><h2>Source</h2><pre><code>fn go_imports(src: &amp;str, eol: &amp;str) -&gt; String {
+    const STD: &amp;[&amp;str] = &amp;[&quot;bufio&quot;, &quot;bytes&quot;, &quot;context&quot;, &quot;encoding/json&quot;, &quot;errors&quot;, &quot;fmt&quot;, &quot;io&quot;, &quot;log&quot;, &quot;maps&quot;, &quot;math&quot;, &quot;net/http&quot;, &quot;os&quot;, &quot;path/filepath&quot;, &quot;slices&quot;, &quot;sort&quot;, &quot;strconv&quot;, &quot;strings&quot;, &quot;sync&quot;, &quot;time&quot;, &quot;unicode&quot;, &quot;unicode/utf8&quot;];
+    let code = lex(src.as_bytes(), Lang::Go).mask(src.as_bytes(), &amp;[Kind::Code]);
+    let missing: Vec&lt;String&gt; = STD.iter().filter(|p| {
+        let name = p.rsplit(&#x27;/&#x27;).next().unwrap_or(p);
+        let used = Regex::new(&amp;format!(r&quot;(?:^|[^\w.]){name}\.[A-Z]&quot;)).unwrap().is_match(&amp;code);
+        let local = Regex::new(&amp;format!(r&quot;\b{name}\b\s*(?::=|,|=[^=]|\s[\w*\[])&quot;)).unwrap().is_match(&amp;code);
+        used &amp;&amp; !local &amp;&amp; !src.contains(&amp;format!(&quot;\&quot;{p}\&quot;&quot;))
+    }).map(|p| format!(&quot;\&quot;{p}\&quot;&quot;)).collect();
+    if missing.is_empty() { return src.to_string(); }
+    if let Some(i) = src.find(&quot;import (&quot;) {
+        let at = i + &quot;import (&quot;.len();
+        return format!(&quot;{}{}{}&quot;, &amp;src[..at], missing.iter().map(|m| format!(&quot;{eol}\t{m}&quot;)).collect::&lt;String&gt;(), &amp;src[at..]);
+    }
+    let Some(m) = Regex::new(r&quot;(?m)^package \w+[^\r\n]*&quot;).unwrap().find(src) else { return src.to_string() };
+    let add = if missing.len() == 1 { format!(&quot;{eol}{eol}import {}&quot;, missing[0]) } else { format!(&quot;{eol}{eol}import ({}{eol})&quot;, missing.iter().map(|m| format!(&quot;{eol}\t{m}&quot;)).collect::&lt;String&gt;()) };
+    format!(&quot;{}{add}{}&quot;, &amp;src[..m.end()], &amp;src[m.end()..])
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L375-L392">engine/src/fix.rs, lines 375 to 392</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

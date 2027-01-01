@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>guide in engine/src/docs.rs | Fenvyr</title>
+<meta name="description" content="guide in engine/src/docs.rs. Guide entries whose key appears in the error text, best match first.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="guide in engine/src/docs.rs | Fenvyr">
+<meta property="og:description" content="guide in engine/src/docs.rs. Guide entries whose key appears in the error text, best match first.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-guide.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "guide in engine/src/docs.rs", "description": "guide in engine/src/docs.rs. Guide entries whose key appears in the error text, best match first.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-guide.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "guide in engine/src/docs.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-guide.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>guide in engine/src/docs.rs</h1>
+<p>Guide entries whose key appears in the error text, best match first.</p><h2>Signature</h2><pre><code>pub fn guide(text: &amp;str, lang: Option&lt;&amp;str&gt;) -&gt; Vec&lt;Doc&gt;</code></pre><h2>Source</h2><pre><code>pub fn guide(text: &amp;str, lang: Option&lt;&amp;str&gt;) -&gt; Vec&lt;Doc&gt; {
+    let low = text.to_lowercase();
+    let mut v: Vec&lt;(usize, &amp;Entry)&gt; = GUIDE.iter().filter_map(|e| {
+        let k = e.keys.iter().filter(|k| low.contains(k.as_str())).map(|k| k.len()).max()?;
+        if let Some(l) = lang { if e.lang != &quot;git&quot; &amp;&amp; !related(&amp;e.lang, l) { return None; } }
+        Some((k + if lang == Some(e.lang.as_str()) { 3 } else { 0 }, e))
+    }).collect();
+    v.sort_by_key(|x| std::cmp::Reverse(x.0));
+    v.into_iter().take(3).map(|(_, e)| Doc { title: e.title.clone(), source: format!(&quot;Fenvyr guide ({})&quot;, e.lang), body: e.body.clone() }).collect()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs">engine/src/docs.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs#L32-L41">engine/src/docs.rs, lines 32 to 41</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-docs.html">engine/src/docs.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

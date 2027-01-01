@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>explain in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="explain in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-explain.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="explain in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="explain in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-explain.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "explain in engine/src/serve.rs", "description": "explain in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-explain.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "explain in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-explain.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>explain in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>fn explain(&amp;mut self, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn explain(&amp;mut self, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt; {
+        let place = self.place(text);
+        let (mut frames, mut prompt, lang);
+        let docs;
+        if let Some((file, line)) = &amp;place {
+            let src = read_text(&amp;self.root.join(file))?;
+            let lines: Vec&lt;&amp;str&gt; = src.lines().collect();
+            let target = lines.get((*line as usize).saturating_sub(1)).copied().with_context(|| format!(&quot;{file} has only {} lines&quot;, lines.len()))?;
+            lang = Lang::from_path(file);
+            let from = self.ix.as_ref().unwrap().enclosing(file, *line).map_or(0, |s| s.line as usize - 1).max((*line as usize).saturating_sub(40));
+            let to = (*line as usize + 20).min(lines.len());
+            frames = json!([{ &quot;file&quot;: file, &quot;line&quot;: line, &quot;in_project&quot;: true, &quot;text&quot;: target.trim() }]);
+            docs = docs::for_line(target, lang.map(|l| l.name()));
+            prompt = format!(&quot;From {file}:\n```{}\n{}\n```\n\nExplain what line {line} does and why it is there:\n`{}`&quot;, lang.map_or(&quot;&quot;, |l| l.name()), lines[from..to].join(&quot;\n&quot;), target.trim());
+        } else {
+            let f = diag::trace(&amp;self.root, self.ix.as_ref().unwrap(), text);
+            lang = f.iter().find(|f| f.in_project).and_then(|f| Lang::from_path(&amp;f.file));
+            docs = docs::beside_code(text, lang.map(|l| l.name()));
+            prompt = format!(&quot;Explain this. If it is an error, give the cause and the fix. If it is code, say what it does.\n```\n{}\n```\n&quot;, text.chars().take(3000).collect::&lt;String&gt;());
+            for x in f.iter().filter(|f| f.in_project).take(3) {
+                let src = read_text(&amp;self.root.join(&amp;x.file)).unwrap_or_default();
+                let a = (x.line as usize).saturating_sub(8);
+                prompt += &amp;format!(&quot;\n{} from line {}:\n```\n{}\n```\n&quot;, x.file, a + 1, src.lines().skip(a).take(14).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot;\n&quot;));
+            }
+            frames = json!(f);
+        }
+        for d in docs.iter().take(2) { prompt += &amp;format!(&quot;\nFrom the offline documentation ({}):\n{}\n&quot;, d.source, d.body.chars().take(900).collect::&lt;String&gt;()); }
+        if frames.is_null() { frames = json!([]); }
+        let mut out = json!({ &quot;frames&quot;: frames, &quot;docs&quot;: docs, &quot;answer&quot;: &quot;&quot; });
+        // What is known for certain is shown first, before the model says anything.
+        emit(&quot;facts&quot;, json!({ &quot;frames&quot;: out[&quot;frames&quot;], &quot;docs&quot;: out[&quot;docs&quot;] }));
+        if p[&quot;no_model&quot;] == true { return Ok(out); }
+        if let Err(e) = self.load_model(p, emit) { emit(&quot;progress&quot;, json!(format!(&quot;{e:#}&quot;))); return Ok(out); }
+        let (a, u) = self.say(&quot;You explain code to a developer. Use at most four short sentences. Say what happens and why, using only the code and documentation given. Do not rewrite the code. If you are not sure, say so.&quot;, prompt, 260, emit)?;
+        out[&quot;answer&quot;] = json!(a);
+        out[&quot;usage&quot;] = u;
+        Ok(out)
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L365-L402">engine/src/serve.rs, lines 365 to 402</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

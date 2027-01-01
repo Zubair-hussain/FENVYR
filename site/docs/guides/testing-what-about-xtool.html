@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What about xtool? | Fenvyr</title>
+<meta name="description" content="What about xtool?. xtool builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/testing-what-about-xtool.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="What about xtool? | Fenvyr">
+<meta property="og:description" content="What about xtool?. xtool builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/testing-what-about-xtool.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "What about xtool?", "description": "What about xtool?. xtool builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/testing-what-about-xtool.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "What about xtool?", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/testing-what-about-xtool.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>What about xtool?</h1>
+<p><a href="https://github.com/xtool-org/xtool">xtool</a> builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January 2027.</p>
+<p><a href="https://zubair-hussain.github.io/FENVYR/videos/xtool-test.mp4"><img src="https://github.com/Zubair-hussain/FENVYR/raw/main/docs/xtool-test.png" alt="The xtool session: it creates an iPhone project, asks for Xcode, and finds no Swift package in Fenvyr" loading="lazy"></a></p>
+<p><a href="https://zubair-hussain.github.io/FENVYR/videos/xtool-test.mp4">Watch the recording, 44 seconds</a></p>
+<div class=scroll><table><tr><th>Step</th><th>Result</th></tr><tr><td>Start xtool on Windows, in a Linux container</td><td>Works</td></tr><tr><td><code>xtool new Hello</code></td><td>Creates an iPhone project</td></tr><tr><td><code>xtool dev build</code> in that project</td><td>Stops and asks for <code>Xcode.xip</code>, which you download with an Apple account</td></tr><tr><td><code>xtool dev build</code> in Fenvyr's interface</td><td><code>Could not find Package.swift in this directory</code></td></tr></table></div>
+<p>xtool cannot test Fenvyr. It builds apps written as Swift packages, and Fenvyr is written in Rust and Go. It also does not run Mac programs on Windows. It would be useful if Fenvyr had an iPhone app one day.</p>
+<p>To try it yourself, follow <a href="https://github.com/xtool-org/xtool#readme">xtool's installation guide</a>.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TESTING.md">Source of this page: docs/TESTING.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

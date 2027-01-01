@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>read in ui/internal/engine/engine.go | Fenvyr</title>
+<meta name="description" content="read in ui/internal/engine/engine.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-read.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="read in ui/internal/engine/engine.go | Fenvyr">
+<meta property="og:description" content="read in ui/internal/engine/engine.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-read.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "read in ui/internal/engine/engine.go", "description": "read in ui/internal/engine/engine.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-read.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "read in ui/internal/engine/engine.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-read.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>read in ui/internal/engine/engine.go</h1>
+<h2>Signature</h2><pre><code>func (c *Client) read(r io.Reader)</code></pre><h2>Source</h2><pre><code>func (c *Client) read(r io.Reader) {
+	br := bufio.NewReaderSize(r, 1&lt;&lt;20)
+	for {
+		line, err := br.ReadBytes(&#x27;\n&#x27;)
+		if len(line) &gt; 0 {
+			c.handle(line)
+		}
+		if err != nil {
+			break
+		}
+	}
+	_ = c.cmd.Wait()
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.dead = errors.New(&quot;the engine has stopped. Restart Fenvyr&quot;)
+	for id, w := range c.waiting {
+		w.done &lt;- reply{err: c.dead}
+		delete(c.waiting, id)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go#L113-L132">ui/internal/engine/engine.go, lines 113 to 132</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-engine-engine.html">ui/internal/engine/engine.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

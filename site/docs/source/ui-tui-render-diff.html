@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diff in ui/internal/tui/render.go | Fenvyr</title>
+<meta name="description" content="diff in ui/internal/tui/render.go. diff numbers the lines of a change and colours the ones that differ.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-diff.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="diff in ui/internal/tui/render.go | Fenvyr">
+<meta property="og:description" content="diff in ui/internal/tui/render.go. diff numbers the lines of a change and colours the ones that differ.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-diff.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "diff in ui/internal/tui/render.go", "description": "diff in ui/internal/tui/render.go. diff numbers the lines of a change and colours the ones that differ.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-diff.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "diff in ui/internal/tui/render.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-diff.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>diff in ui/internal/tui/render.go</h1>
+<p>diff numbers the lines of a change and colours the ones that differ.</p><h2>Signature</h2><pre><code>func diff(d string, width int) (text string, plus, minus int)</code></pre><h2>Source</h2><pre><code>func diff(d string, width int) (text string, plus, minus int) {
+	var b strings.Builder
+	was, now, seen := 0, 0, false
+	for l := range strings.SplitSeq(strings.TrimRight(clean(d), &quot;\n&quot;), &quot;\n&quot;) {
+		if h := hunk.FindStringSubmatch(l); h != nil {
+			was, _ = strconv.Atoi(h[1])
+			now, _ = strconv.Atoi(h[2])
+			if seen {
+				b.WriteString(dim.Render(&quot;     ...&quot;) + &quot;\n&quot;)
+			}
+			seen = true
+			continue
+		}
+		if !seen || strings.HasPrefix(l, &quot;\\&quot;) {
+			continue
+		}
+		mark, code := &quot; &quot;, l
+		if l != &quot;&quot; {
+			mark, code = l[:1], l[1:]
+		}
+		n, style := now, lipgloss.NewStyle()
+		switch mark {
+		case &quot;+&quot;:
+			style, now, plus = added, now+1, plus+1
+		case &quot;-&quot;:
+			n, style, was, minus = was, removed, was+1, minus+1
+		default:
+			was, now = was+1, now+1
+		}
+		row := ansi.Truncate(fmt.Sprintf(&quot;%5d %s %s&quot;, n, mark, code), width, &quot;…&quot;)
+		b.WriteString(style.Render(row+strings.Repeat(&quot; &quot;, max(width-lipgloss.Width(row), 0))) + &quot;\n&quot;)
+	}
+	return strings.TrimRight(b.String(), &quot;\n&quot;), plus, minus
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L139-L172">ui/internal/tui/render.go, lines 139 to 172</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-render.html">ui/internal/tui/render.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>

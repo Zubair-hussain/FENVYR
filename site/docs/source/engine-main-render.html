@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>render in engine/src/main.rs | Fenvyr</title>
+<meta name="description" content="render in engine/src/main.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-render.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="render in engine/src/main.rs | Fenvyr">
+<meta property="og:description" content="render in engine/src/main.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-render.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "render in engine/src/main.rs", "description": "render in engine/src/main.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-render.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "render in engine/src/main.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-main-render.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>render in engine/src/main.rs</h1>
+<h2>Signature</h2><pre><code>fn render(cmd: &amp;str, r: &amp;Value, p: &amp;Map&lt;String, Value&gt;, streamed: bool) -&gt; String</code></pre><h2>Source</h2><pre><code>fn render(cmd: &amp;str, r: &amp;Value, p: &amp;Map&lt;String, Value&gt;, streamed: bool) -&gt; String {
+    let s = |v: &amp;Value| v.as_str().unwrap_or(&quot;&quot;).to_string();
+    let list = |v: &amp;Value| v.as_array().cloned().unwrap_or_default();
+    let mut o = String::new();
+    match cmd {
+        &quot;index&quot; =&gt; {
+            o += &amp;format!(&quot;{}, {}, {} ({} updated, {} removed, {} too large) in {:.2}s\n&quot;, many(&amp;r[&quot;files&quot;], &quot;file&quot;), many(&amp;r[&quot;lines&quot;], &quot;line&quot;), many(&amp;r[&quot;symbols&quot;], &quot;symbol&quot;), r[&quot;updated&quot;], r[&quot;removed&quot;], r[&quot;skipped&quot;], r[&quot;seconds&quot;].as_f64().unwrap_or(0.0));
+            for l in list(&amp;r[&quot;languages&quot;]).iter().take(12) { o += &amp;format!(&quot;  {:&lt;12} {} lines\n&quot;, s(&amp;l[0]), l[1]); }
+        }
+        &quot;search&quot; | &quot;find&quot; =&gt; {
+            for h in list(&amp;r[&quot;hits&quot;]) { o += &amp;format!(&quot;{}:{}: {}\n&quot;, s(&amp;h[&quot;file&quot;]), h[&quot;line&quot;], s(&amp;h[&quot;text&quot;])); }
+            if o.is_empty() { o += &quot;Nothing found.\n&quot;; }
+        }
+        &quot;symbol&quot; =&gt; {
+            for h in list(&amp;r[&quot;symbols&quot;]) { o += &amp;format!(&quot;{}:{}: {} {}\n&quot;, s(&amp;h[&quot;file&quot;]), h[&quot;line&quot;], s(&amp;h[&quot;kind&quot;]), s(&amp;h[&quot;name&quot;])); }
+            if o.is_empty() { o += &quot;Nothing found.\n&quot;; }
+        }
+        &quot;errors&quot; =&gt; {
+            let d = list(&amp;r[&quot;diagnostics&quot;]);
+            for d in &amp;d {
+                o += &amp;format!(&quot;{}:{}:{}: {}: {}{}\n&quot;, s(&amp;d[&quot;file&quot;]), d[&quot;line&quot;], d[&quot;col&quot;], s(&amp;d[&quot;severity&quot;]), s(&amp;d[&quot;message&quot;]), if s(&amp;d[&quot;code&quot;]).is_empty() { String::new() } else { format!(&quot; [{}]&quot;, s(&amp;d[&quot;code&quot;])) });
+                if !s(&amp;d[&quot;text&quot;]).is_empty() { o += &amp;format!(&quot;    {}\n&quot;, s(&amp;d[&quot;text&quot;])); }
+                if !s(&amp;d[&quot;help&quot;]).is_empty() { o += &amp;format!(&quot;    help: {}\n&quot;, s(&amp;d[&quot;help&quot;])); }
+            }
+            let e = d.iter().filter(|d| d[&quot;severity&quot;] == &quot;error&quot;).count();
+            o += &amp;format!(&quot;\n{}, {}\n&quot;, many(&amp;json!(e), &quot;error&quot;), many(&amp;json!(d.len() - e), &quot;warning&quot;));
+            for x in list(&amp;r[&quot;ran&quot;]) { o += &amp;format!(&quot;  checked: {}\n&quot;, s(&amp;x)); }
+            for x in list(&amp;r[&quot;skipped&quot;]) { o += &amp;format!(&quot;  NOT checked: {}\n&quot;, s(&amp;x)); }
+        }
+        &quot;fix&quot; =&gt; {
+            for x in list(&amp;r[&quot;results&quot;]) {
+                let t = &amp;x[&quot;target&quot;];
+                o += &amp;format!(&quot;{} {}:{}: {}\n&quot;, if x[&quot;fixed&quot;] == true { &quot;FIXED&quot; } else { &quot;NOT FIXED&quot; }, s(&amp;t[&quot;file&quot;]), t[&quot;line&quot;], s(&amp;t[&quot;message&quot;]).lines().next().unwrap_or(&quot;&quot;));
+                for a in list(&amp;x[&quot;attempts&quot;]) { o += &amp;format!(&quot;  {:&lt;9} {} {:.1}s {}\n&quot;, s(&amp;a[&quot;method&quot;]), if a[&quot;ok&quot;] == true { &quot;worked&quot; } else { &quot;failed&quot; }, a[&quot;seconds&quot;].as_f64().unwrap_or(0.0), s(&amp;a[&quot;reason&quot;]).lines().next().unwrap_or(&quot;&quot;)); }
+                if x[&quot;fixed&quot;] == true { o += &amp;format!(&quot;  proved by: {}\n{}&quot;, s(&amp;x[&quot;verified_by&quot;]), s(&amp;x[&quot;diff&quot;])); }
+                if !s(&amp;x[&quot;note&quot;]).is_empty() { o += &amp;format!(&quot;  {}\n&quot;, s(&amp;x[&quot;note&quot;])); }
+            }
+            o += &amp;format!(&quot;{} of {} fixed\n&quot;, r[&quot;fixed&quot;], r[&quot;total&quot;]);
+        }
+        &quot;undo&quot; =&gt; o += &amp;format!(&quot;Restored {}\n&quot;, list(&amp;r[&quot;restored&quot;]).iter().map(s).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot;, &quot;)),
+        &quot;facts&quot; =&gt; {
+            for f in list(&amp;r[&quot;frames&quot;]) { o += &amp;format!(&quot;{}:{}  {}\n&quot;, s(&amp;f[&quot;file&quot;]), f[&quot;line&quot;], s(&amp;f[&quot;text&quot;])); }
+            for d in list(&amp;r[&quot;docs&quot;]) { o += &amp;format!(&quot;\n{} ({})\n{}\n&quot;, s(&amp;d[&quot;title&quot;]), s(&amp;d[&quot;source&quot;]), s(&amp;d[&quot;body&quot;]).lines().take(14).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot;\n&quot;)); }
+            if !o.is_empty() { o += &quot;\n&quot;; }
+        }
+        &quot;image&quot; =&gt; o += &amp;format!(&quot;{}\n{} x {} pixels, drawn in {:.0} seconds, seed {}\n&quot;, s(&amp;r[&quot;file&quot;]), r[&quot;width&quot;], r[&quot;height&quot;], r[&quot;seconds&quot;].as_f64().unwrap_or(0.0), r[&quot;seed&quot;]),
+        &quot;video&quot; =&gt; {
+            for x in list(&amp;r[&quot;shots&quot;]) { if !s(&amp;x[&quot;caption&quot;]).is_empty() { o += &amp;format!(&quot;  {}\n&quot;, s(&amp;x[&quot;caption&quot;])); } }
+            o += &amp;format!(&quot;{}\n{:.0} seconds long, made in {:.0} seconds\n&quot;, s(&amp;r[&quot;file&quot;]), r[&quot;length&quot;].as_f64().unwrap_or(0.0), r[&quot;seconds&quot;].as_f64().unwrap_or(0.0));
+        }
+        &quot;plugins&quot; | &quot;plugin&quot; =&gt; {
+            if !r[&quot;added_plugin&quot;].is_null() { o += &amp;format!(&quot;Added {}. Use it with: fenvyr {}\n&quot;, s(&amp;r[&quot;added_plugin&quot;][&quot;name&quot;]), s(&amp;r[&quot;added_plugin&quot;][&quot;command&quot;])); }
+            if !r[&quot;removed_plugin&quot;].is_null() { o += &amp;format!(&quot;Removed {}\n&quot;, s(&amp;r[&quot;removed_plugin&quot;])); }
+            for g in list(&amp;r[&quot;plugins&quot;]) { o += &amp;format!(&quot;{:&lt;4} {:&lt;12} {}{}\n&quot;, if g[&quot;on&quot;] == true { &quot;on&quot; } else { &quot;off&quot; }, s(&amp;g[&quot;command&quot;]), s(&amp;g[&quot;about&quot;]), if g[&quot;bundled&quot;] == true { &quot;  (comes with Fenvyr)&quot; } else { &quot;&quot; }); }
+        }
+        &quot;explain&quot; | &quot;ask&quot; | &quot;chat&quot; =&gt; {
+            if !streamed { o += &amp;s(&amp;r[&quot;answer&quot;]); }
+            let src = list(&amp;r[&quot;sources&quot;]);
+            if !src.is_empty() { o += &amp;format!(&quot;\n\nRead: {}\n&quot;, src.iter().map(s).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot;, &quot;)); }
+            o += &quot;\n&quot;;
+// … 23 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L105-L187">engine/src/main.rs, lines 105 to 187</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-main.html">engine/src/main.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
