@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestChangesAreNumbered in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestChangesAreNumbered in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testchangesarenumbered.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestChangesAreNumbered in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestChangesAreNumbered in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testchangesarenumbered.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestChangesAreNumbered in ui/internal/tui/tui_test.go", "description": "TestChangesAreNumbered in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testchangesarenumbered.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestChangesAreNumbered in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testchangesarenumbered.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestChangesAreNumbered in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestChangesAreNumbered(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestChangesAreNumbered(t *testing.T) {
+	got, plus, minus := diff(&quot;--- a/x\n+++ b/x\n@@ -4,3 +4,3 @@\n a\n-b\n+c\n d\n&quot;, 30)
+	if plus != 1 || minus != 1 || !strings.Contains(ansi.Strip(got), &quot;    5 - b&quot;) || !strings.Contains(ansi.Strip(got), &quot;    5 + c&quot;) || !strings.Contains(ansi.Strip(got), &quot;    6   d&quot;) {
+		t.Errorf(&quot;got +%d -%d\n%s&quot;, plus, minus, ansi.Strip(got))
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L189-L194">ui/internal/tui/tui_test.go, lines 189 to 194</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
