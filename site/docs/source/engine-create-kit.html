@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kit in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="kit in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-kit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="kit in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="kit in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-kit.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "kit in engine/src/create.rs", "description": "kit in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-kit.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "kit in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-kit.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>kit in engine/src/create.rs</h1>
+<h2>Signature</h2><pre><code>pub fn kit() -&gt; Result&lt;Kit&gt;</code></pre><h2>Source</h2><pre><code>pub fn kit() -&gt; Result&lt;Kit&gt; {
+    let missing = format!(&quot;pictures are not set up yet. Run {} {} once (5.3 GB)&quot;, crate::proc::SETUP, if cfg!(windows) { &quot;-Create&quot; } else { &quot;--create&quot; });
+    let missing = || missing.clone();
+    let m = app_dir().join(&quot;models&quot;);
+    let exe = app_dir().join(&quot;runtime-image&quot;).join(if cfg!(windows) { &quot;sd-cli.exe&quot; } else { &quot;sd-cli&quot; });
+    Ok(Kit {
+        exe: if exe.is_file() { exe } else { which(&quot;sd-cli&quot;).with_context(missing)? },
+        draw: first(&amp;m.join(&quot;image&quot;), |n| n.contains(&quot;klein&quot;) &amp;&amp; n.ends_with(&quot;.gguf&quot;)).with_context(missing)?,
+        vae: first(&amp;m.join(&quot;image&quot;), |n| n.contains(&quot;vae&quot;)).with_context(missing)?,
+        text: first(&amp;m, |n| n.contains(&quot;qwen3-4b&quot;) &amp;&amp; n.ends_with(&quot;.gguf&quot;)).with_context(missing)?,
+    })
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L28-L39">engine/src/create.rs, lines 28 to 39</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
