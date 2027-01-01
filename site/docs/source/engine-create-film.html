@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>film in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="film in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-film.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="film in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="film in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-film.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "film in engine/src/create.rs", "description": "film in engine/src/create.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-film.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "film in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-film.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>film in engine/src/create.rs</h1>
+<h2>Signature</h2><pre><code>pub fn film(shots: &amp;[Shot], seconds: f64, out: &amp;Path, music: Option&lt;&amp;Path&gt;, cancel: &amp;AtomicBool, progress: Progress) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>pub fn film(shots: &amp;[Shot], seconds: f64, out: &amp;Path, music: Option&lt;&amp;Path&gt;, cancel: &amp;AtomicBool, progress: Progress) -&gt; Result&lt;()&gt; {
+    if shots.is_empty() { bail!(&quot;a video needs at least one picture&quot;); }
+    const FPS: f64 = 30.0;
+    let (w, h) = dimensions(&amp;shots[0].picture)?;
+    let (w, h) = if w &gt; h { (1920, 1080) } else if h &gt; w { (1080, 1920) } else { (1080, 1080) };
+    let n = shots.len();
+    let fade = if n &gt; 1 { 0.7 } else { 0.0 };
+    let each = (seconds + fade * (n as f64 - 1.0)) / n as f64;
+    if each &lt; fade * 2.0 + 0.5 { bail!(&quot;{seconds:.0} seconds is too short for {n} pictures&quot;); }
+    let frames = (each * FPS).round() as u32;
+    let each = frames as f64 / FPS;
+    // Caption text goes through files, so no character in it can end the filter early.
+    let tmp = out.with_extension(&quot;parts&quot;);
+    std::fs::create_dir_all(&amp;tmp)?;
+    let esc = |p: &amp;Path| p.to_string_lossy().replace(&#x27;\\&#x27;, &quot;/&quot;).replace(&#x27;:&#x27;, &quot;\\:&quot;).replace(&#x27;\&#x27;&#x27;, &quot;\\&#x27;&quot;);
+    let (mut c, mut g) = (Command::new(ffmpeg()?), String::new());
+    c.args([&quot;-y&quot;, &quot;-loglevel&quot;, &quot;error&quot;, &quot;-stats&quot;, &quot;-nostdin&quot;]);
+    for (i, s) in shots.iter().enumerate() {
+        c.arg(&quot;-i&quot;).arg(&amp;s.picture);
+        // Moving across a picture twice as large keeps slow moves free of shaking.
+        g += &amp;format!(&quot;[{i}:v]scale={}:{}:force_original_aspect_ratio=increase:flags=lanczos,crop={}:{},{}:s={w}x{h}:fps=30,setsar=1&quot;, w * 2, h * 2, w * 2, h * 2, camera(i, frames));
+        if let (false, Some(f)) = (s.caption.trim().is_empty(), font()) {
+            let t = tmp.join(format!(&quot;{i}.txt&quot;));
+            std::fs::write(&amp;t, wrap(s.caption.trim(), if w &gt; h { 44 } else { 24 }))?;
+            g += &amp;format!(&quot;,drawtext=fontfile=&#x27;{}&#x27;:textfile=&#x27;{}&#x27;:expansion=none:fontsize={}:fontcolor=white:line_spacing=12:shadowcolor=black@0.55:shadowx=0:shadowy=3:x={}:y=h-text_h-{}:alpha=&#x27;min(1\\,max(0\\,(t-0.5)*2.5))&#x27;&quot;, esc(&amp;f), esc(&amp;t), 60, w / 16, h / 11);
+        }
+        g += &amp;format!(&quot;,format=yuv420p[v{i}];&quot;);
+    }
+    let mut last = &quot;v0&quot;.to_string();
+    for i in 1..n {
+        g += &amp;format!(&quot;[{last}][v{i}]xfade=transition=fade:duration={fade}:offset={:.4}[x{i}];&quot;, i as f64 * (each - fade));
+        last = format!(&quot;x{i}&quot;);
+    }
+    let total = each * n as f64 - fade * (n as f64 - 1.0);
+    if let Some(m) = music { c.args([&quot;-stream_loop&quot;, &quot;-1&quot;, &quot;-i&quot;]).arg(m); g += &amp;format!(&quot;[{n}:a]atrim=0:{total:.3},afade=t=in:d=0.6,afade=t=out:st={:.3}:d=1.6,loudnorm=I=-16:TP=-1.5[a];&quot;, (total - 1.6).max(0.0)); }
+    let part = out.with_extension(&quot;part.mp4&quot;);
+    c.args([&quot;-filter_complex&quot;, g.trim_end_matches(&#x27;;&#x27;), &quot;-map&quot;, &amp;format!(&quot;[{last}]&quot;)]);
+    if music.is_some() { c.args([&quot;-map&quot;, &quot;[a]&quot;, &quot;-c:a&quot;, &quot;aac&quot;, &quot;-b:a&quot;, &quot;192k&quot;, &quot;-ar&quot;, &quot;48000&quot;]); }
+    c.args([&quot;-t&quot;, &amp;format!(&quot;{total:.3}&quot;), &quot;-c:v&quot;, &quot;libx264&quot;, &quot;-preset&quot;, &quot;veryfast&quot;, &quot;-crf&quot;, &quot;18&quot;, &quot;-pix_fmt&quot;, &quot;yuv420p&quot;, &quot;-movflags&quot;, &quot;+faststart&quot;]).arg(&amp;part);
+    let all = (total * FPS) as u32;
+    static FRAME: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;frame=\s*(\d+)&quot;).unwrap());
+    let mut shown = 0;
+    let r = follow(&amp;mut c, Duration::from_secs(1800), cancel, &amp;mut |l| if let Some(m) = FRAME.captures(l) {
+        let done = (m[1].parse::&lt;u32&gt;().unwrap_or(0) * 100 / all.max(1)).min(100);
+        if done &gt;= shown + 20 { shown = done; progress(&amp;format!(&quot;filming, {done}%&quot;)); }
+    });
+    let _ = std::fs::remove_dir_all(&amp;tmp);
+    if let Err(e) = r { let _ = std::fs::remove_file(&amp;part); return Err(e); }
+    std::fs::rename(&amp;part, out)?;
+    Ok(())
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L230-L280">engine/src/create.rs, lines 230 to 280</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
