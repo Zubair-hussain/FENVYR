@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>postMessage sent to any site in JSX | Fenvyr</title>
+<meta name="description" content="postMessage sent to any site in JSX: how audit rule J006 finds it, why it is rated medium, and how to fix it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/audit/j006-postmessage-sent-to-any-site.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="postMessage sent to any site in JSX | Fenvyr">
+<meta property="og:description" content="postMessage sent to any site in JSX: how audit rule J006 finds it, why it is rated medium, and how to fix it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/audit/j006-in-jsx-jsx.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "postMessage sent to any site in JSX", "description": "postMessage sent to any site in JSX: how audit rule J006 finds it, why it is rated medium, and how to fix it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/j006-in-jsx-jsx.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "postMessage sent to any site in JSX", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/j006-in-jsx-jsx.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Audit rules for JSX</p>
+<h1>postMessage sent to any site in JSX</h1>
+<p>Rule J006 reads JSX files (.jsx).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-346.html">CWE-346</a>.</p><h2>How to fix it</h2><p>Name the exact target origin.</p><h2>Code the rule reports</h2><pre><code>w.postMessage(d, &#x27;*&#x27;)</code></pre><h2>Code it accepts</h2><pre><code>w.postMessage(d, &#x27;https://a.com&#x27;)</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
+<h2>See also</h2><ul><li><a href="../audit/j006-postmessage-sent-to-any-site.html">Rule J006</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
