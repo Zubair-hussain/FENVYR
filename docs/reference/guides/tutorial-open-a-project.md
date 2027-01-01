@@ -1,6 +1,6 @@
 # Open a project
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 ```
 fenvyr C:\code\shop
