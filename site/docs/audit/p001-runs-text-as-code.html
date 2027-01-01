@@ -18,13 +18,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "P001: Runs text as code", "description": "Audit rule P001 of /sightaud, severity high: Runs text as code. Use ast.literal_eval or a lookup table.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/p001-runs-text-as-code.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "P001: Runs text as code", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/p001-runs-text-as-code.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Audit rules</p>
 <h1>P001: Runs text as code</h1>
 <p>Runs text as code.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-95.html">CWE-95</a>.</p><h2>How to fix it</h2><p>Use ast.literal_eval or a lookup table.</p><h2>Code the rule reports</h2><pre><code>eval(x)</code></pre><h2>Code it accepts</h2><pre><code>model.eval()</code></pre><p>Language: Python.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j010-any-switches-type-checking-off.html">← J010: `any` switches type…</a></span><span>161</span><span><a rel="next" href="../audit/p002-shell-command.html">P002: Shell command →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>
