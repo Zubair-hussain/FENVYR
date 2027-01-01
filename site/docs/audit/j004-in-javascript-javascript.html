@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell command from a variable in JavaScript | Fenvyr</title>
+<meta name="description" content="Shell command from a variable in JavaScript: how audit rule J004 finds it, why it is rated high, and how to fix it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/audit/j004-shell-command-from-a-variable.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Shell command from a variable in JavaScript | Fenvyr">
+<meta property="og:description" content="Shell command from a variable in JavaScript: how audit rule J004 finds it, why it is rated high, and how to fix it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/audit/j004-in-javascript-javascript.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Shell command from a variable in JavaScript", "description": "Shell command from a variable in JavaScript: how audit rule J004 finds it, why it is rated high, and how to fix it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/audit/j004-in-javascript-javascript.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Shell command from a variable in JavaScript", "item": "https://zubair-hussain.github.io/FENVYR/docs/audit/j004-in-javascript-javascript.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Audit rules for JavaScript</p>
+<h1>Shell command from a variable in JavaScript</h1>
+<p>Rule J004 reads JavaScript files (.js, .mjs, .cjs).</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Use execFile or spawn with an argument list.</p><h2>Code the rule reports</h2><pre><code>execSync(`rm ${dir}`)</code></pre><h2>Code it accepts</h2><pre><code>execFile(&#x27;rm&#x27;, [dir])</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on high</code></pre>
+<h2>See also</h2><ul><li><a href="../audit/j004-shell-command-from-a-variable.html">Rule J004</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
