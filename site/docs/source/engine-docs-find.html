@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find in engine/src/docs.rs | Fenvyr</title>
+<meta name="description" content="find in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-find.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="find in engine/src/docs.rs | Fenvyr">
+<meta property="og:description" content="find in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-find.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "find in engine/src/docs.rs", "description": "find in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-find.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "find in engine/src/docs.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-find.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>find in engine/src/docs.rs</h1>
+<h2>Signature</h2><pre><code>fn find(query: &amp;str, lang: Option&lt;&amp;str&gt;, manuals: bool) -&gt; Vec&lt;Doc&gt;</code></pre><h2>Source</h2><pre><code>fn find(query: &amp;str, lang: Option&lt;&amp;str&gt;, manuals: bool) -&gt; Vec&lt;Doc&gt; {
+    static CODE: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;\bE\d{4}\b&quot;).unwrap());
+    static GO: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;^(?:[a-z]\w*/)*[a-z]\w*(?:\.[A-Z]\w*){1,2}$&quot;).unwrap());
+    let mut out = guide(query, lang);
+    if let (Some(c), Some(exe)) = (CODE.find(query), which(&quot;rustc&quot;)) {
+        if let Ok(o) = run(Command::new(exe).args([&quot;--explain&quot;, c.as_str()]), Path::new(&quot;.&quot;), None, Duration::from_secs(20)) {
+            if o.ok { out.push(Doc { title: format!(&quot;{}: the Rust compiler&#x27;s explanation&quot;, c.as_str()), source: &quot;rustc --explain&quot;.into(), body: o.stdout.trim().into() }); }
+        }
+    }
+    let q = query.trim().trim_end_matches(&quot;()&quot;);
+    if GO.is_match(q) &amp;&amp; lang.is_none_or(|l| l == &quot;go&quot;) {
+        if let Some(exe) = which(&quot;go&quot;) {
+            if let Ok(o) = run(Command::new(exe).args([&quot;doc&quot;, q]).env(&quot;GOTOOLCHAIN&quot;, &quot;local&quot;).env(&quot;GOPROXY&quot;, &quot;off&quot;), &amp;std::env::temp_dir(), None, Duration::from_secs(20)) {
+                if o.ok { out.push(Doc { title: q.into(), source: &quot;go doc&quot;.into(), body: o.stdout.trim().into() }); }
+            }
+        }
+    }
+    out.extend(user_docs(query, lang, 3, manuals));
+    out
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs#L63-L82">engine/src/docs.rs, lines 63 to 82</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-docs.html">engine/src/docs.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
