@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update in ui/internal/tui/tui.go | Fenvyr</title>
+<meta name="description" content="Update in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-update.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Update in ui/internal/tui/tui.go | Fenvyr">
+<meta property="og:description" content="Update in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-update.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Update in ui/internal/tui/tui.go", "description": "Update in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-update.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Update in ui/internal/tui/tui.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-update.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Update in ui/internal/tui/tui.go</h1>
+<h2>Signature</h2><pre><code>func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd)</code></pre><h2>Source</h2><pre><code>func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	switch msg := msg.(type) {
+	case tea.WindowSizeMsg:
+		m.w, m.h = msg.Width, msg.Height
+		if !m.ready {
+			m.view = viewport.New(m.w, 1)
+			m.ready = true
+		}
+		m.input.SetWidth(max(m.w-1, 10))
+		m.layout(true)
+		return m, nil
+	case spinner.TickMsg:
+		if m.busy == &quot;&quot; {
+			return m, nil
+		}
+		var c tea.Cmd
+		m.spin, c = m.spin.Update(msg)
+		return m, c
+	case eventMsg:
+		e := engine.Event(msg)
+		switch e.Name {
+		case &quot;progress&quot;:
+			m.step = clean(e.Text())
+		case &quot;facts&quot;:
+			if s := render(&quot;facts&quot;, e.Data, false); s != &quot;&quot; {
+				m.did(true, &quot;Look up&quot;, m.asked, s)
+			}
+			m.facts = true
+			m.layout(true)
+		case &quot;token&quot;:
+			if m.facts &amp;&amp; !m.streamed {
+				m.log = append(m.log, dim.Render(&quot;  What the model thinks. It can be wrong.&quot;))
+			}
+			m.streamed = true
+			m.stream.WriteString(e.Text())
+			m.layout(m.view.AtBottom())
+		}
+		return m, nil
+	case trustMsg:
+		m.trusted = bool(msg)
+		return m, nil
+	case pluginsMsg:
+		m.plugins = msg
+		return m, nil
+	case resultMsg:
+		stick := m.view.AtBottom()
+		if m.stream.Len() &gt; 0 {
+			m.say(clean(m.stream.String()))
+			m.stream.Reset()
+		}
+		switch {
+		case msg.err != nil &amp;&amp; msg.err.Error() == &quot;stopped&quot;:
+			m.log = append(m.log, hang(dim.Render(&quot;  ⎿  &quot;), red.Render(&quot;Stopped. What should I do instead?&quot;), m.w))
+		case msg.err != nil:
+			name := names[msg.method]
+			if name == &quot;&quot; {
+				name = &quot;Answer&quot;
+			}
+			m.did(false, name, m.asked, red.Render(&quot;Error: &quot;+clean(msg.err.Error())))
+		default:
+// … 77 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/record_test.go">ui/internal/tui/record_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L232-L368">ui/internal/tui/tui.go, lines 232 to 368</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
