@@ -1,6 +1,6 @@
 # What about xtool?
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Testing
 
 [xtool](https://github.com/xtool-org/xtool) builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January 2027.
 
