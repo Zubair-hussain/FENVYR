@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scan in engine/src/audit.rs | Fenvyr</title>
+<meta name="description" content="scan in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="scan in engine/src/audit.rs | Fenvyr">
+<meta property="og:description" content="scan in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "scan in engine/src/audit.rs", "description": "scan in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "scan in engine/src/audit.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>scan in engine/src/audit.rs</h1>
+<h2>Signature</h2><pre><code>fn scan(rules: &amp;[Compiled], src: &amp;str, lang: Lang, path: &amp;str) -&gt; (Vec&lt;Finding&gt;, usize)</code></pre><h2>Source</h2><pre><code>fn scan(rules: &amp;[Compiled], src: &amp;str, lang: Lang, path: &amp;str) -&gt; (Vec&lt;Finding&gt;, usize) {
+    let x = lex(src.as_bytes(), lang);
+    let code = x.mask(src.as_bytes(), &amp;[Kind::Code]);
+    let text = x.mask(src.as_bytes(), &amp;[Kind::Code, Kind::Str]);
+    let lines: Vec&lt;&amp;str&gt; = src.split(&#x27;\n&#x27;).collect();
+    let code_lines: Vec&lt;&amp;str&gt; = code.split(&#x27;\n&#x27;).collect();
+    let starts: Vec&lt;usize&gt; = std::iter::once(0).chain(src.bytes().enumerate().filter(|(_, b)| *b == b&#x27;\n&#x27;).map(|(i, _)| i + 1)).collect();
+    let low = path.to_lowercase();
+    let test_file = low.split(&#x27;/&#x27;).any(|p| matches!(p, &quot;test&quot; | &quot;tests&quot; | &quot;__tests__&quot; | &quot;testdata&quot; | &quot;fixtures&quot; | &quot;examples&quot;)) || low.contains(&quot;_test.&quot;) || low.contains(&quot;.test.&quot;) || low.contains(&quot;.spec.&quot;) || low.rsplit(&#x27;/&#x27;).next().is_some_and(|n| n.starts_with(&quot;test_&quot;));
+    // Rust keeps its tests in the same file, below this marker.
+    let tests_from = if lang == Rust { lines.iter().position(|l| l.trim() == &quot;#[cfg(test)]&quot;).unwrap_or(usize::MAX) } else { usize::MAX };
+    let (mut out, mut suppressed): (Vec&lt;Finding&gt;, usize) = (vec![], 0);
+    for c in rules.iter().filter(|c| c.rule.languages.contains(&amp;lang)) {
+        let hay = if c.rule.on == &quot;text&quot; { &amp;text } else { &amp;code };
+        for caps in c.re.captures_iter(hay) {
+            let m = caps.get(0).unwrap();
+            // Skip leading blanks so the line number points at the code.
+            let at = m.start() + m.as_str().len() - m.as_str().trim_start().len();
+            let li = starts.partition_point(|&amp;s| s &lt;= at) - 1;
+            let raw = lines[li];
+            if c.unless.as_ref().is_some_and(|u| u.is_match(raw)) { continue; }
+            if c.rule.id == &quot;C006&quot; &amp;&amp; caps.get(1).map(|x| x.as_str()) != caps.get(2).map(|x| x.as_str()) { continue; }
+            let hushed = |l: &amp;str| l.split_once(&quot;sightaud:ignore&quot;).is_some_and(|(_, r)| { let r = r.trim(); r.is_empty() || r.contains(&amp;c.rule.id) || !r.chars().any(|c| c.is_ascii_digit()) });
+            if hushed(raw) || (li &gt; 0 &amp;&amp; code_lines[li - 1].trim().is_empty() &amp;&amp; hushed(lines[li - 1])) { suppressed += 1; continue; }
+            if out.last().is_some_and(|f: &amp;Finding| f.rule == c.rule.id &amp;&amp; f.line == li as u32 + 1) { continue; }
+            // Never print a secret back out into a report that gets shared.
+            let shown = if c.rule.cwe == 798 { &quot;(hidden: this line holds a secret)&quot;.into() } else { clip(raw) };
+            out.push(Finding { rule: c.rule.id.clone(), severity: c.rule.severity.clone(), cwe: c.rule.cwe, title: c.rule.title.clone(), fix: c.rule.fix.clone(), file: path.into(), line: li as u32 + 1, text: shown, in_test: test_file || li &gt;= tests_from });
+        }
+    }
+    (out, suppressed)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L62-L93">engine/src/audit.rs, lines 62 to 93</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
