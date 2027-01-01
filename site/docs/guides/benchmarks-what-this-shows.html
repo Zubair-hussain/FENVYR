@@ -18,15 +18,17 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "What this shows", "description": "What this shows. When you have a test, use /fix run, which checks the result and not only the types.", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-what-this-shows.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "What this shows", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-what-this-shows.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
-<p class="crumbs">Guides</p>
+<p class="crumbs">Benchmarks</p>
 <h1>What this shows</h1>
 <ul><li><strong>Finding</strong> is reliable, because compilers and tests do it and not the model.</li><li><strong>The later methods did not help on these tasks.</strong> On the practice tasks they repaired four mistakes that the first methods could not. Here they repaired none, and the full chain did slightly worse than <code>patch</code> alone. A difference of one task out of 24 is too small to say which is better.</li><li><strong>&quot;Checked&quot; does not mean &quot;correct&quot;.</strong> Both wrong repairs compiled: - <code>wrong_type</code>: the Rust compiler's own suggestion made the types fit, but still divided whole numbers, so 3 / 2 gave 1. - <code>borrow_conflict</code>: the change compiled but failed the hidden test.</li></ul>
 <p>  When you have a test, use <code>/fix run</code>, which checks the result and not only the types.</p>
 <ul><li><strong>Never repaired in any 1.5B run:</strong> <code>celsius</code> (a wrong sign in a formula) and <code>palindrome</code> (ignoring upper case). A discount written as a percentage, in the practice set, is repaired on some runs and not on others.</li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/BENCHMARKS.md">Source of this page: docs/BENCHMARKS.md</a></p>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/benchmarks-the-fenvyr-coder-models.html">← The Fenvyr Coder models</a></span><span>38</span><span><a rel="next" href="../guides/benchmarks-what-it-does-not-show.html">What it does not show →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>
