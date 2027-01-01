@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testtextgoestotherightcommand.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testtextgoestotherightcommand.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go", "description": "TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testtextgoestotherightcommand.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testtextgoestotherightcommand.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestTextGoesToTheRightCommand in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestTextGoesToTheRightCommand(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestTextGoesToTheRightCommand(t *testing.T) {
+	for text, want := range map[string]string{
+		&quot;where is login checked?&quot;:                          &quot;talk&quot;,
+		&quot;thread &#x27;main&#x27; panicked at src/main.rs:4:5:\nboom&quot;: &quot;explain&quot;,
+		&quot;TypeError: x is not a function&quot;:                   &quot;explain&quot;,
+		&quot;/image a red fox&quot;:                                 &quot;image&quot;,
+		&quot;/plugin off review&quot;:                               &quot;plugin&quot;,
+		&quot;/errors&quot;:                                          &quot;errors&quot;,
+		&quot;/fix&quot;:                                             &quot;fix&quot;,
+	} {
+		f := &amp;fake{reply: &quot;{}&quot;}
+		enter(screen(t, f), text)
+		if f.method != want {
+			t.Errorf(&quot;%q ran %q, want %q&quot;, text, f.method, want)
+		}
+	}
+	f := &amp;fake{reply: &quot;{}&quot;}
+	enter(screen(t, f), &quot;/fix run go test ./...&quot;)
+	if f.params[&quot;run&quot;] != &quot;go test ./...&quot; {
+		t.Errorf(&quot;got %v&quot;, f.params)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L63-L84">ui/internal/tui/tui_test.go, lines 63 to 84</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
