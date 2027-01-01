@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>key in ui/internal/tui/tui.go | Fenvyr</title>
+<meta name="description" content="key in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-key.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="key in ui/internal/tui/tui.go | Fenvyr">
+<meta property="og:description" content="key in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-key.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "key in ui/internal/tui/tui.go", "description": "key in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-key.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "key in ui/internal/tui/tui.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-key.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>key in ui/internal/tui/tui.go</h1>
+<h2>Signature</h2><pre><code>func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool)</code></pre><h2>Source</h2><pre><code>func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
+	menu := m.matches()
+	switch k.String() {
+	case &quot;ctrl+c&quot;, &quot;esc&quot;:
+		if m.busy != &quot;&quot; {
+			m.engine.Cancel()
+			m.step = &quot;stopping&quot;
+			return nil, true
+		}
+		if k.String() == &quot;ctrl+c&quot; {
+			return tea.Quit, true
+		}
+		m.input.Reset()
+		m.layout(false)
+		return nil, true
+	case &quot;pgup&quot;, &quot;pgdown&quot;, &quot;ctrl+home&quot;, &quot;ctrl+end&quot;:
+		switch k.String() {
+		case &quot;pgup&quot;:
+			m.view.PageUp()
+		case &quot;pgdown&quot;:
+			m.view.PageDown()
+		case &quot;ctrl+home&quot;:
+			m.view.GotoTop()
+		default:
+			m.view.GotoBottom()
+		}
+		return nil, true
+	case &quot;up&quot;, &quot;down&quot;:
+		d := map[string]int{&quot;up&quot;: -1, &quot;down&quot;: 1}[k.String()]
+		if len(menu) &gt; 0 {
+			m.pick = (m.pick + d + len(menu)) % len(menu)
+			return nil, true
+		}
+		if len(m.history) &gt; 0 &amp;&amp; !strings.Contains(m.input.Value(), &quot;\n&quot;) {
+			m.hpos = min(max(m.hpos+d, 0), len(m.history))
+			if m.hpos == len(m.history) {
+				m.input.Reset()
+			} else {
+				m.input.SetValue(m.history[m.hpos])
+			}
+			return nil, true
+		}
+	case &quot;tab&quot;:
+		if len(menu) &gt; 0 {
+			m.input.SetValue(menu[m.pick].name + &quot; &quot;)
+			m.input.CursorEnd()
+			m.layout(false)
+		}
+		return nil, true
+	case &quot;?&quot;:
+		if m.input.Value() == &quot;&quot; &amp;&amp; m.busy == &quot;&quot; {
+			return m.submit(&quot;/help&quot;), true
+		}
+	case &quot;enter&quot;:
+		// Text pasted with line breaks arrives as one paste, not as Enter.
+		if k.Paste {
+			return nil, false
+		}
+		text := strings.TrimSpace(m.input.Value())
+		if len(menu) &gt; 0 &amp;&amp; text != menu[m.pick].name {
+// … 18 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L370-L447">ui/internal/tui/tui.go, lines 370 to 447</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
