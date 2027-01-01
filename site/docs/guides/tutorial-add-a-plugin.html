@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a plugin | Fenvyr</title>
+<meta name="description" content="Add a plugin. A plugin is a folder with a plugin.json. This one adds /names: There are three kinds: audit (a list of rules, like sightaud), prompt (instructions…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-add-a-plugin.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Add a plugin | Fenvyr">
+<meta property="og:description" content="Add a plugin. A plugin is a folder with a plugin.json. This one adds /names: There are three kinds: audit (a list of rules, like sightaud), prompt (instructions…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-add-a-plugin.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Add a plugin", "description": "Add a plugin. A plugin is a folder with a plugin.json. This one adds /names: There are three kinds: audit (a list of rules, like sightaud), prompt (instructions…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-add-a-plugin.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Add a plugin", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-add-a-plugin.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Add a plugin</h1>
+<p>A plugin is a folder with a <code>plugin.json</code>. This one adds <code>/names</code>:</p>
+<pre><code>{
+  &quot;name&quot;: &quot;names&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;about&quot;: &quot;Suggests clearer names for one file&quot;,
+  &quot;kind&quot;: &quot;prompt&quot;,
+  &quot;command&quot;: &quot;names&quot;,
+  &quot;args&quot;: &quot;file&quot;,
+  &quot;system&quot;: &quot;You suggest clearer names for variables and functions. At most five, each with a reason.&quot;,
+  &quot;prompt&quot;: &quot;Suggest better names.\n\n{file}&quot;
+}</code></pre>
+<pre><code>fenvyr plugin add C:\plugins\names
+fenvyr plugin off names
+fenvyr plugins</code></pre>
+<p>There are three kinds: <code>audit</code> (a list of rules, like sightaud), <code>prompt</code> (instructions for the model) and <code>run</code> (a program). Look at <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/plugins"><code>plugins</code></a> for examples. A plugin of the kind <code>run</code> can do anything a program can, so add only the ones you trust.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Source of this page: docs/TUTORIAL.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
