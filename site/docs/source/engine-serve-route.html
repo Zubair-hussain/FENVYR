@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>route in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="route in engine/src/serve.rs. Where a plain sentence should go.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-route.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="route in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="route in engine/src/serve.rs. Where a plain sentence should go.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-route.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "route in engine/src/serve.rs", "description": "route in engine/src/serve.rs. Where a plain sentence should go.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-route.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "route in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-route.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>route in engine/src/serve.rs</h1>
+<p>Where a plain sentence should go.</p><h2>Signature</h2><pre><code>fn route(&amp;self, text: &amp;str) -&gt; &amp;&#x27;static str</code></pre><h2>Source</h2><pre><code>    fn route(&amp;self, text: &amp;str) -&gt; &amp;&#x27;static str {
+        if let Some(m) = create::wants(text) { return m; }
+        let Some(ix) = self.ix.as_ref().filter(|ix| ix.files.iter().any(|f| f.lang.is_code())) else { return &quot;chat&quot; };
+        static HERE: std::sync::LazyLock&lt;regex::Regex&gt; = std::sync::LazyLock::new(|| regex::Regex::new(r&quot;(?i)\b(?:this|my|our|the)\s+(?:\w+\s+)?(?:project|code\w*|repo\w*|app|file|files|function|class|method|module|test|tests|server|bug|error)\b|\bwhere (?:is|are|do|does)\b|\bwhich (?:file|function|class)\b&quot;).unwrap());
+        if HERE.is_match(text) { return &quot;ask&quot;; }
+        // A name from the project, written the way code writes names.
+        let named = text.split(|c: char| !(c.is_alphanumeric() || c == &#x27;_&#x27;)).filter(|w| w.len() &gt; 3 &amp;&amp; (w.contains(&#x27;_&#x27;) || w.chars().skip(1).any(|c| c.is_uppercase()))).any(|w| ix.symbol(w, 1).first().is_some_and(|(s, _)| s.name == w));
+        let file = text.split_whitespace().map(|w| w.trim_matches(|c: char| !c.is_alphanumeric())).any(|w| w.contains(&#x27;.&#x27;) &amp;&amp; ix.files.iter().any(|f| f.path == w || f.path.ends_with(&amp;format!(&quot;/{w}&quot;))));
+        if named || file { &quot;ask&quot; } else { &quot;chat&quot; }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L176-L185">engine/src/serve.rs, lines 176 to 185</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
