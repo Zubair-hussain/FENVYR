@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestOnlyPicturesCanBeAdded in… | Fenvyr</title>
+<meta name="description" content="TestOnlyPicturesCanBeAdded in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlypicturescanbeadded.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestOnlyPicturesCanBeAdded in… | Fenvyr">
+<meta property="og:description" content="TestOnlyPicturesCanBeAdded in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlypicturescanbeadded.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestOnlyPicturesCanBeAdded in…", "description": "TestOnlyPicturesCanBeAdded in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlypicturescanbeadded.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestOnlyPicturesCanBeAdded in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlypicturescanbeadded.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestOnlyPicturesCanBeAdded in…</h1>
+<h2>Signature</h2><pre><code>func TestOnlyPicturesCanBeAdded(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestOnlyPicturesCanBeAdded(t *testing.T) {
+	t.Setenv(&quot;FENVYR_GALLERY&quot;, t.TempDir())
+	a := app(&amp;fake{})
+	if w := ask(a, &quot;POST&quot;, &quot;/api/upload&quot;, &quot;\x89PNG\r\n\x1a\nrest&quot;); w.Code != 200 || !strings.Contains(w.Body.String(), &quot;.png&quot;) {
+		t.Error(w.Code, w.Body)
+	}
+	if w := ask(a, &quot;POST&quot;, &quot;/api/upload&quot;, &quot;&lt;script&gt;&quot;); w.Code != 400 {
+		t.Error(&quot;a file that is not a picture was accepted&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L208-L217">ui/internal/webapp/webapp_test.go, lines 208 to 217</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
