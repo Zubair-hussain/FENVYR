@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>follow in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="follow in engine/src/create.rs. Runs a program, passing on each line it prints. Stops when asked to.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-follow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="follow in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="follow in engine/src/create.rs. Runs a program, passing on each line it prints. Stops when asked to.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-follow.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "follow in engine/src/create.rs", "description": "follow in engine/src/create.rs. Runs a program, passing on each line it prints. Stops when asked to.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-follow.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "follow in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-follow.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>follow in engine/src/create.rs</h1>
+<p>Runs a program, passing on each line it prints. Stops when asked to.</p><h2>Signature</h2><pre><code>fn follow(cmd: &amp;mut Command, limit: Duration, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>fn follow(cmd: &amp;mut Command, limit: Duration, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;()&gt; {
+    let name = Path::new(cmd.get_program()).file_stem().unwrap_or_default().to_string_lossy().into_owned();
+    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    no_window(cmd);
+    own_group(cmd);
+    let mut child = cmd.spawn().with_context(|| format!(&quot;cannot start {name}&quot;))?;
+    let _job = tie_to_us(&amp;child);
+    let (tx, rx) = std::sync::mpsc::channel::&lt;String&gt;();
+    let pipes: [Box&lt;dyn Read + Send&gt;; 2] = [Box::new(child.stdout.take().unwrap()), Box::new(child.stderr.take().unwrap())];
+    for mut p in pipes {
+        let tx = tx.clone();
+        std::thread::spawn(move || {
+            // Progress bars end their lines with \r, so read_line would miss them.
+            let (mut buf, mut line) = ([0u8; 4096], vec![]);
+            while let Ok(n) = p.read(&amp;mut buf) {
+                if n == 0 { break; }
+                for &amp;b in &amp;buf[..n] { if b == b&#x27;\n&#x27; || b == b&#x27;\r&#x27; { if !line.is_empty() &amp;&amp; tx.send(String::from_utf8_lossy(&amp;line).into_owned()).is_err() { return; } line.clear(); } else { line.push(b); } }
+            }
+            if !line.is_empty() { let _ = tx.send(String::from_utf8_lossy(&amp;line).into_owned()); }
+        });
+    }
+    drop(tx);
+    let (start, mut last) = (Instant::now(), std::collections::VecDeque::new());
+    let mut stop = |why: &amp;str| { end_group(&amp;child); let _ = child.kill(); let _ = child.wait(); anyhow::anyhow!(&quot;{why}&quot;) };
+    loop {
+        match rx.recv_timeout(Duration::from_millis(200)) {
+            Ok(l) =&gt; { on(&amp;l); last.push_back(l); if last.len() &gt; 12 { last.pop_front(); } }
+            Err(std::sync::mpsc::RecvTimeoutError::Disconnected) =&gt; break,
+            Err(_) =&gt; {}
+        }
+        if cancel.load(Ordering::Relaxed) { return Err(stop(&quot;stopped&quot;)); }
+        if start.elapsed() &gt; limit { return Err(stop(&amp;format!(&quot;{name} took longer than {} minutes&quot;, limit.as_secs() / 60))); }
+    }
+    if !child.wait()?.success() {
+        let why = last.iter().rev().find(|l| l.to_lowercase().contains(&quot;error&quot;) || l.contains(&quot;failed&quot;)).or(last.back()).cloned().unwrap_or_default();
+        bail!(&quot;{name} failed: {}&quot;, why.trim().chars().take(300).collect::&lt;String&gt;());
+    }
+    Ok(())
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L94-L132">engine/src/create.rs, lines 94 to 132</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
