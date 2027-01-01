@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testpicturesaredrawnwithblocks.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testpicturesaredrawnwithblocks.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go", "description": "TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testpicturesaredrawnwithblocks.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testpicturesaredrawnwithblocks.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestPicturesAreDrawnWithBlocks in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestPicturesAreDrawnWithBlocks(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestPicturesAreDrawnWithBlocks(t *testing.T) {
+	img := image.NewRGBA(image.Rect(0, 0, 64, 32))
+	draw.Draw(img, img.Bounds(), image.NewUniform(color.RGBA{200, 30, 40, 255}), image.Point{}, draw.Src)
+	path := filepath.Join(t.TempDir(), &quot;a.png&quot;)
+	f, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_ = png.Encode(f, img)
+	_ = f.Close()
+	got := picture(path, 20, 30)
+	if strings.Count(got, &quot;\n&quot;) != 5 || !strings.Contains(got, &quot;38;2;200;30;40&quot;) {
+		t.Errorf(&quot;got %q&quot;, got)
+	}
+	if picture(path+&quot;x&quot;, 20, 30) != &quot;&quot; {
+		t.Error(&quot;a missing file must draw nothing&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L158-L175">ui/internal/tui/tui_test.go, lines 158 to 175</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
