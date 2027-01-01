@@ -19,6 +19,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/Zubair-hussain/fenvyr/ui/internal/browser"
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
 )
 
@@ -38,11 +39,13 @@ type App struct {
 	root   string
 	// start runs an engine for another folder.
 	start func(root string) (Engine, error)
+	// web is the browser in the side panel. It starts when first used.
+	web browser.Browser
 }
 
 func New(e Engine, root string, start func(string) (Engine, error)) *App {
 	remember(root)
-	return &App{engine: e, root: root, start: start}
+	return &App{engine: e, root: root, start: start, web: browser.Browser{Profile: filepath.Join(dataDir(), "browser")}}
 }
 
 func (a *App) now() (Engine, string) {
@@ -53,6 +56,7 @@ func (a *App) now() (Engine, string) {
 
 // Close ends the engine that is running.
 func (a *App) Close() {
+	a.web.Close()
 	e, _ := a.now()
 	if c, ok := e.(interface{ Close() }); ok {
 		c.Close()
@@ -233,6 +237,19 @@ func Handler(a *App, host, key string) http.Handler {
 			return
 		}
 		send(w, map[string]string{"name": name})
+	})
+	handle("POST /api/browser", func(w http.ResponseWriter, r *http.Request) {
+		var act browser.Action
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&act); err != nil {
+			fail(w, err)
+			return
+		}
+		view, err := a.web.Do(act)
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		send(w, view)
 	})
 	handle("POST /api/cancel", func(w http.ResponseWriter, _ *http.Request) {
 		e, _ := a.now()
