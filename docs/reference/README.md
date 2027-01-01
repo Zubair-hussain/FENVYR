@@ -1,6 +1,6 @@
 # Fenvyr documentation
 
-[Documentation](README.md) · Fenvyr
+[Documentation](README.md) · Fenvyr documentation
 
 - [Guides](guides/README.md) (44 pages): Install, use and understand Fenvyr, one step on each page.
 - [Commands](commands/README.md) (44 pages): Every terminal command and every command inside Fenvyr.

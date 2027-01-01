@@ -1,6 +1,6 @@
 # What it does not show
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Benchmarks
 
 - The tasks are a few lines long. Real projects are harder.
 - C, C++, Java, TypeScript and React are not in the set yet.

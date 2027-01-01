@@ -1,6 +1,6 @@
 # Pictures and videos
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 `engine/src/create.rs`
 

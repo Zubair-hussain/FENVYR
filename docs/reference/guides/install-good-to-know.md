@@ -1,6 +1,6 @@
 # Good to know
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Install
 
 - **Mac with an Intel chip:** the model runner has no ready-made program for it. Run `brew install llama.cpp` first. For pictures you have to build [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) yourself.
 - **Mac with an Apple chip:** the graphics part of the chip is used without any setup.

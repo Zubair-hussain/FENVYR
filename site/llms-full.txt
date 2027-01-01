@@ -4,6 +4,8 @@
 
 Version 0.1.2. MIT license. Website: https://zubair-hussain.github.io/FENVYR/ Source: https://github.com/Zubair-hussain/FENVYR
 
+Ask questions in the chat on any page of the website. It is served by https://zubair-agent.vercel.app and answers about installing, commands, requirements and documentation.
+
 ## Install
 
 - Windows, in PowerShell: `irm https://unpkg.com/fenvyr/install.ps1 | iex`

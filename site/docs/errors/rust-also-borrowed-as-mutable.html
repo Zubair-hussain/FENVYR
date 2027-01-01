@@ -18,13 +18,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Rust error: also borrowed as mutable", "description": "Rust error “also borrowed as mutable”: Read and write borrows overlap. Copy out what you need first (let n = v.len();), then do the change. The borrow ends at its…", "url": "https://zubair-hussain.github.io/FENVYR/docs/errors/rust-also-borrowed-as-mutable.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Rust error: also borrowed as mutable", "item": "https://zubair-hussain.github.io/FENVYR/docs/errors/rust-also-borrowed-as-mutable.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Rust errors</p>
 <h1>Rust error: also borrowed as mutable</h1>
 <p><strong>Read and write borrows overlap.</strong></p><h2>The message contains</h2><pre><code>also borrowed as mutable</code></pre><h2>How to fix it</h2><p>Copy out what you need first (<code>let n = v.len();</code>), then do the change. The borrow ends at its last use, so reordering lines is often enough.</p><h2>The same advice applies to</h2><ul><li><code>E0502</code></li><li><code>also borrowed as immutable</code></li></ul><h2>Ask Fenvyr about your own error</h2><pre><code>fenvyr explain &quot;paste the error here&quot;</code></pre>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../errors/rust-also-borrowed-as-immutable.html">← Rust error: also borrowed as…</a></span><span>400</span><span><a rel="next" href="../errors/rust-e0505.html">Rust error: E0505 →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>

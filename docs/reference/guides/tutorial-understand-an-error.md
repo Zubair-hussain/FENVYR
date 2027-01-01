@@ -1,6 +1,6 @@
 # Understand an error
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 Paste the whole message. Fenvyr shows the lines of your project it points to, then the offline documentation, then the model's view, which is marked because it can be wrong.
 

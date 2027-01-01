@@ -18,9 +18,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Fixing errors: one method, then the next", "description": "Fixing errors: one method, then the next. engine/src/fix.rs Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-fixing-errors-one-method-then-the-next.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Fixing errors: one method, then the next", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-fixing-errors-one-method-then-the-next.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
-<p class="crumbs">Guides</p>
+<p class="crumbs">How it works</p>
 <h1>Fixing errors: one method, then the next</h1>
 <p><code>engine/src/fix.rs</code></p>
 <p><img src="https://github.com/Zubair-hussain/FENVYR/raw/main/site/diagrams/repair.svg" alt="Diagram: a compiler or test finds the error, up to four methods suggest a change, the same tool checks it, and the change is kept or taken back" loading="lazy"></p>
@@ -30,7 +30,9 @@
 <ul><li>the error is still there, or a new one appears in the changed lines</li><li>it deletes working code, or rewrites far more than needed</li><li>it hides the problem, with <code>@ts-ignore</code>, <code>as any</code>, <code>#[allow]</code>, <code>todo!()</code> and similar</li></ul>
 <p>The old version is saved first, so <code>/undo</code> works even after a crash. It refuses to overwrite a file you have edited since.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/how-it-works-finding-errors.html">← Finding errors</a></span><span>29</span><span><a rel="next" href="../guides/how-it-works-answering-from-documentation-not-the-internet.html">Answering from documentation… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>

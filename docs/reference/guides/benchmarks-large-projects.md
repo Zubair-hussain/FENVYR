@@ -1,6 +1,6 @@
 # Large projects
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Benchmarks
 
 35,605 files, 11,257,815 lines, 338 MB: five copies of the Go source code, with the functions and types renamed in each copy.
 

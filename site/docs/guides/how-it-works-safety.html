@@ -18,13 +18,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Safety", "description": "Safety. A step in the Fenvyr guide, with the commands to run.", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-safety.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Safety", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-safety.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
-<p class="crumbs">Guides</p>
+<p class="crumbs">How it works</p>
 <h1>Safety</h1>
 <ul><li>The engine makes no network requests except to the language model on <code>127.0.0.1</code>, which uses a random port and a random key. Tools it runs for you, such as <code>cargo</code>, can download your project's dependencies.</li><li>Builds and commands only run in folders you trusted.</li><li>Every request of the app window carries a code of its own: an HMAC-SHA256 over the time, a random number, the address and the hash of its content. The key behind it is new at every start and is never sent, so a code that somebody copies is useless: it works once, for that request only, and for one minute. The app also checks the address on every request, and never treats project text as HTML.</li><li>Control codes are removed from project text before it reaches your terminal.</li><li>Secrets found by the audit are never printed.</li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/how-it-works-the-sightaud-plugin.html">← The sightaud plugin</a></span><span>34</span><span><a rel="next" href="../guides/benchmarks-benchmarks.html">Benchmarks: overview →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>

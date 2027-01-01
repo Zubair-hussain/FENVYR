@@ -107,6 +107,7 @@ ${s.body}
 </article>
 <a class="onward" href="${next.id}.html"><img src="../art/${next.id}.jpg" alt="" width="1200" height="630" loading="lazy"><div><span>Read next</span><b>${next.title}</b></div></a>
 </main>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>
 `);
@@ -124,6 +125,8 @@ const short = `# Fenvyr
 > ${faq[0][1]}
 
 Version ${VERSION}. MIT license. Website: ${site} Source: ${repo}
+
+Ask questions in the chat on any page of the website. It is served by https://zubair-agent.vercel.app and answers about installing, commands, requirements and documentation.
 
 ## Install
 

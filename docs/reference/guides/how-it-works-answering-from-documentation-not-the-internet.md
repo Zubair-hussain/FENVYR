@@ -1,6 +1,6 @@
 # Answering from documentation, not the internet
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 `engine/src/docs.rs` looks in five places: the built-in guide (`knowledge/errors.md`), `rustc --explain`, `go doc`, the [language manuals](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/languages), and any folder you add.
 

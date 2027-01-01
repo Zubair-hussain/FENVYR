@@ -1,6 +1,6 @@
 # Add a plugin
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 A plugin is a folder with a `plugin.json`. This one adds `/names`:
 

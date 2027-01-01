@@ -1,6 +1,6 @@
 # Use the app window
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 ```
 fenvyr app C:\code\shop

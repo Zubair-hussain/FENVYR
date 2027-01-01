@@ -1,6 +1,6 @@
 # The Fenvyr Coder models
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Benchmarks
 
 Two models were trained further on bug fixes, and measured on 30 December 2026 on Kaggle, on the processor. The machine and the build differ from the table above, so compare only within this table.
 

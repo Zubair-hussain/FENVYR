@@ -1,6 +1,6 @@
 # Reading millions of lines
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 `engine/src/index.rs`
 
