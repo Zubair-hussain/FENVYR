@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestFilesOutsideTheProjectAreRefused in… | Fenvyr</title>
+<meta name="description" content="TestFilesOutsideTheProjectAreRefused in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testfilesoutsidetheprojectarerefused.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestFilesOutsideTheProjectAreRefused in… | Fenvyr">
+<meta property="og:description" content="TestFilesOutsideTheProjectAreRefused in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testfilesoutsidetheprojectarerefused.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestFilesOutsideTheProjectAreRefused in…", "description": "TestFilesOutsideTheProjectAreRefused in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testfilesoutsidetheprojectarerefused.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestFilesOutsideTheProjectAreRefused in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testfilesoutsidetheprojectarerefused.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestFilesOutsideTheProjectAreRefused in…</h1>
+<h2>Signature</h2><pre><code>func TestFilesOutsideTheProjectAreRefused(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestFilesOutsideTheProjectAreRefused(t *testing.T) {
+	dir := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(dir, &quot;shop&quot;, &quot;src&quot;), 0o755)
+	_ = os.WriteFile(filepath.Join(dir, &quot;shop&quot;, &quot;src&quot;, &quot;a.go&quot;), []byte(&quot;package a&quot;), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, &quot;secret.txt&quot;), []byte(&quot;private&quot;), 0o644)
+	a := &amp;App{engine: &amp;fake{}, root: filepath.Join(dir, &quot;shop&quot;)}
+	if w := ask(a, &quot;GET&quot;, &quot;/api/file?path=src/a.go&quot;, &quot;&quot;); w.Body.String() != &quot;package a&quot; {
+		t.Error(&quot;the file was not shown&quot;, w.Code, w.Body)
+	}
+	for _, p := range []string{&quot;../secret.txt&quot;, &quot;src/../../secret.txt&quot;, filepath.Join(dir, &quot;secret.txt&quot;), &quot;src&quot;} {
+		if w := ask(a, &quot;GET&quot;, &quot;/api/file?path=&quot;+url.QueryEscape(p), &quot;&quot;); w.Code == 200 {
+			t.Errorf(&quot;%s was shown&quot;, p)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L173-L187">ui/internal/webapp/webapp_test.go, lines 173 to 187</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
