@@ -1,6 +1,6 @@
 # Find errors
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 ```
 /errors
