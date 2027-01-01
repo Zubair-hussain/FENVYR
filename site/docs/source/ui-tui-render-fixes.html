@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fixes in ui/internal/tui/render.go | Fenvyr</title>
+<meta name="description" content="fixes in ui/internal/tui/render.go. fixes shows each repair as a step of its own, with the change below it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-fixes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="fixes in ui/internal/tui/render.go | Fenvyr">
+<meta property="og:description" content="fixes in ui/internal/tui/render.go. fixes shows each repair as a step of its own, with the change below it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-fixes.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "fixes in ui/internal/tui/render.go", "description": "fixes in ui/internal/tui/render.go. fixes shows each repair as a step of its own, with the change below it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-fixes.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "fixes in ui/internal/tui/render.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-fixes.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>fixes in ui/internal/tui/render.go</h1>
+<p>fixes shows each repair as a step of its own, with the change below it.</p><h2>Signature</h2><pre><code>func (m *Model) fixes(raw json.RawMessage)</code></pre><h2>Source</h2><pre><code>func (m *Model) fixes(raw json.RawMessage) {
+	var r result
+	if json.Unmarshal(raw, &amp;r) != nil {
+		return
+	}
+	for _, x := range r.Results {
+		tried := make([]string, 0, len(x.Attempts))
+		for _, a := range x.Attempts {
+			if !a.OK {
+				tried = append(tried, dim.Render(fmt.Sprintf(&quot;%s did not work: %s&quot;, a.Method, first(a.Reason, 1))))
+			}
+		}
+		at := fmt.Sprintf(&quot;%s:%d&quot;, x.Target.File, x.Target.Line)
+		if !x.Fixed {
+			s := red.Render(&quot;Not fixed: &quot;) + first(x.Target.Message, 1)
+			if x.Note != &quot;&quot; {
+				tried = append(tried, clean(x.Note))
+			}
+			m.did(false, &quot;Fix&quot;, at, strings.Join(append([]string{s}, tried...), &quot;\n&quot;))
+			continue
+		}
+		d, plus, minus := diff(x.Diff, max(min(m.w-8, 110), 10))
+		s := fmt.Sprintf(&quot;Added %s, removed %s. Proved by %s&quot;, many(plus, &quot;line&quot;), many(minus, &quot;line&quot;), clean(x.VerifiedBy))
+		m.did(true, &quot;Update&quot;, at, dim.Render(first(x.Target.Message, 1))+&quot;\n&quot;+strings.Join(append(tried, s), &quot;\n&quot;)+&quot;\n&quot;+d)
+	}
+	switch {
+	case r.Message != &quot;&quot;:
+		m.say(clean(r.Message))
+	case r.Total == 0:
+		m.say(&quot;There are no errors to fix.&quot;)
+	default:
+		s := bold.Render(fmt.Sprintf(&quot;%d of %d fixed.&quot;, r.Fixed, r.Total))
+		if r.Fixed &gt; 0 {
+			s += &quot; Read the changes before you keep them. /undo takes back the newest one.&quot;
+		}
+		m.say(s)
+	}
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L184-L221">ui/internal/tui/render.go, lines 184 to 221</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-render.html">ui/internal/tui/render.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
