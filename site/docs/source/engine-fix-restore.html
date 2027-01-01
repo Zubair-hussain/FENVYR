@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>restore in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="restore in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-restore.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="restore in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="restore in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-restore.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "restore in engine/src/fix.rs", "description": "restore in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-restore.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "restore in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-restore.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>restore in engine/src/fix.rs</h1>
+<h2>Signature</h2><pre><code>fn restore(self, root: &amp;Path) -&gt; Result&lt;Vec&lt;String&gt;&gt;</code></pre><h2>Source</h2><pre><code>    fn restore(self, root: &amp;Path) -&gt; Result&lt;Vec&lt;String&gt;&gt; {
+        let list: Vec&lt;Saved&gt; = serde_json::from_slice(&amp;std::fs::read(self.dir.join(&quot;files.json&quot;))?)?;
+        for (i, s) in list.iter().enumerate() {
+            std::fs::write(root.join(&amp;s.file), std::fs::read(self.dir.join(i.to_string()))?).with_context(|| format!(&quot;could not restore {}. The original is in {}&quot;, s.file, self.dir.display()))?;
+        }
+        std::fs::remove_dir_all(&amp;self.dir)?;
+        Ok(list.into_iter().map(|s| s.file).collect())
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L426-L433">engine/src/fix.rs, lines 426 to 433</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
