@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>words in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="words in engine/src/index.rs. Calls `f` with every identifier-like word, lowercased, plus the parts of compound names: `parseHttpHeader` also yields `parse`…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-words.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="words in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="words in engine/src/index.rs. Calls `f` with every identifier-like word, lowercased, plus the parts of compound names: `parseHttpHeader` also yields `parse`…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-words.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "words in engine/src/index.rs", "description": "words in engine/src/index.rs. Calls `f` with every identifier-like word, lowercased, plus the parts of compound names: `parseHttpHeader` also yields `parse`…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-words.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "words in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-words.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>words in engine/src/index.rs</h1>
+<p>Calls `f` with every identifier-like word, lowercased, plus the parts of compound names: `parseHttpHeader` also yields `parse`, `http`, `header`.</p><h2>Signature</h2><pre><code>pub fn words(src: &amp;[u8], parts: bool, mut f: impl FnMut(&amp;str)) -&gt; bool</code></pre><h2>Source</h2><pre><code>pub fn words(src: &amp;[u8], parts: bool, mut f: impl FnMut(&amp;str)) -&gt; bool {
+    let is_word = |b: u8| b.is_ascii_alphanumeric() || b == b&#x27;_&#x27;;
+    let (mut i, mut long, mut buf) = (0, false, String::new());
+    while i &lt; src.len() {
+        if !is_word(src[i]) { i += 1; continue; }
+        let s = i;
+        while i &lt; src.len() &amp;&amp; is_word(src[i]) { i += 1; }
+        let w = &amp;src[s..i];
+        if w.len() &gt; MAX_TERM { long = true; continue; }
+        if w.len() &lt; 2 { continue; }
+        buf.clear();
+        buf.extend(w.iter().map(|b| b.to_ascii_lowercase() as char));
+        f(&amp;buf);
+        if !parts { continue; }
+        let mut p = 0;
+        for j in 1..=w.len() {
+            let cut = j == w.len() || w[j] == b&#x27;_&#x27; || w[j - 1] == b&#x27;_&#x27; || (w[j].is_ascii_uppercase() &amp;&amp; w[j - 1].is_ascii_lowercase());
+            if cut {
+                if j - p &gt;= 3 &amp;&amp; j - p &lt; w.len() &amp;&amp; w[p] != b&#x27;_&#x27; { f(&amp;buf[p..j]); }
+                p = j;
+            }
+        }
+    }
+    long
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L90-L114">engine/src/index.rs, lines 90 to 114</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
