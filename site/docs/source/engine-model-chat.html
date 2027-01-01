@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chat in engine/src/model.rs | Fenvyr</title>
+<meta name="description" content="chat in engine/src/model.rs. Sends a chat and calls `on` with each piece of text as it arrives.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-chat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="chat in engine/src/model.rs | Fenvyr">
+<meta property="og:description" content="chat in engine/src/model.rs. Sends a chat and calls `on` with each piece of text as it arrives.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-chat.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "chat in engine/src/model.rs", "description": "chat in engine/src/model.rs. Sends a chat and calls `on` with each piece of text as it arrives.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-chat.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "chat in engine/src/model.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-chat.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>chat in engine/src/model.rs</h1>
+<p>Sends a chat and calls `on` with each piece of text as it arrives.</p><h2>Signature</h2><pre><code>pub fn chat(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt;</code></pre><h2>Source</h2><pre><code>    pub fn chat(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt; {
+        self.chat_with(messages, temperature, max_tokens, json!({}), cancel, on)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L79-L81">engine/src/model.rs, lines 79 to 81</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
