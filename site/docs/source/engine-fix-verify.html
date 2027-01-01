@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verify in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="verify in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-verify.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="verify in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="verify in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-verify.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "verify in engine/src/fix.rs", "description": "verify in engine/src/fix.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-verify.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "verify in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-verify.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>verify in engine/src/fix.rs</h1>
+<h2>Signature</h2><pre><code>fn verify(&amp;self, t: &amp;Diagnostic, goal: &amp;Goal, changes: &amp;[(String, Vec&lt;u8&gt;, Vec&lt;u8&gt;)], w: Option&lt;&amp;Window&gt;) -&gt; Result&lt;(String, String)&gt;</code></pre><h2>Source</h2><pre><code>    fn verify(&amp;self, t: &amp;Diagnostic, goal: &amp;Goal, changes: &amp;[(String, Vec&lt;u8&gt;, Vec&lt;u8&gt;)], w: Option&lt;&amp;Window&gt;) -&gt; Result&lt;(String, String)&gt; {
+        let before = match goal {
+            Goal::Command { argv, before } =&gt; {
+                let o = run_command(self.root, argv)?;
+                if o.ok { return Ok((format!(&quot;`{}` passes&quot;, argv.join(&quot; &quot;)), String::new())); }
+                let text = format!(&quot;{}\n{}&quot;, o.stdout, o.stderr);
+                let now = self.failure(&amp;text);
+                // A file that no longer parses also fails differently, so rule that out.
+                let broken = check(self.root, self.ix, Some(&amp;t.file), false, &amp;|_| {}).diagnostics.iter().any(|d| d.file == t.file &amp;&amp; d.is_error());
+                if now != *before &amp;&amp; !broken &amp;&amp; !now.error.is_empty() { return Ok((MOVED_ON.into(), String::new())); }
+                bail!(&quot;{}{}&quot;, if broken { &quot;the file no longer parses: &quot; } else { &quot;still failing: &quot; }, summary(&amp;text));
+            }
+            Goal::Check(r) =&gt; r,
+        };
+        let after = check(self.root, self.ix, Some(&amp;t.file), self.trusted, &amp;|_| {});
+        if after.ran.len() &lt; before.ran.len() { bail!(&quot;the checker could not run after the change: {}&quot;, after.skipped.join(&quot;; &quot;)); }
+        let same = |r: &amp;Report| r.diagnostics.iter().filter(|d| d.key() == t.key()).count();
+        if same(&amp;after) &gt;= same(before) { bail!(&quot;the same problem is still there: {}&quot;, t.message); }
+        let known: Vec&lt;_&gt; = before.diagnostics.iter().map(|d| d.key()).collect();
+        let fresh: Vec&lt;&amp;Diagnostic&gt; = after.diagnostics.iter().filter(|d| d.is_error() &amp;&amp; !known.contains(&amp;d.key())).collect();
+        // Fixing one error often lets the compiler reach errors it had not got
+        // to yet. Those are fine, unless they are in the lines just changed.
+        let grown = changes.first().map_or(0, |(_, a, b)| b.iter().filter(|&amp;&amp;c| c == b&#x27;\n&#x27;).count() as i64 - a.iter().filter(|&amp;&amp;c| c == b&#x27;\n&#x27;).count() as i64);
+        let ours = fresh.iter().find(|d| d.file == t.file &amp;&amp; w.is_none_or(|w| (d.line as i64) &gt; w.start as i64 &amp;&amp; (d.line as i64) &lt;= w.end as i64 + grown));
+        if let Some(d) = ours { bail!(&quot;the change causes a new error on line {}: {}&quot;, d.line, d.message); }
+        let note = if fresh.is_empty() { String::new() } else { format!(&quot;{} more error(s) can be seen now that this one is gone.&quot;, fresh.len()) };
+        Ok((after.ran.last().cloned().unwrap_or_default(), note))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L216-L243">engine/src/fix.rs, lines 216 to 243</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
