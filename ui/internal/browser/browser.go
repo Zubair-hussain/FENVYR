@@ -5,8 +5,6 @@ package browser
 import (
 	"encoding/json"
 	"errors"
-	"io"
-	"net/http"
 	"net/url"
 	"os"
 	"os/exec"
@@ -28,11 +26,14 @@ type Browser struct {
 	s             *socket
 	id            int
 	width, height int
+	port          string
+	active        string   // the tab that is shown
+	order         []string // all tabs, oldest first
 }
 
 // Action is one thing to do in the page.
 type Action struct {
-	Do     string  `json:"do"` // open, back, forward, reload, click, scroll, type, key, read, look
+	Do     string  `json:"do"` // open, back, forward, reload, click, scroll, type, key, read, look, newtab, switch, close
 	URL    string  `json:"url"`
 	X      float64 `json:"x"`
 	Y      float64 `json:"y"`
@@ -42,6 +43,7 @@ type Action struct {
 	Key    string  `json:"key"`
 	Width  int     `json:"width"`
 	Height int     `json:"height"`
+	Tab    string  `json:"tab"`
 }
 
 // View is what the page looks like after an action.
@@ -52,6 +54,8 @@ type View struct {
 	Width  int    `json:"width"`
 	Height int    `json:"height"`
 	Text   string `json:"text,omitempty"`
+	Tabs   []Tab  `json:"tabs"`
+	Active string `json:"active"`
 }
 
 // Find returns a browser that is installed, or "".
@@ -115,8 +119,11 @@ func Address(typed string) (string, error) {
 }
 
 func (b *Browser) start() error {
-	if b.s != nil {
-		return nil
+	if b.cmd != nil {
+		if b.sync() == nil {
+			return nil
+		}
+		b.stop()
 	}
 	path := Find()
 	if path == "" {
@@ -141,39 +148,13 @@ func (b *Browser) start() error {
 			continue
 		}
 		port, _, _ := strings.Cut(string(raw), "\n")
-		if s := connect(strings.TrimSpace(port)); s != nil {
-			b.s = s
+		b.port = strings.TrimSpace(port)
+		if b.sync() == nil && b.s != nil {
 			return nil
 		}
 	}
 	b.stop()
 	return errors.New("the browser did not start")
-}
-
-// connect finds the tab the browser opened.
-func connect(port string) *socket {
-	client := http.Client{Timeout: 2 * time.Second}
-	res, err := client.Get("http://127.0.0.1:" + port + "/json/list")
-	if err != nil {
-		return nil
-	}
-	defer res.Body.Close()
-	var tabs []struct {
-		Type   string `json:"type"`
-		Socket string `json:"webSocketDebuggerUrl"`
-	}
-	if json.NewDecoder(io.LimitReader(res.Body, 1<<20)).Decode(&tabs) != nil {
-		return nil
-	}
-	for _, t := range tabs {
-		if t.Type == "page" {
-			s, err := dial(t.Socket)
-			if err == nil {
-				return s
-			}
-		}
-	}
-	return nil
 }
 
 // call sends one command and waits for its answer. Events are skipped.
@@ -185,14 +166,14 @@ func (b *Browser) call(method string, params map[string]any, out any) error {
 	}
 	_ = b.s.conn.SetDeadline(time.Now().Add(20 * time.Second))
 	if err := b.s.write(1, msg); err != nil {
-		b.stop()
-		return errors.New("the browser stopped. Try again")
+		b.drop()
+		return errors.New("the tab stopped. Try again")
 	}
 	for {
 		raw, err := b.s.read()
 		if err != nil {
-			b.stop()
-			return errors.New("the browser stopped. Try again")
+			b.drop()
+			return errors.New("the tab stopped. Try again")
 		}
 		var r struct {
 			ID     int             `json:"id"`
@@ -231,7 +212,7 @@ func (b *Browser) Do(a Action) (View, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	var address string
-	if a.Do == "open" {
+	if a.Do == "open" || a.Do == "newtab" && a.URL != "" {
 		var err error
 		if address, err = Address(a.URL); err != nil {
 			return View{}, err
@@ -240,11 +221,32 @@ func (b *Browser) Do(a Action) (View, error) {
 	if err := b.start(); err != nil {
 		return View{}, err
 	}
-	if err := b.size(a.Width, a.Height); err != nil {
-		return View{}, err
+	if a.Width == 0 || a.Height == 0 {
+		a.Width, a.Height = b.width, b.height
 	}
 	var err error
 	switch a.Do {
+	case "newtab":
+		err = b.newTab()
+	case "switch":
+		var now map[string]target
+		if now, err = b.pages(); err == nil {
+			err = b.show(a.Tab, now)
+		}
+	case "close":
+		err = b.closeTab(a.Tab)
+	}
+	if err == nil {
+		err = b.size(a.Width, a.Height)
+	}
+	if err != nil {
+		return View{}, err
+	}
+	if a.Do == "newtab" && address != "" {
+		a.Do = "open"
+	}
+	switch a.Do {
+	case "newtab", "switch", "close":
 	case "open":
 		var r struct {
 			Error string `json:"errorText"`
@@ -289,6 +291,13 @@ func (b *Browser) Do(a Action) (View, error) {
 	if a.Do != "look" && a.Do != "read" {
 		time.Sleep(250 * time.Millisecond)
 	}
+	// A click may have opened a tab, which is then the one to show.
+	if err := b.sync(); err != nil {
+		return View{}, err
+	}
+	if err := b.size(a.Width, a.Height); err != nil {
+		return View{}, err
+	}
 	return b.view(a.Do == "read")
 }
 
@@ -332,7 +341,7 @@ func (b *Browser) move(back bool) error {
 }
 
 func (b *Browser) view(read bool) (View, error) {
-	v := View{Width: b.width, Height: b.height, URL: b.value("location.href"), Title: b.value("document.title")}
+	v := View{Width: b.width, Height: b.height, URL: b.value("location.href"), Title: b.value("document.title"), Tabs: b.tabs(), Active: b.active}
 	if read {
 		v.Text = b.value("(document.body ? document.body.innerText : '').slice(0, 20000)")
 	}
@@ -381,4 +390,5 @@ func (b *Browser) stop() {
 		_ = b.s.conn.Close()
 	}
 	b.s, b.cmd, b.width, b.height = nil, nil, 0, 0
+	b.port, b.active, b.order = "", "", nil
 }
