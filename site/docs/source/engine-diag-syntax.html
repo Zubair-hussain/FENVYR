@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>syntax in engine/src/diag.rs | Fenvyr</title>
+<meta name="description" content="syntax in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-syntax.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="syntax in engine/src/diag.rs | Fenvyr">
+<meta property="og:description" content="syntax in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-syntax.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "syntax in engine/src/diag.rs", "description": "syntax in engine/src/diag.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-syntax.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "syntax in engine/src/diag.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-diag-syntax.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>syntax in engine/src/diag.rs</h1>
+<h2>Signature</h2><pre><code>fn syntax(root: &amp;Path, files: &amp;[&amp;str], tool: &amp;str, args: &amp;[&amp;str], progress: &amp;dyn Fn(&amp;str), r: &amp;mut Report)</code></pre><h2>Source</h2><pre><code>fn syntax(root: &amp;Path, files: &amp;[&amp;str], tool: &amp;str, args: &amp;[&amp;str], progress: &amp;dyn Fn(&amp;str), r: &amp;mut Report) {
+    let Some(exe) = which(tool).or_else(|| (tool == &quot;python&quot;).then(|| which(&quot;python3&quot;)).flatten()) else {
+        r.skipped.push(format!(&quot;{tool} syntax check: {tool} is not installed&quot;));
+        return;
+    };
+    progress(&amp;format!(&quot;checking {} with {tool}&quot;, count(files.len(), &quot;&quot;)));
+    let chunk = files.len().div_ceil(rayon::current_num_threads().min(4)).max(50);
+    let outs: Vec&lt;_&gt; = files.par_chunks(chunk).map(|c| run(Command::new(&amp;exe).args(args), root, Some(&amp;c.join(&quot;\n&quot;)), Duration::from_secs(120))).collect();
+    for o in outs {
+        match o {
+            Ok(o) if o.ok =&gt; r.diagnostics.extend(o.stdout.lines().filter_map(|l| serde_json::from_str::&lt;Value&gt;(l).ok()).map(|v| {
+                let mut d = diag(v[&quot;file&quot;].as_str().unwrap_or(&quot;&quot;), v[&quot;line&quot;].as_u64().unwrap_or(1) as u32, v[&quot;col&quot;].as_u64().unwrap_or(1) as u32, &quot;error&quot;, v[&quot;message&quot;].as_str().unwrap_or(&quot;syntax error&quot;), tool);
+                d.code = &quot;syntax&quot;.into();
+                d
+            })),
+            Ok(o) =&gt; { r.skipped.push(format!(&quot;{tool} syntax check failed: {}&quot;, if o.timed_out { &quot;took too long&quot; } else { o.stderr.lines().last().unwrap_or(&quot;unknown reason&quot;) })); return; }
+            Err(e) =&gt; { r.skipped.push(format!(&quot;{tool} syntax check failed: {e:#}&quot;)); return; }
+        }
+    }
+    r.ran.push(format!(&quot;{tool} syntax check on {}&quot;, count(files.len(), &quot;&quot;)));
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L229-L249">engine/src/diag.rs, lines 229 to 249</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-diag.html">engine/src/diag.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
