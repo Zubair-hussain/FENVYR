@@ -1,6 +1,6 @@
 # How it works: overview
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 Fenvyr finds errors with your compilers, asks a local model for a change, and keeps the change only if the same compiler accepts it.
 
