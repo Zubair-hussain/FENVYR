@@ -1,6 +1,6 @@
 # Fixing errors: one method, then the next
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · How it works
 
 `engine/src/fix.rs`
 
