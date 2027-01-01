@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scan in engine/src/audit.rs (2) | Fenvyr</title>
+<meta name="description" content="scan in engine/src/audit.rs. scan in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="scan in engine/src/audit.rs (2) | Fenvyr">
+<meta property="og:description" content="scan in engine/src/audit.rs. scan in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan-2.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "scan in engine/src/audit.rs", "description": "scan in engine/src/audit.rs. scan in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan-2.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "scan in engine/src/audit.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan-2.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>scan in engine/src/audit.rs</h1>
+<h2>Signature</h2><pre><code>fn scan(src: &amp;str, lang: Lang, path: &amp;str) -&gt; (Vec&lt;Finding&gt;, usize)</code></pre><h2>Source</h2><pre><code>    fn scan(src: &amp;str, lang: Lang, path: &amp;str) -&gt; (Vec&lt;Finding&gt;, usize) {
+        static C: std::sync::LazyLock&lt;Vec&lt;Compiled&gt;&gt; = std::sync::LazyLock::new(|| compile(&amp;rules()).unwrap());
+        super::scan(&amp;C, src, lang, path)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L134-L137">engine/src/audit.rs, lines 134 to 137</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
