@@ -18,13 +18,15 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ui/internal/webapp/sign.go: source of Fenvyr", "description": "ui/internal/webapp/sign.go in Fenvyr. Every request carries its own code, in the header X-Fenvyr-Sign: TIME.NONCE.BODY.CODE TIME is in milliseconds, NONCE is…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-sign.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "ui/internal/webapp/sign.go: source of Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-sign.html"}]}]}</script>
 </head>
 <body>
-<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Source files</p>
 <h1>ui/internal/webapp/sign.go: source of Fenvyr</h1>
 <p>Every request carries its own code, in the header X-Fenvyr-Sign:  	TIME.NONCE.BODY.CODE  TIME is in milliseconds, NONCE is random, and BODY is the SHA-256 of what is sent. CODE is an HMAC-SHA256 over these and the address, made with a key that is new at every start and is never sent. So a code cannot be guessed, used for another request, or used twice.</p><h2>Functions</h2><ul><li><a href="../source/ui-webapp-sign-newguard.html"><code>newGuard</code></a> </li><li><a href="../source/ui-webapp-sign-code.html"><code>code</code></a> </li><li><a href="../source/ui-webapp-sign-check.html"><code>check</code></a> check reads the body only after the code has proved that the page sent it.</li><li><a href="../source/ui-webapp-sign-first.html"><code>first</code></a> first remembers a nonce until its time could no longer be accepted anyway.</li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go">ui/internal/webapp/sign.go on GitHub</a></p>
 
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-test.html">← ui/internal/tui/tui_test.go…</a></span><span>849</span><span><a rel="next" href="../source/ui-webapp-store.html">ui/internal/webapp/store.go… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
 </body>
 </html>
