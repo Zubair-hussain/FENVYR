@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testplugincommandsappearandrun.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testplugincommandsappearandrun.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go", "description": "TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testplugincommandsappearandrun.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testplugincommandsappearandrun.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestPluginCommandsAppearAndRun in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestPluginCommandsAppearAndRun(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestPluginCommandsAppearAndRun(t *testing.T) {
+	f := &amp;fake{reply: `{&quot;plugins&quot;:[{&quot;name&quot;:&quot;sightaud&quot;,&quot;command&quot;:&quot;sightaud&quot;,&quot;args&quot;:&quot;[path]&quot;,&quot;about&quot;:&quot;Audit&quot;,&quot;on&quot;:true},{&quot;name&quot;:&quot;x&quot;,&quot;command&quot;:&quot;hidden&quot;,&quot;on&quot;:false}]}`}
+	m := screen(t, f)
+	m.Update(m.findPlugins())
+	m.input.SetValue(&quot;/sig&quot;)
+	if got := m.matches(); len(got) != 1 || got[0].name != &quot;/sightaud&quot; {
+		t.Fatalf(&quot;menu shows %v&quot;, got)
+	}
+	enter(m, &quot;/sightaud src&quot;)
+	if f.method != &quot;plugin_run&quot; || f.params[&quot;command&quot;] != &quot;sightaud&quot; || f.params[&quot;text&quot;] != &quot;src&quot; {
+		t.Errorf(&quot;ran %q with %v&quot;, f.method, f.params)
+	}
+	f.method = &quot;&quot;
+	enter(m, &quot;/hidden&quot;)
+	if f.method != &quot;&quot; {
+		t.Errorf(&quot;a plugin that is off was run&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L139-L156">ui/internal/tui/tui_test.go, lines 139 to 156</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
