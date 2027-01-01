@@ -1,6 +1,6 @@
 # Testing: overview
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Testing
 
 Every release is installed and used on Windows, on Linux (x64 and arm64) and on a Mac with an Apple chip before it is published. If one of the four fails, nothing is published.
 
