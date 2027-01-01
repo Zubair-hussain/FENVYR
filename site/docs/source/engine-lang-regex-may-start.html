@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>regex_may_start in engine/src/lang.rs | Fenvyr</title>
+<meta name="description" content="regex_may_start in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-regex-may-start.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="regex_may_start in engine/src/lang.rs | Fenvyr">
+<meta property="og:description" content="regex_may_start in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-regex-may-start.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "regex_may_start in engine/src/lang.rs", "description": "regex_may_start in engine/src/lang.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-regex-may-start.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "regex_may_start in engine/src/lang.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-lang-regex-may-start.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>regex_may_start in engine/src/lang.rs</h1>
+<h2>Signature</h2><pre><code>fn regex_may_start(src: &amp;[u8], i: usize) -&gt; bool</code></pre><h2>Source</h2><pre><code>fn regex_may_start(src: &amp;[u8], i: usize) -&gt; bool {
+    let Some(p) = src[..i].iter().rposition(|b| !b.is_ascii_whitespace()) else { return true };
+    if b&quot;(,=:[!&amp;|?;+-*%~^&quot;.contains(&amp;src[p]) { return true; }
+    if !src[p].is_ascii_alphabetic() { return false; }
+    let s = src[..=p].iter().rposition(|b| !b.is_ascii_alphanumeric() &amp;&amp; *b != b&#x27;_&#x27;).map_or(0, |q| q + 1);
+    matches!(&amp;src[s..=p], b&quot;return&quot; | b&quot;typeof&quot; | b&quot;case&quot; | b&quot;in&quot; | b&quot;of&quot; | b&quot;delete&quot; | b&quot;void&quot;)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/lang.rs">engine/src/lang.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/lang.rs#L261-L267">engine/src/lang.rs, lines 261 to 267</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-lang.html">engine/src/lang.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
