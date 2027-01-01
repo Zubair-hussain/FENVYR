@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>call in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="call in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-call.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="call in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="call in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-call.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "call in engine/src/serve.rs", "description": "call in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-call.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "call in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-call.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>call in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>pub fn call(&amp;mut self, method: &amp;str, p: &amp;Value, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    pub fn call(&amp;mut self, method: &amp;str, p: &amp;Value, emit: Emit) -&gt; Result&lt;Value&gt; {
+        let text = p[&quot;text&quot;].as_str().unwrap_or(&quot;&quot;).trim().to_string();
+        let limit = p[&quot;limit&quot;].as_u64().unwrap_or(30).clamp(1, 1000) as usize;
+        let progress = |s: &amp;str| emit(&quot;progress&quot;, json!(s));
+        let need = |what: &amp;str| if text.is_empty() { bail!(&quot;{what}&quot;) } else { Ok(()) };
+        let start = Instant::now();
+        // A plain sentence can be a question about the project, small talk, or a wish for a picture.
+        let method = if method == &quot;talk&quot; { need(&quot;say something&quot;)?; self.refresh(emit)?; self.route(&amp;text) } else { method };
+        if matches!(method, &quot;index&quot; | &quot;search&quot; | &quot;find&quot; | &quot;symbol&quot; | &quot;errors&quot; | &quot;fix&quot; | &quot;explain&quot; | &quot;ask&quot;) { self.refresh(emit)?; }
+        let trusted = diag::is_trusted(&amp;self.root);
+        Ok::&lt;Value, anyhow::Error&gt;(match method {
+            &quot;status&quot; =&gt; json!({ &quot;root&quot;: self.root, &quot;trusted&quot;: trusted, &quot;models&quot;: installed(), &quot;model&quot;: self.model.as_ref().map(|m| &amp;m.name), &quot;index&quot;: self.stats, &quot;version&quot;: env!(&quot;CARGO_PKG_VERSION&quot;) }),
+            &quot;index&quot; =&gt; { let mut v = json!(self.stats); v[&quot;seconds&quot;] = json!(start.elapsed().as_secs_f64()); v }
+            &quot;search&quot; =&gt; { need(&quot;say what to search for&quot;)?; json!({ &quot;hits&quot;: self.ix.as_ref().unwrap().search(&amp;self.root, &amp;text, limit) }) }
+            &quot;find&quot; =&gt; { need(&quot;say what text to find&quot;)?; json!({ &quot;hits&quot;: self.ix.as_ref().unwrap().find(&amp;self.root, &amp;text, p[&quot;regex&quot;] == true, limit)? }) }
+            &quot;symbol&quot; =&gt; { need(&quot;say which name to look up&quot;)?; json!({ &quot;symbols&quot;: self.ix.as_ref().unwrap().symbol(&amp;text, limit).iter().map(|(s, f)| json!({ &quot;name&quot;: s.name, &quot;kind&quot;: s.kind, &quot;file&quot;: f, &quot;line&quot;: s.line })).collect::&lt;Vec&lt;_&gt;&gt;() }) }
+            &quot;errors&quot; =&gt; {
+                let ix = self.ix.as_ref().unwrap();
+                let only = (!text.is_empty()).then(|| text.replace(&#x27;\\&#x27;, &quot;/&quot;).trim_start_matches(&quot;./&quot;).to_string());
+                if let Some(o) = &amp;only { if !ix.files.iter().any(|f| f.path == *o) { bail!(&quot;{o} is not a source file in this project&quot;); } }
+                let mut r = diag::check(&amp;self.root, ix, only.as_deref(), trusted, &amp;progress);
+                if let Some(o) = &amp;only { r.diagnostics.retain(|d| d.file == *o); }
+                let mut v = json!(r);
+                v[&quot;trusted&quot;] = json!(trusted);
+                v[&quot;seconds&quot;] = json!(start.elapsed().as_secs_f64());
+                v
+            }
+            &quot;fix&quot; =&gt; self.fix(p, &amp;text, trusted, emit)?,
+            &quot;undo&quot; =&gt; json!({ &quot;restored&quot;: fix::undo(&amp;self.root)? }),
+            &quot;explain&quot; =&gt; { need(&quot;give a file:line, or paste an error&quot;)?; self.explain(p, &amp;text, emit)? }
+            &quot;ask&quot; =&gt; { need(&quot;ask a question&quot;)?; self.ask(p, &amp;text, emit)? }
+            &quot;chat&quot; =&gt; { need(&quot;say something&quot;)?; self.chat(p, &amp;text, emit)? }
+            &quot;new&quot; =&gt; {
+                // An older chat can be continued: the page sends back what was said in it.
+                self.talk = p[&quot;history&quot;].as_array().into_iter().flatten().filter_map(|t| Some((t[0].as_bool()?, t[1].as_str()?.to_string()))).collect();
+                json!({ &quot;new&quot;: true })
+            }
+            &quot;image&quot; =&gt; { need(&quot;describe the picture&quot;)?; self.image(p, &amp;text, &amp;[], emit)? }
+            &quot;edit&quot; =&gt; { need(&quot;say what to change&quot;)?; let (from, wish) = self.picture_in(&amp;text)?; self.image(p, &amp;wish, &amp;[from], emit)? }
+            &quot;video&quot; =&gt; { need(&quot;say what the video is about&quot;)?; self.video(p, &amp;text, emit)? }
+            &quot;plugins&quot; =&gt; json!({ &quot;plugins&quot;: plugin::all() }),
+            &quot;plugin&quot; =&gt; {
+                let (what, name) = text.split_once(&#x27; &#x27;).unwrap_or((&amp;text, &quot;&quot;));
+                let name = name.trim();
+                match what {
+                    &quot;&quot; | &quot;list&quot; =&gt; json!({ &quot;plugins&quot;: plugin::all() }),
+                    &quot;add&quot; =&gt; json!({ &quot;added_plugin&quot;: plugin::add(Path::new(name))? }),
+                    &quot;remove&quot; =&gt; { plugin::remove(name)?; json!({ &quot;removed_plugin&quot;: name }) }
+                    &quot;on&quot; | &quot;off&quot; =&gt; { plugin::switch(name, what == &quot;on&quot;)?; json!({ &quot;plugins&quot;: plugin::all() }) }
+                    _ =&gt; bail!(&quot;use: plugin list, plugin add FOLDER, plugin remove NAME, plugin on NAME or plugin off NAME&quot;),
+                }
+            }
+            &quot;docs&quot; =&gt; match p[&quot;add&quot;].as_str() {
+                Some(d) =&gt; json!({ &quot;added&quot;: docs::add(Path::new(d))? }),
+                None =&gt; { need(&quot;say what to look up&quot;)?; json!({ &quot;docs&quot;: docs::lookup(&amp;text, None) }) }
+            },
+            &quot;trust&quot; | &quot;untrust&quot; =&gt; { diag::set_trusted(&amp;self.root, method == &quot;trust&quot;)?; json!({ &quot;trusted&quot;: method == &quot;trust&quot;, &quot;root&quot;: self.root }) }
+            &quot;models&quot; =&gt; json!({ &quot;models&quot;: installed() }),
+            // Everything else is a plugin&#x27;s command. Web and terminal use &quot;plugin_run&quot;.
+            m =&gt; {
+// … 5 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L64-L128">engine/src/serve.rs, lines 64 to 128</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
