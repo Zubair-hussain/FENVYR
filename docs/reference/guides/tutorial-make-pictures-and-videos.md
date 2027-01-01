@@ -1,6 +1,6 @@
 # Make pictures and videos
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 Run [setup with Create](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/INSTALL.md#install) once, and install [ffmpeg](https://ffmpeg.org) for videos and 4K. Then describe what you want, in any chat:
 
