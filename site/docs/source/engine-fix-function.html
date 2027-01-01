@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>function in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="function in engine/src/fix.rs. The function around the error, or a wide window if there is none.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-function.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="function in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="function in engine/src/fix.rs. The function around the error, or a wide window if there is none.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-function.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "function in engine/src/fix.rs", "description": "function in engine/src/fix.rs. The function around the error, or a wide window if there is none.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-function.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "function in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-function.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>function in engine/src/fix.rs</h1>
+<p>The function around the error, or a wide window if there is none.</p><h2>Signature</h2><pre><code>fn function(text: &amp;str, lang: Lang, ix: &amp;Index, t: &amp;Diagnostic, max: usize) -&gt; Window</code></pre><h2>Source</h2><pre><code>    fn function(text: &amp;str, lang: Lang, ix: &amp;Index, t: &amp;Diagnostic, max: usize) -&gt; Window {
+        let wide = Window::around(text, t.line, 15);
+        let Some(s) = ix.enclosing(&amp;t.file, t.line).filter(|s| s.kind == &quot;function&quot;) else { return wide };
+        let start = s.line as usize - 1;
+        let lines: Vec&lt;&amp;str&gt; = text.split(&#x27;\n&#x27;).collect();
+        if start &gt;= lines.len() { return wide; }
+        let end = if lang == Lang::Python {
+            let ind = |l: &amp;str| l.len() - l.trim_start().len();
+            let base = ind(lines[start]);
+            (start + 1..lines.len()).find(|&amp;i| !lines[i].trim().is_empty() &amp;&amp; ind(lines[i]) &lt;= base &amp;&amp; !lines[i].trim_start().starts_with(&#x27;)&#x27;)).unwrap_or(lines.len())
+        } else {
+            let from: usize = lines[..start].iter().map(|l| l.len() + 1).sum();
+            let x = lex(text.as_bytes(), lang);
+            let (mut depth, mut end) = (0i32, None);
+            for (i, b) in text.bytes().enumerate().skip(from) {
+                if x.kinds[i] != Kind::Code { continue; }
+                match b { b&#x27;{&#x27; =&gt; depth += 1, b&#x27;}&#x27; =&gt; { depth -= 1; if depth &lt;= 0 { end = Some(i); break; } } _ =&gt; {} }
+            }
+            end.map_or(lines.len(), |e| text.as_bytes()[..e].iter().filter(|&amp;&amp;b| b == b&#x27;\n&#x27;).count() + 1)
+        };
+        if (t.line as usize) &gt; end || end - start &gt; max { return wide; }
+        Window { start, end }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L329-L351">engine/src/fix.rs, lines 329 to 351</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
