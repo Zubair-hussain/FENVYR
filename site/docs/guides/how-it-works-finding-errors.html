@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding errors | Fenvyr</title>
+<meta name="description" content="Finding errors. engine/src/diag.rs The model is not asked to find errors. Small models report problems that are not there, and a compiler does not.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-finding-errors.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Finding errors | Fenvyr">
+<meta property="og:description" content="Finding errors. engine/src/diag.rs The model is not asked to find errors. Small models report problems that are not there, and a compiler does not.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-finding-errors.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Finding errors", "description": "Finding errors. engine/src/diag.rs The model is not asked to find errors. Small models report problems that are not there, and a compiler does not.", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-finding-errors.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Finding errors", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-finding-errors.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Guides</p>
+<h1>Finding errors</h1>
+<p><code>engine/src/diag.rs</code></p>
+<div class=scroll><table><tr><th>Order</th><th>Method</th><th>Runs</th></tr><tr><td>1</td><td>Built-in checks: unclosed brackets, strings and comments, and mistakes in JSON files</td><td>Always</td></tr><tr><td>2</td><td>Syntax parsers: Node.js and Python parse the file without running it, clang or gcc with <code>-fsyntax-only</code>, javac</td><td>If installed</td></tr><tr><td>3</td><td>Full builds: <code>cargo check</code>, <code>go build</code> and <code>go vet</code>, <code>tsc</code></td><td>If installed, and you trusted the folder</td></tr><tr><td>4</td><td>A command of yours, such as your tests</td><td>When you ask with <code>/fix run</code></td></tr></table></div>
+<p>The model is <strong>not</strong> asked to find errors. Small models report problems that are not there, and a compiler does not.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
