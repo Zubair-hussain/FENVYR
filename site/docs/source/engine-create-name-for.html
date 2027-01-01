@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>name_for in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="name_for in engine/src/create.rs. A free file name made from the first words of the request.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-name-for.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="name_for in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="name_for in engine/src/create.rs. A free file name made from the first words of the request.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-name-for.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "name_for in engine/src/create.rs", "description": "name_for in engine/src/create.rs. A free file name made from the first words of the request.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-name-for.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "name_for in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-name-for.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>name_for in engine/src/create.rs</h1>
+<p>A free file name made from the first words of the request.</p><h2>Signature</h2><pre><code>pub fn name_for(text: &amp;str, ext: &amp;str) -&gt; Result&lt;PathBuf&gt;</code></pre><h2>Source</h2><pre><code>pub fn name_for(text: &amp;str, ext: &amp;str) -&gt; Result&lt;PathBuf&gt; {
+    let slug: String = text.to_lowercase().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { &#x27;-&#x27; }).collect();
+    let slug = slug.split(&#x27;-&#x27;).filter(|w| !w.is_empty()).take(6).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot;-&quot;);
+    let slug: String = if slug.is_empty() { &quot;picture&quot;.into() } else { slug.chars().take(60).collect() };
+    std::fs::create_dir_all(gallery())?;
+    Ok((1..).map(|i| gallery().join(if i == 1 { format!(&quot;{slug}.{ext}&quot;) } else { format!(&quot;{slug}-{i}.{ext}&quot;) })).find(|p| !p.exists()).unwrap())
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L45-L51">engine/src/create.rs, lines 45 to 51</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
