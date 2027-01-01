@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>small in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="small in engine/src/fix.rs. A few lines, or the whole function when it is short: half a function invites a small model to make up the other half.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-small.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="small in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="small in engine/src/fix.rs. A few lines, or the whole function when it is short: half a function invites a small model to make up the other half.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-small.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "small in engine/src/fix.rs", "description": "small in engine/src/fix.rs. A few lines, or the whole function when it is short: half a function invites a small model to make up the other half.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-small.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "small in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-small.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>small in engine/src/fix.rs</h1>
+<p>A few lines, or the whole function when it is short: half a function invites a small model to make up the other half.</p><h2>Signature</h2><pre><code>fn small(text: &amp;str, lang: Lang, ix: &amp;Index, t: &amp;Diagnostic) -&gt; Window</code></pre><h2>Source</h2><pre><code>    fn small(text: &amp;str, lang: Lang, ix: &amp;Index, t: &amp;Diagnostic) -&gt; Window {
+        let f = Window::function(text, lang, ix, t, 14);
+        if f.end - f.start &lt;= 14 { f } else { Window::around(text, t.line, 4) }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L324-L327">engine/src/fix.rs, lines 324 to 327</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
