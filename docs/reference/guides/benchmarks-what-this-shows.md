@@ -1,6 +1,6 @@
 # What this shows
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Benchmarks
 
 - **Finding** is reliable, because compilers and tests do it and not the model.
 - **The later methods did not help on these tasks.** On the practice tasks they repaired four mistakes that the first methods could not. Here they repaired none, and the full chain did slightly worse than `patch` alone. A difference of one task out of 24 is too small to say which is better.
