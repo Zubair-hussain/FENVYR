@@ -2,11 +2,13 @@
 
 > A free, open-source coding assistant that runs on your own computer.
 
-## Guides
+Questions: the chat on every page is answered by https://zubair-agent.vercel.app
+
+## Install
 
 - [Install: overview](https://zubair-hussain.github.io/FENVYR/docs/guides/install-install.html): Install: overview. Fenvyr installs with one line on Windows, macOS and Linux. It was built on Windows 10 with 16 GB of memory and an NVIDIA GTX 1050 (4 GB), and…
 - [What you need](https://zubair-hussain.github.io/FENVYR/docs/guides/install-what-you-need.html): What you need. A step in the Fenvyr guide, with the commands to run.
-- [Install: overview](https://zubair-hussain.github.io/FENVYR/docs/guides/install-install-2.html): Install: overview. Windows, in PowerShell: macOS and Linux, in a terminal: With npm, on any of them, if you have Node.js 18 or newer: The first line adds the…
+- [Install it](https://zubair-hussain.github.io/FENVYR/docs/guides/install-install-2.html): Install it. Windows, in PowerShell: macOS and Linux, in a terminal: With npm, on any of them, if you have Node.js 18 or newer: The first line adds the command…
 - [Good to know](https://zubair-hussain.github.io/FENVYR/docs/guides/install-good-to-know.html): Good to know. A step in the Fenvyr guide, with the commands to run.
 - [Build it yourself](https://zubair-hussain.github.io/FENVYR/docs/guides/install-build-it-yourself.html): Build it yourself. You need Rust and Go. Part of the Fenvyr documentation.
 - [Use another model](https://zubair-hussain.github.io/FENVYR/docs/guides/install-use-another-model.html): Use another model. Put any chat model in GGUF format in ~/.fenvyr/models. Code uses the best coder model there, and chat uses the largest general one, unless you…
@@ -14,6 +16,9 @@
 - [How long pictures take](https://zubair-hussain.github.io/FENVYR/docs/guides/install-how-long-pictures-take.html): How long pictures take. On a GTX 1050 with 4 GB, one picture takes about four minutes and an edit six to eight. A 20 second video from a description needs four new…
 - [Settings](https://zubair-hussain.github.io/FENVYR/docs/guides/install-settings.html): Settings. A step in the Fenvyr guide, with the commands to run.
 - [Remove it](https://zubair-hussain.github.io/FENVYR/docs/guides/install-remove-it.html): Remove it. Your pictures and videos are in ~/Fenvyr: keep that folder if you want them. Then delete ~/.fenvyr, and the .fenvyr folder inside each project you opened.
+
+## Tutorial
+
 - [Tutorial: overview](https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-tutorial.html): Tutorial: overview. Eleven short lessons. The first ten match a video in videos/.
 - [Open a project](https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-open-a-project.html): Open a project. Fenvyr reads the project and tells you how many files and lines it found. Type a question, paste an error, or type / to see every command. If you…
 - [Set it up once](https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-set-it-up-once.html): Set it up once. The install command for Windows, macOS or Linux gets the programs and the model. After that you can switch the internet off.
@@ -27,6 +32,9 @@
 - [Make pictures and videos](https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-make-pictures-and-videos.html): Make pictures and videos. Run setup with Create once, and install ffmpeg for videos and 4K. Then describe what you want, in any chat: A plain sentence works too…
 - [Add a plugin](https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-add-a-plugin.html): Add a plugin. A plugin is a folder with a plugin.json. This one adds /names: There are three kinds: audit (a list of rules, like sightaud), prompt (instructions…
 - [Use it in scripts](https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-use-it-in-scripts.html): Use it in scripts. Every command works without the interface, and --json gives output that other programs can read. Exit codes: 0 is fine, 1 means errors were…
+
+## How it works
+
 - [How it works: overview](https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-how-it-works.html): How it works: overview. Fenvyr finds errors with your compilers, asks a local model for a change, and keeps the change only if the same compiler accepts it…
 - [Reading millions of lines](https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-reading-millions-of-lines.html): Reading millions of lines. engine/src/index.rs Files over 2 MB are skipped and counted. They are nearly always generated. An exact search uses the word list to…
 - [Finding errors](https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-finding-errors.html): Finding errors. engine/src/diag.rs The model is not asked to find errors. Small models report problems that are not there, and a compiler does not.
@@ -36,6 +44,9 @@
 - [Plugins](https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-plugins.html): Plugins. engine/src/plugin.rs reads a plugin.json from plugins/ and from ~/.fenvyr/plugins. A plugin cannot take the name of a built-in command or read files…
 - [The sightaud plugin](https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-sightaud-plugin.html): The sightaud plugin. plugins/sightaud/rules.json has 56 rules, and engine/src/audit.rs runs them. Comments, and usually the contents of strings, are blanked out…
 - [Safety](https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-safety.html): Safety. A step in the Fenvyr guide, with the commands to run.
+
+## Benchmarks
+
 - [Benchmarks: overview](https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-benchmarks.html): Benchmarks: overview. Measured on 28 December 2026 on a laptop with an Intel Core i7-7700HQ, 16 GB of memory and an NVIDIA GTX 1050 (4 GB), Windows 10, llama.cpp…
 - [Fixing mistakes: FenvyrBench](https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-fixing-mistakes-fenvyrbench.html): Fixing mistakes: FenvyrBench. 36 small tasks in JavaScript, Python, Rust and Go. Half are errors a compiler can see, half are code that runs and gives the wrong…
 - [The Fenvyr Coder models](https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-the-fenvyr-coder-models.html): The Fenvyr Coder models. Two models were trained further on bug fixes, and measured on 30 December 2026 on Kaggle, on the processor. The machine and the build…
@@ -44,6 +55,9 @@
 - [Run it yourself](https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-run-it-yourself.html): Run it yourself. Every task is in bench/tasks.py, and every answer's outcome is in bench/results.
 - [Large projects](https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-large-projects.html): Large projects. 35,605 files, 11,257,815 lines, 338 MB: five copies of the Go source code, with the functions and types renamed in each copy. Memory: 570 MB at…
 - [Speed of the model](https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-speed-of-the-model.html): Speed of the model. One run each, with llama-bench, 1.5B model, Q4_K_M. Fenvyr chooses the separate graphics card when there is one.
+
+## Testing
+
 - [Testing: overview](https://zubair-hussain.github.io/FENVYR/docs/guides/testing-testing.html): Testing: overview. Every release is installed and used on Windows, on Linux (x64 and arm64) and on a Mac with an Apple chip before it is published. If one of the…
 - [On a real Mac](https://zubair-hussain.github.io/FENVYR/docs/guides/testing-on-a-real-mac.html): On a real Mac. You do not need a Mac to test on one: GitHub lends Macs to public projects for free. This recording was made on 31 December 2026 on macOS 15.8 with…
 - [What about xtool?](https://zubair-hussain.github.io/FENVYR/docs/guides/testing-what-about-xtool.html): What about xtool?. xtool builds iPhone apps on Windows and Linux, without a Mac. We tried version 1.27.0 on Windows 10, in Docker with Swift 6.4.2, on 1 January…
@@ -696,17 +710,38 @@
 - [ui/internal/webapp/webapp_test.go: source of Fenvyr](https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test.html): ui/internal/webapp/webapp_test.go in Fenvyr. sign does what the page does, with a new nonce each time.
 - [ui/main.go: source of Fenvyr](https://zubair-hussain.github.io/FENVYR/docs/source/ui-main.html): ui/main.go in Fenvyr. Fenvyr: fix code, draw pictures and make videos with models on your own computer.
 
-## Documentation
+## Chapter I
 
 - [Guides: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/guides/index.html): Guides of Fenvyr, the offline coding assistant. Install, use and understand Fenvyr, one step on each page.
+
+## Chapter II
+
 - [Commands: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/commands/index.html): Commands of Fenvyr, the offline coding assistant. Every terminal command and every command inside Fenvyr.
+
+## Chapter III
+
 - [Options: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/options/index.html): Options of Fenvyr, the offline coding assistant. Every option of the fenvyr command.
+
+## Chapter IV
+
 - [Settings: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/settings/index.html): Settings of Fenvyr, the offline coding assistant. The environment variables that change how Fenvyr and its installers work.
+
+## Chapter V
+
 - [Audit rules: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/audit/index.html): Audit rules of Fenvyr, the offline coding assistant. Every rule of the /sightaud audit, by rule, language and weakness.
+
+## Chapter VI
+
 - [Languages: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/languages/index.html): Languages of Fenvyr, the offline coding assistant. What Fenvyr can do in each language.
+
+## Chapter VII
+
 - [Error guide: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/errors/index.html): Error guide of Fenvyr, the offline coding assistant. Common compiler and runtime errors, and how to fix them.
+
+## Chapter VIII
+
 - [Source reference: Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/source/index.html): Source reference of Fenvyr, the offline coding assistant. Every source file and function of the engine and the interface.
 
-## Fenvyr
+## Fenvyr documentation
 
 - [Fenvyr documentation](https://zubair-hussain.github.io/FENVYR/docs/index.html): Documentation for Fenvyr, the free coding assistant that runs on your own computer: guides, commands, settings, audit rules, errors and source.
