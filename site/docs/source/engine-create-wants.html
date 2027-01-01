@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wants in engine/src/create.rs | Fenvyr</title>
+<meta name="description" content="wants in engine/src/create.rs. What a plain sentence asks for: a picture, a video, or neither.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-wants.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="wants in engine/src/create.rs | Fenvyr">
+<meta property="og:description" content="wants in engine/src/create.rs. What a plain sentence asks for: a picture, a video, or neither.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-wants.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "wants in engine/src/create.rs", "description": "wants in engine/src/create.rs. What a plain sentence asks for: a picture, a video, or neither.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-wants.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "wants in engine/src/create.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-wants.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>wants in engine/src/create.rs</h1>
+<p>What a plain sentence asks for: a picture, a video, or neither.</p><h2>Signature</h2><pre><code>pub fn wants(text: &amp;str) -&gt; Option&lt;&amp;&#x27;static str&gt;</code></pre><h2>Source</h2><pre><code>pub fn wants(text: &amp;str) -&gt; Option&lt;&amp;&#x27;static str&gt; {
+    static ASK: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;(?i)^\s*(?:please\s+|hey\s+|now\s+|can you\s+|could you\s+|i want you to\s+)*(?:make|create|draw|generate|paint|design|give me|show me)\b(.*)&quot;).unwrap());
+    static CODE: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;(?i)\b(?:component|function|class|code|script|react|css|html|api|endpoint|upload\w*|loader|tag|element|method|struct|module|button|page|parser|player|processing|resiz\w*)\b&quot;).unwrap());
+    static VIDEO: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;(?i)\b(?:video|clip|film|movie|reel)s?\b&quot;).unwrap());
+    static PICTURE: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;(?i)\b(?:image|picture|photo|drawing|painting|illustration|poster|wallpaper|logo|portrait|landscape)s?\b&quot;).unwrap());
+    let rest = ASK.captures(text)?.get(1)?.as_str().to_string();
+    if CODE.is_match(&amp;rest) { return None; }
+    if VIDEO.is_match(&amp;rest) { return Some(&quot;video&quot;); }
+    (PICTURE.is_match(&amp;rest) || Regex::new(r&quot;(?i)^\s*(?:please\s+|can you\s+|could you\s+)*(?:draw|paint)\b&quot;).unwrap().is_match(text)).then_some(&quot;image&quot;)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L296-L305">engine/src/create.rs, lines 296 to 305</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
