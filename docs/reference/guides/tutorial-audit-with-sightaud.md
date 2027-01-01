@@ -1,6 +1,6 @@
 # Audit with /sightaud
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Tutorial
 
 sightaud is a plugin that comes with Fenvyr.
 
