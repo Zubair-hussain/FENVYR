@@ -40,6 +40,10 @@ func TestBrowsing(t *testing.T) {
 			_, _ = io.WriteString(w, "<title>Next</title><p>second page</p>")
 			return
 		}
+		if r.URL.Path == "/blank" {
+			_, _ = io.WriteString(w, `<title>Blank</title><body style="margin:0"><a href="/next" target="_blank" style="display:block;height:100px">go</a>`)
+			return
+		}
 		_, _ = io.WriteString(w, `<title>First</title><body style="margin:0;height:4000px"><a href="/next" style="display:block;height:100px">go</a>
 <input style="display:block;height:100px;width:300px" oninput="document.title=this.value">
 <script>onscroll=()=>document.title='scrolled'</script>`)
@@ -89,4 +93,40 @@ func TestBrowsing(t *testing.T) {
 	until("First")
 	do(Action{Do: "forward"})
 	until("Next")
+
+	tabs := func(n int) View {
+		t.Helper()
+		var v View
+		for range 40 {
+			if v = do(Action{Do: "look"}); len(v.Tabs) == n {
+				return v
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
+		t.Fatalf("%d tabs, want %d", len(v.Tabs), n)
+		return v
+	}
+	one := tabs(1).Active
+	do(Action{Do: "newtab", URL: site.URL})
+	until("First")
+	two := tabs(2).Active
+	do(Action{Do: "switch", Tab: one})
+	until("Next")
+	do(Action{Do: "switch", Tab: two})
+	until("First")
+	// A link that asks for a new tab gets one, and it is shown.
+	do(Action{Do: "open", URL: site.URL + "/blank"})
+	do(Action{Do: "click", X: 50, Y: 50})
+	three := tabs(3).Active
+	until("Next")
+	if three == two {
+		t.Fatal("the new tab is not shown")
+	}
+	do(Action{Do: "close", Tab: three})
+	tabs(2)
+	do(Action{Do: "close", Tab: two})
+	do(Action{Do: "close", Tab: one})
+	if v := tabs(1); v.URL != "about:blank" || v.Active == one {
+		t.Fatalf("closing the last tab left %q", v.URL)
+	}
 }
