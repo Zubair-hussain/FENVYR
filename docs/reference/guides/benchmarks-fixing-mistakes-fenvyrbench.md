@@ -1,6 +1,6 @@
 # Fixing mistakes: FenvyrBench
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Benchmarks
 
 36 small tasks in JavaScript, Python, Rust and Go. Half are errors a compiler can see, half are code that runs and gives the wrong answer. 12 tasks (`practice`) were used while building Fenvyr. The other 24 (`heldout`) were not used for tuning.
 
