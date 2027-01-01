@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>related in engine/src/docs.rs | Fenvyr</title>
+<meta name="description" content="related in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-related.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="related in engine/src/docs.rs | Fenvyr">
+<meta property="og:description" content="related in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-related.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "related in engine/src/docs.rs", "description": "related in engine/src/docs.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-related.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "related in engine/src/docs.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-docs-related.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>related in engine/src/docs.rs</h1>
+<h2>Signature</h2><pre><code>fn related(a: &amp;str, b: &amp;str) -&gt; bool</code></pre><h2>Source</h2><pre><code>fn related(a: &amp;str, b: &amp;str) -&gt; bool {
+    let family = |l: &amp;str| match l { &quot;c&quot; | &quot;cpp&quot; =&gt; 1, &quot;javascript&quot; | &quot;jsx&quot; | &quot;typescript&quot; | &quot;tsx&quot; | &quot;react&quot; =&gt; 2, &quot;rust&quot; =&gt; 3, &quot;go&quot; =&gt; 4, &quot;python&quot; =&gt; 5, &quot;java&quot; =&gt; 6, _ =&gt; 0 };
+    a == b || (family(a) != 0 &amp;&amp; family(a) == family(b))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs">engine/src/docs.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs#L26-L29">engine/src/docs.rs, lines 26 to 29</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-docs.html">engine/src/docs.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
