@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>read in engine/src/plugin.rs | Fenvyr</title>
+<meta name="description" content="read in engine/src/plugin.rs. Reads and checks one plugin folder.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-read.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="read in engine/src/plugin.rs | Fenvyr">
+<meta property="og:description" content="read in engine/src/plugin.rs. Reads and checks one plugin folder.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-read.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "read in engine/src/plugin.rs", "description": "read in engine/src/plugin.rs. Reads and checks one plugin folder.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-read.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "read in engine/src/plugin.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-read.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>read in engine/src/plugin.rs</h1>
+<p>Reads and checks one plugin folder.</p><h2>Signature</h2><pre><code>pub fn read(from: &amp;Path) -&gt; Result&lt;Plugin&gt;</code></pre><h2>Source</h2><pre><code>pub fn read(from: &amp;Path) -&gt; Result&lt;Plugin&gt; {
+    let text = std::fs::read_to_string(from.join(&quot;plugin.json&quot;)).with_context(|| format!(&quot;there is no plugin.json in {}&quot;, from.display()))?;
+    let about: Manifest = serde_json::from_str(&amp;text).context(&quot;plugin.json is not valid&quot;)?;
+    check(&amp;about)?;
+    let mut rules_json = String::new();
+    if about.kind == &quot;audit&quot; {
+        if Path::new(&amp;about.rules).components().count() != 1 || about.rules.contains(&quot;..&quot;) { bail!(&quot;\&quot;rules\&quot; must be a file in the plugin&#x27;s own folder&quot;); }
+        rules_json = std::fs::read_to_string(from.join(&amp;about.rules)).with_context(|| format!(&quot;cannot read {}&quot;, about.rules))?;
+        crate::audit::compile(&amp;crate::audit::parse(&amp;rules_json)?)?;
+    }
+    Ok(Plugin { about, bundled: false, on: true, dir: from.to_path_buf(), rules_json })
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L64-L75">engine/src/plugin.rs, lines 64 to 75</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-plugin.html">engine/src/plugin.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
