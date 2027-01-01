@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>markdown in engine/src/audit.rs | Fenvyr</title>
+<meta name="description" content="markdown in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-markdown.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="markdown in engine/src/audit.rs | Fenvyr">
+<meta property="og:description" content="markdown in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-markdown.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "markdown in engine/src/audit.rs", "description": "markdown in engine/src/audit.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-markdown.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "markdown in engine/src/audit.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-markdown.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>markdown in engine/src/audit.rs</h1>
+<h2>Signature</h2><pre><code>pub fn markdown(a: &amp;Audit) -&gt; String</code></pre><h2>Source</h2><pre><code>pub fn markdown(a: &amp;Audit) -&gt; String {
+    let c = |s: &amp;str| a.counts.get(s).copied().unwrap_or(0);
+    let mut s = format!(&quot;# Fenvyr audit\n\n{} files and {} lines checked with {} rules.\n\n| Critical | High | Medium | Low |\n|---|---|---|---|\n| {} | {} | {} | {} |\n\n&quot;, a.files, a.lines, a.rules, c(&quot;critical&quot;), c(&quot;high&quot;), c(&quot;medium&quot;), c(&quot;low&quot;));
+    for f in &amp;a.findings {
+        s += &amp;format!(&quot;### {}: {} (`{}`, CWE-{})\n\n`{}:{}`\n\n```text\n{}\n```\n\n**Fix:** {}\n\n&quot;, f.severity.to_uppercase(), f.title, f.rule, f.cwe, f.file, f.line, f.text.replace(&quot;```&quot;, &quot;&#x27;&#x27;&#x27;&quot;), f.fix);
+    }
+    s + &quot;These are pattern checks. They show where to look; a clean result does not prove the project is safe.\n&quot;
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L120-L127">engine/src/audit.rs, lines 120 to 127</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
