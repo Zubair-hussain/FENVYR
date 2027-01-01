@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call in ui/internal/engine/engine.go | Fenvyr</title>
+<meta name="description" content="Call in ui/internal/engine/engine.go. Call runs one engine method and waits for its result.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-call.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Call in ui/internal/engine/engine.go | Fenvyr">
+<meta property="og:description" content="Call in ui/internal/engine/engine.go. Call runs one engine method and waits for its result.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-call.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Call in ui/internal/engine/engine.go", "description": "Call in ui/internal/engine/engine.go. Call runs one engine method and waits for its result.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-call.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Call in ui/internal/engine/engine.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-call.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Call in ui/internal/engine/engine.go</h1>
+<p>Call runs one engine method and waits for its result.</p><h2>Signature</h2><pre><code>func (c *Client) Call(method string, params map[string]any, onEvent func(Event)) (json.RawMessage, error)</code></pre><h2>Source</h2><pre><code>func (c *Client) Call(method string, params map[string]any, onEvent func(Event)) (json.RawMessage, error) {
+	c.mu.Lock()
+	if c.dead != nil {
+		c.mu.Unlock()
+		return nil, c.dead
+	}
+	c.next++
+	id := c.next
+	w := &amp;call{onEvent: onEvent, done: make(chan reply, 1)}
+	c.waiting[id] = w
+	c.mu.Unlock()
+	if params == nil {
+		params = map[string]any{}
+	}
+	if err := c.send(map[string]any{&quot;id&quot;: id, &quot;method&quot;: method, &quot;params&quot;: params}); err != nil {
+		c.mu.Lock()
+		delete(c.waiting, id)
+		c.mu.Unlock()
+		return nil, fmt.Errorf(&quot;the engine is not answering: %w&quot;, err)
+	}
+	r := &lt;-w.done
+	return r.result, r.err
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go#L159-L181">ui/internal/engine/engine.go, lines 159 to 181</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-engine-engine.html">ui/internal/engine/engine.go</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
