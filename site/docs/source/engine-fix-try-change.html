@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>try_change in engine/src/fix.rs | Fenvyr</title>
+<meta name="description" content="try_change in engine/src/fix.rs. Writes the change, checks it, and puts the old files back unless it helped.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-try-change.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="try_change in engine/src/fix.rs | Fenvyr">
+<meta property="og:description" content="try_change in engine/src/fix.rs. Writes the change, checks it, and puts the old files back unless it helped.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-try-change.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "try_change in engine/src/fix.rs", "description": "try_change in engine/src/fix.rs. Writes the change, checks it, and puts the old files back unless it helped.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-try-change.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "try_change in engine/src/fix.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-fix-try-change.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>try_change in engine/src/fix.rs</h1>
+<p>Writes the change, checks it, and puts the old files back unless it helped.</p><h2>Signature</h2><pre><code>fn try_change(&amp;self, t: &amp;Diagnostic, goal: &amp;Goal, changes: Vec&lt;(String, Vec&lt;u8&gt;, Vec&lt;u8&gt;)&gt;, w: Option&lt;&amp;Window&gt;) -&gt; Result&lt;(String, String, String)&gt;</code></pre><h2>Source</h2><pre><code>    fn try_change(&amp;self, t: &amp;Diagnostic, goal: &amp;Goal, changes: Vec&lt;(String, Vec&lt;u8&gt;, Vec&lt;u8&gt;)&gt;, w: Option&lt;&amp;Window&gt;) -&gt; Result&lt;(String, String, String)&gt; {
+        if changes.iter().all(|(_, a, b)| a == b) { bail!(&quot;the answer changed nothing&quot;); }
+        let backup = Backup::save(self.root, &amp;changes)?;
+        for (f, _, new) in &amp;changes {
+            if let Err(e) = std::fs::write(self.root.join(f), new) { backup.restore(self.root)?; return Err(e).with_context(|| format!(&quot;cannot write {f}&quot;)); }
+        }
+        match self.verify(t, goal, &amp;changes, w) {
+            Ok((by, note)) =&gt; Ok((changes.iter().map(|(f, a, b)| diff(f, &amp;String::from_utf8_lossy(a), &amp;String::from_utf8_lossy(b))).collect(), by, note)),
+            Err(e) =&gt; { backup.restore(self.root)?; Err(e) }
+        }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L204-L214">engine/src/fix.rs, lines 204 to 214</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
