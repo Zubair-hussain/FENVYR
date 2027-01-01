@@ -14,6 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://zubair-hussain.github.io/FENVYR/"
 REPO = "https://github.com/Zubair-hussain/FENVYR"
 OUT = ROOT / "site" / "docs"
+CHAT = ('<script src="https://zubair-agent.vercel.app/widget/widget.js" '
+        'data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>')
 PAGES = {}  # path -> page
 
 
@@ -149,13 +151,13 @@ def guides():
                 parts.append([m[1], []])
             elif not ln.startswith("# "):
                 parts[-1][1].append(ln)
-        for head, lines in parts:
+        for n, (head, lines) in enumerate(parts):
             body = "\n".join(lines).strip()
             if not body:
                 continue
             step = re.sub(r"^\d+\. ", "", head)
-            title = f"{name}: overview" if head == name else step
-            add(f"guides/{slug(name)}-{slug(step)}.html", "Guides", title,
+            title = f"{name}: overview" if n == 0 else "Install it" if step == "Install" else step
+            add(f"guides/{slug(name)}-{slug(step)}.html", name, title,
                 f"{title}. {plain(body) or 'A step in the Fenvyr guide, with the commands to run.'}",
                 markdown(body, src) + f'<p class=src><a href="{REPO}/blob/main/{src}">Source of this page: {src}</a></p>')
 
@@ -482,15 +484,64 @@ def write_markdown():
 
 
 # ---------------------------------------------------------------- Writing
-CSS = """body{margin:0;background:#f2f0ec;color:#1d2221;font:17px/1.6 system-ui,sans-serif}
-header,main,footer{max-width:780px;margin:0 auto;padding:18px 22px}header{display:flex;gap:20px;flex-wrap:wrap}
-a{color:#265c5f}a:hover{color:#c4502c}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.2}
-pre{background:#161b1a;color:#f4f6f4;padding:14px 18px;border-radius:10px;overflow-x:auto;font-size:14px}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}img{max-width:100%}
-.scroll{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #d5d6d1;padding:6px 10px;text-align:left;vertical-align:top}
-.crumbs,.src,footer{color:#56605e;font-size:14.5px}
-@media(prefers-color-scheme:dark){body{background:#141817;color:#e8ebe9}a{color:#8cc7c9}.crumbs,.src,footer{color:#a3adab}td,th{border-color:#333b39}}
+CSS = """@font-face{font-family:Display;src:url(../fonts/source-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Geist;src:url(../fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Mono;src:url(../fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--paper:#f2f0ec;--ink:#1d2221;--soft:#56605e;--line:#d5d6d1;--sea:#c4dbd9;--teal:#265c5f;--fox:#c4502c;--card:#fbfaf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Geist,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--fox)}
+header{display:flex;gap:26px;flex-wrap:wrap;align-items:center;max-width:920px;margin:0 auto;padding:18px 22px;font-size:15.5px}
+header a{text-decoration:none}header a:first-child{display:inline-flex;gap:10px;align-items:center;font:500 25px/1 Display,Georgia,serif;margin-right:auto}
+main{max-width:860px;margin:10px auto 40px;padding:56px clamp(20px,7vw,84px);background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 4px;box-shadow:inset 14px 0 22px -18px #0004,0 18px 40px -28px #0006}
+footer{max-width:860px;margin:0 auto;padding:0 22px 90px;color:var(--soft);font-size:14.5px;text-align:center}
+h1,h2,h3{font-family:Display,Georgia,serif;font-weight:340;letter-spacing:-.022em;line-height:1.12}
+h1{font-size:clamp(32px,4.4vw,50px);margin:6px 0 26px}h2{font-size:27px;margin:36px 0 12px}h3{font-size:21px}
+pre{background:#161b1a;color:#f4f6f4;padding:14px 18px;border-radius:12px;overflow-x:auto;font-size:13.5px}
+code,pre{font-family:Mono,ui-monospace,Consolas,monospace;font-variant-ligatures:none}code{font-size:.88em;overflow-wrap:anywhere}img{max-width:100%;height:auto}
+.scroll{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.crumbs{margin:0;color:var(--fox);font-size:13px;letter-spacing:.16em;text-transform:uppercase}.src{color:var(--soft);font-size:14.5px}
+.toc{list-style:none;margin:0;padding:0}.toc li{margin:5px 0}.toc a{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.toc .dots{flex:1;min-width:24px;border-bottom:2px dotted var(--line)}.toc .no{color:var(--soft);font-variant-numeric:tabular-nums}
+.toc .name{overflow-wrap:anywhere;min-width:0}
+.chapter{margin:38px 0 8px;border-top:1px solid var(--line);padding-top:22px}.chapter h2{margin:0 0 4px;font-size:30px}
+.chapter h2 a{text-decoration:none}.chapter>p{margin:0 0 12px;color:var(--soft)}
+.turn{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:14.5px}
+.turn>*{flex:1}.turn>:nth-child(2){flex:0;color:var(--soft);font-family:Display,Georgia,serif;font-size:18px}.turn>:last-child{text-align:right}
 """
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+
+
+def toc(items):
+    """Lines of a contents page: name, dotted leader, page number."""
+    return "<ol class=toc>" + "".join(
+        f'<li><a href="{{root}}{path}"><span class=name>{esc(name)}</span><span class=dots></span>'
+        f'<span class=no>{PAGES[path]["folio"]}</span></a></li>' for path, name in items) + "</ol>"
+
+
+def make_book(folders, about):
+    """Puts the pages in reading order, numbers them and writes the contents pages."""
+    order = ["index.html"]
+    for folder, groups in folders.items():
+        order += [f"{folder}/index.html"] + [p["path"] for _, items in groups for p in items]
+    for n, path in enumerate(order):
+        PAGES[path]["folio"] = n + 1
+        PAGES[path]["turn"] = (order[n - 1] if n else None, order[n + 1] if n + 1 < len(order) else None)
+    front = "<p>A free, open-source coding assistant that runs on your own computer.</p>"
+    for c, (folder, groups) in enumerate(folders.items()):
+        title, text = about[folder]
+        parts = [(items[0]["path"], name) for name, items in groups]
+        front += (f'<section class=chapter><p class=crumbs>Chapter {ROMAN[c]}</p>'
+                  f'<h2><a href="{{root}}{folder}/index.html">{title}</a></h2><p>{text}</p>'
+                  # A chapter with very many sections lists only its first page here.
+                  + toc(parts if 1 < len(parts) <= 8 else [(f"{folder}/index.html", f"All of {title.lower()}")])
+                  + "</section>")
+        page = PAGES[f"{folder}/index.html"]
+        page["section"] = f"Chapter {ROMAN[c]}"
+        page["heading"] = title
+        page["toc"] = f"<p>{text}</p>" + "".join(
+            f"<h2>{esc(name)}</h2>" + toc([(p["path"], p["title"]) for p in items]) for name, items in groups)
+    PAGES["index.html"].update(section="Fenvyr documentation", heading="Contents", toc=front)
 
 
 def render(p, title_tag, desc):
@@ -507,7 +558,12 @@ def render(p, title_tag, desc):
                 [("Fenvyr", SITE), ("Documentation", SITE + "docs/"), (p["title"], url)] if path != "index.html"
                 else [("Fenvyr", SITE), ("Documentation", url)])]}]}
     rel = "".join(f'<li><a href="{up}{r[1]}">{esc(r[2])}</a></li>' for r in p["related"])
-    body = p["body"].replace("{root}", up)
+    body = p.get("toc", p["body"]).replace("{root}", up)
+    before, after = p["turn"]
+    turn = "".join([
+        f'<span><a rel="prev" href="{up}{before}">← {esc(cut(PAGES[before]["title"], 34))}</a></span>' if before else "<span></span>",
+        f'<span>{p["folio"]}</span>',
+        f'<span><a rel="next" href="{up}{after}">{esc(cut(PAGES[after]["title"], 34))} →</a></span>' if after else "<span></span>"])
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -528,14 +584,16 @@ def render(p, title_tag, desc):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>
 </head>
 <body>
-<header><a href="{up}../index.html">Fenvyr</a><a href="{up}index.html">Documentation</a><a href="{up}../index.html#install">Install</a><a href="{REPO}">GitHub</a></header>
+<header><a href="{up}../index.html"><img src="{up}../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="{up}index.html">Contents</a><a href="{up}../index.html#install">Install</a><a href="{REPO}">GitHub</a></header>
 <main>
 <p class="crumbs">{esc(p["section"])}</p>
-<h1>{esc(p["title"])}</h1>
+<h1>{esc(p.get("heading", p["title"]))}</h1>
 {body}
 {f"<h2>See also</h2><ul>{rel}</ul>" if rel else ""}
+<nav class="turn" aria-label="Pages">{turn}</nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
+{CHAT}
 </body>
 </html>
 """
@@ -579,6 +637,7 @@ def main():
         "Documentation for Fenvyr, the free coding assistant that runs on your own computer: "
         "guides, commands, settings, audit rules, errors and source.", f"<ul>{top}</ul>")
 
+    make_book(folders, about)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
     (OUT / "docs.css").write_text(CSS, encoding="utf-8", newline="\n")
@@ -612,6 +671,7 @@ def main():
     # For language models: every page with one line about it. See https://llmstxt.org
     (OUT / "llms.txt").write_text(
         "# Fenvyr documentation\n\n> A free, open-source coding assistant that runs on your own computer.\n"
+        "\nQuestions: the chat on every page is answered by https://zubair-agent.vercel.app\n"
         + "".join(
             f"\n## {name}\n\n" + "".join(f"- [{p['title']}]({SITE}docs/{path}): {desc}\n" for path, p, desc in listed if p["section"] == name)
             for name in dict.fromkeys(p["section"] for _, p, _ in listed)),
