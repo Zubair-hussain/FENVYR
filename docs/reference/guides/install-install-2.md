@@ -1,6 +1,6 @@
-# Install: overview
+# Install it
 
-[Documentation](../README.md) · Guides
+[Documentation](../README.md) · Install
 
 **Windows**, in PowerShell:
 
