@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chat in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="chat in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-chat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="chat in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="chat in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-chat.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "chat in engine/src/serve.rs", "description": "chat in engine/src/serve.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-chat.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "chat in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-chat.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>chat in engine/src/serve.rs</h1>
+<h2>Signature</h2><pre><code>fn chat(&amp;mut self, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn chat(&amp;mut self, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt; {
+        self.load_for(p, false, emit)?;
+        // The oldest messages are dropped first, so a long talk never overflows the model.
+        while self.talk.iter().map(|t| t.1.len()).sum::&lt;usize&gt;() + text.len() &gt; 14_000 &amp;&amp; !self.talk.is_empty() { self.talk.remove(0); }
+        let mut m: Vec&lt;(&amp;str, String)&gt; = vec![(&quot;system&quot;, &quot;You are Fenvyr, a friendly assistant that runs entirely on the user&#x27;s own computer, without the internet. Answer clearly and briefly. You cannot look anything up: if you are not sure of a fact, or it may have changed, say so.&quot;.into())];
+        m.extend(self.talk.iter().map(|(me, t)| (if *me { &quot;user&quot; } else { &quot;assistant&quot; }, t.clone())));
+        m.push((&quot;user&quot;, text.into()));
+        let model = self.model.as_ref().context(&quot;no model is loaded&quot;)?;
+        let (a, u) = model.chat_with(&amp;m, 0.6, 1200, json!({ &quot;chat_template_kwargs&quot;: { &quot;enable_thinking&quot;: false }, &quot;seed&quot;: -1 }), &amp;self.cancel, &amp;mut |t| emit(&quot;token&quot;, json!(t)))?;
+        self.talk.push((true, text.into()));
+        self.talk.push((false, a.clone()));
+        Ok(json!({ &quot;answer&quot;: a, &quot;sources&quot;: [], &quot;usage&quot;: json!({ &quot;model&quot;: model.name, &quot;tokens&quot;: u.tokens, &quot;seconds&quot;: u.seconds }) }))
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L187-L199">engine/src/serve.rs, lines 187 to 199</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
