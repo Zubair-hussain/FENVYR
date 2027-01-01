@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>symbols_of in engine/src/index.rs | Fenvyr</title>
+<meta name="description" content="symbols_of in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-symbols-of.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="symbols_of in engine/src/index.rs | Fenvyr">
+<meta property="og:description" content="symbols_of in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-symbols-of.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "symbols_of in engine/src/index.rs", "description": "symbols_of in engine/src/index.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-symbols-of.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "symbols_of in engine/src/index.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-index-symbols-of.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html">Fenvyr</a><a href="../index.html">Documentation</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>symbols_of in engine/src/index.rs</h1>
+<h2>Signature</h2><pre><code>pub fn symbols_of(src: &amp;[u8], lang: Lang) -&gt; Vec&lt;(String, &amp;&#x27;static str, u32)&gt;</code></pre><h2>Source</h2><pre><code>pub fn symbols_of(src: &amp;[u8], lang: Lang) -&gt; Vec&lt;(String, &amp;&#x27;static str, u32)&gt; {
+    if !SYMBOLS.iter().any(|r| r.langs.contains(&amp;lang)) { return vec![]; }
+    let code = lex(src, lang).names(src);
+    let mut out = vec![];
+    for r in SYMBOLS.iter().filter(|r| r.langs.contains(&amp;lang)) {
+        let (mut at, mut line) = (0, 1u32);
+        for c in r.re.captures_iter(&amp;code) {
+            let m = c.get(1).unwrap();
+            if matches!(m.as_str(), &quot;if&quot; | &quot;for&quot; | &quot;while&quot; | &quot;switch&quot; | &quot;return&quot; | &quot;catch&quot; | &quot;else&quot;) { continue; }
+            line += code.as_bytes()[at..m.start()].iter().filter(|&amp;&amp;b| b == b&#x27;\n&#x27;).count() as u32;
+            at = m.start();
+            out.push((m.as_str().to_string(), r.kind, line));
+        }
+    }
+    out.sort_by_key(|s| s.2);
+    out
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L154-L170">engine/src/index.rs, lines 154 to 170</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+</body>
+</html>
