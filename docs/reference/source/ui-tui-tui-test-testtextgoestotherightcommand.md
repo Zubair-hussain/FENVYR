@@ -35,7 +35,7 @@ func TestTextGoesToTheRightCommand(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 63 to 84](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L63-L84)
+[ui/internal/tui/tui_test.go, lines 65 to 86](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L65-L86)
 
 ## See also
 
