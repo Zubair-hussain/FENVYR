@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>useCanva in ui/internal/connect/canva.go | Fenvyr</title>
+<meta name="description" content="useCanva in ui/internal/connect/canva.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-usecanva.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="useCanva in ui/internal/connect/canva.go | Fenvyr">
+<meta property="og:description" content="useCanva in ui/internal/connect/canva.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-usecanva.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "useCanva in ui/internal/connect/canva.go", "description": "useCanva in ui/internal/connect/canva.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-usecanva.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "useCanva in ui/internal/connect/canva.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-usecanva.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>useCanva in ui/internal/connect/canva.go</h1>
+<h2>Signature</h2><pre><code>func useCanva(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func useCanva(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error) {
+	head, err := canvaHead(ctx)
+	if err != nil {
+		return result{}, err
+	}
+	what, rest, _ := strings.Cut(text, &quot; &quot;)
+	if what == &quot;save&quot; || what == &quot;film&quot; {
+		id := canvaID.FindStringSubmatch(strings.TrimSpace(rest))
+		if id == nil {
+			return result{}, errors.New(&quot;name the design by its ID. To see the IDs, use /canva with a few words from its title&quot;)
+		}
+		return saveCanva(ctx, head, id[1], what == &quot;film&quot;, emit)
+	}
+	emit(&quot;progress&quot;, &quot;looking through your designs&quot;)
+	q := url.Values{&quot;limit&quot;: {&quot;12&quot;}, &quot;sort_by&quot;: {&quot;modified_descending&quot;}}
+	if text != &quot;&quot; {
+		q = url.Values{&quot;limit&quot;: {&quot;12&quot;}, &quot;query&quot;: {strings.ToValidUTF8(text[:min(len(text), 250)], &quot;&quot;)}}
+	}
+	var found struct {
+		Items []struct {
+			ID, Title string
+			Updated   int64 `json:&quot;updated_at&quot;`
+			Pages     int   `json:&quot;page_count&quot;`
+		}
+	}
+	if err := getJSON(ctx, &quot;Canva&quot;, canvaAPI+&quot;/designs?&quot;+q.Encode(), head, &amp;found); err != nil {
+		return result{}, err
+	}
+	if len(found.Items) == 0 {
+		return result{Answer: &quot;There is no design like that in your Canva account.&quot;}, nil
+	}
+	var b strings.Builder
+	for _, d := range found.Items {
+		if d.Title == &quot;&quot; {
+			d.Title = &quot;Without a title&quot;
+		}
+		fmt.Fprintf(&amp;b, &quot;- **%s**, changed %s, `%s`\n&quot;, strings.ReplaceAll(d.Title, &quot;*&quot;, &quot;&quot;), time.Unix(d.Updated, 0).Format(&quot;2 January 2006&quot;), d.ID)
+	}
+	fmt.Fprintf(&amp;b, &quot;\nTo save one as a picture, write `/canva save %s`. For a video, write `/canva film %s`.&quot;, found.Items[0].ID, found.Items[0].ID)
+	return result{Answer: b.String()}, nil
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go#L150-L190">ui/internal/connect/canva.go, lines 150 to 190</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-canva.html">ui/internal/connect/canva.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-canva-canvahead.html">← canvaHead in…</a></span><span>1066</span><span><a rel="next" href="../source/ui-connect-canva-savecanva.html">saveCanva in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
