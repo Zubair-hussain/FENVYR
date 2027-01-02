@@ -30,7 +30,7 @@ fn image(&mut self, p: &Value, text: &str, from: &[PathBuf], emit: Emit) -> Resu
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/serve.rs, lines 214 to 226](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L214-L226)
+[engine/src/serve.rs, lines 278 to 290](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L278-L290)
 
 ## See also
 
