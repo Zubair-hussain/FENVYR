@@ -28,7 +28,7 @@ func TestFilesOutsideTheProjectAreRefused(t *testing.T) {
 }
 ```
 
-[ui/internal/webapp/webapp_test.go, lines 173 to 187](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L173-L187)
+[ui/internal/webapp/webapp_test.go, lines 179 to 193](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L179-L193)
 
 ## See also
 
