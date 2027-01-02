@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stop in engine/src/watchdog/mod.rs | Fenvyr</title>
+<meta name="description" content="stop in engine/src/watchdog/mod.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-stop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="stop in engine/src/watchdog/mod.rs | Fenvyr">
+<meta property="og:description" content="stop in engine/src/watchdog/mod.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-stop.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "stop in engine/src/watchdog/mod.rs", "description": "stop in engine/src/watchdog/mod.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-stop.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "stop in engine/src/watchdog/mod.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-stop.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>stop in engine/src/watchdog/mod.rs</h1>
+<h2>Signature</h2><pre><code>fn stop(w: &amp;Watched, circuit: &amp;&#x27;static str, value: Option&lt;u32&gt;, why: &amp;str)</code></pre><h2>Source</h2><pre><code>fn stop(w: &amp;Watched, circuit: &amp;&#x27;static str, value: Option&lt;u32&gt;, why: &amp;str) {
+    if w.stopped.set(format!(&quot;the watchdog stopped this: {why}&quot;)).is_err() { return; }
+    w.program.end();
+    logs::write(Entry::Stopped { work: w.kind.name(), circuit, value });
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs#L255-L259">engine/src/watchdog/mod.rs, lines 255 to 259</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-mod.html">engine/src/watchdog/mod.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-mod-note.html">← note in engine/src/watchdog/mod.rs</a></span><span>1034</span><span><a rel="next" href="../source/engine-watchdog-mod-command.html">command in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
