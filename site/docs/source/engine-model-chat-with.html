@@ -23,26 +23,13 @@
 <p class="crumbs">Source reference</p>
 <h1>chat_with in engine/src/model.rs</h1>
 <p>`extra` adds request settings, such as a JSON schema the answer must follow.</p><h2>Signature</h2><pre><code>pub fn chat_with(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, extra: Value, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt;</code></pre><h2>Source</h2><pre><code>    pub fn chat_with(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, extra: Value, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt; {
-        let mut body = json!({ &quot;messages&quot;: messages.iter().map(|(r, c)| json!({ &quot;role&quot;: r, &quot;content&quot;: c })).collect::&lt;Vec&lt;_&gt;&gt;(),
-            &quot;temperature&quot;: temperature, &quot;max_tokens&quot;: max_tokens, &quot;seed&quot;: 7, &quot;stream&quot;: true, &quot;cache_prompt&quot;: true });
-        for (k, v) in extra.as_object().into_iter().flatten() { body[k] = v.clone(); }
-        let start = Instant::now();
-        let res = self.agent.post(&amp;format!(&quot;http://127.0.0.1:{}/v1/chat/completions&quot;, self.port))
-            .set(&quot;Authorization&quot;, &amp;format!(&quot;Bearer {}&quot;, self.key)).set(&quot;Content-Type&quot;, &quot;application/json&quot;).send_string(&amp;body.to_string())
-            .map_err(|e| match e { ureq::Error::Status(c, r) =&gt; anyhow!(&quot;the model refused the request ({c}): {}&quot;, r.into_string().unwrap_or_default()), e =&gt; anyhow!(&quot;the model server is not answering: {e}&quot;) })?;
-        let (mut out, mut tokens) = (String::new(), 0);
-        for line in BufReader::new(res.into_reader()).lines() {
-            if cancel.load(Ordering::Relaxed) { bail!(&quot;stopped&quot;); }
-            let line = line.context(&quot;the model stopped in the middle of an answer&quot;)?;
-            let Some(data) = line.strip_prefix(&quot;data: &quot;) else { continue };
-            if data == &quot;[DONE]&quot; { break; }
-            let v: Value = serde_json::from_str(data).unwrap_or_default();
-            if let Some(t) = v[&quot;choices&quot;][0][&quot;delta&quot;][&quot;content&quot;].as_str() { tokens += 1; out.push_str(t); on(t); }
-        }
-        Ok((out, Usage { tokens, seconds: start.elapsed().as_secs_f64() }))
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L84-L102">engine/src/model.rs, lines 84 to 102</a></p>
+        let s = match &amp;self.at { At::Here(s) =&gt; s, At::Cloud(a) =&gt; return a.chat(&amp;self.name, messages, temperature, max_tokens, &amp;extra, cancel, on) };
+        let _work = s.guard.work();
+        let r = s.answer(messages, temperature, max_tokens, extra, cancel, on);
+        match s.guard.stopped() { Some(why) =&gt; bail!(&quot;{why}&quot;), None =&gt; r }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L65-L70">engine/src/model.rs, lines 65 to 70</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-chat.html">← chat in engine/src/model.rs</a></span><span>679</span><span><a rel="next" href="../source/engine-model-device.html">device in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-chat.html">← chat in engine/src/model.rs</a></span><span>858</span><span><a rel="next" href="../source/engine-model-start-2.html">start in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
