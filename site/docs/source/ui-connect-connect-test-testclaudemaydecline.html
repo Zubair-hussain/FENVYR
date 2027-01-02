@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestClaudeMayDecline in ui/internal/connect/connect_test.go | Fenvyr</title>
+<meta name="description" content="TestClaudeMayDecline in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudemaydecline.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestClaudeMayDecline in ui/internal/connect/connect_test.go | Fenvyr">
+<meta property="og:description" content="TestClaudeMayDecline in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudemaydecline.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestClaudeMayDecline in ui/internal/connect/connect_test.go", "description": "TestClaudeMayDecline in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudemaydecline.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestClaudeMayDecline in ui/internal/connect/connect_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudemaydecline.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestClaudeMayDecline in ui/internal/connect/connect_test.go</h1>
+<h2>Signature</h2><pre><code>func TestClaudeMayDecline(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestClaudeMayDecline(t *testing.T) {
+	h, _, _ := services(t, map[string]http.HandlerFunc{&quot;POST /claude/v1/messages&quot;: claudeEvents(&quot;&quot;, &quot;refusal&quot;)})
+	t.Setenv(&quot;ANTHROPIC_API_KEY&quot;, &quot;k&quot;)
+	if _, _, err := run(h, &quot;claude&quot;, &quot;hi&quot;); err == nil || !strings.Contains(err.Error(), &quot;declined&quot;) {
+		t.Error(err)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L281-L287">ui/internal/connect/connect_test.go, lines 281 to 287</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testclaudeanswers.html">← TestClaudeAnswers in…</a></span><span>1125</span><span><a rel="next" href="../source/ui-connect-connect-test-teststopendsarequest.html">TestStopEndsARequest in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
