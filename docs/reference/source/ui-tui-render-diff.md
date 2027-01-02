@@ -49,7 +49,7 @@ func diff(d string, width int) (text string, plus, minus int) {
 }
 ```
 
-[ui/internal/tui/render.go, lines 139 to 172](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L139-L172)
+[ui/internal/tui/render.go, lines 159 to 192](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L159-L192)
 
 ## See also
 
