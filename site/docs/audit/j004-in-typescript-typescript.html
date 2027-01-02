@@ -24,7 +24,7 @@
 <h1>Shell command from a variable in TypeScript</h1>
 <p>Rule J004 reads TypeScript files (.ts, .mts, .cts).</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Use execFile or spawn with an argument list.</p><h2>Code the rule reports</h2><pre><code>execSync(`rm ${dir}`)</code></pre><h2>Code it accepts</h2><pre><code>execFile(&#x27;rm&#x27;, [dir])</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on high</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/j004-shell-command-from-a-variable.html">Rule J004</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j003-in-typescript-typescript.html">← Raw HTML written to the page in…</a></span><span>243</span><span><a rel="next" href="../audit/j005-in-typescript-typescript.html">Math.random used for something… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j003-in-typescript-typescript.html">← Raw HTML written to the page in…</a></span><span>397</span><span><a rel="next" href="../audit/j005-in-typescript-typescript.html">Math.random used for something… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
