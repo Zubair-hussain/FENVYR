@@ -20,5 +20,8 @@ sign does what the page does, with a new nonce each time.
 - [`TestFilesOutsideTheProjectAreRefused`](../source/ui-webapp-webapp-test-testfilesoutsidetheprojectarerefused.md) 
 - [`TestAnotherProjectCanBeOpened`](../source/ui-webapp-webapp-test-testanotherprojectcanbeopened.md) 
 - [`TestOnlyPicturesCanBeAdded`](../source/ui-webapp-webapp-test-testonlypicturescanbeadded.md) 
+- [`TestBrowserNeedsTheKeyAndOpensOnlyWebPages`](../source/ui-webapp-webapp-test-testbrowserneedsthekeyandopensonlywebpages.md) 
+- [`TestAnUpdateNeedsTheKeyAndANewerVersion`](../source/ui-webapp-webapp-test-testanupdateneedsthekeyandanewerversion.md) 
+- [`TestAfterAnUpdateThePageGoesOnWithItsKey`](../source/ui-webapp-webapp-test-testafteranupdatethepagegoesonwithitskey.md) 
 
 [ui/internal/webapp/webapp_test.go on GitHub](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go)
