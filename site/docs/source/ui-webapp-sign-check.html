@@ -33,7 +33,7 @@
 		return errors.New(&quot;open the app from the link Fenvyr printed&quot;)
 	}
 	ms, err := strconv.ParseInt(at, 10, 64)
-	if age := time.Since(time.UnixMilli(ms)); err != nil || age &gt; signLife || age &lt; -signLife {
+	if age := time.Since(time.UnixMilli(ms)); err != nil || age &gt; signLife || age &lt; -signLife || time.UnixMilli(ms).Before(g.from) {
 		return errors.New(&quot;this request is too old. Try again&quot;)
 	}
 	if !g.first(nonce) {
@@ -48,9 +48,9 @@
 	}
 	r.Body = io.NopCloser(bytes.NewReader(b))
 	return nil
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go#L46-L72">ui/internal/webapp/sign.go, lines 46 to 72</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go#L48-L74">ui/internal/webapp/sign.go, lines 48 to 74</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-sign.html">ui/internal/webapp/sign.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-sign-code.html">← code in ui/internal/webapp/sign.go</a></span><span>791</span><span><a rel="next" href="../source/ui-webapp-sign-first.html">first in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-sign-code.html">← code in ui/internal/webapp/sign.go</a></span><span>1272</span><span><a rel="next" href="../source/ui-webapp-sign-first.html">first in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
