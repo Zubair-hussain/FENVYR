@@ -25,6 +25,8 @@ fn count(n: usize, kind: &str) -> String { format!("{n} {kind}file{}", if n == 1
 - [engine/src/main.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs)
 - [engine/src/plugin.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
+- [engine/src/skill.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs)
+- [engine/src/watchdog/circuits/secrets.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/secrets.rs)
 
 [engine/src/diag.rs, lines 227 to 227](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs#L227-L227)
 
