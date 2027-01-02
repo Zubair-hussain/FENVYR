@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The watchdog | Fenvyr</title>
+<meta name="description" content="The watchdog. engine/src/watchdog keeps Fenvyr from overloading the computer, and your text from leaving it. It is a set of fixed rules, not a language model: a…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-watchdog.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="The watchdog | Fenvyr">
+<meta property="og:description" content="The watchdog. engine/src/watchdog keeps Fenvyr from overloading the computer, and your text from leaving it. It is a set of fixed rules, not a language model: a…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-watchdog.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "The watchdog", "description": "The watchdog. engine/src/watchdog keeps Fenvyr from overloading the computer, and your text from leaving it. It is a set of fixed rules, not a language model: a…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-watchdog.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "The watchdog", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-watchdog.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">How it works</p>
+<h1>The watchdog</h1>
+<p><code>engine/src/watchdog</code> keeps Fenvyr from overloading the computer, and your text from leaving it. It is a set of fixed rules, not a language model: a model would need the processor and the graphics card it has to protect. It is always on.</p>
+<p>Each file in <code>circuits/</code> judges one thing:</p>
+<div class=scroll><table><tr><th>Circuit</th><th>What it does</th></tr><tr><td>Processor</td><td>Keeps Fenvyr and the programs it starts below 80% of the whole processor, and lower when other programs are busy</td></tr><tr><td>Graphics card</td><td>Gives models short breaks, so that the card stays near 80% on average. Peaks of a few seconds can be higher</td></tr><tr><td>Heat</td><td>Slower from 80 °C, and the work ends at 90 °C. New work waits until the computer is cool</td></tr><tr><td>Memory</td><td>Ends the work before the memory is full, at 4%</td></tr><tr><td>Disk</td><td>No new pictures or videos with less than 1 GB free</td></tr><tr><td>Battery</td><td>Without the charger nothing goes above 50%, and no drawing starts below 20%</td></tr><tr><td>Network</td><td>Looks at the connections of the language and picture models about once a second, and ends one that contacts another computer</td></tr><tr><td>Secrets</td><td>Hides passwords and keys in your environment from compilers, plugins and models. A command of your own, as in <code>/fix run npm test</code>, still gets them</td></tr></table></div>
+<p><code>/watchdog</code>, or Watchdog in the sidebar of the app window, shows what each circuit measures. <code>/watchdog cpu 60</code>, <code>gpu 60</code> and <code>heat 75</code> change a limit: 20 to 90 percent, and 60 to 85 °C. The limits are in <code>~/.fenvyr/watchdog.json</code>, where <code>keep_env</code> can list names that should not be hidden, such as the token of a private package registry.</p>
+<p><code>~/.fenvyr/logs/watchdog.log</code> says what was done, in numbers only. It never holds your questions, code or file names, stays below about 1 MB and is not sent anywhere.</p>
+<p>What it cannot do: it does not control other programs. Windows tells the temperature of the processor only to administrators, so there only the graphics card's is known. The load of a graphics card is read from NVIDIA cards everywhere, from AMD cards on Linux, and on a Mac. Elsewhere models get breaks of a fixed length. A connection of a few milliseconds can be missed.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/how-it-works-the-sightaud-plugin.html">← The sightaud plugin</a></span><span>151</span><span><a rel="next" href="../guides/how-it-works-safety.html">Safety →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
