@@ -41,7 +41,7 @@ func (g *guard) first(nonce string) bool {
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 - [ui/internal/webapp/sign.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go)
 
-[ui/internal/webapp/sign.go, lines 75 to 89](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go#L75-L89)
+[ui/internal/webapp/sign.go, lines 77 to 91](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go#L77-L91)
 
 ## See also
 
