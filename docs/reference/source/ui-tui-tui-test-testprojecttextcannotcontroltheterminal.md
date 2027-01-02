@@ -19,7 +19,7 @@ func TestProjectTextCannotControlTheTerminal(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 132 to 137](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L132-L137)
+[ui/internal/tui/tui_test.go, lines 134 to 139](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L134-L139)
 
 ## See also
 
