@@ -12,7 +12,7 @@ const { version } = require("../package.json");
 const windows = process.platform === "win32", exe = windows ? ".exe" : "";
 const base = process.env.FENVYR_HOME || join(homedir(), ".fenvyr"), app = join(base, "app");
 // These work without a model.
-const PLAIN = /^(errors|undo|search|find|symbol|docs|index|sightaud|plugins?|models|trust|untrust|status|help|-h|--help|--version)$/;
+const PLAIN = /^(errors|undo|search|find|symbol|docs|index|sightaud|cloud|plugins?|models|trust|untrust|status|help|-h|--help|--version)$/;
 const OPTIONS = { "--small": "-Small", "--large": "-Large", "--create": "-Create" };
 
 // Runs one of our scripts and tells whether it worked.
@@ -39,7 +39,8 @@ function older(a, b) {
   return i >= 0 && x[i] < y[i];
 }
 
-const hasModel = () => existsSync(join(base, "models")) && readdirSync(join(base, "models")).some((f) => f.endsWith(".gguf"));
+// With the cloud models connected, nothing has to be downloaded.
+const hasModel = () => existsSync(join(base, "cloud.json")) || existsSync(join(base, "models")) && readdirSync(join(base, "models")).some((f) => f.endsWith(".gguf"));
 
 async function main(args) {
   const setup = args[0] === "setup";
