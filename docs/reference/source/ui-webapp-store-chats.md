@@ -29,7 +29,7 @@ func chats() []chatInfo {
 
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 70 to 81](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L70-L81)
+[ui/internal/webapp/store.go, lines 46 to 57](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L46-L57)
 
 ## See also
 
