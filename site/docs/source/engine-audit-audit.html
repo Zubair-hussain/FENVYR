@@ -33,9 +33,9 @@
     let mut counts: BTreeMap&lt;String, usize&gt; = [&quot;critical&quot;, &quot;high&quot;, &quot;medium&quot;, &quot;low&quot;].iter().map(|s| (s.to_string(), 0)).collect();
     for f in &amp;findings { *counts.entry(f.severity.clone()).or_default() += 1; }
     Ok(Audit { findings, counts, files: files.len(), lines: files.iter().map(|f| f.lines as u64).sum(), rules: rules.len(), suppressed })
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L97-L108">engine/src/audit.rs, lines 97 to 108</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L122-L133">engine/src/audit.rs, lines 122 to 133</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-rank.html">← rank in engine/src/audit.rs</a></span><span>530</span><span><a rel="next" href="../source/engine-audit-sarif.html">sarif in engine/src/audit.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-rank.html">← rank in engine/src/audit.rs</a></span><span>685</span><span><a rel="next" href="../source/engine-audit-sarif.html">sarif in engine/src/audit.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
