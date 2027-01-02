@@ -31,7 +31,7 @@ func TestPicturesAreDrawnWithBlocks(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 158 to 175](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L158-L175)
+[ui/internal/tui/tui_test.go, lines 217 to 234](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L217-L234)
 
 ## See also
 
