@@ -152,7 +152,8 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "$RESULTS"
-          case "$RESULTS" in *failure*|*cancelled*) exit 1 ;; esac
+          # Anything else stops it, such as "abandoned" when GitHub finds no machine for a test.
+          for result in $RESULTS; do case "$result" in success|skipped) ;; *) exit 1 ;; esac; done
 
   # Every change of the program on main becomes a new version by itself, and every
   # installed Fenvyr then asks its user to update.
