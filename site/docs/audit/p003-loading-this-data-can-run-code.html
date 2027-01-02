@@ -24,7 +24,7 @@
 <h1>P003: Loading this data can run code</h1>
 <p>Loading this data can run code.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-502.html">CWE-502</a>.</p><h2>How to fix it</h2><p>Use json, or safetensors for models.</p><h2>Code the rule reports</h2><pre><code>pickle.load(f)</code></pre><h2>Code it accepts</h2><pre><code>json.load(f)</code></pre><p>Language: Python.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p002-shell-command.html">← P002: Shell command</a></span><span>163</span><span><a rel="next" href="../audit/p004-yaml-load-can-run-code.html">P004: yaml.load can run code →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p002-shell-command.html">← P002: Shell command</a></span><span>317</span><span><a rel="next" href="../audit/p004-yaml-load-can-run-code.html">P004: yaml.load can run code →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
