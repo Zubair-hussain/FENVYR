@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>names_a_file in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="names_a_file in engine/src/serve.rs. One word with an ending, such as notes.md, is meant as a file and not as a text.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-names-a-file.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="names_a_file in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="names_a_file in engine/src/serve.rs. One word with an ending, such as notes.md, is meant as a file and not as a text.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-names-a-file.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "names_a_file in engine/src/serve.rs", "description": "names_a_file in engine/src/serve.rs. One word with an ending, such as notes.md, is meant as a file and not as a text.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-names-a-file.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "names_a_file in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-names-a-file.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>names_a_file in engine/src/serve.rs</h1>
+<p>One word with an ending, such as notes.md, is meant as a file and not as a text.</p><h2>Signature</h2><pre><code>fn names_a_file(s: &amp;str) -&gt; bool</code></pre><h2>Source</h2><pre><code>fn names_a_file(s: &amp;str) -&gt; bool {
+    !s.contains(char::is_whitespace) &amp;&amp; s.rsplit_once(&#x27;.&#x27;).is_some_and(|(a, e)| !a.is_empty() &amp;&amp; (1..=5).contains(&amp;e.len()) &amp;&amp; e.chars().all(|c| c.is_ascii_alphanumeric()))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L548-L550">engine/src/serve.rs, lines 548 to 550</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-serve.html">← serve in engine/src/serve.rs</a></span><span>913</span><span><a rel="next" href="../source/engine-skill-name.html">name in engine/src/skill.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
