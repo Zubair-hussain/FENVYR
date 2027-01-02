@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>write in ui/internal/browser/socket.go | Fenvyr</title>
+<meta name="description" content="write in ui/internal/browser/socket.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-write.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="write in ui/internal/browser/socket.go | Fenvyr">
+<meta property="og:description" content="write in ui/internal/browser/socket.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-write.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "write in ui/internal/browser/socket.go", "description": "write in ui/internal/browser/socket.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-write.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "write in ui/internal/browser/socket.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-write.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>write in ui/internal/browser/socket.go</h1>
+<h2>Signature</h2><pre><code>func (s *socket) write(op byte, data []byte) error</code></pre><h2>Source</h2><pre><code>func (s *socket) write(op byte, data []byte) error {
+	h := []byte{0x80 | op}
+	switch n := len(data); {
+	case n &lt; 126:
+		h = append(h, 0x80|byte(n))
+	case n &lt; 1&lt;&lt;16:
+		h = binary.BigEndian.AppendUint16(append(h, 0x80|126), uint16(n))
+	default:
+		h = binary.BigEndian.AppendUint64(append(h, 0x80|127), uint64(n))
+	}
+	// A client must mask what it sends. The mask hides nothing, so it can be zero.
+	h = append(h, 0, 0, 0, 0)
+	_, err := s.conn.Write(append(h, data...))
+	return err
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs">engine/src/skill.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/limits.rs">engine/src/watchdog/limits.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go">ui/internal/browser/browser.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/socket.go">ui/internal/browser/socket.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go">ui/internal/webapp/store.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/socket.go#L56-L70">ui/internal/browser/socket.go, lines 56 to 70</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-socket.html">ui/internal/browser/socket.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-socket-dial.html">← dial in…</a></span><span>1051</span><span><a rel="next" href="../source/ui-browser-socket-read.html">read in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
