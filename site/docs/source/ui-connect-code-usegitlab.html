@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>useGitLab in ui/internal/connect/code.go | Fenvyr</title>
+<meta name="description" content="useGitLab in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegitlab.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="useGitLab in ui/internal/connect/code.go | Fenvyr">
+<meta property="og:description" content="useGitLab in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegitlab.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "useGitLab in ui/internal/connect/code.go", "description": "useGitLab in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegitlab.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "useGitLab in ui/internal/connect/code.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegitlab.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>useGitLab in ui/internal/connect/code.go</h1>
+<h2>Signature</h2><pre><code>func useGitLab(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func useGitLab(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error) {
+	head := bearer(keys(gitlab)[&quot;key&quot;])
+	project, kind, number, ok := gitlabPlace(text)
+	if !ok &amp;&amp; strings.HasPrefix(text, &quot;https://&quot;) {
+		return result{}, errors.New(&quot;paste a link of a project, an issue or a merge request on gitlab.com&quot;)
+	}
+	find := func(at, with string) ([]entry, error) {
+		var got []gitlabItem
+		err := getJSON(ctx, &quot;GitLab&quot;, gitlabAPI+at+&quot;?per_page=30&amp;order_by=updated_at&quot;+with, head, &amp;got)
+		var out []entry
+		for _, i := range got {
+			out = append(out, i.entry())
+		}
+		return out, err
+	}
+	if number == &quot;&quot; {
+		at, with, where := &quot;&quot;, &quot;&amp;state=opened&quot;, &quot; in &quot;+project
+		switch {
+		case ok:
+			emit(&quot;progress&quot;, &quot;reading &quot;+project)
+			at = &quot;/projects/&quot; + url.PathEscape(project)
+		case text == &quot;&quot;:
+			emit(&quot;progress&quot;, &quot;asking GitLab&quot;)
+			with, where = with+&quot;&amp;scope=assigned_to_me&quot;, &quot; assigned to you&quot;
+		default:
+			emit(&quot;progress&quot;, &quot;asking GitLab&quot;)
+			with, where = &quot;&amp;scope=created_by_me&amp;search=&quot;+url.QueryEscape(text), &quot; you made with these words&quot;
+		}
+		merges, err := find(at+&quot;/merge_requests&quot;, with)
+		if err != nil {
+			return result{}, err
+		}
+		issues, err := find(at+&quot;/issues&quot;, with)
+		return result{Answer: listed(&quot;Merge requests&quot;+where, merges) + &quot;\n&quot; + listed(&quot;Issues&quot;+where, issues)}, err
+	}
+	emit(&quot;progress&quot;, &quot;reading number &quot;+number+&quot; in &quot;+project)
+	at := gitlabAPI + &quot;/projects/&quot; + url.PathEscape(project) + &quot;/&quot; + kind + &quot;/&quot; + number
+	var item gitlabItem
+	if err := getJSON(ctx, &quot;GitLab&quot;, at, head, &amp;item); err != nil {
+		return result{}, err
+	}
+	var files []string
+	more := false
+	if kind == &quot;merge_requests&quot; {
+		var got []struct {
+			Path    string `json:&quot;new_path&quot;`
+			New     bool   `json:&quot;new_file&quot;`
+			Renamed bool   `json:&quot;renamed_file&quot;`
+			Deleted bool   `json:&quot;deleted_file&quot;`
+		}
+		if err := getJSON(ctx, &quot;GitLab&quot;, at+&quot;/diffs?per_page=100&quot;, head, &amp;got); err != nil {
+			return result{}, err
+		}
+		more = len(got) == 100
+		for _, f := range got {
+			what := &quot;modified&quot;
+			switch {
+			case f.New:
+				what = &quot;added&quot;
+			case f.Deleted:
+// … 24 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/code.go#L310-L393">ui/internal/connect/code.go, lines 310 to 393</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-code.html">ui/internal/connect/code.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-code-gitlabplace.html">← gitlabPlace in…</a></span><span>1082</span><span><a rel="next" href="../source/ui-connect-connect-init.html">init in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
