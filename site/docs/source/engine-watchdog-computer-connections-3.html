@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>connections in engine/src/watchdog/computer.rs (3) | Fenvyr</title>
+<meta name="description" content="connections in engine/src/watchdog/computer.rs. connections in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections-3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="connections in engine/src/watchdog/computer.rs (3) | Fenvyr">
+<meta property="og:description" content="connections in engine/src/watchdog/computer.rs. connections in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections-3.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "connections in engine/src/watchdog/computer.rs", "description": "connections in engine/src/watchdog/computer.rs. connections in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections-3.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "connections in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections-3.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>connections in engine/src/watchdog/computer.rs</h1>
+<h2>Signature</h2><pre><code>pub fn connections(&amp;self) -&gt; Vec&lt;Connection&gt;</code></pre><h2>Source</h2><pre><code>        pub fn connections(&amp;self) -&gt; Vec&lt;Connection&gt; {
+            crate::watchdog::circuits::network::from_lsof(&amp;ask(Path::new(&quot;/usr/sbin/lsof&quot;), &amp;[&quot;-nP&quot;, &quot;-a&quot;, &quot;-p&quot;, &amp;self.pid.to_string(), &quot;-iTCP&quot;, &quot;-Fn&quot;]).unwrap_or_default())
+        }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs">engine/src/watchdog/computer.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L197-L199">engine/src/watchdog/computer.rs, lines 197 to 199</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-connections-2.html">← connections in…</a></span><span>978</span><span><a rel="next" href="../source/engine-watchdog-computer-cores.html">cores in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
