@@ -26,7 +26,7 @@ pub fn switch(name: &str, on: bool) -> Result<()> {
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/plugin.rs, lines 119 to 127](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L119-L127)
+[engine/src/plugin.rs, lines 137 to 145](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L137-L145)
 
 ## See also
 
