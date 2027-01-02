@@ -9,6 +9,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"github.com/Zubair-hussain/fenvyr/ui/internal/home"
 )
 
 // Chats and the list of projects are plain JSON files in ~/.fenvyr, on this
@@ -26,22 +28,9 @@ type chat struct {
 	Items json.RawMessage `json:"items"`
 }
 
-func dataDir() string {
-	if d := os.Getenv("FENVYR_HOME"); d != "" {
-		return d
-	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".fenvyr")
-}
+func dataDir() string { return home.Dir() }
 
-// gallery is where the engine keeps what it makes. See engine/src/create.rs.
-func gallery() string {
-	if d := os.Getenv("FENVYR_GALLERY"); d != "" {
-		return d
-	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, "Fenvyr")
-}
+func gallery() string { return home.Gallery() }
 
 var chatID = regexp.MustCompile(`^[a-z0-9]{8,40}$`)
 
@@ -52,20 +41,7 @@ func chatPath(id string) (string, error) {
 	return filepath.Join(dataDir(), "chats", id+".json"), nil
 }
 
-// write replaces a file in one step, so a crash cannot leave half of it.
-func write(path string, v any) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
-		return err
-	}
-	if err := os.WriteFile(path+".new", b, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(path+".new", path)
-}
+func write(path string, v any) error { return home.Write(path, v) }
 
 func chats() []chatInfo {
 	out := []chatInfo{}

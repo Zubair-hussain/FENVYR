@@ -29,7 +29,9 @@ const (
 )
 
 type guard struct {
-	key  []byte
+	key []byte
+	// from refuses codes made before this start, when the key is an older one.
+	from time.Time
 	mu   sync.Mutex
 	used map[string]time.Time
 }
@@ -54,7 +56,7 @@ func (g *guard) check(w http.ResponseWriter, r *http.Request) error {
 		return errors.New("open the app from the link Fenvyr printed")
 	}
 	ms, err := strconv.ParseInt(at, 10, 64)
-	if age := time.Since(time.UnixMilli(ms)); err != nil || age > signLife || age < -signLife {
+	if age := time.Since(time.UnixMilli(ms)); err != nil || age > signLife || age < -signLife || time.UnixMilli(ms).Before(g.from) {
 		return errors.New("this request is too old. Try again")
 	}
 	if !g.first(nonce) {

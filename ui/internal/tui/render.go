@@ -71,6 +71,7 @@ type result struct {
 	Length         float64
 	Shots          []struct{ Caption string }
 	Plugins        []pluginInfo
+	Connectors     []pluginInfo
 	Added          *pluginInfo `json:"added_plugin"`
 	RemovedPlugin  string      `json:"removed_plugin"`
 	Files, Symbols json.RawMessage
@@ -360,6 +361,16 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			}
 			p("%s  %s  %s", state, title.Render(fmt.Sprintf("/%-12s", clean(g.Command))), clean(g.About))
 		}
+		if len(r.Connectors) > 0 {
+			p("\n%s", dim.Render("Online. They get only what you send them. Connect one in a terminal: fenvyr connect NAME"))
+		}
+		for _, g := range r.Connectors {
+			state := green.Render("on ")
+			if !g.On {
+				state = dim.Render("off")
+			}
+			p("%s  %s  %s", state, title.Render(fmt.Sprintf("/%-12s", clean(g.Command))), clean(g.About))
+		}
 	case "skills":
 		for _, g := range r.Repos {
 			p("%s %s  %s", title.Render(fmt.Sprintf("%-26s", clean(g.Short))), dim.Render(fmt.Sprintf("%3d", g.Count)), clean(g.About))
@@ -379,6 +390,9 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 		}
 		if len(r.Sources) > 0 {
 			p("%s", dim.Render("Read: "+clean(strings.Join(r.Sources, ", "))))
+		}
+		if u := r.Usage; u != nil && u.Seconds == 0 && u.Model != "" {
+			p("%s", dim.Render("Answered by "+clean(u.Model)))
 		}
 		if u := r.Usage; u != nil && u.Seconds > 0 {
 			p("%s", dim.Render(fmt.Sprintf("%s, %.0f tokens a second, %s", u.Model, float64(u.Tokens)/u.Seconds, where(u.Model))))

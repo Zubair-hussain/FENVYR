@@ -2,6 +2,7 @@
 package tui
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -16,13 +17,21 @@ import (
 	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
 
+	"github.com/Zubair-hussain/fenvyr/ui/internal/connect"
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+	"github.com/Zubair-hussain/fenvyr/ui/internal/update"
 )
 
 // Engine is the part of the engine client this package needs.
 type Engine interface {
 	Call(method string, params map[string]any, onEvent func(engine.Event)) (json.RawMessage, error)
 	Cancel()
+}
+
+// Updater looks for a new version and installs it.
+type Updater interface {
+	Check(context.Context) (update.State, error)
+	Install(context.Context) (string, error)
 }
 
 type command struct{ name, args, about string }
@@ -51,6 +60,7 @@ var commands = []command{
 	{"/watchdog", "[cpu, gpu or heat N]", "how busy and hot this computer is, and the limits"},
 	{"/trust", "", "allow full compiler checks here"},
 	{"/untrust", "", "stop allowing them"},
+	{"/update", "", "install the newest version"},
 	{"/clear", "", "clear the screen"},
 	{"/help", "", "show this list"},
 	{"/quit", "", "leave"},
@@ -95,6 +105,9 @@ type Model struct {
 	ready    bool
 	plugins  []command
 	skills   []command
+	up       Updater
+	newer    update.State
+	again    bool
 }
 
 func New(e Engine, root string) *Model {
@@ -117,16 +130,39 @@ func New(e Engine, root string) *Model {
 }
 
 // Run shows the interface until the user leaves.
-func Run(e Engine, root string) error {
+// It returns update.ErrRestart when a new version was installed.
+func Run(e Engine, root string, up Updater) error {
 	m := New(e, root)
+	m.up = up
 	p := tea.NewProgram(m, tea.WithAltScreen(), tea.WithMouseCellMotion())
 	m.send = func(msg tea.Msg) { p.Send(msg) }
 	_, err := p.Run()
+	if err == nil && m.again {
+		return update.ErrRestart
+	}
 	return err
 }
 
 func (m *Model) Init() tea.Cmd {
-	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findSkills, m.findTrust)
+	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findSkills, m.findTrust, m.findUpdate)
+}
+
+type (
+	newerMsg   update.State
+	lookMsg    struct{}
+	updatedMsg struct {
+		version string
+		err     error
+	}
+)
+
+// findUpdate asks for the newest version now, and again every half hour.
+func (m *Model) findUpdate() tea.Msg {
+	if m.up == nil {
+		return nil
+	}
+	s, _ := m.up.Check(context.Background())
+	return newerMsg(s)
 }
 
 type trustMsg bool
@@ -140,12 +176,12 @@ func (m *Model) findTrust() tea.Msg {
 
 func (m *Model) findPlugins() tea.Msg {
 	raw, err := m.engine.Call("plugins", nil, nil)
-	var r struct{ Plugins []pluginInfo }
+	var r struct{ Plugins, Connectors []pluginInfo }
 	if err != nil || json.Unmarshal(raw, &r) != nil {
 		return nil
 	}
 	out := pluginsMsg{}
-	for _, p := range r.Plugins {
+	for _, p := range append(r.Plugins, r.Connectors...) {
 		if p.On {
 			out = append(out, command{"/" + clean(p.Command), clean(p.Args), clean(p.About)})
 		}
@@ -184,7 +220,7 @@ func (m *Model) welcome() string {
 		"/sightaud " + dim.Render("looks for security problems"),
 		"",
 		title.Render("Private"),
-		dim.Render("Everything runs on this computer."),
+		dim.Render("Only connectors you add go online."),
 	}
 	body := left
 	if w >= 76 {
@@ -290,6 +326,25 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case trustMsg:
 		m.trusted = bool(msg)
 		return m, nil
+	case lookMsg:
+		return m, m.findUpdate
+	case newerMsg:
+		s := update.State(msg)
+		if s.Newer && s.Latest != m.newer.Latest {
+			m.log = append(m.log, title.Render("Fenvyr "+s.Latest+" is ready. Type /update to install it."))
+			m.layout(m.view.AtBottom())
+		}
+		m.newer = s
+		return m, tea.Tick(30*time.Minute, func(time.Time) tea.Msg { return lookMsg{} })
+	case updatedMsg:
+		m.busy = ""
+		if msg.err != nil {
+			m.did(false, "Update", "", red.Render(clean(msg.err.Error())))
+			m.layout(true)
+			return m, nil
+		}
+		m.again = true
+		return m, tea.Quit
 	case pluginsMsg:
 		m.plugins = msg
 		return m, nil
@@ -493,6 +548,15 @@ func (m *Model) submit(text string) tea.Cmd {
 		return tea.Quit
 	case "/clear":
 		m.log = nil
+	case "/update":
+		if m.up == nil {
+			return nil
+		}
+		m.busy, m.step, m.started = "update", "updating", time.Now()
+		return tea.Batch(m.spin.Tick, func() tea.Msg {
+			v, err := m.up.Install(context.Background())
+			return updatedMsg{v, err}
+		})
 	case "/help":
 		var b strings.Builder
 		for _, c := range m.commands() {
@@ -525,6 +589,10 @@ func (m *Model) submit(text string) tea.Cmd {
 			if c.name == name {
 				return m.call("plugin_run", map[string]any{"command": name[1:], "text": rest})
 			}
+		}
+		// Connectors that are not connected yet say how to do that.
+		if connect.Find(name[1:]) != nil {
+			return m.call("plugin_run", map[string]any{"command": name[1:], "text": rest})
 		}
 		// The engine knows every skill, also by its longer name, /repository:skill.
 		if len(m.skills) > 0 {

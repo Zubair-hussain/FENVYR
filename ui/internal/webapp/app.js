@@ -20,18 +20,21 @@ const api = async (path, o = {}) => {
   if (!r.ok) throw Error((await r.text()).trim()); return r
 };
 
-let home = { projects: [], chats: [] }, chat = null, run = null, spoken = null, own = {}, skills = [], models = [], clouds = [], model = '', trusted = false, attached = null, opened = null;
+let home = { projects: [], chats: [] }, chat = null, run = null, spoken = null, own = {}, fresher = null, later = '', updating = false, skills = [], models = [], clouds = [], model = '', trusted = false, attached = null, opened = null;
 
 /* ---------- Text ---------- */
 const words = /(\/\/.*|#(?!\[).*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(fn|let|mut|pub|impl|struct|enum|match|use|mod|trait|func|package|import|type|var|const|def|class|return|if|else|elif|for|while|loop|in|not|and|or|from|as|async|await|function|new|this|self|None|True|False|null|nil|true|false|try|except|catch|throw|raise|with|yield|break|continue|static|void|int|string|public|private|final|interface|extends|where|move|unsafe|go|defer|range|switch|case|default|export)\b|\b(\d[\d_.]*\w*)\b/g;
 function code(text, to) { let at = 0; for (const m of text.matchAll(words)) { to.append(text.slice(at, m.index), el('span', m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : 'n', m[0])); at = m.index + m[0].length } to.append(text.slice(at)); return to }
 function block(text, lang) { const c = tool('copy', 'Copy', () => copy(text, c)); return el('div', 'code', el('div', '', el('span', '', lang || 'text'), c), el('pre', '', code(text, el('code')))) }
 function copy(text, b) { navigator.clipboard.writeText(text).then(() => { b.replaceChildren(icon('check')); setTimeout(() => b.replaceChildren(icon('copy')), 1300) }) }
+/** A link to a website. It opens in the user's own browser, and pointing at it shows where it really leads. */
+function away(url, text) { const a = el('a', 'f', text); a.href = a.title = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a }
 function inline(s, to) {
   let at = 0;
-  for (const m of s.matchAll(/`([^`\n]+)`|\*\*([^*\n]+)\*\*/g)) {
+  for (const m of s.matchAll(/`([^`\n]+)`|\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\((https:\/\/[^\s()]+)\)/g)) {
     to.append(s.slice(at, m.index)); at = m.index + m[0].length;
     if (m[2]) to.append(el('b', '', m[2]));
+    else if (m[4]) to.append(away(m[4], m[3]));
     else { const f = /^([\w./\\-]+\.(?:rs|go|py|jsx?|tsx?|mjs|c|h|cc|cpp|hpp|java|cs|kt|php|rb|swift|sh|json|toml|ya?ml|md|html|css|sql))(?::(\d+))?$/.exec(m[1]); to.append(f ? link(f[1], +f[2]) : el('code', '', m[1])) }
   }
   to.append(s.slice(at)); return to;
@@ -198,13 +201,13 @@ const draw = {
     return out;
   },
   sightaud(r) {
-    const c = r.counts;
-    return [act('Checked', `${many(r.files, 'file')} against ${r.rules} rules`), md(r.findings.length ? `**${c.critical} critical, ${c.high} high**, ${c.medium} medium and ${c.low} low.` : 'Nothing suspicious found.'),
-      r.findings.length ? rows(r.findings.slice(0, 300).map(f => el('div', 'r', sev(f.severity), el('div', '', f.title, el('p', '', link(f.file, f.line), `  ${f.fix} (${f.rule}, CWE-${f.cwe})`)))), 10) : null,
-      el('p', 'mute', 'These rules show where to look. A clean result does not prove that a project is safe.')];
+    const c = r.counts, safety = !r.plugin || r.plugin == 'sightaud';
+    return [act('Checked', `${many(r.files, 'file')} against ${r.rules} rules`), md(r.findings.length ? `**${c.critical} critical, ${c.high} high**, ${c.medium} medium and ${c.low} low.` : safety ? 'Nothing suspicious found.' : 'These rules found nothing to improve.'),
+      r.findings.length ? rows(r.findings.slice(0, 300).map(f => el('div', 'r', sev(f.severity), el('div', '', f.title, el('p', '', link(f.file, f.line), `  ${f.fix} (${f.rule}${f.cwe ? ', CWE-' + f.cwe : ''})`)))), 10) : null,
+      el('p', 'mute', safety ? 'These rules show where to look. A clean result does not prove that a project is safe.' : 'These rules read the files, not the finished page. What a script adds later is not seen.')];
   },
   docs: r => [act('Read', 'the offline documentation'), ...(r.docs || []).length ? r.docs.map(d => el('div', '', md('### ' + d.title), el('p', 'mute', d.source), md(d.body))) : [md('Nothing found.')]],
-  ask: r => [r.sources?.length ? act('Read', many(r.sources.length, 'file'), r.sources.map(s => { const m = /^(.*?\.\w+)(?::(\d+))?/.exec(s); const web = /https:\/\/\S+/.exec(s)?.[0]; if (web) return el('p', '', 'The skill ', press('f', () => browse(web), web.replace(/^https:\/\/github\.com\/|\/blob\/[0-9a-f]{40}/g, ''))); return el('p', '', m && !s.includes(' ') ? link(m[1], +m[2]) : s) })) : null, r.answer ? md(r.answer) : null],
+  ask: r => [r.sources?.length ? act('Read', many(r.sources.length, 'file'), r.sources.map(s => { const m = /^(.*?\.\w+)(?::(\d+))?/.exec(s); const web = /https:\/\/\S+/.exec(s)?.[0]; if (web) return el('p', '', 'The skill ', press('f', () => browse(web), web.replace(/^https:\/\/github\.com\/|\/blob\/[0-9a-f]{40}/g, ''))); return el('p', '', m && !s.includes(' ') ? link(m[1], +m[2]) : s) })) : null, r.name ? figure(r.name) : null, r.answer ? md(r.answer) : null],
   image: r => [figure(r.name), el('div', 'btns', press('btn', () => attach(r.name), icon('wrench'), 'Edit'), press('btn', () => put(`/video 15s --pictures `, r.name), icon('film'), 'Make a video')), el('p', 'mute', `${r.width} × ${r.height}, drawn in ${time(r.seconds)}, saved in ${home.gallery}`)],
   video: r => [figure(r.name), el('p', 'mute', `${Math.round(r.length)} seconds long, made in ${time(r.seconds)}, saved in ${home.gallery}`)],
   undo: r => [act('Restored', r.restored.join(', ')), md('I took back the newest change.')],
@@ -272,9 +275,11 @@ async function open(path) {
   if (path) await api('open', { method: 'POST', body: JSON.stringify({ path }) });
   spoken = null; opened = null; await again(); fresh(); start();
 }
+/** Learns which commands the plugins and the connected services add. */
+async function learn() { const p = await quiet('plugins'); own = Object.fromEntries([...(p?.plugins || []), ...(p?.connectors || [])].map(g => [g.command, g])); ideas(); return p }
 async function start() {
   const s = await quiet('status'); if (s) { trusted = s.trusted; models = s.models; clouds = s.cloud || [] } state();
-  const p = await quiet('plugins'); own = Object.fromEntries((p?.plugins || []).map(g => [g.command, g])); ideas();
+  await learn();
   skills = (await quiet('skills', { all: true }))?.skills || skills;
   $('local').textContent = 'Reading the project'; const x = await quiet('index'); opened = x;
   $('local').textContent = x ? `${many(x.files, 'file')}, ${x.lines.toLocaleString()} lines. On this computer` : 'Runs on this computer';
@@ -300,7 +305,7 @@ function plan(t, picture) {
 /** A chat is named after its first message; a bare command after what it does. */
 function title(t) { const n = /^\/([a-z0-9:-]+)\s*([\s\S]*)$/.exec(t), about = n && ([...commands, ...Object.values(own).map(g => [g.command, g.about])].find(c => c[0] == n[1]) || [])[1]; return first(n ? n[2].replace(/\s*--.*/s, '') || about?.split(':')[0] || t : t).slice(0, 60) }
 async function send(text, label) {
-  text = text.trim(); if (!text || run) return; if (text == '/new') return fresh(); if (text == '/plugins') return plugins(); if (/^\/skills(\s|$)/.test(text)) return skillsPage(text.slice(7).trim()); if (text == '/cloud') return cloud();
+  text = text.trim(); if (!text || run || updating) return; if (text == '/new') return fresh(); if (text == '/plugins') return plugins(); if (/^\/skills(\s|$)/.test(text)) return skillsPage(text.slice(7).trim()); if (text == '/cloud') return cloud();
   const to = /^\/browse(?:\s+([\s\S]*))?$/.exec(text); if (to) return browse(to[1]);
   if (!chat) fresh();
   const c = chat, picture = attached, [method, params] = plan(text, picture), it = { text: label || text, asked: text, picture, method, answer: '' }; if (model) params.model = model;
@@ -321,7 +326,7 @@ function state() {
   $('go').hidden = !!run; $('stop').hidden = !run; $('go').disabled = !$('q').value.trim();
   $('access').className = 'chip' + (trusted ? ' full' : ''); $('access').children[1].textContent = trusted ? 'Builds allowed' : 'Ask before builds';
   const far = model ? model.startsWith('cloud/') : !models.length && clouds.length > 0;
-  if (!run) { $('note').className = ''; $('note').textContent = far ? 'Questions go to the cloud, with the code they need. Passwords found in them are taken out first.' : 'Small models can be wrong. Your chats stay on this computer; only the browser and new skills go online.' }
+  if (!run) { $('note').className = ''; $('note').textContent = far ? 'Questions go to the cloud, with the code they need. Passwords found in them are taken out first.' : 'Small models can be wrong. Only the browser, new skills, services you connect and the check for updates go online.' }
   $('model').firstChild.textContent = model ? nice(model) : 'Auto'; $('q').placeholder = attached ? 'Say what to change in this picture' : chat?.items.length ? 'Ask for a follow-up' : 'Ask about your code, or describe a picture or video';
 }
 const nice = n => n.startsWith('cloud/') ? 'Cloud ' + n.slice(6) : n.replace(/\.gguf$/i, '').replace(/[-_](instruct|q\d\w*)/gi, '').replace(/-/g, ' ');
@@ -351,9 +356,27 @@ async function access() {
   if (!trusted && !await question('Allow builds in this project?', 'A full check starts the project’s own build, and a build can run code that belongs to the project. Only allow it for projects you trust.', 'Allow builds')) return;
   const r = await quiet(trusted ? 'untrust' : 'trust'); if (r) trusted = !trusted; state();
 }
+/** Asks for the keys of a service, in a window of its own. They are kept on this computer and never shown again. */
+function join(c) {
+  const d = el('dialog'), bad = el('p', 'bad'), step = el('p'), go = el('button', 'solid', 'Connect'), site = away(c.link, 'Open ' + new URL(c.link).hostname);
+  let busy = false;
+  const boxes = c.fields.map(f => { const i = el('input'); i.name = f.name; i.type = f.secret ? 'password' : 'text'; i.required = true; i.spellcheck = false; i.autocomplete = 'off'; return i });
+  const form = el('form', '', el('h3', '', 'Connect ' + c.title), el('p', '', c.how), el('p', '', site), ...boxes.map((i, n) => el('label', '', c.fields[n].label, i)), step, bad, el('div', '', press('', () => d.close(), 'Cancel'), go));
+  form.onsubmit = async e => {
+    e.preventDefault(); if (busy) return; busy = go.disabled = true; bad.textContent = ''; step.textContent = 'Checking…';
+    try { await stream('connect', { name: c.name, fields: Object.fromEntries(boxes.map(i => [i.name, i.value])) }, (e, v) => { if (e == 'progress') step.textContent = sentence(v) }); busy = false; d.close(); plugins() }
+    catch (x) { bad.textContent = sentence(x.message); step.textContent = ''; busy = go.disabled = false }
+  };
+  d.onclose = () => { if (busy) api('cancel', { method: 'POST' }); d.remove() };
+  d.append(form); document.body.append(d); d.showModal(); boxes[0].focus();
+}
+const service = c => el('div', 'r', icon('globe'), el('div', '', el('b', '', c.title), el('p', '', c.about), c.on ? el('p', '', el('span', 'good', 'Connected'), c.from ? ` with ${c.from}` : '', `. Use it with /${c.command}`) : null),
+  !c.on ? press('btn', () => run || join(c), 'Connect') : c.from ? null : press('btn', async () => { if (!run && await question(`Disconnect ${c.title}?`, 'Its key is removed from this computer. You can connect it again at any time.', 'Disconnect') && await quiet('disconnect', { name: c.name })) plugins() }, 'Disconnect'));
 async function plugins() {
-  const r = await quiet('plugins'); if (!r) return;
-  page('plug', 'Plugins', 'Plugins add commands. They run on this computer, like everything else.', el('div', 'card', ...r.plugins.map(g => { const s = press('switch', async () => { if (await quiet('plugin', { text: (g.on ? 'off ' : 'on ') + g.name })) { await start(); plugins() } }); s.setAttribute('role', 'switch'); s.setAttribute('aria-checked', g.on); s.setAttribute('aria-label', g.name); return el('div', 'r', icon('plug'), el('div', '', el('b', '', '/' + g.command), el('p', '', g.about)), s) })), el('p', 'mute', 'To add one of your own, run this in a terminal:'), block('fenvyr plugin add FOLDER', 'terminal')); narrow();
+  const at = $('log').querySelector('.page h1')?.textContent == 'Plugins' ? $('log').scrollTop : 0, r = await learn(); if (!r) return;
+  page('plug', 'Plugins', 'Everything here adds a command. Type / in a chat to use it.',
+    el('h2', '', 'Connectors'), el('p', 'mute', 'Connectors use your own account with an online service. A service gets only what you write after its command, and the files you name with @.'), el('div', 'card', ...(r.connectors || []).map(service)),
+    el('h2', '', 'On this computer'), el('p', 'mute', 'These work without the internet.'), el('div', 'card', ...r.plugins.map(g => { const s = press('switch', async () => { if (await quiet('plugin', { text: (g.on ? 'off ' : 'on ') + g.name })) { await start(); plugins() } }); s.setAttribute('role', 'switch'); s.setAttribute('aria-checked', g.on); s.setAttribute('aria-label', g.name); return el('div', 'r', icon('plug'), el('div', '', el('b', '', '/' + g.command), el('p', '', g.about)), s) })), el('p', 'mute', 'To add one of your own, run this in a terminal:'), block('fenvyr plugin add FOLDER', 'terminal')); narrow(); $('log').scrollTop = at;
 }
 /* ---------- Skills ---------- */
 /** The repositories, or what fits the words. Choosing a skill puts its command in the message box. */
@@ -434,13 +457,35 @@ async function gallery() {
 }
 function ideas() { $('ideas').replaceChildren(...[['wrench', 'Find and fix the errors in this project', () => send('/fix', 'Find and fix the errors in this project')], ['image', 'Draw a red fox with a lantern in a snowy forest', () => put('Draw a red fox with a lantern in a snowy forest')], ['film', 'Make a 20 second video about the first snow', () => put('Make a 20 second video about the first snow')], own.sightaud?.on ? ['shield', 'Check this project for security problems', () => send('/sightaud', 'Check this project for security problems')] : null].filter(Boolean).map(([i, t, f]) => press('', f, icon(i), t))) }
 
+/* ---------- New versions ---------- */
+async function look() { if (updating) return; try { fresher = await (await api('update')).json() } catch { return } offer() }
+/** Asks the user to update, until they do or say later. */
+function offer(wrong) {
+  const f = fresher, on = updating || !!f?.newer && later != f.latest; $('update').hidden = $('newer').hidden = !on; if (!on) return;
+  $('newer').textContent = updating ? 'Updating…' : 'Update';
+  $('update').replaceChildren(el('b', '', updating ? `Updating to ${f.latest}…` : `Fenvyr ${f.latest} is ready`),
+    el('p', wrong ? 'bad' : '', wrong || (updating ? 'This window opens again by itself.' : `You have ${f.current}. Your chats and settings stay as they are.`)),
+    updating ? '' : el('div', 'btns', press('solid', update, 'Update now'), press('btn', () => window.open(f.notes, '_blank', 'noopener'), 'What’s new'), press('btn', () => { later = f.latest; offer() }, 'Later')));
+}
+async function update() {
+  if (updating) return; if (run) return offer('Fenvyr is still working. Update when it is done.');
+  updating = true; offer(); let v;
+  try { v = (await (await api('update', { method: 'POST' })).json()).version } catch (e) { updating = false; return offer(sentence(e.message)) }
+  sessionStorage.setItem('back', JSON.stringify({ chat: chat?.items.length ? chat.id : '', text: $('q').value }));
+  // The new version answers at the same address, and the page asks it which one it is.
+  for (let i = 0; i < 120; i++) { await new Promise(r => setTimeout(r, 500)); try { if ((await (await api('update')).json()).current == v) return location.reload() } catch { } }
+  updating = false; $('update').replaceChildren(el('b', '', `Fenvyr ${v} is installed`), el('p', '', 'Close this window and start Fenvyr again to use it.'));
+}
+$('newer').onclick = update;
+setInterval(look, 15 * 60e3);
+
 $('new').onclick = fresh; $('web').onclick = () => { narrow(); browse() }; $('made').onclick = gallery; $('plug').onclick = plugins; $('skills').onclick = () => skillsPage(''); $('dog').onclick = watchdog; $('openp').onclick = folder;
 $('hide').onclick = $('show').onclick = () => document.body.classList.toggle('closed'); $('pclose').onclick = close; $('toggle').onclick = () => panel($('panel').hidden);
 $('stop').onclick = () => api('cancel', { method: 'POST' }); $('access').onclick = access; $('file').onchange = e => { upload(e.target.files[0]); e.target.value = '' };
 $('where').onclick = () => pop($('where'), false, ...home.projects.map(p => opt('folder', base(p), p, () => p == home.root || open(p), p == home.root)), el('hr'), opt('plus', 'Open a folder', '', folder));
 $('model').onclick = () => pop($('model'), true, opt('mark', 'Auto', !models.length && clouds.length ? 'Cloud balanced, because no model is installed here' : 'The coding model for code, the general one for the rest', () => { model = ''; state() }, !model), ...models.map(m => opt('mark', nice(m.name), (m.bytes / 1e9).toFixed(1) + ' GB, on this computer', () => { model = m.name; state() }, model == m.name)), el('hr'), ...clouds.map(m => opt('cloud', nice(m.name), m.about, () => { model = m.name; state() }, model == m.name)), opt('cloud', clouds.length ? 'Your cloud plan' : 'Stronger models in the cloud', clouds.length ? 'How much is used, and until when' : 'With a paid key. Nothing heavy runs on this computer', cloud));
 $('plus').onclick = () => pop($('plus'), true, opt('image', 'Add a picture', 'PNG or JPEG, to change it', () => $('file').click()), el('hr'), ...commands.slice(0, 5).map(c => opt(c[2], c[1], '', () => choose(c))));
-$('box').onsubmit = e => { e.preventDefault(); if (run) return; const t = $('q').value; $('q').value = ''; grow(); menu(); send(t) };
+$('box').onsubmit = e => { e.preventDefault(); if (run || updating) return; const t = $('q').value; $('q').value = ''; grow(); menu(); send(t) };
 $('q').oninput = () => { pick = 0; grow(); state(); menu() };
 $('q').onpaste = e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) { e.preventDefault(); upload(f) } };
 $('box').ondragover = e => e.preventDefault(); $('box').ondrop = e => { e.preventDefault(); upload(e.dataTransfer.files[0]) };
@@ -450,6 +495,9 @@ $('q').onkeydown = e => {
   else if (o.length && e.key == 'Tab') { e.preventDefault(); put('/' + o[pick][0] + ' ', o[pick][3] || '') }
   else if (e.key == 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); o.length ? choose(o[pick]) : $('box').requestSubmit() }
 };
-addEventListener('keydown', e => { if (e.ctrlKey && e.key == 'b') { e.preventDefault(); document.body.classList.toggle('closed') } else if (e.key == 'Escape' && !$('ask').open) { if (!$('pop').hidden) shut(); else if (!$('menu').hidden) { $('q').value = ''; menu(); state() } else if (run) $('stop').click(); else if (!$('panel').hidden) close() } });
+addEventListener('keydown', e => { if (e.ctrlKey && e.key == 'b') { e.preventDefault(); document.body.classList.toggle('closed') } else if (e.key == 'Escape' && !document.querySelector('dialog[open]')) { if (!$('pop').hidden) shut(); else if (!$('menu').hidden) { $('q').value = ''; menu(); state() } else if (run) $('stop').click(); else if (!$('panel').hidden) close() } });
 addEventListener('mousedown', e => { if (!$('pop').hidden && !$('pop').contains(e.target) && !$('pop').from.contains(e.target)) shut() });
-narrow(); (async () => { try { await again(); fresh(); await start() } catch (e) { $('note').textContent = 'Fenvyr is not answering: ' + e.message } })();
+narrow(); (async () => { try { await again(); fresh(); look();
+  // After an update, go on where the page was.
+  const back = JSON.parse(sessionStorage.getItem('back') || 'null'); sessionStorage.removeItem('back'); if (back?.chat) await load(back.chat); if (back?.text) put(back.text);
+  await start() } catch (e) { $('note').textContent = 'Fenvyr is not answering: ' + e.message } })();

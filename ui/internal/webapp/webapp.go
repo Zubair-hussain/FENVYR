@@ -21,6 +21,7 @@ import (
 
 	"github.com/Zubair-hussain/fenvyr/ui/internal/browser"
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+	"github.com/Zubair-hussain/fenvyr/ui/internal/update"
 )
 
 //go:embed index.html app.css app.js
@@ -41,11 +42,16 @@ type App struct {
 	start func(root string) (Engine, error)
 	// web is the browser in the side panel. It starts when first used.
 	web browser.Browser
+	// updates looks for new versions, and again says that one was installed.
+	updates update.Updater
+	again   chan struct{}
+	// resumed is true when an update started this program for an open page.
+	resumed bool
 }
 
 func New(e Engine, root string, start func(string) (Engine, error)) *App {
 	remember(root)
-	return &App{engine: e, root: root, start: start, web: browser.Browser{Profile: filepath.Join(dataDir(), "browser")}}
+	return &App{engine: e, root: root, start: start, web: browser.Browser{Profile: filepath.Join(dataDir(), "browser")}, again: make(chan struct{}, 1)}
 }
 
 func (a *App) now() (Engine, string) {
@@ -53,6 +59,9 @@ func (a *App) now() (Engine, string) {
 	defer a.mu.Unlock()
 	return a.engine, a.root
 }
+
+// Root is the folder of the project that is open.
+func (a *App) Root() string { _, root := a.now(); return root }
 
 // Close ends the engine that is running.
 func (a *App) Close() {
@@ -90,7 +99,7 @@ func (a *App) open(root string) error {
 
 // methods lists what the page may call. Adding documents or plugins by path is
 // left to the terminal, where the user names the folder directly.
-var methods = map[string]bool{"status": true, "index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "talk": true, "chat": true, "new": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "plugin_run": true, "skills": true, "docs": true, "models": true, "watchdog": true, "cloud": true, "trust": true, "untrust": true}
+var methods = map[string]bool{"status": true, "index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "talk": true, "chat": true, "new": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "plugin_run": true, "skills": true, "docs": true, "models": true, "watchdog": true, "cloud": true, "trust": true, "untrust": true, "connect": true, "disconnect": true}
 
 func allowed(method string, params map[string]any) bool {
 	if method == "plugin" {
@@ -112,6 +121,9 @@ func send(w http.ResponseWriter, v any) {
 // website from pointing its own name at this address.
 func Handler(a *App, host, key string) http.Handler {
 	mux, guard := http.NewServeMux(), newGuard(key)
+	if a.resumed {
+		guard.from = time.Now().Truncate(time.Millisecond) // the page counts in milliseconds
+	}
 	for path, kind := range map[string]string{"index.html": "text/html", "app.css": "text/css", "app.js": "text/javascript"} {
 		body, _ := files.ReadFile(path)
 		at := "GET /" + path
@@ -251,6 +263,23 @@ func Handler(a *App, host, key string) http.Handler {
 		}
 		send(w, view)
 	})
+	handle("GET /api/update", func(w http.ResponseWriter, r *http.Request) {
+		// Without the internet there is simply nothing new.
+		s, _ := a.updates.Check(r.Context())
+		send(w, s)
+	})
+	handle("POST /api/update", func(w http.ResponseWriter, r *http.Request) {
+		v, err := a.updates.Install(r.Context())
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		send(w, map[string]string{"version": v})
+		select {
+		case a.again <- struct{}{}:
+		default:
+		}
+	})
 	handle("POST /api/cancel", func(w http.ResponseWriter, _ *http.Request) {
 		e, _ := a.now()
 		e.Cancel()
@@ -316,26 +345,53 @@ func readIn(dir, name string, limit int64) ([]byte, error) {
 	return io.ReadAll(f)
 }
 
-// Serve runs until ctx ends. ready receives the address to open.
-func Serve(ctx context.Context, a *App, port string, ready func(url string)) error {
+// Serve runs until ctx ends, or returns update.ErrRestart after an update.
+// ready receives the address to open. After an update, port and key are those
+// of the page that is still open, so it goes on with the new version.
+func Serve(ctx context.Context, a *App, port, key string, ready func(url string)) error {
 	l, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", port))
 	if err != nil {
 		return err
 	}
-	b := make([]byte, 24)
-	if _, err := rand.Read(b); err != nil {
-		return err
+	if a.resumed = key != ""; !a.resumed {
+		b := make([]byte, 24)
+		if _, err := rand.Read(b); err != nil {
+			return err
+		}
+		key = hex.EncodeToString(b)
 	}
-	key, host := hex.EncodeToString(b), l.Addr().String()
+	host := l.Addr().String()
 	srv := &http.Server{Handler: Handler(a, host, key), ReadHeaderTimeout: 5 * time.Second}
+	stopped := make(chan error, 1)
 	go func() {
-		<-ctx.Done()
-		_ = srv.Close()
+		select {
+		case <-ctx.Done():
+			stopped <- srv.Close()
+		case <-a.again:
+			// The page still gets its answer.
+			end, stop := context.WithTimeout(context.Background(), 5*time.Second)
+			defer stop()
+			_ = srv.Shutdown(end)
+			_ = srv.Close()
+			stopped <- &Restart{Port: l.Addr().(*net.TCPAddr).Port, Key: key}
+		}
 	}()
 	// After the #, so the key is never part of a request or a log.
 	ready("http://" + host + "/#" + key)
 	if err := srv.Serve(l); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
-	return nil
+	return <-stopped
 }
+
+// Restart is what Serve returns after an update: where the open page expects
+// the new version, and the key it signs with.
+type Restart struct {
+	Port int
+	Key  string
+}
+
+func (*Restart) Error() string { return update.ErrRestart.Error() }
+
+// Is makes errors.Is(err, update.ErrRestart) true.
+func (*Restart) Is(err error) bool { return err == update.ErrRestart }

@@ -41,6 +41,7 @@ Usage: fenvyr-engine [--root DIR] [--json] COMMAND
   skills [WORDS]              skills written for Claude Code and Codex: list or search them
   SKILL TEXT                  call one, such as: frontend-design \"a page for a bakery\"
   sightaud [PATH]             security and quality audit (a plugin)
+  seo [PATH], access [PATH]   check web pages for search engines, and for people (plugins)
   docs QUERY | docs --add DIR offline documentation
   trust | untrust             allow builds here, which can run the project's code
   models                      list installed models

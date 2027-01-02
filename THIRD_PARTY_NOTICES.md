@@ -11,11 +11,12 @@ Fenvyr's own code is MIT licensed. It uses these projects, which keep their own 
 | [ffmpeg](https://ffmpeg.org) | Videos and 4K. You install it yourself | LGPL or GPL, depending on the build |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Runs the model on your computer. Downloaded by the setup script | MIT |
 | [Bubble Tea, Bubbles, Lip Gloss](https://github.com/charmbracelet) | Terminal interface | MIT |
+| [Anthropic Go SDK](https://github.com/anthropics/anthropic-sdk-go) and the Go libraries it needs, among them [OpenTelemetry](https://github.com/open-telemetry/opentelemetry-go), [gjson and sjson](https://github.com/tidwall) and [yaml](https://github.com/yaml/go-yaml) | The Claude connector | MIT, BSD-3-Clause or Apache-2.0 |
 | ignore, regex, rayon, serde, serde_json, postcard, anyhow, ureq, windows-sys | Rust libraries | MIT or Apache-2.0 (some also Unlicense) |
 
 The 3B model of the same family is not offered by the setup script, because its license does not allow commercial use.
 
-Claude, Codex and Cursor are products of their owners. Fenvyr is not connected to them and does not use their code, models or services.
+Claude, OpenAI, Codex, Figma, Canva, GitHub, GitLab, Notion, Slack and Cursor are products of their owners, and Fenvyr is not made or endorsed by them. Its connectors use the public interfaces of Claude, OpenAI, Figma, Canva, GitHub, GitLab, Notion and Slack, with the user's own account and under the terms of that service.
 
 ## In the intro film
 

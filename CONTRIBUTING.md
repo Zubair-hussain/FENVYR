@@ -20,11 +20,12 @@ python bench/run.py --validate
 
 - Do not tune prompts on the `heldout` tasks. Use `practice`.
 - Never report a benchmark number that nobody measured.
-- Nothing may send a user's code to the internet, except a question for a cloud model that the user connected. That path is `engine/src/cloud.rs`, and there is no second one.
+- Nothing may send a user's code to the internet, with two exceptions: a question for a cloud model that the user connected, which only `engine/src/cloud.rs` sends, and a connector the user connected, for a command they typed and the files they named.
 
 **A new version**, for the owner
 
-1. Write the same version in `engine/Cargo.toml` and `package.json`, and let `cargo build` update `Cargo.lock`.
-2. Push a tag such as `v0.2.0`. The programs are built, tested and published, and then the npm package.
+Every change of the program on `main` becomes a new version by itself once all checks pass: 0.1.3, 0.1.4 and so on. Every installed Fenvyr then asks its user to update. Changes of guides, the site or the videos do not make one. To collect several changes in one version, merge them together.
+
+For a bigger step, such as 0.2.0, write it in `package.json`, `engine/Cargo.toml` and `Cargo.lock`, and push. The numbers in between are only in the tags.
 
 npm wants the very first version to come from a person: `npm login`, then `npm publish` in this folder. After that, let npm trust the workflow, so that no password is stored: `npm trust github fenvyr --repo Zubair-hussain/FENVYR --file npm.yml --allow-publish`.

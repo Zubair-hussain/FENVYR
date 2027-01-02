@@ -9,7 +9,7 @@ Fenvyr installs with one line on Windows, macOS and Linux. It was built on Windo
 | Disk space | 2 GB. With pictures, videos and chat: 8 GB |
 | Memory | 8 GB or more. 16 GB for pictures and videos |
 | Graphics card | Optional. Without one, answers are slower |
-| Internet | Once, for setup. Never after that, unless you use the paid [cloud models](CLOUD.md) |
+| Internet | Once, for setup. After that only for updates, new skills, services you connect and the paid [cloud models](CLOUD.md) |
 
 ## Install
 
@@ -37,6 +37,10 @@ The first line adds the command `fenvyr`. The second one downloads the model: ad
 Then open a new terminal and run `fenvyr path/to/your/project`, or `fenvyr app path/to/your/project` for the window.
 
 The script puts the programs in `~/.fenvyr/app` and downloads the model runner and the model for code. It checks every file against a known hash, asks for no password and installs nothing outside your user folder. Run it again to update. You can [read it](../install.sh) [first](../install.ps1).
+
+### Updates
+
+Fenvyr looks for a new version when it starts and every 15 to 30 minutes while it is open, and asks you before it installs one. In the window, click **Update now**: it checks the download against its hash, starts again and opens the chat you were in. In the terminal, type `/update`. Without the interface, run `fenvyr update`. To look, it asks GitHub for the number of the newest release. `FENVYR_NO_UPDATE=1` switches that off. Version 0.1.2 and older do not have this yet, so run the install line once more there. A copy you built yourself is never replaced.
 
 | Option | Windows | macOS and Linux |
 |---|---|---|
@@ -100,6 +104,9 @@ On a GTX 1050 with 4 GB, one picture takes about four minutes and an edit six to
 | `FENVYR_GPU_LAYERS` | `0` uses only the processor |
 | `FENVYR_ENGINE` | Path of the engine program |
 | `FENVYR_PORT` | Port of the app window. Random by default |
+| `FENVYR_NO_UPDATE` | Set to `1` to stop looking for new versions |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `FIGMA_TOKEN`, `GITHUB_TOKEN`, `GITLAB_TOKEN`, `NOTION_TOKEN`, `SLACK_TOKEN` | Keys for the connectors, if you do not want to save them in Fenvyr |
+| `FENVYR_CLAUDE_MODEL`, `FENVYR_OPENAI_MODEL` | Another model for `/claude` or `/openai` |
 | `FENVYR_NO_BROWSER` | Set to `1` to stop the app window opening by itself |
 
 ## Remove it

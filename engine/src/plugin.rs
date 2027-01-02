@@ -20,6 +20,10 @@ pub struct Manifest {
     pub name: String, pub version: String, pub about: String, pub author: String, pub license: String,
     pub kind: String, pub command: String, pub args: String,
     #[serde(skip_serializing)] pub rules: String,
+    /// An audit that only runs by its own name, and not as a part of /sightaud.
+    #[serde(skip_serializing)] pub alone: bool,
+    /// "words" for the general model, which writes better. Otherwise the coding model.
+    #[serde(skip_serializing)] pub model: String,
     #[serde(skip_serializing)] pub system: String,
     #[serde(skip_serializing)] pub prompt: String,
     #[serde(skip_serializing)] pub run: Vec<String>,
@@ -35,12 +39,25 @@ pub struct Plugin {
 }
 
 /// Names a plugin may not take, because the program already uses them.
-pub const TAKEN: &[&str] = &["index", "search", "find", "symbol", "errors", "fix", "undo", "explain", "ask", "chat", "docs", "trust", "untrust", "models", "model", "status", "serve", "image", "edit", "video", "plugin", "plugins", "clear", "help", "quit", "exit", "app", "cancel", "skills", "watchdog"];
+pub const TAKEN: &[&str] = &["index", "search", "find", "symbol", "errors", "fix", "undo", "explain", "ask", "chat", "docs", "trust", "untrust", "models", "model", "status", "serve", "image", "edit", "video", "plugin", "plugins", "clear", "help", "quit", "exit", "app", "cancel", "skills", "watchdog", "connect", "disconnect", "update", "browse", "figma", "canva", "openai", "claude", "github", "gitlab", "notion", "slack"];
 
 const BUNDLED: &[(&str, &str)] = &[
     (include_str!("../../plugins/sightaud/plugin.json"), include_str!("../../plugins/sightaud/rules.json")),
     (include_str!("../../plugins/review/plugin.json"), ""),
+    (include_str!("../../plugins/tests/plugin.json"), ""),
+    (include_str!("../../plugins/architect/plugin.json"), ""),
+    (include_str!("../../plugins/diagram/plugin.json"), ""),
+    (include_str!("../../plugins/seo/plugin.json"), include_str!("../../plugins/seo/rules.json")),
+    (include_str!("../../plugins/access/plugin.json"), include_str!("../../plugins/access/rules.json")),
+    (include_str!("../../plugins/humanize/plugin.json"), ""),
+    (include_str!("../../plugins/post/plugin.json"), ""),
+    (include_str!("../../plugins/picture/plugin.json"), ""),
+    (include_str!("../../plugins/storyboard/plugin.json"), ""),
+    (include_str!("../../plugins/youtube/plugin.json"), ""),
 ];
+
+#[cfg(test)]
+pub fn bundled_rules() -> Vec<&'static str> { BUNDLED.iter().map(|b| b.1).filter(|r| !r.is_empty()).collect() }
 
 fn dir() -> PathBuf { app_dir().join("plugins") }
 fn off_file() -> PathBuf { app_dir().join("plugins-off.json") }
@@ -51,6 +68,7 @@ fn check(m: &Manifest) -> Result<()> {
     if !good(&m.name) { bail!("\"name\" must be small letters, digits and dashes, such as my-rules"); }
     if !good(&m.command) { bail!("\"command\" must be small letters, digits and dashes, such as my-rules"); }
     if TAKEN.contains(&m.command.as_str()) { bail!("the command /{} already belongs to Fenvyr. Choose another", m.command); }
+    if !matches!(m.model.as_str(), "" | "code" | "words") { bail!("\"model\" must be code or words"); }
     match m.kind.as_str() {
         "audit" if m.rules.is_empty() => bail!("an audit plugin needs \"rules\", the name of its rules file"),
         "prompt" if m.prompt.is_empty() => bail!("a prompt plugin needs \"prompt\""),
@@ -139,8 +157,13 @@ mod tests {
         for (m, r) in BUNDLED {
             let m: Manifest = serde_json::from_str(m).unwrap();
             check(&m).unwrap();
-            if m.kind == "audit" { assert_eq!(crate::audit::parse(r).unwrap().len(), 56); }
+            assert_eq!(m.kind == "audit", !r.is_empty(), "{}", m.name);
+            // The website and the README give this number.
+            if m.name == "sightaud" { assert_eq!(crate::audit::parse(r).unwrap().len(), 56); }
         }
+        let mut names: Vec<_> = BUNDLED.iter().map(|(m, _)| serde_json::from_str::<Manifest>(m).unwrap().command).collect();
+        names.sort(); names.dedup();
+        assert_eq!(names.len(), BUNDLED.len());
     }
     #[test] fn bad_plugins_are_refused_with_a_reason() {
         let e = |j: &str, r: &str| format!("{:#}", made(j, r).unwrap_err());

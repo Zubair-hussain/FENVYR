@@ -52,11 +52,12 @@
   <h2>Projects<button class="icon" id="openp" title="Open a folder" aria-label="Open a folder"><svg><use href="#i-plus"/></svg></button></h2><div id="projects"></div>
   <h2>Recents</h2><div id="chats"></div>
  </div>
+ <div id="update" role="status" hidden></div>
  <footer><span class="dot"></span><span id="local">Runs on this computer</span></footer>
 </aside>
 
 <section id="main">
- <header><button class="icon" id="show" aria-label="Show the sidebar" title="Show the sidebar (Ctrl+B)"><svg><use href="#i-side"/></svg></button><span id="title"></span><span class="grow"></span><button class="icon" id="toggle" aria-label="Show the side panel" title="Side panel" hidden><svg><use href="#i-panel"/></svg></button></header>
+ <header><button class="icon" id="show" aria-label="Show the sidebar" title="Show the sidebar (Ctrl+B)"><svg><use href="#i-side"/></svg></button><span id="title"></span><span class="grow"></span><button class="btn" id="newer" hidden>Update</button><button class="icon" id="toggle" aria-label="Show the side panel" title="Side panel" hidden><svg><use href="#i-panel"/></svg></button></header>
  <main id="log" tabindex="-1"></main>
  <div id="dock">
   <div id="home"><svg class="big"><use href="#i-mark"/></svg><h1>What do you want to make?</h1><button id="where"><svg><use href="#i-folder"/></svg><span></span><svg><use href="#i-down"/></svg></button></div>
@@ -66,7 +67,7 @@
    <div class="tools"><button type="button" class="icon" id="plus" aria-label="Add a picture or choose an action"><svg><use href="#i-plus"/></svg></button><button type="button" class="chip" id="access"><svg><use href="#i-shield"/></svg><span></span></button><span class="grow"></span><button type="button" class="chip" id="model"><span>Auto</span><svg><use href="#i-down"/></svg></button><button id="go" class="round" aria-label="Send" disabled><svg><use href="#i-up"/></svg></button><button type="button" id="stop" class="round" aria-label="Stop" hidden><svg><use href="#i-stop"/></svg></button></div>
   </form></div>
   <div id="ideas"></div>
-  <p id="note">Small models can be wrong. Your chats stay on this computer; only the browser and new skills go online.</p>
+  <p id="note">Small models can be wrong. Only the browser, new skills, services you connect and the check for updates go online.</p>
  </div>
 </section>
 
