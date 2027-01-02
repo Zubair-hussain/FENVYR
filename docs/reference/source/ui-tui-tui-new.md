@@ -31,7 +31,7 @@ func New(e Engine, root string) *Model {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 94 to 111](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L94-L111)
+[ui/internal/tui/tui.go, lines 113 to 130](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L113-L130)
 
 ## See also
 
