@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>read in ui/internal/connect/connect.go | Fenvyr</title>
+<meta name="description" content="read in ui/internal/connect/connect.go. read opens a text file of the project. OpenRoot refuses ways out of it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-read.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="read in ui/internal/connect/connect.go | Fenvyr">
+<meta property="og:description" content="read in ui/internal/connect/connect.go. read opens a text file of the project. OpenRoot refuses ways out of it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-read.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "read in ui/internal/connect/connect.go", "description": "read in ui/internal/connect/connect.go. read opens a text file of the project. OpenRoot refuses ways out of it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-read.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "read in ui/internal/connect/connect.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-read.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>read in ui/internal/connect/connect.go</h1>
+<p>read opens a text file of the project. OpenRoot refuses ways out of it.</p><h2>Signature</h2><pre><code>func (h *Hub) read(name string) ([]byte, error)</code></pre><h2>Source</h2><pre><code>func (h *Hub) read(name string) ([]byte, error) {
+	d, err := os.OpenRoot(h.root)
+	if err != nil {
+		return nil, err
+	}
+	defer d.Close()
+	f, err := d.Open(filepath.FromSlash(name))
+	if err != nil {
+		return nil, errors.New(&quot;there is no such file in this project&quot;)
+	}
+	defer f.Close()
+	st, err := f.Stat()
+	if err != nil || !st.Mode().IsRegular() {
+		return nil, errors.New(&quot;it is not a file&quot;)
+	}
+	if st.Size() &gt; maxFile {
+		return nil, errors.New(&quot;it is larger than 400 KB&quot;)
+	}
+	b, err := io.ReadAll(f)
+	if err == nil &amp;&amp; !utf8.Valid(b) {
+		err = errors.New(&quot;it is not a text file&quot;)
+	}
+	return b, err
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go#L327-L350">ui/internal/connect/connect.go, lines 327 to 350</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect.html">ui/internal/connect/connect.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-attach.html">← attach in…</a></span><span>1099</span><span><a rel="next" href="../source/ui-connect-connect-talk.html">talk in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

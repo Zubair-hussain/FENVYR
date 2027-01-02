@@ -38,7 +38,7 @@ func (m *Model) menuView() string {
 
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 
-[ui/internal/tui/tui.go, lines 522 to 542](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L522-L542)
+[ui/internal/tui/tui.go, lines 628 to 648](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L628-L648)
 
 ## See also
 

@@ -24,7 +24,7 @@
 <h1>Any website can call this API in Go</h1>
 <p>Rule X006 reads Go files (.go).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-942.html">CWE-942</a>.</p><h2>How to fix it</h2><p>List the sites that are allowed.</p><h2>Code the rule reports</h2><pre><code>h.set(&#x27;Access-Control-Allow-Origin&#x27;, &#x27;*&#x27;)</code></pre><h2>Code it accepts</h2><pre><code>h.set(&#x27;Access-Control-Allow-Origin&#x27;, site)</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/x006-any-website-can-call-this-api.html">Rule X006</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/x005-in-go-go.html">← MD5 or SHA-1 is broken in Go</a></span><span>277</span><span><a rel="next" href="../audit/x001-in-python-python.html">SQL built by joining text in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/x005-in-go-go.html">← MD5 or SHA-1 is broken in Go</a></span><span>431</span><span><a rel="next" href="../audit/x001-in-python-python.html">SQL built by joining text in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

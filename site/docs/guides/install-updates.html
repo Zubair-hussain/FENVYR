@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates | Fenvyr</title>
+<meta name="description" content="Updates. Fenvyr looks for a new version when it starts and every 15 to 30 minutes while it is open, and asks you before it installs one. In the window, click…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/install-updates.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Updates | Fenvyr">
+<meta property="og:description" content="Updates. Fenvyr looks for a new version when it starts and every 15 to 30 minutes while it is open, and asks you before it installs one. In the window, click…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/install-updates.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Updates", "description": "Updates. Fenvyr looks for a new version when it starts and every 15 to 30 minutes while it is open, and asks you before it installs one. In the window, click…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/install-updates.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Updates", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/install-updates.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Install</p>
+<h1>Updates</h1>
+<p>Fenvyr looks for a new version when it starts and every 15 to 30 minutes while it is open, and asks you before it installs one. In the window, click <strong>Update now</strong>: it checks the download against its hash, starts again and opens the chat you were in. In the terminal, type <code>/update</code>. Without the interface, run <code>fenvyr update</code>. To look, it asks GitHub for the number of the newest release. <code>FENVYR_NO_UPDATE=1</code> switches that off. Version 0.1.2 and older do not have this yet, so run the install line once more there. A copy you built yourself is never replaced.</p>
+<div class=scroll><table><tr><th>Option</th><th>Windows</th><th>macOS and Linux</th></tr><tr><td>Fenvyr Coder 0.5B, 0.4 GB, for slow computers. It makes <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/BENCHMARKS.md">more mistakes</a></td><td><code>~\.fenvyr\app\scripts\setup.ps1 -Small</code></td><td><code>~/.fenvyr/app/scripts/setup.sh --small</code></td></tr><tr><td>Larger model, 4.7 GB, for 16 GB of memory or more. It is slower</td><td><code>~\.fenvyr\app\scripts\setup.ps1 -Large</code></td><td><code>~/.fenvyr/app/scripts/setup.sh --large</code></td></tr><tr><td>Also pictures, videos and chat, 5.3 GB more</td><td><code>~\.fenvyr\app\scripts\setup.ps1 -Create</code></td><td><code>~/.fenvyr/app/scripts/setup.sh --create</code></td></tr></table></div>
+<p>If Windows says that running scripts is disabled, use <code>powershell -ExecutionPolicy Bypass -File</code> in front of the script.</p>
+<p>Videos and 4K also need <a href="https://ffmpeg.org">ffmpeg</a> on your PATH: <code>winget install ffmpeg</code>, <code>brew install ffmpeg</code> or <code>sudo apt install ffmpeg</code>.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/INSTALL.md">Source of this page: docs/INSTALL.md</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/install-install-2.html">← Install it</a></span><span>6</span><span><a rel="next" href="../guides/install-good-to-know.html">Good to know →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

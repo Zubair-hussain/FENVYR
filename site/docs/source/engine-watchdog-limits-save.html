@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>save in engine/src/watchdog/limits.rs | Fenvyr</title>
+<meta name="description" content="save in engine/src/watchdog/limits.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-save.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="save in engine/src/watchdog/limits.rs | Fenvyr">
+<meta property="og:description" content="save in engine/src/watchdog/limits.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-save.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "save in engine/src/watchdog/limits.rs", "description": "save in engine/src/watchdog/limits.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-save.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "save in engine/src/watchdog/limits.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-save.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>save in engine/src/watchdog/limits.rs</h1>
+<h2>Signature</h2><pre><code>pub fn save(&amp;self) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>    pub fn save(&amp;self) -&gt; Result&lt;()&gt; {
+        std::fs::create_dir_all(app_dir())?;
+        std::fs::write(file(), serde_json::to_string_pretty(self)?).context(&quot;the limits could not be saved&quot;)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/limits.rs#L58-L61">engine/src/watchdog/limits.rs, lines 58 to 61</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-limits.html">engine/src/watchdog/limits.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-limits-change.html">← change in…</a></span><span>1007</span><span><a rel="next" href="../source/engine-watchdog-logs-mod-folder.html">folder in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

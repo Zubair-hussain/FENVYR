@@ -42,9 +42,9 @@
         emit(&quot;sources&quot;, json!(sources));
         let (a, u) = self.say(&quot;You are Fenvyr, a coding assistant that runs on the user&#x27;s own computer. Answer from the project files you are given. Name files and lines. If the answer is not in them, say so and do not invent files or functions.&quot;, format!(&quot;{ctx}\nThis project is written in {langs}. Any code you show must be in the language of the file it belongs to.\nQuestion: {text}\nAnswer in a few short paragraphs.&quot;), 700, emit)?;
         Ok(json!({ &quot;answer&quot;: a, &quot;sources&quot;: sources, &quot;usage&quot;: u }))
-    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L404-L424">engine/src/serve.rs, lines 404 to 424</a></p>
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L468-L488">engine/src/serve.rs, lines 468 to 488</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-explain.html">← explain in engine/src/serve.rs</a></span><span>721</span><span><a rel="next" href="../source/engine-serve-say.html">say in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-explain.html">← explain in engine/src/serve.rs</a></span><span>909</span><span><a rel="next" href="../source/engine-serve-say.html">say in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

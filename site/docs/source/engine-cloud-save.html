@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>save in engine/src/cloud.rs | Fenvyr</title>
+<meta name="description" content="save in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-save.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="save in engine/src/cloud.rs | Fenvyr">
+<meta property="og:description" content="save in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-save.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "save in engine/src/cloud.rs", "description": "save in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-save.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "save in engine/src/cloud.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-save.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>save in engine/src/cloud.rs</h1>
+<h2>Signature</h2><pre><code>fn save(&amp;self) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>    fn save(&amp;self) -&gt; Result&lt;()&gt; {
+        std::fs::create_dir_all(app_dir())?;
+        let mut o = std::fs::OpenOptions::new();
+        o.create(true).write(true).truncate(true);
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&amp;mut o, 0o600);
+        o.open(file())?.write_all(serde_json::to_string_pretty(self)?.as_bytes()).context(&quot;the key could not be saved&quot;)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs#L78-L85">engine/src/cloud.rs, lines 78 to 85</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-cloud.html">engine/src/cloud.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-cloud-new.html">← new in engine/src/cloud.rs</a></span><span>695</span><span><a rel="next" href="../source/engine-cloud-show.html">show in engine/src/cloud.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

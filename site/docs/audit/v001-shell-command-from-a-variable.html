@@ -24,7 +24,7 @@
 <h1>V001: Shell command from a variable</h1>
 <p>Shell command from a variable.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Use ProcessBuilder with separate arguments.</p><h2>Code the rule reports</h2><pre><code>Runtime.getRuntime().exec(cmd)</code></pre><h2>Code it accepts</h2><pre><code>new ProcessBuilder(list)</code></pre><p>Language: Java.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p010-default-value-is-shared-between-calls.html">← P010: Default value is shared…</a></span><span>171</span><span><a rel="next" href="../audit/v002-loading-this-data-can-run-code.html">V002: Loading this data can run… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p010-default-value-is-shared-between-calls.html">← P010: Default value is shared…</a></span><span>325</span><span><a rel="next" href="../audit/v002-loading-this-data-can-run-code.html">V002: Loading this data can run… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

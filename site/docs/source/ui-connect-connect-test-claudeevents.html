@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claudeEvents in ui/internal/connect/connect_test.go | Fenvyr</title>
+<meta name="description" content="claudeEvents in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-claudeevents.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="claudeEvents in ui/internal/connect/connect_test.go | Fenvyr">
+<meta property="og:description" content="claudeEvents in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-claudeevents.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "claudeEvents in ui/internal/connect/connect_test.go", "description": "claudeEvents in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-claudeevents.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "claudeEvents in ui/internal/connect/connect_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-claudeevents.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>claudeEvents in ui/internal/connect/connect_test.go</h1>
+<h2>Signature</h2><pre><code>func claudeEvents(text, why string) http.HandlerFunc</code></pre><h2>Source</h2><pre><code>func claudeEvents(text, why string) http.HandlerFunc {
+	return events(
+		`{&quot;type&quot;:&quot;message_start&quot;,&quot;message&quot;:{&quot;id&quot;:&quot;m&quot;,&quot;type&quot;:&quot;message&quot;,&quot;role&quot;:&quot;assistant&quot;,&quot;model&quot;:&quot;claude-test&quot;,&quot;content&quot;:[],&quot;stop_reason&quot;:null,&quot;stop_sequence&quot;:null,&quot;usage&quot;:{&quot;input_tokens&quot;:1,&quot;output_tokens&quot;:1}}}`,
+		`{&quot;type&quot;:&quot;content_block_start&quot;,&quot;index&quot;:0,&quot;content_block&quot;:{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;&quot;}}`,
+		`{&quot;type&quot;:&quot;content_block_delta&quot;,&quot;index&quot;:0,&quot;delta&quot;:{&quot;type&quot;:&quot;text_delta&quot;,&quot;text&quot;:&quot;`+text+`&quot;}}`,
+		`{&quot;type&quot;:&quot;content_block_stop&quot;,&quot;index&quot;:0}`,
+		`{&quot;type&quot;:&quot;message_delta&quot;,&quot;delta&quot;:{&quot;stop_reason&quot;:&quot;`+why+`&quot;,&quot;stop_sequence&quot;:null},&quot;usage&quot;:{&quot;output_tokens&quot;:5}}`,
+		`{&quot;type&quot;:&quot;message_stop&quot;}`)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go">ui/internal/connect/connect_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L241-L249">ui/internal/connect/connect_test.go, lines 241 to 249</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html">← TestAnInterruptedOrRefusedAnswerI…</a></span><span>1123</span><span><a rel="next" href="../source/ui-connect-connect-test-testclaudeanswers.html">TestClaudeAnswers in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

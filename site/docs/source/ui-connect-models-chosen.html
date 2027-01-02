@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chosen in ui/internal/connect/models.go | Fenvyr</title>
+<meta name="description" content="chosen in ui/internal/connect/models.go. chosen lets a variable name another model, because new ones come out often.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-chosen.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="chosen in ui/internal/connect/models.go | Fenvyr">
+<meta property="og:description" content="chosen in ui/internal/connect/models.go. chosen lets a variable name another model, because new ones come out often.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-chosen.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "chosen in ui/internal/connect/models.go", "description": "chosen in ui/internal/connect/models.go. chosen lets a variable name another model, because new ones come out often.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-chosen.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "chosen in ui/internal/connect/models.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-chosen.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>chosen in ui/internal/connect/models.go</h1>
+<p>chosen lets a variable name another model, because new ones come out often.</p><h2>Signature</h2><pre><code>func chosen(variable, usual string) string</code></pre><h2>Source</h2><pre><code>func chosen(variable, usual string) string {
+	if m := strings.TrimSpace(os.Getenv(variable)); m != &quot;&quot; {
+		return m
+	}
+	return usual
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go">ui/internal/connect/models.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go#L19-L24">ui/internal/connect/models.go, lines 19 to 24</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-models.html">ui/internal/connect/models.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-figma-often.html">← often in…</a></span><span>1136</span><span><a rel="next" href="../source/ui-connect-models-online.html">online in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

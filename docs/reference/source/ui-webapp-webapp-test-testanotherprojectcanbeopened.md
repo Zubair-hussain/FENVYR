@@ -31,7 +31,7 @@ func TestAnotherProjectCanBeOpened(t *testing.T) {
 }
 ```
 
-[ui/internal/webapp/webapp_test.go, lines 189 to 206](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L189-L206)
+[ui/internal/webapp/webapp_test.go, lines 195 to 212](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L195-L212)
 
 ## See also
 

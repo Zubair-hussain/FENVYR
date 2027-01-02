@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bundled_rules in engine/src/plugin.rs | Fenvyr</title>
+<meta name="description" content="bundled_rules in engine/src/plugin.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-bundled-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="bundled_rules in engine/src/plugin.rs | Fenvyr">
+<meta property="og:description" content="bundled_rules in engine/src/plugin.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-bundled-rules.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "bundled_rules in engine/src/plugin.rs", "description": "bundled_rules in engine/src/plugin.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-bundled-rules.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "bundled_rules in engine/src/plugin.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-bundled-rules.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>bundled_rules in engine/src/plugin.rs</h1>
+<h2>Signature</h2><pre><code>pub fn bundled_rules() -&gt; Vec&lt;&amp;&#x27;static str&gt;</code></pre><h2>Source</h2><pre><code>pub fn bundled_rules() -&gt; Vec&lt;&amp;&#x27;static str&gt; { BUNDLED.iter().map(|b| b.1).filter(|r| !r.is_empty()).collect() }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L60-L60">engine/src/plugin.rs, lines 60 to 60</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-plugin.html">engine/src/plugin.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-code-block.html">← code_block in engine/src/model.rs</a></span><span>867</span><span><a rel="next" href="../source/engine-plugin-dir.html">dir in engine/src/plugin.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

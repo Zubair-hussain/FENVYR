@@ -33,7 +33,7 @@
         if matches!(method, &quot;index&quot; | &quot;search&quot; | &quot;find&quot; | &quot;symbol&quot; | &quot;errors&quot; | &quot;fix&quot; | &quot;explain&quot; | &quot;ask&quot;) { self.refresh(emit)?; }
         let trusted = diag::is_trusted(&amp;self.root);
         Ok::&lt;Value, anyhow::Error&gt;(match method {
-            &quot;status&quot; =&gt; json!({ &quot;root&quot;: self.root, &quot;trusted&quot;: trusted, &quot;models&quot;: installed(), &quot;model&quot;: self.model.as_ref().map(|m| &amp;m.name), &quot;index&quot;: self.stats, &quot;version&quot;: env!(&quot;CARGO_PKG_VERSION&quot;) }),
+            &quot;status&quot; =&gt; json!({ &quot;root&quot;: self.root, &quot;trusted&quot;: trusted, &quot;models&quot;: installed(), &quot;cloud&quot;: cloud::models(), &quot;model&quot;: self.model.as_ref().map(|m| &amp;m.name), &quot;index&quot;: self.stats, &quot;version&quot;: env!(&quot;CARGO_PKG_VERSION&quot;) }),
             &quot;index&quot; =&gt; { let mut v = json!(self.stats); v[&quot;seconds&quot;] = json!(start.elapsed().as_secs_f64()); v }
             &quot;search&quot; =&gt; { need(&quot;say what to search for&quot;)?; json!({ &quot;hits&quot;: self.ix.as_ref().unwrap().search(&amp;self.root, &amp;text, limit) }) }
             &quot;find&quot; =&gt; { need(&quot;say what text to find&quot;)?; json!({ &quot;hits&quot;: self.ix.as_ref().unwrap().find(&amp;self.root, &amp;text, p[&quot;regex&quot;] == true, limit)? }) }
@@ -63,6 +63,7 @@
             &quot;edit&quot; =&gt; { need(&quot;say what to change&quot;)?; let (from, wish) = self.picture_in(&amp;text)?; self.image(p, &amp;wish, &amp;[from], emit)? }
             &quot;video&quot; =&gt; { need(&quot;say what the video is about&quot;)?; self.video(p, &amp;text, emit)? }
             &quot;plugins&quot; =&gt; json!({ &quot;plugins&quot;: plugin::all() }),
+            &quot;skills&quot; =&gt; skill::list(&amp;text, p[&quot;all&quot;] == true),
             &quot;plugin&quot; =&gt; {
                 let (what, name) = text.split_once(&#x27; &#x27;).unwrap_or((&amp;text, &quot;&quot;));
                 let name = name.trim();
@@ -79,12 +80,11 @@
                 None =&gt; { need(&quot;say what to look up&quot;)?; json!({ &quot;docs&quot;: docs::lookup(&amp;text, None) }) }
             },
             &quot;trust&quot; | &quot;untrust&quot; =&gt; { diag::set_trusted(&amp;self.root, method == &quot;trust&quot;)?; json!({ &quot;trusted&quot;: method == &quot;trust&quot;, &quot;root&quot;: self.root }) }
-            &quot;models&quot; =&gt; json!({ &quot;models&quot;: installed() }),
-            // Everything else is a plugin&#x27;s command. Web and terminal use &quot;plugin_run&quot;.
-            m =&gt; {
-// … 5 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L64-L128">engine/src/serve.rs, lines 64 to 128</a></p>
+            &quot;models&quot; =&gt; json!({ &quot;models&quot;: installed(), &quot;cloud&quot;: cloud::models() }),
+            &quot;cloud&quot; =&gt; cloud::command(&amp;text)?,
+// … 14 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L69-L142">engine/src/serve.rs, lines 69 to 142</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-place.html">← place in engine/src/serve.rs</a></span><span>712</span><span><a rel="next" href="../source/engine-serve-plugin.html">plugin in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-place.html">← place in engine/src/serve.rs</a></span><span>899</span><span><a rel="next" href="../source/engine-serve-plugin.html">plugin in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

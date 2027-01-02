@@ -31,7 +31,7 @@ func first(s string, n int) string {
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 - [ui/internal/webapp/sign.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go)
 
-[ui/internal/tui/render.go, lines 126 to 132](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L126-L132)
+[ui/internal/tui/render.go, lines 146 to 152](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L146-L152)
 
 ## See also
 

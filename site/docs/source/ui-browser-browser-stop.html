@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stop in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="stop in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-stop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="stop in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="stop in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-stop.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "stop in ui/internal/browser/browser.go", "description": "stop in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-stop.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "stop in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-stop.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>stop in ui/internal/browser/browser.go</h1>
+<h2>Signature</h2><pre><code>func (b *Browser) stop()</code></pre><h2>Source</h2><pre><code>func (b *Browser) stop() {
+	if b.s != nil {
+		// Asking first lets the browser end its helper processes and save.
+		_ = b.s.conn.SetDeadline(time.Now().Add(2 * time.Second))
+		_ = b.s.write(1, []byte(`{&quot;id&quot;:0,&quot;method&quot;:&quot;Browser.close&quot;}`))
+	}
+	if cmd := b.cmd; cmd != nil {
+		done := make(chan struct{})
+		go func() { _ = cmd.Wait(); close(done) }()
+		select {
+		case &lt;-done:
+		case &lt;-time.After(3 * time.Second):
+			_ = cmd.Process.Kill()
+			&lt;-done
+		}
+	}
+	if b.s != nil {
+		_ = b.s.conn.Close()
+	}
+	b.s, b.cmd, b.width, b.height = nil, nil, 0, 0
+	b.port, b.active, b.order = &quot;&quot;, &quot;&quot;, nil
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L373-L394">ui/internal/browser/browser.go, lines 373 to 394</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-close.html">← Close in…</a></span><span>1047</span><span><a rel="next" href="../source/ui-browser-browser-test-testaddress.html">TestAddress in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

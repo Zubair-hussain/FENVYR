@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestClaudeAnswers in ui/internal/connect/connect_test.go | Fenvyr</title>
+<meta name="description" content="TestClaudeAnswers in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudeanswers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestClaudeAnswers in ui/internal/connect/connect_test.go | Fenvyr">
+<meta property="og:description" content="TestClaudeAnswers in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudeanswers.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestClaudeAnswers in ui/internal/connect/connect_test.go", "description": "TestClaudeAnswers in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudeanswers.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestClaudeAnswers in ui/internal/connect/connect_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudeanswers.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestClaudeAnswers in ui/internal/connect/connect_test.go</h1>
+<h2>Signature</h2><pre><code>func TestClaudeAnswers(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestClaudeAnswers(t *testing.T) {
+	var body string
+	h, _, _ := services(t, map[string]http.HandlerFunc{
+		&quot;GET /claude/v1/models&quot;: func(w http.ResponseWriter, r *http.Request) {
+			if r.Header.Get(&quot;Authorization&quot;) != &quot;Bearer good&quot; {
+				refuse(401, `{&quot;type&quot;:&quot;error&quot;,&quot;error&quot;:{&quot;type&quot;:&quot;authentication_error&quot;,&quot;message&quot;:&quot;invalid key&quot;}}`)(w, r)
+				return
+			}
+			say(`{&quot;data&quot;:[],&quot;has_more&quot;:false}`)(w, r)
+		},
+		&quot;POST /claude/v1/messages&quot;: sent(&amp;body, claudeEvents(&quot;Hello.&quot;, &quot;end_turn&quot;)),
+	})
+	if err := join(h, &quot;claude&quot;, map[string]any{&quot;key&quot;: &quot;bad&quot;}); err == nil || !strings.Contains(err.Error(), &quot;did not accept the key&quot;) {
+		t.Error(err)
+	}
+	if err := join(h, &quot;claude&quot;, map[string]any{&quot;key&quot;: &quot;good&quot;}); err != nil {
+		t.Fatal(err)
+	}
+	r, streamed, err := run(h, &quot;claude&quot;, &quot;hi&quot;)
+	if err != nil || r.Answer != &quot;Hello.&quot; || streamed != &quot;Hello.&quot; || r.Usage[&quot;model&quot;] != &quot;claude-test, online&quot; {
+		t.Fatalf(&quot;%+v %q %v&quot;, r, streamed, err)
+	}
+	if !strings.Contains(body, `&quot;claude-opus-5-6&quot;`) || !strings.Contains(body, `&quot;stream&quot;:true`) {
+		t.Error(body)
+	}
+	if _, _, err := run(h, &quot;claude&quot;, &quot;more&quot;); err != nil || !strings.Contains(body, &quot;Hello.&quot;) {
+		t.Error(&quot;the conversation was forgotten&quot;, err)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L251-L279">ui/internal/connect/connect_test.go, lines 251 to 279</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-claudeevents.html">← claudeEvents in…</a></span><span>1124</span><span><a rel="next" href="../source/ui-connect-connect-test-testclaudemaydecline.html">TestClaudeMayDecline in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>all in engine/src/watchdog/circuits/mod.rs | Fenvyr</title>
+<meta name="description" content="all in engine/src/watchdog/circuits/mod.rs. Every circuit that depends on a measurement, for `fenvyr watchdog`.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-all.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="all in engine/src/watchdog/circuits/mod.rs | Fenvyr">
+<meta property="og:description" content="all in engine/src/watchdog/circuits/mod.rs. Every circuit that depends on a measurement, for `fenvyr watchdog`.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-all.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "all in engine/src/watchdog/circuits/mod.rs", "description": "all in engine/src/watchdog/circuits/mod.rs. Every circuit that depends on a measurement, for `fenvyr watchdog`.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-all.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "all in engine/src/watchdog/circuits/mod.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-all.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>all in engine/src/watchdog/circuits/mod.rs</h1>
+<p>Every circuit that depends on a measurement, for `fenvyr watchdog`.</p><h2>Signature</h2><pre><code>pub fn all(r: &amp;Reading, l: &amp;Limits) -&gt; Vec&lt;Circuit&gt;</code></pre><h2>Source</h2><pre><code>pub fn all(r: &amp;Reading, l: &amp;Limits) -&gt; Vec&lt;Circuit&gt; {
+    let c = |name, (state, says): (State, String)| Circuit { name, state, says };
+    vec![c(cpu::NAME, cpu::judge(r, l)), c(gpu::NAME, gpu::judge(r, l)), c(heat::NAME, heat::judge(r, l)), c(memory::NAME, memory::judge(r)), c(disk::NAME, disk::judge(r)), c(battery::NAME, battery::judge(r))]
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/mod.rs#L50-L53">engine/src/watchdog/circuits/mod.rs, lines 50 to 53</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-circuits-mod.html">engine/src/watchdog/circuits/mod.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-mod-open.html">← open in…</a></span><span>941</span><span><a rel="next" href="../source/engine-watchdog-circuits-mod-not-measured.html">not_measured in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

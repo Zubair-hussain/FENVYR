@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rest_of in engine/src/watchdog/computer.rs | Fenvyr</title>
+<meta name="description" content="rest_of in engine/src/watchdog/computer.rs. Everything that can be read at once, without the processor and the graphics card.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-rest-of.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="rest_of in engine/src/watchdog/computer.rs | Fenvyr">
+<meta property="og:description" content="rest_of in engine/src/watchdog/computer.rs. Everything that can be read at once, without the processor and the graphics card.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-rest-of.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "rest_of in engine/src/watchdog/computer.rs", "description": "rest_of in engine/src/watchdog/computer.rs. Everything that can be read at once, without the processor and the graphics card.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-rest-of.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "rest_of in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-rest-of.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>rest_of in engine/src/watchdog/computer.rs</h1>
+<p>Everything that can be read at once, without the processor and the graphics card.</p><h2>Signature</h2><pre><code>pub fn rest_of(gallery: &amp;Path) -&gt; Reading</code></pre><h2>Source</h2><pre><code>pub fn rest_of(gallery: &amp;Path) -&gt; Reading {
+    let (on_battery, battery) = battery();
+    let place = gallery.ancestors().find(|p| p.is_dir());
+    Reading { memory_free: memory_free(), cpu_heat: processor_heat(), disk_free_mb: place.and_then(disk_free_mb), battery, on_battery, ..Reading::default() }
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs">engine/src/watchdog/computer.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L35-L39">engine/src/watchdog/computer.rs, lines 35 to 39</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-nvidia.html">← nvidia in…</a></span><span>953</span><span><a rel="next" href="../source/engine-watchdog-computer-new.html">new in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

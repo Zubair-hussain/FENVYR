@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>no_window in engine/src/proc.rs | Fenvyr</title>
-<meta name="description" content="no_window in engine/src/proc.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="description" content="no_window in engine/src/proc.rs. For heavy work. Your other programs get the processor first.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fenvyr">
 <meta property="og:title" content="no_window in engine/src/proc.rs | Fenvyr">
-<meta property="og:description" content="no_window in engine/src/proc.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:description" content="no_window in engine/src/proc.rs. For heavy work. Your other programs get the processor first.">
 <meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html">
 <meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "no_window in engine/src/proc.rs", "description": "no_window in engine/src/proc.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "no_window in engine/src/proc.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "no_window in engine/src/proc.rs", "description": "no_window in engine/src/proc.rs. For heavy work. Your other programs get the processor first.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "no_window in engine/src/proc.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html"}]}]}</script>
 </head>
 <body>
 <header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Source reference</p>
 <h1>no_window in engine/src/proc.rs</h1>
-<h2>Signature</h2><pre><code>pub fn no_window(cmd: &amp;mut Command)</code></pre><h2>Source</h2><pre><code>pub fn no_window(cmd: &amp;mut Command) {
+<p>For heavy work. Your other programs get the processor first.</p><h2>Signature</h2><pre><code>pub fn no_window(cmd: &amp;mut Command)</code></pre><h2>Source</h2><pre><code>pub fn no_window(cmd: &amp;mut Command) {
     use std::os::windows::process::CommandExt;
-    cmd.creation_flags(0x0800_0000);
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs">engine/src/proc.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L71-L74">engine/src/proc.rs, lines 71 to 74</a></p>
+    cmd.creation_flags(CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS);
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs">engine/src/proc.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L85-L88">engine/src/proc.rs, lines 85 to 88</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-proc.html">engine/src/proc.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-proc-run.html">← run in engine/src/proc.rs</a></span><span>699</span><span><a rel="next" href="../source/engine-proc-no-window-2.html">no_window in engine/src/proc.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-proc-run-with-secrets.html">← run_with_secrets in…</a></span><span>884</span><span><a rel="next" href="../source/engine-proc-no-window-2.html">no_window in engine/src/proc.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

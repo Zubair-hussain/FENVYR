@@ -25,9 +25,9 @@
 <h2>Signature</h2><pre><code>fn decode(b: &amp;[u8]) -&gt; impl Iterator&lt;Item = (u32, u16)&gt; + &#x27;_</code></pre><h2>Source</h2><pre><code>fn decode(b: &amp;[u8]) -&gt; impl Iterator&lt;Item = (u32, u16)&gt; + &#x27;_ {
     let (mut i, mut id) = (0, 0u32);
     std::iter::from_fn(move || { id = id.wrapping_add(get(b, &amp;mut i)?); Some((id, get(b, &amp;mut i)? as u16)) })
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L121-L124">engine/src/index.rs, lines 121 to 124</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go">ui/internal/connect/canva.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go">ui/internal/connect/connect.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go">ui/internal/connect/notion.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs#L121-L124">engine/src/index.rs, lines 121 to 124</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-index.html">engine/src/index.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-index-get.html">← get in engine/src/index.rs</a></span><span>633</span><span><a rel="next" href="../source/engine-index-symbols-of.html">symbols_of in engine/src/index.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-index-get.html">← get in engine/src/index.rs</a></span><span>811</span><span><a rel="next" href="../source/engine-index-symbols-of.html">symbols_of in engine/src/index.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

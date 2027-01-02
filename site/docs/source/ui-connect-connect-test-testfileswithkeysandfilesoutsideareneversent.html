@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestFilesWithKeysAndFilesOutsideAreNeverSent in… | Fenvyr</title>
+<meta name="description" content="TestFilesWithKeysAndFilesOutsideAreNeverSent in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestFilesWithKeysAndFilesOutsideAreNeverSent in… | Fenvyr">
+<meta property="og:description" content="TestFilesWithKeysAndFilesOutsideAreNeverSent in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestFilesWithKeysAndFilesOutsideAreNeverSent in…", "description": "TestFilesWithKeysAndFilesOutsideAreNeverSent in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestFilesWithKeysAndFilesOutsideAreNeverSent in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestFilesWithKeysAndFilesOutsideAreNeverSent in…</h1>
+<h2>Signature</h2><pre><code>func TestFilesWithKeysAndFilesOutsideAreNeverSent(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestFilesWithKeysAndFilesOutsideAreNeverSent(t *testing.T) {
+	h, _, root := services(t, map[string]http.HandlerFunc{&quot;/&quot;: func(http.ResponseWriter, *http.Request) { t.Error(&quot;something was sent&quot;) }})
+	t.Setenv(&quot;OPENAI_API_KEY&quot;, &quot;k&quot;)
+	t.Setenv(&quot;ANTHROPIC_API_KEY&quot;, &quot;k&quot;)
+	_ = os.WriteFile(filepath.Join(filepath.Dir(root), &quot;outside.txt&quot;), []byte(&quot;private&quot;), 0o644)
+	for name, data := range map[string]string{&quot;.env&quot;: &quot;A=1&quot;, &quot;.env.local&quot;: &quot;A=1&quot;, &quot;server.pem&quot;: &quot;x&quot;, &quot;secrets.yml&quot;: &quot;x&quot;, &quot;app.bin&quot;: &quot;\xff\xfe\x00&quot;, &quot;large.txt&quot;: strings.Repeat(&quot;x&quot;, maxFile+1)} {
+		_ = os.WriteFile(filepath.Join(root, name), []byte(data), 0o644)
+	}
+	for _, name := range []string{&quot;.env&quot;, &quot;.ENV&quot;, &quot;.env.local&quot;, &quot;server.pem&quot;, &quot;secrets.yml&quot;, &quot;app.bin&quot;, &quot;large.txt&quot;, &quot;missing.txt&quot;, &quot;../outside.txt&quot;, &quot;config/../../outside.txt&quot;} {
+		for _, s := range []string{&quot;openai&quot;, &quot;claude&quot;} {
+			if _, _, err := run(h, s, &quot;read @&quot;+name); err == nil {
+				t.Errorf(&quot;%s was sent to %s&quot;, name, s)
+			}
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L206-L221">ui/internal/connect/connect_test.go, lines 206 to 221</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testonlynamedfilesaresenttoopenai.html">← TestOnlyNamedFilesAreSentToOpenAI…</a></span><span>1121</span><span><a rel="next" href="../source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html">TestAnInterruptedOrRefusedAnswerI… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

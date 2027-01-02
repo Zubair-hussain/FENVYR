@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestBrowsing in ui/internal/browser/browser_test.go | Fenvyr</title>
+<meta name="description" content="TestBrowsing in ui/internal/browser/browser_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test-testbrowsing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestBrowsing in ui/internal/browser/browser_test.go | Fenvyr">
+<meta property="og:description" content="TestBrowsing in ui/internal/browser/browser_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test-testbrowsing.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestBrowsing in ui/internal/browser/browser_test.go", "description": "TestBrowsing in ui/internal/browser/browser_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test-testbrowsing.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestBrowsing in ui/internal/browser/browser_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test-testbrowsing.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestBrowsing in ui/internal/browser/browser_test.go</h1>
+<h2>Signature</h2><pre><code>func TestBrowsing(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestBrowsing(t *testing.T) {
+	if Find() == &quot;&quot; {
+		t.Skip(&quot;no browser installed&quot;)
+	}
+	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set(&quot;Content-Type&quot;, &quot;text/html&quot;)
+		if r.URL.Path == &quot;/next&quot; {
+			_, _ = io.WriteString(w, &quot;&lt;title&gt;Next&lt;/title&gt;&lt;p&gt;second page&lt;/p&gt;&quot;)
+			return
+		}
+		if r.URL.Path == &quot;/blank&quot; {
+			_, _ = io.WriteString(w, `&lt;title&gt;Blank&lt;/title&gt;&lt;body style=&quot;margin:0&quot;&gt;&lt;a href=&quot;/next&quot; target=&quot;_blank&quot; style=&quot;display:block;height:100px&quot;&gt;go&lt;/a&gt;`)
+			return
+		}
+		_, _ = io.WriteString(w, `&lt;title&gt;First&lt;/title&gt;&lt;body style=&quot;margin:0;height:4000px&quot;&gt;&lt;a href=&quot;/next&quot; style=&quot;display:block;height:100px&quot;&gt;go&lt;/a&gt;
+&lt;input style=&quot;display:block;height:100px;width:300px&quot; oninput=&quot;document.title=this.value&quot;&gt;
+&lt;script&gt;onscroll=()=&gt;document.title=&#x27;scrolled&#x27;&lt;/script&gt;`)
+	}))
+	defer site.Close()
+	b := &amp;Browser{Profile: t.TempDir()}
+	defer b.Close()
+	do := func(a Action) View {
+		t.Helper()
+		v, err := b.Do(a)
+		if err != nil {
+			t.Fatalf(&quot;%s: %v&quot;, a.Do, err)
+		}
+		return v
+	}
+	until := func(title string) {
+		t.Helper()
+		var v View
+		for range 40 {
+			if v = do(Action{Do: &quot;look&quot;}); v.Title == title {
+				return
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
+		t.Fatalf(&quot;title is %q, want %q&quot;, v.Title, title)
+	}
+	v := do(Action{Do: &quot;open&quot;, URL: site.URL, Width: 800, Height: 600})
+	until(&quot;First&quot;)
+	if len(v.Image) &lt; 2 || v.Image[0] != 0xff || v.Image[1] != 0xd8 {
+		t.Fatal(&quot;no JPEG picture of the page&quot;)
+	}
+	do(Action{Do: &quot;click&quot;, X: 50, Y: 150})
+	do(Action{Do: &quot;type&quot;, Text: &quot;typed&quot;})
+	until(&quot;typed&quot;)
+	do(Action{Do: &quot;scroll&quot;, X: 400, Y: 400, DY: 900})
+	until(&quot;scrolled&quot;)
+	do(Action{Do: &quot;reload&quot;})
+	do(Action{Do: &quot;scroll&quot;, X: 400, Y: 400, DY: -9000})
+	do(Action{Do: &quot;open&quot;, URL: site.URL})
+	until(&quot;First&quot;)
+	do(Action{Do: &quot;click&quot;, X: 50, Y: 50})
+	until(&quot;Next&quot;)
+	if got := do(Action{Do: &quot;read&quot;}).Text; !strings.Contains(got, &quot;second page&quot;) {
+		t.Fatalf(&quot;text is %q&quot;, got)
+	}
+	do(Action{Do: &quot;back&quot;})
+// … 40 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser_test.go#L33-L132">ui/internal/browser/browser_test.go, lines 33 to 132</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser-test.html">ui/internal/browser/browser_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-test-testaddress.html">← TestAddress in…</a></span><span>1049</span><span><a rel="next" href="../source/ui-browser-socket-dial.html">dial in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

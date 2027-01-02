@@ -22,7 +22,7 @@
 <main>
 <p class="crumbs">Source reference</p>
 <h1>launch in engine/src/model.rs</h1>
-<h2>Signature</h2><pre><code>fn launch(exe: &amp;std::path::Path, file: &amp;ModelFile, gpu: &amp;str) -&gt; Result&lt;Model&gt;</code></pre><h2>Source</h2><pre><code>    fn launch(exe: &amp;std::path::Path, file: &amp;ModelFile, gpu: &amp;str) -&gt; Result&lt;Model&gt; {
+<h2>Signature</h2><pre><code>fn launch(exe: &amp;std::path::Path, file: &amp;ModelFile, gpu: &amp;str) -&gt; Result&lt;Server&gt;</code></pre><h2>Source</h2><pre><code>    fn launch(exe: &amp;std::path::Path, file: &amp;ModelFile, gpu: &amp;str) -&gt; Result&lt;Server&gt; {
         let port = std::net::TcpListener::bind(&quot;127.0.0.1:0&quot;)?.local_addr()?.port();
         let key = random_key();
         let mut cmd = Command::new(exe);
@@ -32,21 +32,32 @@
         // A larger model leaves less room for its memory of the conversation, so that is packed.
         if file.bytes &gt; 2_000_000_000 { cmd.args([&quot;-fa&quot;, &quot;on&quot;, &quot;-ctk&quot;, &quot;q8_0&quot;, &quot;-ctv&quot;, &quot;q8_0&quot;]); }
         if gpu != &quot;0&quot; { if let Some(d) = device(exe) { cmd.args([&quot;--device&quot;, &amp;d]); } }
+        watchdog::hide_secrets(&amp;mut cmd);
         no_window(&amp;mut cmd);
         let child = cmd.spawn().context(&quot;cannot start llama-server&quot;)?;
         let job = tie_to_us(&amp;child);
         let agent = ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(5)).timeout_read(Duration::from_secs(180)).build();
-        let mut m = Model { child, _job: job, port, key, name: file.name.clone(), agent };
+        let guard = watchdog::guard(&amp;child, Kind::Model, false);
+        let _work = guard.work();
+        let mut m = Server { child, guard, _job: job, port, key, agent };
         let start = Instant::now();
         loop {
-            if m.agent.get(&amp;format!(&quot;http://127.0.0.1:{port}/health&quot;)).call().is_ok() { return Ok(m); }
+            if m.agent.get(&amp;format!(&quot;http://127.0.0.1:{port}/health&quot;)).call().is_ok() { break; }
+            if let Some(why) = m.guard.stopped() { bail!(&quot;{why}&quot;); }
             if let Some(s) = m.child.try_wait()? { bail!(&quot;the model server stopped while loading ({s})&quot;); }
-            if start.elapsed() &gt; Duration::from_secs(120) { bail!(&quot;the model took longer than 2 minutes to load&quot;); }
+            if start.elapsed() &gt; Duration::from_secs(120) + m.guard.rested() { bail!(&quot;the model took longer than 2 minutes to load&quot;); }
             std::thread::sleep(Duration::from_millis(100));
         }
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L54-L76">engine/src/model.rs, lines 54 to 76</a></p>
+        // A full graphics card loads a model and then fails at the first question, so one is asked here.
+        if gpu != &quot;0&quot; {
+            if let Err(e) = m.answer(&amp;[(&quot;user&quot;, &quot;word &quot;.repeat(150))], 0.0, 1, json!({}), &amp;AtomicBool::new(false), &amp;mut |_| {}) {
+                match m.guard.stopped() { Some(why) =&gt; bail!(&quot;{why}&quot;), None =&gt; return Err(e) }
+            }
+        }
+        Ok(m)
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L86-L119">engine/src/model.rs, lines 86 to 119</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-start.html">← start in engine/src/model.rs</a></span><span>677</span><span><a rel="next" href="../source/engine-model-chat.html">chat in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-start-2.html">← start in engine/src/model.rs</a></span><span>860</span><span><a rel="next" href="../source/engine-model-answer.html">answer in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

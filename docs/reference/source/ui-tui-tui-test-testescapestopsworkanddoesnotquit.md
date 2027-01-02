@@ -21,7 +21,7 @@ func TestEscapeStopsWorkAndDoesNotQuit(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 123 to 130](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L123-L130)
+[ui/internal/tui/tui_test.go, lines 125 to 132](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L125-L132)
 
 ## See also
 

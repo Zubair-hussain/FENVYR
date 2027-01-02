@@ -24,7 +24,7 @@
 <h1>realloc result overwrites the only pointer in C++</h1>
 <p>Rule C006 reads C++ files (.cc, .cpp, .cxx, .c++, .hpp, .hh, .hxx, .ipp).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-401.html">CWE-401</a>.</p><h2>How to fix it</h2><p>Store it in a temporary first, or the memory leaks when realloc fails.</p><h2>Code the rule reports</h2><pre><code>p = realloc(p, n);</code></pre><h2>Code it accepts</h2><pre><code>t = realloc(p, n);</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/c006-realloc-result-overwrites-the-only-pointer.html">Rule C006</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c005-in-c-cpp.html">← scanf %s has no width limit in C++</a></span><span>203</span><span><a rel="next" href="../audit/c007-in-c-cpp.html">rand() is predictable in C++ →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c005-in-c-cpp.html">← scanf %s has no width limit in C++</a></span><span>357</span><span><a rel="next" href="../audit/c007-in-c-cpp.html">rand() is predictable in C++ →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

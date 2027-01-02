@@ -23,10 +23,10 @@
 <p class="crumbs">Source reference</p>
 <h1>Init in ui/internal/tui/tui.go</h1>
 <h2>Signature</h2><pre><code>func (m *Model) Init() tea.Cmd</code></pre><h2>Source</h2><pre><code>func (m *Model) Init() tea.Cmd {
-	return tea.Batch(textarea.Blink, m.call(&quot;index&quot;, nil), m.findPlugins, m.findTrust)
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L122-L124">ui/internal/tui/tui.go, lines 122 to 124</a></p>
+	return tea.Batch(textarea.Blink, m.call(&quot;index&quot;, nil), m.findPlugins, m.findSkills, m.findTrust, m.findUpdate)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L146-L148">ui/internal/tui/tui.go, lines 146 to 148</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-run.html">← Run in ui/internal/tui/tui.go</a></span><span>757</span><span><a rel="next" href="../source/ui-tui-tui-findtrust.html">findTrust in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-run.html">← Run in ui/internal/tui/tui.go</a></span><span>1195</span><span><a rel="next" href="../source/ui-tui-tui-findupdate.html">findUpdate in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

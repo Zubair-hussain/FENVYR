@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestAfterAnUpdateThePageGoesOnWithItsKey in… | Fenvyr</title>
+<meta name="description" content="TestAfterAnUpdateThePageGoesOnWithItsKey in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testafteranupdatethepagegoesonwithitskey.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestAfterAnUpdateThePageGoesOnWithItsKey in… | Fenvyr">
+<meta property="og:description" content="TestAfterAnUpdateThePageGoesOnWithItsKey in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testafteranupdatethepagegoesonwithitskey.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestAfterAnUpdateThePageGoesOnWithItsKey in…", "description": "TestAfterAnUpdateThePageGoesOnWithItsKey in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testafteranupdatethepagegoesonwithitskey.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestAfterAnUpdateThePageGoesOnWithItsKey in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testafteranupdatethepagegoesonwithitskey.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestAfterAnUpdateThePageGoesOnWithItsKey in…</h1>
+<h2>Signature</h2><pre><code>func TestAfterAnUpdateThePageGoesOnWithItsKey(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestAfterAnUpdateThePageGoesOnWithItsKey(t *testing.T) {
+	t.Setenv(&quot;FENVYR_NO_UPDATE&quot;, &quot;1&quot;)
+	t.Setenv(&quot;FENVYR_HOME&quot;, t.TempDir())
+	// serve starts a version and returns its address and how it ended.
+	serve := func(port, key string) (*App, string, chan error) {
+		a, at, end := New(&amp;fake{}, &quot;.&quot;, nil), make(chan string, 1), make(chan error, 1)
+		go func() { end &lt;- Serve(context.Background(), a, port, key, func(u string) { at &lt;- u }) }()
+		select {
+		case u := &lt;-at:
+			return a, u, end
+		case err := &lt;-end:
+			t.Fatal(err)
+		}
+		return nil, &quot;&quot;, nil
+	}
+	old, first, ended := serve(&quot;0&quot;, &quot;&quot;)
+	u, _ := url.Parse(first)
+	signed := func() *http.Request {
+		r, _ := http.NewRequest(&quot;GET&quot;, &quot;http://&quot;+u.Host+&quot;/api/update&quot;, nil)
+		sign(r, u.Fragment, &quot;&quot;, 0)
+		return r
+	}
+	request := func(r *http.Request) int {
+		res, err := http.DefaultClient.Do(r)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		return res.StatusCode
+	}
+	if request(signed()) != 200 {
+		t.Fatal(&quot;the first version does not answer&quot;)
+	}
+	before := signed()
+	time.Sleep(5 * time.Millisecond)
+	old.again &lt;- struct{}{}
+	err := &lt;-ended
+	var again *Restart
+	if !errors.As(err, &amp;again) || !errors.Is(err, update.ErrRestart) || again.Key != u.Fragment {
+		t.Fatal(err)
+	}
+	if _, port, _ := net.SplitHostPort(u.Host); port != strconv.Itoa(again.Port) {
+		t.Fatal(&quot;another port&quot;, again.Port)
+	}
+	next, second, _ := serve(strconv.Itoa(again.Port), again.Key)
+	if second != first {
+		t.Error(&quot;the address changed&quot;, first, second)
+	}
+	if request(signed()) != 200 {
+		t.Error(&quot;the page was shut out&quot;)
+	}
+	// The new version does not know which codes the old one has seen.
+	if request(before) != 403 {
+		t.Error(&quot;a code from before the update was accepted&quot;)
+	}
+	next.again &lt;- struct{}{}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L258-L314">ui/internal/webapp/webapp_test.go, lines 258 to 314</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-test-testanupdateneedsthekeyandanewerversion.html">← TestAnUpdateNeedsTheKeyAndANewerV…</a></span><span>1311</span><span><a rel="next" href="../source/ui-main-main.html">main in ui/main.go →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

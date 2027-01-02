@@ -23,7 +23,7 @@ func chatPath(id string) (string, error) {
 
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 48 to 53](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L48-L53)
+[ui/internal/webapp/store.go, lines 37 to 42](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L37-L42)
 
 ## See also
 

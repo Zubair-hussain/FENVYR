@@ -22,7 +22,7 @@ pub fn all() -> Vec<Plugin> {
 }
 ```
 
-[engine/src/plugin.rs, lines 77 to 85](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L77-L85)
+[engine/src/plugin.rs, lines 95 to 103](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L95-L103)
 
 ## See also
 

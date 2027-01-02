@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call in ui/internal/connect/connect.go | Fenvyr</title>
+<meta name="description" content="Call in ui/internal/connect/connect.go. Call has the shape of the engine&#x27;s own, so both interfaces can use either.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-call.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Call in ui/internal/connect/connect.go | Fenvyr">
+<meta property="og:description" content="Call in ui/internal/connect/connect.go. Call has the shape of the engine&#x27;s own, so both interfaces can use either.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-call.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Call in ui/internal/connect/connect.go", "description": "Call in ui/internal/connect/connect.go. Call has the shape of the engine's own, so both interfaces can use either.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-call.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Call in ui/internal/connect/connect.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-call.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Call in ui/internal/connect/connect.go</h1>
+<p>Call has the shape of the engine&#x27;s own, so both interfaces can use either.</p><h2>Signature</h2><pre><code>func (h *Hub) Call(method string, params map[string]any, on func(engine.Event)) (json.RawMessage, error)</code></pre><h2>Source</h2><pre><code>func (h *Hub) Call(method string, params map[string]any, on func(engine.Event)) (json.RawMessage, error) {
+	emit := func(event string, data any) {
+		if b, err := json.Marshal(data); err == nil &amp;&amp; on != nil {
+			on(engine.Event{Name: event, Data: b})
+		}
+	}
+	name := text(params, &quot;name&quot;)
+	switch method {
+	case &quot;plugin_run&quot;:
+		if s := Find(text(params, &quot;command&quot;)); s != nil {
+			return h.do(func(ctx context.Context) (any, error) { return h.ask(ctx, s, text(params, &quot;text&quot;), emit) })
+		}
+	case &quot;connect&quot;, &quot;disconnect&quot;:
+		s := Find(name)
+		if s == nil {
+			return nil, fmt.Errorf(&quot;there is no connector called %q&quot;, name)
+		}
+		return h.do(func(ctx context.Context) (any, error) {
+			if method == &quot;disconnect&quot; {
+				return map[string]any{&quot;connectors&quot;: states()}, saveKeys(s, nil)
+			}
+			with := map[string]string{}
+			fields, _ := params[&quot;fields&quot;].(map[string]any)
+			for _, f := range s.Fields {
+				with[f.Name] = text(fields, f.Name)
+			}
+			err := h.Connect(ctx, s, with, func(t string) { emit(&quot;progress&quot;, t) })
+			return map[string]any{&quot;connectors&quot;: states()}, err
+		})
+	case &quot;new&quot;:
+		h.mu.Lock()
+		h.said = map[string][]turn{}
+		h.mu.Unlock()
+	case &quot;plugins&quot;, &quot;plugin&quot;:
+		raw, err := h.Engine.Call(method, params, on)
+		if err != nil {
+			return raw, err
+		}
+		var all map[string]any
+		if err := json.Unmarshal(raw, &amp;all); err != nil || all == nil {
+			return raw, nil
+		}
+		all[&quot;connectors&quot;] = states()
+		return json.Marshal(all)
+	}
+	return h.Engine.Call(method, params, on)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go#L197-L243">ui/internal/connect/connect.go, lines 197 to 243</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect.html">ui/internal/connect/connect.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-text.html">← text in…</a></span><span>1094</span><span><a rel="next" href="../source/ui-connect-connect-do.html">do in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

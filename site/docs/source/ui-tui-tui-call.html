@@ -26,6 +26,7 @@
 	m.busy, m.step, m.started, m.streamed = method, &quot;&quot;, time.Now(), false
 	m.facts = false
 	m.asked, _ = params[&quot;text&quot;].(string)
+	m.asked = hideKey(m.asked)
 	if s, ok := params[&quot;run&quot;].(string); ok {
 		m.asked = &quot;until &quot; + s + &quot; passes&quot;
 	}
@@ -44,9 +45,9 @@
 		})
 		return resultMsg{method, raw, err}
 	})
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L208-L230">ui/internal/tui/tui.go, lines 208 to 230</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L263-L286">ui/internal/tui/tui.go, lines 263 to 286</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-did.html">← did in ui/internal/tui/tui.go</a></span><span>764</span><span><a rel="next" href="../source/ui-tui-tui-update.html">Update in ui/internal/tui/tui.go →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-did.html">← did in ui/internal/tui/tui.go</a></span><span>1204</span><span><a rel="next" href="../source/ui-tui-tui-update.html">Update in ui/internal/tui/tui.go →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

@@ -22,9 +22,10 @@ func remember(root string) {
 
 ## Called from
 
+- [ui/internal/connect/models.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go)
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 92 to 96](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L92-L96)
+[ui/internal/webapp/store.go, lines 68 to 72](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L68-L72)
 
 ## See also
 

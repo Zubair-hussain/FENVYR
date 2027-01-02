@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>answer in engine/src/cloud.rs | Fenvyr</title>
+<meta name="description" content="answer in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-answer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="answer in engine/src/cloud.rs | Fenvyr">
+<meta property="og:description" content="answer in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-answer.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "answer in engine/src/cloud.rs", "description": "answer in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-answer.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "answer in engine/src/cloud.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-answer.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>answer in engine/src/cloud.rs</h1>
+<h2>Signature</h2><pre><code>fn answer(&amp;self, way: &amp;str, body: &amp;str, hidden: &amp;Hidden, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, u64), Failed&gt;</code></pre><h2>Source</h2><pre><code>    fn answer(&amp;self, way: &amp;str, body: &amp;str, hidden: &amp;Hidden, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, u64), Failed&gt; {
+        let (_end, lines) = curl(self.request(&quot;/v1/chat/completions&quot;, Some(body), 600) + way)?;
+        let (mut out, mut shown, mut tokens, mut done) = (String::new(), 0, 0, false);
+        let mut other: Vec&lt;String&gt; = vec![];
+        loop {
+            if cancel.load(Relaxed) { return Err(anyhow!(&quot;stopped&quot;).into()); }
+            let line = match lines.recv_timeout(Duration::from_millis(200)) { Ok(l) =&gt; l, Err(RecvTimeoutError::Timeout) =&gt; continue, Err(_) =&gt; break };
+            let Some(data) = line.strip_prefix(&quot;data: &quot;) else { if !line.is_empty() &amp;&amp; !line.starts_with(&#x27;:&#x27;) { other.push(line); } continue };
+            if data == &quot;[DONE]&quot; { done = true; continue; }
+            let v: Value = serde_json::from_str(data).unwrap_or_default();
+            if let Some(e) = v[&quot;error&quot;].as_str() { return Err(anyhow!(&quot;{e}&quot;).into()); }
+            if let Some(n) = v[&quot;usage&quot;][&quot;completion_tokens&quot;].as_u64() { tokens = n; }
+            let Some(t) = v[&quot;choices&quot;][0][&quot;delta&quot;][&quot;content&quot;].as_str() else { continue };
+            out.push_str(t);
+            // A name that stands for a secret can arrive in pieces. Whole lines never cut one.
+            let end = if hidden.0.is_empty() { out.len() } else { out.rfind(&#x27;\n&#x27;).map_or(0, |i| i + 1) };
+            if end &gt; shown { on(&amp;hidden.uncover(&amp;out[shown..end])); shown = end; }
+        }
+        let last = other.pop().unwrap_or_default();
+        if status(&amp;last) != &quot;200&quot; { return Err(failed(status(&amp;last), &amp;other.join(&quot;\n&quot;))); }
+        if !done { return Err(anyhow!(&quot;the connection ended in the middle of an answer&quot;).into()); }
+        if shown &lt; out.len() { on(&amp;hidden.uncover(&amp;out[shown..])); }
+        let out = hidden.uncover(&amp;out);
+        // Otherwise a repair could write the name over the real secret.
+        if !hidden.0.is_empty() &amp;&amp; out.contains(STANDS_FOR) { return Err(anyhow!(&quot;the answer changed a password that was hidden from the cloud, so it is not used&quot;).into()); }
+        Ok((out, tokens))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs#L160-L186">engine/src/cloud.rs, lines 160 to 186</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-cloud.html">engine/src/cloud.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-cloud-chat.html">← chat in engine/src/cloud.rs</a></span><span>702</span><span><a rel="next" href="../source/engine-cloud-status.html">status in engine/src/cloud.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

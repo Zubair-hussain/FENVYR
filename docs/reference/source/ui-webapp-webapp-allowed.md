@@ -24,7 +24,7 @@ func allowed(method string, params map[string]any) bool {
 
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/webapp.go, lines 91 to 97](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L91-L97)
+[ui/internal/webapp/webapp.go, lines 104 to 110](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L104-L110)
 
 ## See also
 

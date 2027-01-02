@@ -24,7 +24,7 @@
 <h1>G002: TLS certificate checks are turned off</h1>
 <p>TLS certificate checks are turned off.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-295.html">CWE-295</a>.</p><h2>How to fix it</h2><p>Remove it, and add your own CA to RootCAs if you need one.</p><h2>Code the rule reports</h2><pre><code>InsecureSkipVerify: true</code></pre><h2>Code it accepts</h2><pre><code>InsecureSkipVerify: false</code></pre><p>Language: Go.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/g001-error-is-thrown-away.html">← G001: Error is thrown away</a></span><span>146</span><span><a rel="next" href="../audit/g003-shell-command-from-a-variable.html">G003: Shell command from a… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/g001-error-is-thrown-away.html">← G001: Error is thrown away</a></span><span>300</span><span><a rel="next" href="../audit/g003-shell-command-from-a-variable.html">G003: Shell command from a… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

@@ -25,16 +25,16 @@
 <h2>Signature</h2><pre><code>pub fn compile(rules: &amp;[Rule]) -&gt; Result&lt;Vec&lt;Compiled&gt;&gt;</code></pre><h2>Source</h2><pre><code>pub fn compile(rules: &amp;[Rule]) -&gt; Result&lt;Vec&lt;Compiled&gt;&gt; {
     rules.par_iter().map(|r| {
         if !matches!(r.severity.as_str(), &quot;critical&quot; | &quot;high&quot; | &quot;medium&quot; | &quot;low&quot;) { bail!(&quot;rule {}: severity must be critical, high, medium or low&quot;, r.id); }
-        if !matches!(r.on.as_str(), &quot;code&quot; | &quot;text&quot;) { bail!(&quot;rule {}: match must be code or text&quot;, r.id); }
+        if !matches!(r.on.as_str(), &quot;code&quot; | &quot;text&quot; | &quot;tag&quot; | &quot;missing&quot;) { bail!(&quot;rule {}: match must be code, text, tag or missing&quot;, r.id); }
         Ok(Compiled {
             re: Regex::new(&amp;format!(&quot;(?m){}&quot;, r.pattern)).with_context(|| format!(&quot;rule {}: the pattern is not valid&quot;, r.id))?,
             unless: if r.unless.is_empty() { None } else { Some(Regex::new(&amp;r.unless).with_context(|| format!(&quot;rule {}: \&quot;unless\&quot; is not valid&quot;, r.id))?) },
             rule: r.clone(),
         })
     }).collect()
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L50-L60">engine/src/audit.rs, lines 50 to 60</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L52-L62">engine/src/audit.rs, lines 52 to 62</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-parse.html">← parse in engine/src/audit.rs</a></span><span>527</span><span><a rel="next" href="../source/engine-audit-scan.html">scan in engine/src/audit.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-parse.html">← parse in engine/src/audit.rs</a></span><span>681</span><span><a rel="next" href="../source/engine-audit-markup.html">markup in engine/src/audit.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

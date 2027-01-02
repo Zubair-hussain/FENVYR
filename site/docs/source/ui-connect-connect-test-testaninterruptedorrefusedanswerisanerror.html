@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestAnInterruptedOrRefusedAnswerIsAnError in… | Fenvyr</title>
+<meta name="description" content="TestAnInterruptedOrRefusedAnswerIsAnError in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestAnInterruptedOrRefusedAnswerIsAnError in… | Fenvyr">
+<meta property="og:description" content="TestAnInterruptedOrRefusedAnswerIsAnError in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestAnInterruptedOrRefusedAnswerIsAnError in…", "description": "TestAnInterruptedOrRefusedAnswerIsAnError in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestAnInterruptedOrRefusedAnswerIsAnError in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestAnInterruptedOrRefusedAnswerIsAnError in…</h1>
+<h2>Signature</h2><pre><code>func TestAnInterruptedOrRefusedAnswerIsAnError(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestAnInterruptedOrRefusedAnswerIsAnError(t *testing.T) {
+	for what, f := range map[string]http.HandlerFunc{
+		&quot;was interrupted&quot;:    events(`{&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;half&quot;}`),
+		&quot;too busy&quot;:           events(`{&quot;type&quot;:&quot;response.failed&quot;,&quot;response&quot;:{&quot;error&quot;:{&quot;message&quot;:&quot;too busy&quot;}}}`),
+		&quot;declined&quot;:           events(`{&quot;type&quot;:&quot;response.refusal.delta&quot;,&quot;delta&quot;:&quot;no&quot;}`, `{&quot;type&quot;:&quot;response.completed&quot;}`),
+		&quot;no credit left&quot;:     refuse(429, `{&quot;error&quot;:{&quot;message&quot;:&quot;quota&quot;}}`),
+		&quot;did not accept the&quot;: refuse(401, `{}`),
+	} {
+		t.Run(what, func(t *testing.T) {
+			h, _, _ := services(t, map[string]http.HandlerFunc{&quot;POST /openai/responses&quot;: f})
+			t.Setenv(&quot;OPENAI_API_KEY&quot;, &quot;k&quot;)
+			if _, _, err := run(h, &quot;openai&quot;, &quot;hello&quot;); err == nil || !strings.Contains(err.Error(), what) {
+				t.Error(err)
+			}
+		})
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L223-L239">ui/internal/connect/connect_test.go, lines 223 to 239</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html">← TestFilesWithKeysAndFilesOutsideA…</a></span><span>1122</span><span><a rel="next" href="../source/ui-connect-connect-test-claudeevents.html">claudeEvents in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

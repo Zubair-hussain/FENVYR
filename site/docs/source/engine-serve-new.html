@@ -29,9 +29,9 @@
         let root = if let Some(r) = s.strip_prefix(r&quot;\\?\&quot;).filter(|r| r.as_bytes().get(1) == Some(&amp;b&#x27;:&#x27;)) { PathBuf::from(r) } else { p.clone() };
         if !root.is_dir() { bail!(&quot;{} is not a folder&quot;, root.display()); }
         Ok(Engine { root, ix: None, stats: None, model: None, cancel, talk: vec![] })
-    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L27-L34">engine/src/serve.rs, lines 27 to 34</a></p>
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L28-L35">engine/src/serve.rs, lines 28 to 35</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-proc-tie-to-us-2.html">← tie_to_us in engine/src/proc.rs</a></span><span>707</span><span><a rel="next" href="../source/engine-serve-refresh.html">refresh in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-proc-tie-to-us-2.html">← tie_to_us in engine/src/proc.rs</a></span><span>894</span><span><a rel="next" href="../source/engine-serve-refresh.html">refresh in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

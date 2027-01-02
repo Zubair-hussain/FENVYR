@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | Fenvyr</title>
+<meta name="description" content="Skills. engine/src/skill.rs calls skills that were written for Claude Code and Codex. The program contains skills/catalog.json: names, short descriptions and one…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-skills.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Skills | Fenvyr">
+<meta property="og:description" content="Skills. engine/src/skill.rs calls skills that were written for Claude Code and Codex. The program contains skills/catalog.json: names, short descriptions and one…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-skills.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Skills", "description": "Skills. engine/src/skill.rs calls skills that were written for Claude Code and Codex. The program contains skills/catalog.json: names, short descriptions and one…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-skills.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Skills", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-skills.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">How it works</p>
+<h1>Skills</h1>
+<p><code>engine/src/skill.rs</code> calls skills that were written for Claude Code and Codex. The program contains <code>skills/catalog.json</code>: names, short descriptions and one exact commit for each repository, but no texts. The first call downloads one <code>SKILL.md</code> from that commit on GitHub with curl and keeps it in <code>~/.fenvyr/skills</code>. The request holds the address of the file and nothing of yours. The text is only given to the model: scripts, hooks and tools of a skill are not downloaded or run. <code>scripts/build_skills.py</code> makes the catalog and <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/SKILLS.md">the list of skills</a>.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/how-it-works-plugins.html">← Plugins</a></span><span>147</span><span><a rel="next" href="../guides/how-it-works-connectors.html">Connectors →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

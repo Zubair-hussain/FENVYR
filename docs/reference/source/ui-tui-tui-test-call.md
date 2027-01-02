@@ -17,7 +17,7 @@ func (f *fake) Call(m string, p map[string]any, _ func(engine.Event)) (json.RawM
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 29 to 32](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L29-L32)
+[ui/internal/tui/tui_test.go, lines 31 to 34](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L31-L34)
 
 ## See also
 

@@ -32,7 +32,7 @@ pub fn add(from: &Path) -> Result<Plugin> {
 }
 ```
 
-[engine/src/plugin.rs, lines 94 to 110](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L94-L110)
+[engine/src/plugin.rs, lines 112 to 128](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L112-L128)
 
 ## See also
 

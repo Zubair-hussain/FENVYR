@@ -24,7 +24,7 @@
 <h1>C004: Runs a shell command</h1>
 <p>Runs a shell command.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Use execve or posix_spawn with a fixed program and an argument list.</p><h2>Code the rule reports</h2><pre><code>system(cmd);</code></pre><h2>Code it accepts</h2><pre><code>system(&quot;clear&quot;);</code></pre><h2>By language</h2><ul><li><a href="../audit/c004-in-c-c.html">C</a></li><li><a href="../audit/c004-in-c-cpp.html">C++</a></li></ul><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c003-format-string-comes-from-a-variable.html">← C003: Format string comes from a…</a></span><span>133</span><span><a rel="next" href="../audit/c005-scanf-s-has-no-width-limit.html">C005: scanf %s has no width limit →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c003-format-string-comes-from-a-variable.html">← C003: Format string comes from a…</a></span><span>287</span><span><a rel="next" href="../audit/c005-scanf-s-has-no-width-limit.html">C005: scanf %s has no width limit →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

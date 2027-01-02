@@ -14,7 +14,7 @@ pub fn rank(sev: &str) -> u8
 pub fn rank(sev: &str) -> u8 { match sev { "critical" => 0, "high" => 1, "medium" => 2, _ => 3 } }
 ```
 
-[engine/src/audit.rs, lines 95 to 95](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L95-L95)
+[engine/src/audit.rs, lines 120 to 120](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L120-L120)
 
 ## See also
 

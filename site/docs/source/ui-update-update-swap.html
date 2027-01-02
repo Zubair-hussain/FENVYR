@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swap in ui/internal/update/update.go | Fenvyr</title>
+<meta name="description" content="swap in ui/internal/update/update.go. swap moves the old files aside and the new ones in, one by one: Windows does not move a folder while a program in it runs…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-swap.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="swap in ui/internal/update/update.go | Fenvyr">
+<meta property="og:description" content="swap in ui/internal/update/update.go. swap moves the old files aside and the new ones in, one by one: Windows does not move a folder while a program in it runs…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-swap.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "swap in ui/internal/update/update.go", "description": "swap in ui/internal/update/update.go. swap moves the old files aside and the new ones in, one by one: Windows does not move a folder while a program in it runs…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-swap.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "swap in ui/internal/update/update.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-swap.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>swap in ui/internal/update/update.go</h1>
+<p>swap moves the old files aside and the new ones in, one by one: Windows does not move a folder while a program in it runs, but it does move the program. When one step fails, everything goes back to where it was.</p><h2>Signature</h2><pre><code>func swap(app, fresh string) error</code></pre><h2>Source</h2><pre><code>func swap(app, fresh string) error {
+	old, err := os.MkdirTemp(filepath.Dir(app), &quot;app.old-&quot;)
+	if err != nil {
+		return err
+	}
+	var undo []func()
+	move := func(from, to string) error {
+		err := os.Rename(from, to)
+		if err == nil {
+			undo = append(undo, func() { _ = os.Rename(to, from) })
+		}
+		return err
+	}
+	all := func(from, to string) error {
+		list, err := os.ReadDir(from)
+		if err != nil {
+			return err
+		}
+		for _, e := range list {
+			if err := move(filepath.Join(from, e.Name()), filepath.Join(to, e.Name())); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	if err = all(app, old); err == nil {
+		err = all(fresh, app)
+	}
+	if err != nil {
+		for i := len(undo) - 1; i &gt;= 0; i-- {
+			undo[i]()
+		}
+		_ = os.Remove(old)
+		return fmt.Errorf(&quot;the files are in use. Close other Fenvyr windows and try again (%w)&quot;, err)
+	}
+	_ = os.RemoveAll(old) // what still runs stays until Clean
+	return nil
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go#L338-L375">ui/internal/update/update.go, lines 338 to 375</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-update-update.html">ui/internal/update/update.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-update-update-untar.html">← untar in…</a></span><span>1252</span><span><a rel="next" href="../source/ui-update-update-clean.html">Clean in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

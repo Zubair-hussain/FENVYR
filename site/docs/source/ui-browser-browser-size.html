@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>size in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="size in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-size.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="size in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="size in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-size.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "size in ui/internal/browser/browser.go", "description": "size in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-size.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "size in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-size.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>size in ui/internal/browser/browser.go</h1>
+<h2>Signature</h2><pre><code>func (b *Browser) size(w, h int) error</code></pre><h2>Source</h2><pre><code>func (b *Browser) size(w, h int) error {
+	if w == 0 || h == 0 {
+		if b.width != 0 {
+			return nil
+		}
+		w, h = 1024, 720
+	}
+	w, h = min(max(w, 320), 1920), min(max(h, 240), 2000)
+	if w == b.width &amp;&amp; h == b.height {
+		return nil
+	}
+	err := b.call(&quot;Emulation.setDeviceMetricsOverride&quot;, map[string]any{&quot;width&quot;: w, &quot;height&quot;: h, &quot;deviceScaleFactor&quot;: 1, &quot;mobile&quot;: false}, nil)
+	if err == nil {
+		b.width, b.height = w, h
+	}
+	return err
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L304-L320">ui/internal/browser/browser.go, lines 304 to 320</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-do.html">← Do in…</a></span><span>1043</span><span><a rel="next" href="../source/ui-browser-browser-move.html">move in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

@@ -26,12 +26,12 @@
     let level = |s: &amp;str| match s { &quot;critical&quot; | &quot;high&quot; =&gt; &quot;error&quot;, &quot;medium&quot; =&gt; &quot;warning&quot;, _ =&gt; &quot;note&quot; };
     json!({ &quot;version&quot;: &quot;2.1.0&quot;, &quot;$schema&quot;: &quot;https://json.schemastore.org/sarif-2.1.0.json&quot;, &quot;runs&quot;: [{
         &quot;tool&quot;: { &quot;driver&quot;: { &quot;name&quot;: &quot;Fenvyr sightaud&quot;, &quot;version&quot;: env!(&quot;CARGO_PKG_VERSION&quot;),
-            &quot;rules&quot;: rules.iter().map(|r| json!({ &quot;id&quot;: r.id, &quot;shortDescription&quot;: { &quot;text&quot;: r.title }, &quot;help&quot;: { &quot;text&quot;: r.fix }, &quot;properties&quot;: { &quot;tags&quot;: [format!(&quot;external/cwe/cwe-{:03}&quot;, r.cwe)] } })).collect::&lt;Vec&lt;_&gt;&gt;() } },
+            &quot;rules&quot;: rules.iter().map(|r| json!({ &quot;id&quot;: r.id, &quot;shortDescription&quot;: { &quot;text&quot;: r.title }, &quot;help&quot;: { &quot;text&quot;: r.fix }, &quot;properties&quot;: { &quot;tags&quot;: if r.cwe == 0 { vec![] } else { vec![format!(&quot;external/cwe/cwe-{:03}&quot;, r.cwe)] } } })).collect::&lt;Vec&lt;_&gt;&gt;() } },
         &quot;results&quot;: a.findings.iter().map(|f| json!({ &quot;ruleId&quot;: f.rule, &quot;level&quot;: level(&amp;f.severity), &quot;message&quot;: { &quot;text&quot;: format!(&quot;{}. {}&quot;, f.title, f.fix) },
             &quot;locations&quot;: [{ &quot;physicalLocation&quot;: { &quot;artifactLocation&quot;: { &quot;uri&quot;: f.file }, &quot;region&quot;: { &quot;startLine&quot;: f.line } } }] })).collect::&lt;Vec&lt;_&gt;&gt;() }] })
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L111-L118">engine/src/audit.rs, lines 111 to 118</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L136-L143">engine/src/audit.rs, lines 136 to 143</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-audit.html">← audit in engine/src/audit.rs</a></span><span>531</span><span><a rel="next" href="../source/engine-audit-markdown.html">markdown in engine/src/audit.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-audit.html">← audit in engine/src/audit.rs</a></span><span>686</span><span><a rel="next" href="../source/engine-audit-markdown.html">markdown in engine/src/audit.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

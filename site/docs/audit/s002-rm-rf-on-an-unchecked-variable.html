@@ -24,7 +24,7 @@
 <h1>S002: rm -rf on an unchecked variable</h1>
 <p>rm -rf on an unchecked variable.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>If it is empty this deletes the wrong place. Use &quot;${DIR:?}&quot;.</p><h2>Code the rule reports</h2><pre><code>rm -rf $DIR/*</code></pre><h2>Code it accepts</h2><pre><code>rm -rf &quot;${DIR:?}&quot;/*</code></pre><p>Language: Shell.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/s001-downloads-a-script-and-runs-it.html">← S001: Downloads a script and…</a></span><span>178</span><span><a rel="next" href="../audit/s003-everyone-can-change-these-files.html">S003: Everyone can change these… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/s001-downloads-a-script-and-runs-it.html">← S001: Downloads a script and…</a></span><span>332</span><span><a rel="next" href="../audit/s003-everyone-can-change-these-files.html">S003: Everyone can change these… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

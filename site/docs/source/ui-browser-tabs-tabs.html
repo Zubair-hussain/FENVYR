@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tabs in ui/internal/browser/tabs.go | Fenvyr</title>
+<meta name="description" content="tabs in ui/internal/browser/tabs.go. tabs lists them in the order they were opened.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-tabs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="tabs in ui/internal/browser/tabs.go | Fenvyr">
+<meta property="og:description" content="tabs in ui/internal/browser/tabs.go. tabs lists them in the order they were opened.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-tabs.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "tabs in ui/internal/browser/tabs.go", "description": "tabs in ui/internal/browser/tabs.go. tabs lists them in the order they were opened.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-tabs.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "tabs in ui/internal/browser/tabs.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-tabs.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>tabs in ui/internal/browser/tabs.go</h1>
+<p>tabs lists them in the order they were opened.</p><h2>Signature</h2><pre><code>func (b *Browser) tabs() []Tab</code></pre><h2>Source</h2><pre><code>func (b *Browser) tabs() []Tab {
+	now, err := b.pages()
+	if err != nil {
+		return nil
+	}
+	var out []Tab
+	for _, id := range b.order {
+		if t, ok := now[id]; ok {
+			if t.URL == &quot;about:blank&quot; {
+				t.Title, t.URL = &quot;&quot;, &quot;&quot;
+			}
+			out = append(out, t.Tab)
+		}
+	}
+	return out
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/tabs.go#L153-L168">ui/internal/browser/tabs.go, lines 153 to 168</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-tabs.html">ui/internal/browser/tabs.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-tabs-closetab.html">← closeTab in…</a></span><span>1059</span><span><a rel="next" href="../source/ui-browser-tabs-drop.html">drop in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

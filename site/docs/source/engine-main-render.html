@@ -77,14 +77,14 @@
             if !r[&quot;removed_plugin&quot;].is_null() { o += &amp;format!(&quot;Removed {}\n&quot;, s(&amp;r[&quot;removed_plugin&quot;])); }
             for g in list(&amp;r[&quot;plugins&quot;]) { o += &amp;format!(&quot;{:&lt;4} {:&lt;12} {}{}\n&quot;, if g[&quot;on&quot;] == true { &quot;on&quot; } else { &quot;off&quot; }, s(&amp;g[&quot;command&quot;]), s(&amp;g[&quot;about&quot;]), if g[&quot;bundled&quot;] == true { &quot;  (comes with Fenvyr)&quot; } else { &quot;&quot; }); }
         }
-        &quot;explain&quot; | &quot;ask&quot; | &quot;chat&quot; =&gt; {
-            if !streamed { o += &amp;s(&amp;r[&quot;answer&quot;]); }
-            let src = list(&amp;r[&quot;sources&quot;]);
-            if !src.is_empty() { o += &amp;format!(&quot;\n\nRead: {}\n&quot;, src.iter().map(s).collect::&lt;Vec&lt;_&gt;&gt;().join(&quot;, &quot;)); }
-            o += &quot;\n&quot;;
-// … 23 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L105-L187">engine/src/main.rs, lines 105 to 187</a></p>
+        &quot;skills&quot; =&gt; {
+            for g in list(&amp;r[&quot;repos&quot;]) { o += &amp;format!(&quot;{:&lt;26} {:&gt;3} skills  {}\n&quot;, s(&amp;g[&quot;short&quot;]), g[&quot;count&quot;], s(&amp;g[&quot;about&quot;])); }
+            for k in list(&amp;r[&quot;skills&quot;]) { o += &amp;format!(&quot;{:&lt;34} {}\n&quot;, s(&amp;k[&quot;call&quot;]), s(&amp;k[&quot;about&quot;])); }
+            o += &amp;if !r[&quot;repos&quot;].is_null() { format!(&quot;\n{} skills. See those of one with: fenvyr skills NAME, or search: fenvyr skills landing page\n&quot;, r[&quot;count&quot;]) }
+                else if o.is_empty() { &quot;No skill fits these words.\n&quot;.into() } else { &quot;\nCall one with: fenvyr NAME \&quot;what you want\&quot;\n&quot;.to_string() };
+// … 43 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L123-L225">engine/src/main.rs, lines 123 to 225</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-main.html">engine/src/main.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-main-run.html">← run in engine/src/main.rs</a></span><span>673</span><span><a rel="next" href="../source/engine-model-installed.html">installed in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-main-run.html">← run in engine/src/main.rs</a></span><span>851</span><span><a rel="next" href="../source/engine-model-installed.html">installed in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

@@ -24,9 +24,9 @@
 <h1>pick in engine/src/create.rs</h1>
 <h2>Signature</h2><pre><code>fn pick(list: &amp;str) -&gt; Option&lt;String&gt;</code></pre><h2>Source</h2><pre><code>fn pick(list: &amp;str) -&gt; Option&lt;String&gt; {
     list.lines().filter_map(|l| l.trim().split_once(&#x27;\t&#x27;)).find(|(_, n)| [&quot;NVIDIA&quot;, &quot;GeForce&quot;, &quot;Radeon RX&quot;, &quot;Radeon Pro&quot;, &quot;Arc(TM)&quot;].iter().any(|k| n.contains(k))).map(|(d, _)| d.to_string())
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L206-L208">engine/src/create.rs, lines 206 to 208</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L213-L215">engine/src/create.rs, lines 213 to 215</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-backend.html">← backend in engine/src/create.rs</a></span><span>551</span><span><a rel="next" href="../source/engine-create-ffmpeg.html">ffmpeg in engine/src/create.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-backend.html">← backend in engine/src/create.rs</a></span><span>729</span><span><a rel="next" href="../source/engine-create-ffmpeg.html">ffmpeg in engine/src/create.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

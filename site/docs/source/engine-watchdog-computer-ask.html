@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ask in engine/src/watchdog/computer.rs | Fenvyr</title>
+<meta name="description" content="ask in engine/src/watchdog/computer.rs. Runs a small tool of the system and returns what it prints.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ask.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="ask in engine/src/watchdog/computer.rs | Fenvyr">
+<meta property="og:description" content="ask in engine/src/watchdog/computer.rs. Runs a small tool of the system and returns what it prints.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ask.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ask in engine/src/watchdog/computer.rs", "description": "ask in engine/src/watchdog/computer.rs. Runs a small tool of the system and returns what it prints.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ask.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "ask in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ask.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>ask in engine/src/watchdog/computer.rs</h1>
+<p>Runs a small tool of the system and returns what it prints.</p><h2>Signature</h2><pre><code>fn ask(exe: &amp;Path, args: &amp;[&amp;str]) -&gt; Option&lt;String&gt;</code></pre><h2>Source</h2><pre><code>fn ask(exe: &amp;Path, args: &amp;[&amp;str]) -&gt; Option&lt;String&gt; {
+    let mut c = Command::new(exe);
+    c.args(args).stdin(Stdio::null()).stderr(Stdio::null());
+    helper(&amp;mut c);
+    c.output().ok().filter(|o| o.status.success()).map(|o| String::from_utf8_lossy(&amp;o.stdout).into_owned())
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L13-L18">engine/src/watchdog/computer.rs, lines 13 to 18</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-secrets-hide.html">← hide in…</a></span><span>950</span><span><a rel="next" href="../source/engine-watchdog-computer-graphics.html">graphics in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

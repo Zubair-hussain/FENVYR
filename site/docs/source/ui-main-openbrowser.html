@@ -34,17 +34,10 @@
 			}
 		}
 	}
-	name, args := &quot;xdg-open&quot;, []string{url}
-	switch runtime.GOOS {
-	case &quot;windows&quot;:
-		name, args = &quot;rundll32&quot;, []string{&quot;url.dll,FileProtocolHandler&quot;, url}
-	case &quot;darwin&quot;:
-		name = &quot;open&quot;
-	}
-	_ = exec.Command(name, args...).Start()
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L111-L131">ui/main.go, lines 111 to 131</a></p>
+	openPage(url)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L175-L188">ui/main.go, lines 175 to 188</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-main.html">ui/main.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-main-run.html">← run in ui/main.go</a></span><span>827</span><span><a rel="next" href="../source/engine-audit.html">engine/src/audit.rs: source of… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-main-updatenow.html">← updateNow in ui/main.go</a></span><span>1315</span><span><a rel="next" href="../source/ui-main-openpage.html">openPage in ui/main.go →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

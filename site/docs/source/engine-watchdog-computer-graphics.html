@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>graphics in engine/src/watchdog/computer.rs | Fenvyr</title>
+<meta name="description" content="graphics in engine/src/watchdog/computer.rs. Load and temperature of the busiest graphics card. NVIDIA&#x27;s tool is asked again each time: some drivers answer only…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-graphics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="graphics in engine/src/watchdog/computer.rs | Fenvyr">
+<meta property="og:description" content="graphics in engine/src/watchdog/computer.rs. Load and temperature of the busiest graphics card. NVIDIA&#x27;s tool is asked again each time: some drivers answer only…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-graphics.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "graphics in engine/src/watchdog/computer.rs", "description": "graphics in engine/src/watchdog/computer.rs. Load and temperature of the busiest graphics card. NVIDIA's tool is asked again each time: some drivers answer only…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-graphics.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "graphics in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-graphics.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>graphics in engine/src/watchdog/computer.rs</h1>
+<p>Load and temperature of the busiest graphics card. NVIDIA&#x27;s tool is asked again each time: some drivers answer only the first question of a run that repeats itself.</p><h2>Signature</h2><pre><code>pub fn graphics() -&gt; (Option&lt;u32&gt;, Option&lt;u32&gt;)</code></pre><h2>Source</h2><pre><code>pub fn graphics() -&gt; (Option&lt;u32&gt;, Option&lt;u32&gt;) {
+    static NVIDIA: LazyLock&lt;Option&lt;PathBuf&gt;&gt; = LazyLock::new(|| which(&quot;nvidia-smi&quot;));
+    let nvidia = NVIDIA.as_ref().and_then(|exe| ask(exe, &amp;[&quot;--query-gpu=utilization.gpu,temperature.gpu&quot;, &quot;--format=csv,noheader,nounits&quot;])).map(|t| nvidia(&amp;t));
+    nvidia.filter(|g| g.0.is_some() || g.1.is_some()).unwrap_or_else(other_graphics)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L23-L27">engine/src/watchdog/computer.rs, lines 23 to 27</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-ask.html">← ask in…</a></span><span>951</span><span><a rel="next" href="../source/engine-watchdog-computer-nvidia.html">nvidia in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

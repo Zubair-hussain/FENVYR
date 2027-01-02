@@ -31,9 +31,9 @@
         let named = text.split(|c: char| !(c.is_alphanumeric() || c == &#x27;_&#x27;)).filter(|w| w.len() &gt; 3 &amp;&amp; (w.contains(&#x27;_&#x27;) || w.chars().skip(1).any(|c| c.is_uppercase()))).any(|w| ix.symbol(w, 1).first().is_some_and(|(s, _)| s.name == w));
         let file = text.split_whitespace().map(|w| w.trim_matches(|c: char| !c.is_alphanumeric())).any(|w| w.contains(&#x27;.&#x27;) &amp;&amp; ix.files.iter().any(|f| f.path == w || f.path.ends_with(&amp;format!(&quot;/{w}&quot;))));
         if named || file { &quot;ask&quot; } else { &quot;chat&quot; }
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L176-L185">engine/src/serve.rs, lines 176 to 185</a></p>
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L240-L249">engine/src/serve.rs, lines 240 to 249</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-plugin.html">← plugin in engine/src/serve.rs</a></span><span>714</span><span><a rel="next" href="../source/engine-serve-chat.html">chat in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-skill.html">← skill in engine/src/serve.rs</a></span><span>902</span><span><a rel="next" href="../source/engine-serve-chat.html">chat in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

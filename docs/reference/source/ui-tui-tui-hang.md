@@ -20,7 +20,7 @@ func hang(mark, text string, width int) string {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 180 to 184](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L180-L184)
+[ui/internal/tui/tui.go, lines 235 to 239](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L235-L239)
 
 ## See also
 

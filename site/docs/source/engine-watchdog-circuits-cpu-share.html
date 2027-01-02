@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>share in engine/src/watchdog/circuits/cpu.rs | Fenvyr</title>
+<meta name="description" content="share in engine/src/watchdog/circuits/cpu.rs. The share Fenvyr and its programs may use now: what the others leave below the limit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu-share.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="share in engine/src/watchdog/circuits/cpu.rs | Fenvyr">
+<meta property="og:description" content="share in engine/src/watchdog/circuits/cpu.rs. The share Fenvyr and its programs may use now: what the others leave below the limit.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu-share.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "share in engine/src/watchdog/circuits/cpu.rs", "description": "share in engine/src/watchdog/circuits/cpu.rs. The share Fenvyr and its programs may use now: what the others leave below the limit.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu-share.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "share in engine/src/watchdog/circuits/cpu.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu-share.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>share in engine/src/watchdog/circuits/cpu.rs</h1>
+<p>The share Fenvyr and its programs may use now: what the others leave below the limit.</p><h2>Signature</h2><pre><code>pub fn share(limit: u32, others: u32, hot: bool) -&gt; u32</code></pre><h2>Source</h2><pre><code>pub fn share(limit: u32, others: u32, hot: bool) -&gt; u32 {
+    let limit = if hot { limit / 2 } else { limit };
+    limit.saturating_sub(others).clamp(LEAST.min(limit), limit)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/cpu.rs">engine/src/watchdog/circuits/cpu.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/cpu.rs#L17-L20">engine/src/watchdog/circuits/cpu.rs, lines 17 to 20</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-circuits-cpu.html">engine/src/watchdog/circuits/cpu.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-cpu-judge.html">← judge in…</a></span><span>927</span><span><a rel="next" href="../source/engine-watchdog-circuits-disk-judge.html">judge in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

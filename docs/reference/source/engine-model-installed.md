@@ -26,8 +26,9 @@ pub fn installed() -> Vec<ModelFile> {
 
 - [engine/src/model.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
+- [ui/internal/update/update.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go)
 
-[engine/src/model.rs, lines 18 to 24](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L18-L24)
+[engine/src/model.rs, lines 21 to 27](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L21-L27)
 
 ## See also
 

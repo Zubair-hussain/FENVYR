@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestGitHub in ui/internal/connect/places_test.go | Fenvyr</title>
+<meta name="description" content="TestGitHub in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testgithub.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestGitHub in ui/internal/connect/places_test.go | Fenvyr">
+<meta property="og:description" content="TestGitHub in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testgithub.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestGitHub in ui/internal/connect/places_test.go", "description": "TestGitHub in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testgithub.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestGitHub in ui/internal/connect/places_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testgithub.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestGitHub in ui/internal/connect/places_test.go</h1>
+<h2>Signature</h2><pre><code>func TestGitHub(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestGitHub(t *testing.T) {
+	item := `{&quot;number&quot;:12,&quot;title&quot;:&quot;Cart [beta] fails&quot;,&quot;state&quot;:&quot;open&quot;,&quot;body&quot;:&quot;It adds twice.&quot;,&quot;comments&quot;:130,&quot;html_url&quot;:&quot;https://github.com/a/shop/pull/12&quot;,&quot;created_at&quot;:&quot;2026-12-01T10:00:00Z&quot;,&quot;updated_at&quot;:&quot;2026-12-05T10:00:00Z&quot;,&quot;user&quot;:{&quot;login&quot;:&quot;mia&quot;},&quot;labels&quot;:[{&quot;name&quot;:&quot;bug&quot;}],&quot;pull_request&quot;:{&quot;merged_at&quot;:null}}`
+	issue := strings.NewReplacer(`,&quot;pull_request&quot;:{&quot;merged_at&quot;:null}`, &quot;&quot;, &quot;pull/12&quot;, &quot;issues/12&quot;, `{&quot;login&quot;:&quot;mia&quot;}`, &quot;null&quot;).Replace(item)
+	var asked []string
+	h, _, _ := services(t, map[string]http.HandlerFunc{
+		&quot;GET /github/search/issues&quot;: func(w http.ResponseWriter, r *http.Request) {
+			asked = append(asked, r.URL.Query().Get(&quot;q&quot;))
+			say(`{&quot;items&quot;:[`+item+`]}`)(w, r)
+		},
+		&quot;GET /github/repos/a/shop/issues&quot;:             with(t, map[string]string{&quot;state&quot;: &quot;open&quot;}, say(`[`+item+`,`+issue+`]`)),
+		&quot;GET /github/repos/a/shop/issues/12&quot;:          with(t, nil, say(item)),
+		&quot;GET /github/repos/a/shop/pulls/12/files&quot;:     with(t, nil, say(`[{&quot;filename&quot;:&quot;cart.go&quot;,&quot;status&quot;:&quot;modified&quot;,&quot;additions&quot;:3,&quot;deletions&quot;:1}]`)),
+		&quot;GET /github/repos/a/shop/issues/12/comments&quot;: with(t, map[string]string{&quot;page&quot;: &quot;2&quot;}, say(`[{&quot;body&quot;:&quot;Seen too.&quot;,&quot;created_at&quot;:&quot;2026-12-02T10:00:00Z&quot;,&quot;user&quot;:{&quot;login&quot;:&quot;ben&quot;}}]`)),
+	})
+	t.Setenv(&quot;GITHUB_TOKEN&quot;, &quot;k&quot;)
+	for _, q := range []string{&quot;&quot;, &quot;login bug&quot;, &quot;repo:a/shop login&quot;} {
+		if _, _, err := run(h, &quot;github&quot;, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := &quot;is:open involves:@me is:pull-request|is:open involves:@me is:issue|login bug involves:@me is:pull-request|login bug involves:@me is:issue|repo:a/shop login is:pull-request|repo:a/shop login is:issue&quot;
+	if got := strings.Join(asked, &quot;|&quot;); got != want {
+		t.Error(got)
+	}
+	r, _, err := run(h, &quot;github&quot;, &quot;a/shop&quot;)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pulls, issues, _ := strings.Cut(r.Answer, &quot;### Open issues&quot;)
+	holds(t, pulls, `[a/shop#12](https://github.com/a/shop/pull/12) Cart [beta] fails, by mia`)
+	holds(t, issues, &quot;https://github.com/a/shop/issues/12&quot;, &quot;a deleted account&quot;)
+	for _, q := range []string{&quot;a/shop#12&quot;, &quot;https://github.com/a/shop/pull/12/files&quot;} {
+		r, _, err = run(h, &quot;github&quot;, q)
+		if err != nil {
+			t.Fatal(q, err)
+		}
+		holds(t, r.Answer, &quot;It adds twice.&quot;, &quot;labels: bug&quot;, &quot;`cart.go`, modified, +3 -1&quot;, &quot;the last 1 of 130&quot;, &quot;**ben**, 2026-12-02&quot;, &quot;Seen too.&quot;)
+	}
+	if _, _, err = run(h, &quot;github&quot;, &quot;https://example.com/a/shop&quot;); err == nil {
+		t.Error(&quot;another site was read&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/places_test.go#L55-L96">ui/internal/connect/places_test.go, lines 55 to 96</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-places-test.html">ui/internal/connect/places_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-places-test-testeachnewservicechecksitskey.html">← TestEachNewServiceChecksItsKey in…</a></span><span>1150</span><span><a rel="next" href="../source/ui-connect-places-test-testgitlab.html">TestGitLab in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

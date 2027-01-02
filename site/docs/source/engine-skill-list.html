@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>list in engine/src/skill.rs | Fenvyr</title>
+<meta name="description" content="list in engine/src/skill.rs. Without words: the repositories. With words: one repository, or the skills that fit.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-list.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="list in engine/src/skill.rs | Fenvyr">
+<meta property="og:description" content="list in engine/src/skill.rs. Without words: the repositories. With words: one repository, or the skills that fit.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-list.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "list in engine/src/skill.rs", "description": "list in engine/src/skill.rs. Without words: the repositories. With words: one repository, or the skills that fit.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-list.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "list in engine/src/skill.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-list.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>list in engine/src/skill.rs</h1>
+<p>Without words: the repositories. With words: one repository, or the skills that fit.</p><h2>Signature</h2><pre><code>pub fn list(text: &amp;str, all: bool) -&gt; Value</code></pre><h2>Source</h2><pre><code>pub fn list(text: &amp;str, all: bool) -&gt; Value {
+    if all { return json!({ &quot;skills&quot;: ALL.iter().flat_map(|r| r.skills.iter().map(|s| json!({ &quot;call&quot;: s.call, &quot;about&quot;: s.about }))).collect::&lt;Vec&lt;_&gt;&gt;() }); }
+    let want = text.trim().trim_start_matches(&#x27;/&#x27;).to_lowercase();
+    if want.is_empty() {
+        let repos: Vec&lt;Value&gt; = ALL.iter().map(|r| json!({ &quot;short&quot;: r.short, &quot;repo&quot;: r.repo, &quot;about&quot;: r.about, &quot;from&quot;: r.from, &quot;stars&quot;: r.stars, &quot;license&quot;: r.license, &quot;count&quot;: r.skills.len() })).collect();
+        return json!({ &quot;repos&quot;: repos, &quot;count&quot;: ALL.iter().map(|r| r.skills.len()).sum::&lt;usize&gt;() });
+    }
+    if let Some(r) = ALL.iter().find(|r| r.short == want || r.repo.to_lowercase() == want) {
+        return json!({ &quot;repo&quot;: r.repo, &quot;total&quot;: r.total, &quot;skills&quot;: r.skills.iter().map(|s| shown(r, s)).collect::&lt;Vec&lt;_&gt;&gt;() });
+    }
+    // A word in the name counts for more than one in the description.
+    let words: Vec&lt;&amp;str&gt; = want.split_whitespace().collect();
+    let mut hits: Vec&lt;(usize, Value)&gt; = ALL.iter().flat_map(|r| r.skills.iter().map(move |s| (r, s))).filter_map(|(r, s)| {
+        let about = s.about.to_lowercase();
+        let mut score = 0;
+        for w in &amp;words { score += if s.call.contains(w) { 3 } else if about.contains(w) { 1 } else { return None }; }
+        Some((score, shown(r, s)))
+    }).collect();
+    hits.sort_by(|a, b| b.0.cmp(&amp;a.0));
+    json!({ &quot;skills&quot;: hits.into_iter().take(40).map(|h| h.1).collect::&lt;Vec&lt;_&gt;&gt;() })
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs#L54-L74">engine/src/skill.rs, lines 54 to 74</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-skill.html">engine/src/skill.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-skill-shown.html">← shown in engine/src/skill.rs</a></span><span>918</span><span><a rel="next" href="../source/engine-skill-is-repo.html">is_repo in engine/src/skill.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

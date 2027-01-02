@@ -24,7 +24,7 @@
 <h1>MD5 or SHA-1 is broken in Kotlin</h1>
 <p>Rule X005 reads Kotlin files (.kt, .kts).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-327.html">CWE-327</a>.</p><h2>How to fix it</h2><p>Use SHA-256, or argon2 for passwords.</p><h2>Code the rule reports</h2><pre><code>hashlib.md5(x)</code></pre><h2>Code it accepts</h2><pre><code>hashlib.sha256(x)</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/x005-md5-or-sha-1-is-broken.html">Rule X005</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/x004-in-kotlin-kotlin.html">← Password written in the code in…</a></span><span>300</span><span><a rel="next" href="../audit/x006-in-kotlin-kotlin.html">Any website can call this API in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/x004-in-kotlin-kotlin.html">← Password written in the code in…</a></span><span>454</span><span><a rel="next" href="../audit/x006-in-kotlin-kotlin.html">Any website can call this API in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

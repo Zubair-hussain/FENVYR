@@ -35,7 +35,7 @@ func (m *Model) layout(bottom bool) {
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 - [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[ui/internal/tui/tui.go, lines 576 to 592](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L576-L592)
+[ui/internal/tui/tui.go, lines 682 to 698](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L682-L698)
 
 ## See also
 

@@ -24,9 +24,9 @@
 <h1>end_group in engine/src/proc.rs</h1>
 <h2>Signature</h2><pre><code>pub fn end_group(child: &amp;Child)</code></pre><h2>Source</h2><pre><code>pub fn end_group(child: &amp;Child) {
     let _ = Command::new(&quot;kill&quot;).args([&quot;-9&quot;, &quot;--&quot;, &amp;format!(&quot;-{}&quot;, child.id())]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status();
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs">engine/src/proc.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L82-L84">engine/src/proc.rs, lines 82 to 84</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs">engine/src/proc.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L106-L108">engine/src/proc.rs, lines 106 to 108</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-proc.html">engine/src/proc.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-proc-own-group.html">← own_group in engine/src/proc.rs</a></span><span>702</span><span><a rel="next" href="../source/engine-proc-own-group-2.html">own_group in engine/src/proc.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-proc-own-group.html">← own_group in engine/src/proc.rs</a></span><span>889</span><span><a rel="next" href="../source/engine-proc-own-group-2.html">own_group in engine/src/proc.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

@@ -23,7 +23,7 @@ func screen(t *testing.T, f *fake) *Model {
 
 - [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[ui/internal/tui/tui_test.go, lines 35 to 40](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L35-L40)
+[ui/internal/tui/tui_test.go, lines 37 to 42](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L37-L42)
 
 ## See also
 

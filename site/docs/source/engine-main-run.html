@@ -44,7 +44,15 @@
     let cmd = words.remove(0);
     let mut text = words.join(&quot; &quot;);
     if text == &quot;-&quot; { text.clear(); std::io::stdin().read_to_string(&amp;mut text)?; }
+    // Typed in, the key does not end up in the history of the terminal.
+    if cmd == &quot;cloud&quot; &amp;&amp; text.starts_with(&quot;connect &quot;) &amp;&amp; text.split_whitespace().count() == 2 {
+        note!(&quot;Key:&quot;);
+        let mut key = String::new();
+        std::io::stdin().read_line(&amp;mut key)?;
+        text = format!(&quot;{text} {}&quot;, key.trim());
+    }
     p.insert(&quot;text&quot;.into(), text.into());
+    watchdog::start();
     let mut engine = serve::Engine::new(&amp;root, Arc::new(AtomicBool::new(false)))?;
     if cmd == &quot;serve&quot; { return serve::serve(engine).map(|_| 0); }
 
@@ -65,9 +73,9 @@
         _ if r[&quot;as&quot;] == &quot;sightaud&quot; =&gt; p.get(&quot;fail_on&quot;).and_then(|s| s.as_str()).is_some_and(|s| r[&quot;findings&quot;].as_array().is_some_and(|a| a.iter().any(|f| audit::rank(f[&quot;severity&quot;].as_str().unwrap_or(&quot;&quot;)) &lt;= audit::rank(s)))) as i32,
         _ =&gt; 0,
     })
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L60-L103">engine/src/main.rs, lines 60 to 103</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L70-L121">engine/src/main.rs, lines 70 to 121</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-main.html">engine/src/main.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-main-main.html">← main in engine/src/main.rs</a></span><span>672</span><span><a rel="next" href="../source/engine-main-render.html">render in engine/src/main.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-main-main.html">← main in engine/src/main.rs</a></span><span>850</span><span><a rel="next" href="../source/engine-main-render.html">render in engine/src/main.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

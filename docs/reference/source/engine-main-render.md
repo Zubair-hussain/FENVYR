@@ -66,20 +66,21 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             if !r["removed_plugin"].is_null() { o += &format!("Removed {}\n", s(&r["removed_plugin"])); }
             for g in list(&r["plugins"]) { o += &format!("{:<4} {:<12} {}{}\n", if g["on"] == true { "on" } else { "off" }, s(&g["command"]), s(&g["about"]), if g["bundled"] == true { "  (comes with Fenvyr)" } else { "" }); }
         }
-        "explain" | "ask" | "chat" => {
-            if !streamed { o += &s(&r["answer"]); }
-            let src = list(&r["sources"]);
-            if !src.is_empty() { o += &format!("\n\nRead: {}\n", src.iter().map(s).collect::<Vec<_>>().join(", ")); }
-            o += "\n";
-// … 23 more lines
+        "skills" => {
+            for g in list(&r["repos"]) { o += &format!("{:<26} {:>3} skills  {}\n", s(&g["short"]), g["count"], s(&g["about"])); }
+            for k in list(&r["skills"]) { o += &format!("{:<34} {}\n", s(&k["call"]), s(&k["about"])); }
+            o += &if !r["repos"].is_null() { format!("\n{} skills. See those of one with: fenvyr skills NAME, or search: fenvyr skills landing page\n", r["count"]) }
+                else if o.is_empty() { "No skill fits these words.\n".into() } else { "\nCall one with: fenvyr NAME \"what you want\"\n".to_string() };
+// … 43 more lines
 ```
 
 ## Called from
 
 - [engine/src/main.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs)
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
+- [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[engine/src/main.rs, lines 105 to 187](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L105-L187)
+[engine/src/main.rs, lines 123 to 225](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L123-L225)
 
 ## See also
 

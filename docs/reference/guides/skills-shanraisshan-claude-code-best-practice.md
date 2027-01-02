@@ -1,0 +1,9 @@
+# shanraisshan/claude-code-best-practice
+
+[Documentation](../README.md) · Skills
+
+from vibe coding to agentic engineering - practice makes claude perfect. [The version Fenvyr uses](https://github.com/shanraisshan/claude-code-best-practice/tree/7e481724ddf2e0b3c0e2f028bbf96e5a08d77070).
+
+<table><tr><th>Call</th><th>What it does</th></tr><tr><td><code>/agent-browser</code></td><td>Browser automation CLI for AI agents. Use when the user needs to interact with websites, including…</td></tr><tr><td><code>/time-skill</code></td><td>Display the current time in Pakistan Standard Time (PKT, UTC+5). Use when the user asks for the current…</td></tr><tr><td><code>/weather-fetcher</code></td><td>Instructions for fetching current weather temperature data for Dubai, UAE from Open-Meteo API</td></tr><tr><td><code>/weather-svg-creator</code></td><td>Creates an SVG weather card showing the current temperature for Dubai. Writes the SVG to…</td></tr><tr><td><code>/presentation-structure</code></td><td>Knowledge about the presentation slide format, weight system, navigation, and section structure</td></tr><tr><td><code>/presentation-styling</code></td><td>Knowledge about CSS classes, component patterns, and syntax highlighting in the presentation</td></tr><tr><td><code>/vibe-to-agentic-framework</code></td><td>The conceptual framework behind the presentation — what &quot;Vibe Coding to Agentic Engineering&quot; means, why the…</td></tr><tr><td><code>/time-fetcher</code></td><td>Instructions for fetching current Dubai time via bash command</td></tr><tr><td><code>/time-svg-creator</code></td><td>Creates an SVG time card showing the current time for Dubai. Writes the SVG to…</td></tr></table>
+
+[Source of this page: docs/SKILLS.md](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/SKILLS.md)

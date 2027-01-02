@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>start in engine/src/model.rs (2) | Fenvyr</title>
+<meta name="description" content="start in engine/src/model.rs. start in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-start-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="start in engine/src/model.rs (2) | Fenvyr">
+<meta property="og:description" content="start in engine/src/model.rs. start in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-start-2.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "start in engine/src/model.rs", "description": "start in engine/src/model.rs. start in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-start-2.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "start in engine/src/model.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-start-2.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>start in engine/src/model.rs</h1>
+<h2>Signature</h2><pre><code>fn start(file: &amp;ModelFile, progress: &amp;dyn Fn(&amp;str)) -&gt; Result&lt;Server&gt;</code></pre><h2>Source</h2><pre><code>    fn start(file: &amp;ModelFile, progress: &amp;dyn Fn(&amp;str)) -&gt; Result&lt;Server&gt; {
+        let exe = which(&quot;llama-server&quot;).with_context(|| format!(&quot;llama-server is missing. Run {} once (see docs/INSTALL.md)&quot;, crate::proc::SETUP))?;
+        let gpu = std::env::var(&quot;FENVYR_GPU_LAYERS&quot;).unwrap_or_else(|_| &quot;99&quot;.into());
+        progress(&amp;format!(&quot;loading {}&quot;, file.name));
+        match Self::launch(&amp;exe, file, &amp;gpu) {
+            Ok(m) =&gt; Ok(m),
+            // A graphics card that is too small or has an old driver fails here.
+            Err(e) if gpu != &quot;0&quot; &amp;&amp; !e.to_string().starts_with(&quot;the watchdog&quot;) =&gt; { progress(&quot;the graphics card could not load it, using the processor&quot;); Self::launch(&amp;exe, file, &quot;0&quot;) }
+            Err(e) =&gt; Err(e),
+        }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/limits.rs">engine/src/watchdog/limits.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go">ui/internal/browser/browser.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L74-L84">engine/src/model.rs, lines 74 to 84</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-chat-with.html">← chat_with in engine/src/model.rs</a></span><span>859</span><span><a rel="next" href="../source/engine-model-launch.html">launch in engine/src/model.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

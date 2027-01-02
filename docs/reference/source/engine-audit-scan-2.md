@@ -17,7 +17,7 @@ fn scan(src: &str, lang: Lang, path: &str) -> (Vec<Finding>, usize)
     }
 ```
 
-[engine/src/audit.rs, lines 134 to 137](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L134-L137)
+[engine/src/audit.rs, lines 159 to 162](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L159-L162)
 
 ## See also
 

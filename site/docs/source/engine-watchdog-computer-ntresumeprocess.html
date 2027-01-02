@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NtResumeProcess in engine/src/watchdog/computer.rs | Fenvyr</title>
+<meta name="description" content="NtResumeProcess in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ntresumeprocess.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="NtResumeProcess in engine/src/watchdog/computer.rs | Fenvyr">
+<meta property="og:description" content="NtResumeProcess in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ntresumeprocess.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "NtResumeProcess in engine/src/watchdog/computer.rs", "description": "NtResumeProcess in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ntresumeprocess.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "NtResumeProcess in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ntresumeprocess.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>NtResumeProcess in engine/src/watchdog/computer.rs</h1>
+<h2>Signature</h2><pre><code>fn NtResumeProcess(process: HANDLE) -&gt; i32;</code></pre><h2>Source</h2><pre><code>        fn NtResumeProcess(process: HANDLE) -&gt; i32;
+    }
+
+    struct Owned(HANDLE);
+    unsafe impl Send for Owned {}
+    unsafe impl Sync for Owned {}
+    impl Drop for Owned { fn drop(&amp;mut self) { unsafe { CloseHandle(self.0); } } }
+
+    /// A program of ours. The handle stays valid, so its number is never mistaken
+    /// for a newer program&#x27;s.
+    pub struct Program { pid: u32, handle: Option&lt;Owned&gt; }
+    impl Program {
+        pub fn new(pid: u32, _group: bool) -&gt; Program {
+            let h = unsafe { OpenProcess(PROCESS_SUSPEND_RESUME | PROCESS_TERMINATE, 0, pid) };
+            Program { pid, handle: (!h.is_null()).then_some(Owned(h)) }
+        }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L71-L86">engine/src/watchdog/computer.rs, lines 71 to 86</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-ntsuspendprocess.html">← NtSuspendProcess in…</a></span><span>957</span><span><a rel="next" href="../source/engine-watchdog-computer-new-2.html">new in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

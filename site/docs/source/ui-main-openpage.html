@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openPage in ui/main.go | Fenvyr</title>
+<meta name="description" content="openPage in ui/main.go. openPage shows a page in the browser the user normally uses.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openpage.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="openPage in ui/main.go | Fenvyr">
+<meta property="og:description" content="openPage in ui/main.go. openPage shows a page in the browser the user normally uses.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openpage.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "openPage in ui/main.go", "description": "openPage in ui/main.go. openPage shows a page in the browser the user normally uses.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openpage.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "openPage in ui/main.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openpage.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>openPage in ui/main.go</h1>
+<p>openPage shows a page in the browser the user normally uses.</p><h2>Signature</h2><pre><code>func openPage(url string)</code></pre><h2>Source</h2><pre><code>func openPage(url string) {
+	name, args := &quot;xdg-open&quot;, []string{url}
+	switch runtime.GOOS {
+	case &quot;windows&quot;:
+		name, args = &quot;rundll32&quot;, []string{&quot;url.dll,FileProtocolHandler&quot;, url}
+	case &quot;darwin&quot;:
+		name = &quot;open&quot;
+	}
+	_ = exec.Command(name, args...).Start()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L191-L200">ui/main.go, lines 191 to 200</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-main.html">ui/main.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-main-openbrowser.html">← openBrowser in ui/main.go</a></span><span>1316</span><span><a rel="next" href="../source/engine-audit.html">engine/src/audit.rs: source of… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

@@ -26,7 +26,7 @@ fn chat(&mut self, p: &Value, text: &str, emit: Emit) -> Result<Value>
     }
 ```
 
-[engine/src/serve.rs, lines 187 to 199](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L187-L199)
+[engine/src/serve.rs, lines 251 to 263](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L251-L263)
 
 ## See also
 

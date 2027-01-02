@@ -24,10 +24,10 @@
 <h1>New in ui/internal/webapp/webapp.go</h1>
 <h2>Signature</h2><pre><code>func New(e Engine, root string, start func(string) (Engine, error)) *App</code></pre><h2>Source</h2><pre><code>func New(e Engine, root string, start func(string) (Engine, error)) *App {
 	remember(root)
-	return &amp;App{engine: e, root: root, start: start}
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L43-L46">ui/internal/webapp/webapp.go, lines 43 to 46</a></p>
+	return &amp;App{engine: e, root: root, start: start, web: browser.Browser{Profile: filepath.Join(dataDir(), &quot;browser&quot;)}, again: make(chan struct{}, 1)}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L52-L55">ui/internal/webapp/webapp.go, lines 52 to 55</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp.html">ui/internal/webapp/webapp.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-store-creations.html">← creations in…</a></span><span>801</span><span><a rel="next" href="../source/ui-webapp-webapp-now.html">now in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-store-creations.html">← creations in…</a></span><span>1282</span><span><a rel="next" href="../source/ui-webapp-webapp-now.html">now in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

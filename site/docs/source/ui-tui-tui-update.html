@@ -63,28 +63,28 @@
 	case trustMsg:
 		m.trusted = bool(msg)
 		return m, nil
-	case pluginsMsg:
-		m.plugins = msg
-		return m, nil
-	case resultMsg:
-		stick := m.view.AtBottom()
-		if m.stream.Len() &gt; 0 {
-			m.say(clean(m.stream.String()))
-			m.stream.Reset()
+	case lookMsg:
+		return m, m.findUpdate
+	case newerMsg:
+		s := update.State(msg)
+		if s.Newer &amp;&amp; s.Latest != m.newer.Latest {
+			m.log = append(m.log, title.Render(&quot;Fenvyr &quot;+s.Latest+&quot; is ready. Type /update to install it.&quot;))
+			m.layout(m.view.AtBottom())
 		}
-		switch {
-		case msg.err != nil &amp;&amp; msg.err.Error() == &quot;stopped&quot;:
-			m.log = append(m.log, hang(dim.Render(&quot;  ⎿  &quot;), red.Render(&quot;Stopped. What should I do instead?&quot;), m.w))
-		case msg.err != nil:
-			name := names[msg.method]
-			if name == &quot;&quot; {
-				name = &quot;Answer&quot;
-			}
-			m.did(false, name, m.asked, red.Render(&quot;Error: &quot;+clean(msg.err.Error())))
-		default:
-// … 77 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/record_test.go">ui/internal/tui/record_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L232-L368">ui/internal/tui/tui.go, lines 232 to 368</a></p>
+		m.newer = s
+		return m, tea.Tick(30*time.Minute, func(time.Time) tea.Msg { return lookMsg{} })
+	case updatedMsg:
+		m.busy = &quot;&quot;
+		if msg.err != nil {
+			m.did(false, &quot;Update&quot;, &quot;&quot;, red.Render(clean(msg.err.Error())))
+			m.layout(true)
+			return m, nil
+		}
+		m.again = true
+		return m, tea.Quit
+// … 99 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/record_test.go">ui/internal/tui/record_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L288-L446">ui/internal/tui/tui.go, lines 288 to 446</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-call.html">← call in ui/internal/tui/tui.go</a></span><span>765</span><span><a rel="next" href="../source/ui-tui-tui-key.html">key in ui/internal/tui/tui.go →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-call.html">← call in ui/internal/tui/tui.go</a></span><span>1205</span><span><a rel="next" href="../source/ui-tui-tui-key.html">key in ui/internal/tui/tui.go →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

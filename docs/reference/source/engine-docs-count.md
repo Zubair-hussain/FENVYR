@@ -30,6 +30,8 @@ fn count(low: &str, term: &str) -> usize {
 - [engine/src/main.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs)
 - [engine/src/plugin.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
+- [engine/src/skill.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs)
+- [engine/src/watchdog/circuits/secrets.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/secrets.rs)
 
 [engine/src/docs.rs, lines 129 to 132](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs#L129-L132)
 

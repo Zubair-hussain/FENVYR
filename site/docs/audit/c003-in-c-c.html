@@ -24,7 +24,7 @@
 <h1>Format string comes from a variable in C</h1>
 <p>Rule C003 reads C files (.c, .h).</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-134.html">CWE-134</a>.</p><h2>How to fix it</h2><p>Pass the text as an argument: printf(&quot;%s&quot;, text).</p><h2>Code the rule reports</h2><pre><code>printf(msg);</code></pre><h2>Code it accepts</h2><pre><code>printf(&quot;%s&quot;, msg);</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on high</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/c003-format-string-comes-from-a-variable.html">Rule C003</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c002-in-c-c.html">← Copy with no size limit in C</a></span><span>188</span><span><a rel="next" href="../audit/c004-in-c-c.html">Runs a shell command in C →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c002-in-c-c.html">← Copy with no size limit in C</a></span><span>342</span><span><a rel="next" href="../audit/c004-in-c-c.html">Runs a shell command in C →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

@@ -23,7 +23,7 @@ func TestOnlyPicturesCanBeAdded(t *testing.T) {
 }
 ```
 
-[ui/internal/webapp/webapp_test.go, lines 208 to 217](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L208-L217)
+[ui/internal/webapp/webapp_test.go, lines 214 to 223](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L214-L223)
 
 ## See also
 

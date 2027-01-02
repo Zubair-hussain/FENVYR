@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>status in engine/src/cloud.rs | Fenvyr</title>
+<meta name="description" content="status in engine/src/cloud.rs. curl ends with the status and the time it took to get a safe connection. Without one, nothing was sent.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-status.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="status in engine/src/cloud.rs | Fenvyr">
+<meta property="og:description" content="status in engine/src/cloud.rs. curl ends with the status and the time it took to get a safe connection. Without one, nothing was sent.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-status.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "status in engine/src/cloud.rs", "description": "status in engine/src/cloud.rs. curl ends with the status and the time it took to get a safe connection. Without one, nothing was sent.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-status.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "status in engine/src/cloud.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-status.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>status in engine/src/cloud.rs</h1>
+<p>curl ends with the status and the time it took to get a safe connection. Without one, nothing was sent.</p><h2>Signature</h2><pre><code>fn status(last: &amp;str) -&gt; &amp;str</code></pre><h2>Source</h2><pre><code>fn status(last: &amp;str) -&gt; &amp;str {
+    match last.split_once(&#x27; &#x27;) { Some((&quot;000&quot;, t)) if t.trim().parse() == Ok(0.0) =&gt; &quot;unreached&quot;, Some((s, _)) =&gt; s, None =&gt; last }
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs">engine/src/proc.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs#L195-L197">engine/src/cloud.rs, lines 195 to 197</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-cloud.html">engine/src/cloud.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-cloud-answer.html">← answer in engine/src/cloud.rs</a></span><span>703</span><span><a rel="next" href="../source/engine-cloud-failed.html">failed in engine/src/cloud.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

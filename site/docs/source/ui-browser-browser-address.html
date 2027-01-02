@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Address in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="Address in ui/internal/browser/browser.go. Address turns what was typed into an address. Only web pages can be opened, so the page cannot be used to read files on…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-address.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Address in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="Address in ui/internal/browser/browser.go. Address turns what was typed into an address. Only web pages can be opened, so the page cannot be used to read files on…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-address.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Address in ui/internal/browser/browser.go", "description": "Address in ui/internal/browser/browser.go. Address turns what was typed into an address. Only web pages can be opened, so the page cannot be used to read files on…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-address.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Address in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-address.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Address in ui/internal/browser/browser.go</h1>
+<p>Address turns what was typed into an address. Only web pages can be opened, so the page cannot be used to read files on this computer.</p><h2>Signature</h2><pre><code>func Address(typed string) (string, error)</code></pre><h2>Source</h2><pre><code>func Address(typed string) (string, error) {
+	t := strings.TrimSpace(typed)
+	if t == &quot;&quot; {
+		return &quot;&quot;, errors.New(&quot;write an address, or words to search for&quot;)
+	}
+	low := strings.ToLower(t)
+	if !strings.Contains(low, &quot;://&quot;) {
+		host, _, _ := strings.Cut(low, &quot;/&quot;)
+		name, port, hasPort := strings.Cut(host, &quot;:&quot;)
+		_, notPort := strconv.Atoi(port)
+		switch {
+		case strings.ContainsAny(t, &quot; \t&quot;) || hasPort &amp;&amp; notPort != nil &amp;&amp; port != &quot;&quot;:
+			if hasPort &amp;&amp; !strings.ContainsAny(t, &quot; \t&quot;) {
+				return &quot;&quot;, errors.New(&quot;only web pages can be opened&quot;)
+			}
+			return &quot;https://duckduckgo.com/?q=&quot; + url.QueryEscape(t), nil
+		case name == &quot;localhost&quot; || name == &quot;127.0.0.1&quot;:
+			t = &quot;http://&quot; + t
+		case strings.Contains(name, &quot;.&quot;):
+			t = &quot;https://&quot; + t
+		default:
+			return &quot;https://duckduckgo.com/?q=&quot; + url.QueryEscape(t), nil
+		}
+	}
+	u, err := url.Parse(t)
+	if err != nil || (u.Scheme != &quot;http&quot; &amp;&amp; u.Scheme != &quot;https&quot;) || u.Host == &quot;&quot; {
+		return &quot;&quot;, errors.New(&quot;only web pages can be opened&quot;)
+	}
+	return u.String(), nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go">ui/internal/browser/browser.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser_test.go">ui/internal/browser/browser_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L90-L119">ui/internal/browser/browser.go, lines 90 to 119</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-find.html">← Find in…</a></span><span>1038</span><span><a rel="next" href="../source/ui-browser-browser-start.html">start in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

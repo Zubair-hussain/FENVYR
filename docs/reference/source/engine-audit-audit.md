@@ -29,7 +29,7 @@ pub fn audit(rules: &[Rule], root: &Path, ix: &Index, under: Option<&str>, inclu
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/audit.rs, lines 97 to 108](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L97-L108)
+[engine/src/audit.rs, lines 122 to 133](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L122-L133)
 
 ## See also
 

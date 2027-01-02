@@ -17,7 +17,7 @@ func send(w http.ResponseWriter, v any) {
 }
 ```
 
-[ui/internal/webapp/webapp.go, lines 101 to 104](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L101-L104)
+[ui/internal/webapp/webapp.go, lines 114 to 117](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L114-L117)
 
 ## See also
 

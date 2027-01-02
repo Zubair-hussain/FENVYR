@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>notionPage in ui/internal/connect/notion.go | Fenvyr</title>
+<meta name="description" content="notionPage in ui/internal/connect/notion.go. notionPage finds the page in a link. The ID stands at the end of the path, or in p when the page is open on top of…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionpage.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="notionPage in ui/internal/connect/notion.go | Fenvyr">
+<meta property="og:description" content="notionPage in ui/internal/connect/notion.go. notionPage finds the page in a link. The ID stands at the end of the path, or in p when the page is open on top of…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionpage.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "notionPage in ui/internal/connect/notion.go", "description": "notionPage in ui/internal/connect/notion.go. notionPage finds the page in a link. The ID stands at the end of the path, or in p when the page is open on top of…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionpage.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "notionPage in ui/internal/connect/notion.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionpage.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>notionPage in ui/internal/connect/notion.go</h1>
+<p>notionPage finds the page in a link. The ID stands at the end of the path, or in p when the page is open on top of another.</p><h2>Signature</h2><pre><code>func notionPage(text string) (string, bool)</code></pre><h2>Source</h2><pre><code>func notionPage(text string) (string, bool) {
+	u, err := url.Parse(text)
+	if err != nil {
+		return &quot;&quot;, false
+	}
+	if p := notionID.FindString(u.Query().Get(&quot;p&quot;)); p != &quot;&quot; {
+		return p, true
+	}
+	p := notionID.FindString(strings.TrimRight(u.Path, &quot;/&quot;))
+	return p, p != &quot;&quot;
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go">ui/internal/connect/notion.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go#L36-L46">ui/internal/connect/notion.go, lines 36 to 46</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-notion.html">ui/internal/connect/notion.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-notion-notionhead.html">← notionHead in…</a></span><span>1145</span><span><a rel="next" href="../source/ui-connect-notion-usenotion.html">useNotion in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

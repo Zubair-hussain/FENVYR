@@ -14,7 +14,7 @@ fn dir() -> PathBuf
 fn dir() -> PathBuf { app_dir().join("plugins") }
 ```
 
-[engine/src/plugin.rs, lines 45 to 45](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L45-L45)
+[engine/src/plugin.rs, lines 62 to 62](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L62-L62)
 
 ## See also
 

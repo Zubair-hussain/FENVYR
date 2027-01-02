@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestSlack in ui/internal/connect/places_test.go | Fenvyr</title>
+<meta name="description" content="TestSlack in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testslack.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestSlack in ui/internal/connect/places_test.go | Fenvyr">
+<meta property="og:description" content="TestSlack in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testslack.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestSlack in ui/internal/connect/places_test.go", "description": "TestSlack in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testslack.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestSlack in ui/internal/connect/places_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testslack.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestSlack in ui/internal/connect/places_test.go</h1>
+<h2>Signature</h2><pre><code>func TestSlack(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestSlack(t *testing.T) {
+	looked := 0
+	h, _, _ := services(t, map[string]http.HandlerFunc{
+		&quot;GET /slack/conversations.list&quot;: func(w http.ResponseWriter, r *http.Request) {
+			if r.URL.Query().Get(&quot;cursor&quot;) == &quot;&quot; {
+				say(`{&quot;ok&quot;:true,&quot;channels&quot;:[{&quot;id&quot;:&quot;C1&quot;,&quot;name&quot;:&quot;random&quot;,&quot;is_member&quot;:true}],&quot;response_metadata&quot;:{&quot;next_cursor&quot;:&quot;two=&quot;}}`)(w, r)
+				return
+			}
+			with(t, map[string]string{&quot;cursor&quot;: &quot;two=&quot;}, say(`{&quot;ok&quot;:true,&quot;channels&quot;:[{&quot;id&quot;:&quot;C2&quot;,&quot;name&quot;:&quot;bakers&quot;,&quot;is_member&quot;:true,&quot;is_private&quot;:true,&quot;topic&quot;:{&quot;value&quot;:&quot;Bread &amp;amp; rolls&quot;}},{&quot;id&quot;:&quot;C3&quot;,&quot;name&quot;:&quot;other&quot;}]}`))(w, r)
+		},
+		&quot;GET /slack/conversations.history&quot;: with(t, map[string]string{&quot;channel&quot;: &quot;C2&quot;}, say(`{&quot;ok&quot;:true,&quot;messages&quot;:[
+			{&quot;user&quot;:&quot;U1&quot;,&quot;text&quot;:&quot;See &lt;https://example.com/a|the plan&gt;, &lt;@U2&gt; in &lt;#C1|random&gt; &amp;lt;now&amp;gt; &lt;!here&gt;&quot;,&quot;ts&quot;:&quot;1796119200.000100&quot;,&quot;reply_count&quot;:2},
+			{&quot;subtype&quot;:&quot;channel_join&quot;,&quot;user&quot;:&quot;U2&quot;,&quot;text&quot;:&quot;joined&quot;,&quot;ts&quot;:&quot;1796119100.0&quot;},
+			{&quot;user&quot;:&quot;U1&quot;,&quot;text&quot;:&quot;Good morning&quot;,&quot;ts&quot;:&quot;1796119000.0&quot;}]}`)),
+		&quot;GET /slack/users.info&quot;: func(w http.ResponseWriter, r *http.Request) {
+			looked++
+			if r.URL.Query().Get(&quot;user&quot;) == &quot;U1&quot; {
+				say(`{&quot;ok&quot;:true,&quot;user&quot;:{&quot;name&quot;:&quot;mia&quot;,&quot;real_name&quot;:&quot;Mia B&quot;,&quot;profile&quot;:{&quot;display_name&quot;:&quot;&quot;}}}`)(w, r)
+				return
+			}
+			say(`{&quot;ok&quot;:false,&quot;error&quot;:&quot;user_not_found&quot;}`)(w, r)
+		},
+	})
+	t.Setenv(&quot;SLACK_TOKEN&quot;, &quot;k&quot;)
+	r, _, err := run(h, &quot;slack&quot;, &quot;&quot;)
+	if err != nil || strings.Contains(r.Answer, &quot;other&quot;) {
+		t.Error(err, r.Answer)
+	}
+	holds(t, r.Answer, &quot;#bakers, private: Bread &amp; rolls\n- #random&quot;)
+	for _, q := range []string{&quot;#Bakers&quot;, &quot;https://team.slack.com/archives/C2/p1796119200000100&quot;} {
+		looked = 0
+		r, _, err = run(h, &quot;slack&quot;, q)
+		if err != nil {
+			t.Fatal(q, err)
+		}
+		holds(t, r.Answer, &quot;**Mia B**&quot;, &quot;[the plan](https://example.com/a), @U2 in #random &lt;now&gt; @here&quot;, &quot;Replies: 2&quot;)
+		if looked != 2 || strings.Contains(r.Answer, &quot;joined&quot;) || strings.Index(r.Answer, &quot;Good morning&quot;) &gt; strings.Index(r.Answer, &quot;the plan&quot;) {
+			t.Error(looked, r.Answer)
+		}
+	}
+	if _, _, err = run(h, &quot;slack&quot;, &quot;#nowhere&quot;); err == nil || !strings.Contains(err.Error(), &quot;#nowhere&quot;) {
+		t.Error(err)
+	}
+	if _, _, err = run(h, &quot;slack&quot;, &quot;what is new&quot;); err == nil {
+		t.Error(&quot;a sentence was taken for a channel&quot;)
+	}
+	h, _, _ = services(t, map[string]http.HandlerFunc{&quot;GET /slack/conversations.list&quot;: say(`{&quot;ok&quot;:false,&quot;error&quot;:&quot;missing_scope&quot;,&quot;needed&quot;:&quot;groups:read&quot;}`)})
+	t.Setenv(&quot;SLACK_TOKEN&quot;, &quot;k&quot;)
+	if _, _, err = run(h, &quot;slack&quot;, &quot;&quot;); err == nil || !strings.Contains(err.Error(), &quot;groups:read&quot;) {
+		t.Error(err)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/places_test.go#L175-L226">ui/internal/connect/places_test.go, lines 175 to 226</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-places-test.html">ui/internal/connect/places_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-places-test-testnotion.html">← TestNotion in…</a></span><span>1153</span><span><a rel="next" href="../source/ui-connect-places-test-testkeysdonotfollowtoanothersite.html">TestKeysDoNotFollowToAnotherSite… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

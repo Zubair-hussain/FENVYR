@@ -1,6 +1,6 @@
 # Audit rules: Fenvyr documentation
 
-[Documentation](../README.md) · Chapter V
+[Documentation](../README.md) · Chapter VII
 
 Every rule of the /sightaud audit, by rule, language and weakness.
 

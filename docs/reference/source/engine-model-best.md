@@ -19,7 +19,7 @@ pub fn best(code: bool) -> Option<ModelFile> {
 }
 ```
 
-[engine/src/model.rs, lines 36 to 39](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L36-L39)
+[engine/src/model.rs, lines 42 to 45](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L42-L45)
 
 ## See also
 

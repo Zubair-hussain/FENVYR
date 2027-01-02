@@ -24,7 +24,7 @@
 <h1>`any` switches type checking off in TSX</h1>
 <p>Rule J010 reads TSX files (.tsx).</p><p><strong>Severity:</strong> low. <strong>Weakness:</strong> <a href="../audit/cwe-704.html">CWE-704</a>.</p><h2>How to fix it</h2><p>Use unknown and narrow it, or write the real type.</p><h2>Code the rule reports</h2><pre><code>let x: any = 1</code></pre><h2>Code it accepts</h2><pre><code>let x: unknown = 1</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on low</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/j010-any-switches-type-checking-off.html">Rule J010</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j009-in-tsx-tsx.html">← Link opens a new tab without rel…</a></span><span>265</span><span><a rel="next" href="../audit/x001-in-tsx-tsx.html">SQL built by joining text in TSX →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j009-in-tsx-tsx.html">← Link opens a new tab without rel…</a></span><span>419</span><span><a rel="next" href="../audit/x001-in-tsx-tsx.html">SQL built by joining text in TSX →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

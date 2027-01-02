@@ -13,6 +13,7 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
 ```
 pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, cancel: &AtomicBool, progress: Progress) -> Result<()> {
     if shots.is_empty() { bail!("a video needs at least one picture"); }
+    watchdog::before(Kind::Tool, cancel, &|s| progress(s))?;
     const FPS: f64 = 30.0;
     let (w, h) = dimensions(&shots[0].picture)?;
     let (w, h) = if w > h { (1920, 1080) } else if h > w { (1080, 1920) } else { (1080, 1080) };
@@ -53,7 +54,7 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
     let all = (total * FPS) as u32;
     static FRAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"frame=\s*(\d+)").unwrap());
     let mut shown = 0;
-    let r = follow(&mut c, Duration::from_secs(1800), cancel, &mut |l| if let Some(m) = FRAME.captures(l) {
+    let r = follow(&mut c, Kind::Tool, Duration::from_secs(1800), cancel, &mut |l| if let Some(m) = FRAME.captures(l) {
         let done = (m[1].parse::<u32>().unwrap_or(0) * 100 / all.max(1)).min(100);
         if done >= shown + 20 { shown = done; progress(&format!("filming, {done}%")); }
     });
@@ -64,7 +65,7 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
 }
 ```
 
-[engine/src/create.rs, lines 230 to 280](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L230-L280)
+[engine/src/create.rs, lines 237 to 288](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L237-L288)
 
 ## See also
 

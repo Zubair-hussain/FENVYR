@@ -140,7 +140,7 @@ def plain(t):
 
 # ---------------------------------------------------------------- Guides: one page per step
 def guides():
-    for file, name in [("INSTALL", "Install"), ("TUTORIAL", "Tutorial"), ("SKILLS", "Skills"), ("HOW_IT_WORKS", "How it works"),
+    for file, name in [("INSTALL", "Install"), ("TUTORIAL", "Tutorial"), ("SKILLS", "Skills"), ("CLOUD", "Cloud models"), ("HOW_IT_WORKS", "How it works"),
                        ("BENCHMARKS", "Benchmarks"), ("TESTING", "Testing")]:
         src = f"docs/{file}.md"
         parts, fence = [[name, []]], False
@@ -234,6 +234,9 @@ SETTINGS = {
     "FENVYR_ENGINE": ("Path of the engine program that the interface starts.", "ui/internal/engine/engine.go"),
     "FENVYR_PORT": ("Port of the app window. It is random by default.", "ui/main.go"),
     "FENVYR_NO_BROWSER": ("Set to 1 to stop the app window opening by itself.", "ui/main.go"),
+    "FENVYR_NO_UPDATE": ("Set to 1 so that Fenvyr does not look for new versions.", "ui/internal/update/update.go"),
+    "FENVYR_CLAUDE_MODEL": ("The model that /claude asks, by the name Anthropic gives it.", "ui/internal/connect/models.go"),
+    "FENVYR_OPENAI_MODEL": ("The model that /openai asks, by the name OpenAI gives it.", "ui/internal/connect/models.go"),
     "FENVYR_DEBUG": ("When set, each repair prints the prompt sent to the model and its reply.", "engine/src/fix.rs"),
     "FENVYR_DOWNLOAD": ("Address the install script downloads the release from. The default is the latest GitHub release.", "install.sh"),
     "FENVYR_BIN": ("Folder where install.sh puts the fenvyr command. The default is ~/.local/bin.", "install.sh"),
@@ -253,6 +256,62 @@ def options_and_settings():
             f"<p>{esc(about)}</p><h2>Windows, in PowerShell</h2>{code(f'$env:{name} = ' + chr(34) + 'value' + chr(34))}"
             f"<h2>macOS and Linux</h2>{code(f'export {name}=value')}"
             f'<p class=src>Read in <a href="{REPO}/blob/main/{src}">{src}</a>.</p>')
+
+
+# ---------------------------------------------------------------- Plugins and connectors
+OWN_WORDS = "<p>Write your own words, file or link after the command. Parts in [brackets] can be left out.</p>"
+
+
+def plugins():
+    for file in sorted(ROOT.glob("plugins/*/plugin.json")):
+        d = json.loads(read(file.relative_to(ROOT)))
+        name, about, folder = d["command"], d["about"], f"plugins/{file.parent.name}"
+        args = d.get("args", "[path]")
+        body = f"<p>{esc(about)}.</p><h2>In the terminal app or the app window</h2>{code(f'/{name} {args}')}"
+        value = f'"{args.upper()}"' if d["kind"] == "prompt" else args.upper()
+        body += f"<h2>From a terminal or a script</h2>{code(f'fenvyr {name} {value}')}{OWN_WORDS}"
+        if d["kind"] == "audit":
+            body += "<p>It needs no model and no internet.</p>"
+        else:
+            body += "<p>It needs a model. A model can be wrong, so read the answer before you use it.</p>"
+        if name == "sightaud":
+            body += '<p>Every rule has a page of its own in <a href="{root}audit/index.html">Audit rules</a>.</p>'
+        elif d.get("rules"):
+            rules = json.loads(read(f"{folder}/{d['rules']}"))
+            body += f"<h2>The {len(rules)} rules</h2>" + "".join(
+                f"<h3>{r['id']}: {esc(r['title'])}</h3><p>Severity: {r['severity']}. {esc(r['fix'])}</p>"
+                + (f"<p>Reported:</p>{code(r['bad'])}" if r.get("bad") else "")
+                + (f"<p>Accepted:</p>{code(r['good'])}" if r.get("good") else "") for r in rules)
+        add(f"plugins/{slug(name)}.html", "Plugins", f"/{name} plugin", f"The /{name} plugin of Fenvyr. {about}.",
+            body + f'<p class=src><a href="{REPO}/tree/main/{folder}">Source of this plugin: {folder}</a></p>')
+
+
+def connectors():
+    """Reads what each service in ui/internal/connect says about itself."""
+    texts = {f.stem: read(f.relative_to(ROOT)) for f in ROOT.glob("ui/internal/connect/*.go")}
+    order = re.search(r"Services = \[\]\*Service\{(.*?)\}", texts["connect"])[1].split(", ")
+    found = {}
+    for file, text in texts.items():
+        for block in re.findall(r"&Service\{\n(.*?)\n\}", text, re.S):
+            one = {k.lower(): json.loads(v) for k, v in re.findall(r'\b(Name|Title|About|Args|How|Link|env):\s*("(?:[^"\\]|\\.)*")', block)}
+            found[one["name"]] = dict(one, file=file, fields=re.findall(r'\{"\w+", "([^"]*)", (?:true|false)\}', block))
+    for name in order:
+        s = found[name]
+        title, use = s["title"], f"{name} {s['args']}"
+        sent = ("Your question, the files you name with @, and the earlier questions and answers of the same chat with it. "
+                "Files that usually hold secrets are refused.") if s["file"] == "models" else (
+                f"Only what you type after the command, to find what you ask for. Fenvyr reads from {title} and changes nothing there.")
+        add(f"connectors/{name}.html", "Connectors", f"{title} connector", f"Use {title} in Fenvyr with /{name}. {s['about']}.",
+            f"<p>{esc(s['about'])}.</p><h2>Connect it once</h2>"
+            f"<p>{esc(s['how'])}</p><p><a href=\"{esc(s['link'])}\">{esc(s['link'])}</a></p>"
+            f"<p>In the app window, open Plugins and choose {title}. In a terminal:</p>{code(f'fenvyr connect {name}')}"
+            f"<p>You are asked for: {esc(', '.join(s['fields']))}.</p><h2>Use it</h2>{code('/' + use)}"
+            f"<p>From a terminal or a script:</p>{code('fenvyr ' + use)}{OWN_WORDS}"
+            f"<h2>What is sent to {title}</h2><p>{esc(sent)} Nothing is sent before you connect it and type its command.</p>"
+            "<h2>Where the key is kept</h2><p>In <code>~/.fenvyr/connect.json</code> on your computer. The file is not encrypted."
+            + (f" If you set the variable <code>{s['env']}</code>, its key is used while none is connected here." if s.get("env") else "")
+            + f"</p><h2>Disconnect it</h2><p>This removes the key from your computer.</p>{code(f'fenvyr disconnect {name}')}"
+            f'<p class=src><a href="{REPO}/blob/main/ui/internal/connect/{s["file"]}.go">Source: ui/internal/connect/{s["file"]}.go</a></p>')
 
 
 # ---------------------------------------------------------------- Languages and the audit
@@ -369,6 +428,13 @@ def source():
     files = sorted([*ROOT.glob("engine/src/**/*.rs"), *ROOT.glob("ui/**/*.go")])
     texts = {f.relative_to(ROOT).as_posix(): read(f.relative_to(ROOT)).split("\n") for f in files}
 
+    callers = {}
+    for r, ls in texts.items():
+        for x in ls:
+            if not FUNC.match(x):
+                for name in re.findall(r"\b(\w+)\(", x):
+                    callers.setdefault(name, {})[r] = True
+
     def comment_above(lines, i, marks):
         got = []
         i -= 1
@@ -407,9 +473,7 @@ def source():
             note = comment_above(lines, i, ("//",))
             sig = ln.strip().split(" {")[0]
             # Names such as `new` or `run` are too common to tell callers apart.
-            used = [] if len(name) < 5 else [
-                r for r, ls in texts.items()
-                if any(re.search(rf"\b{name}\(", x) and not FUNC.match(x) for x in ls)]
+            used = [] if len(name) < 5 else list(callers.get(name, ()))
             url = f"{REPO}/blob/main/{rel}#L{i + 1}-L{end + 1}"
             path = add(f"source/{stem}-{slug(name)}.html", "Source reference", cut(f"{name} in {rel}", 62),
                        f"{name} in {rel}. {note or 'Signature, source code and callers of this function in Fenvyr.'}",
@@ -605,6 +669,8 @@ def render(p, title_tag, desc):
 def main():
     guides()
     commands()
+    plugins()
+    connectors()
     options_and_settings()
     audit_and_languages()
     errors()
@@ -619,6 +685,8 @@ def main():
         folders.setdefault(items[0]["path"].split("/")[0], []).append((name, items))
     about = {"guides": ("Guides", "Install, use and understand Fenvyr, one step on each page."),
              "commands": ("Commands", "Every terminal command and every command inside Fenvyr."),
+             "plugins": ("Plugins", "Every plugin that comes with Fenvyr, and the rules of those that check web pages."),
+             "connectors": ("Connectors", "Online services you can connect: what each does, and what is sent to it."),
              "options": ("Options", "Every option of the fenvyr command."),
              "settings": ("Settings", "The environment variables that change how Fenvyr and its installers work."),
              "audit": ("Audit rules", "Every rule of the /sightaud audit, by rule, language and weakness."),

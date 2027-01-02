@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestTheWatchdogShowsEveryCircuit in… | Fenvyr</title>
+<meta name="description" content="TestTheWatchdogShowsEveryCircuit in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthewatchdogshowseverycircuit.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestTheWatchdogShowsEveryCircuit in… | Fenvyr">
+<meta property="og:description" content="TestTheWatchdogShowsEveryCircuit in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthewatchdogshowseverycircuit.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestTheWatchdogShowsEveryCircuit in…", "description": "TestTheWatchdogShowsEveryCircuit in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthewatchdogshowseverycircuit.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestTheWatchdogShowsEveryCircuit in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthewatchdogshowseverycircuit.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestTheWatchdogShowsEveryCircuit in…</h1>
+<h2>Signature</h2><pre><code>func TestTheWatchdogShowsEveryCircuit(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestTheWatchdogShowsEveryCircuit(t *testing.T) {
+	f := &amp;fake{reply: `{&quot;as&quot;:&quot;watchdog&quot;,&quot;circuits&quot;:[{&quot;name&quot;:&quot;heat&quot;,&quot;state&quot;:&quot;slow&quot;,&quot;says&quot;:&quot;graphics card 82 °C&quot;},{&quot;name&quot;:&quot;battery&quot;,&quot;state&quot;:&quot;not_measured&quot;,&quot;says&quot;:&quot;no\u001b[2J battery&quot;}],&quot;limits&quot;:{&quot;cpu&quot;:80,&quot;gpu&quot;:70,&quot;heat&quot;:75},&quot;log&quot;:&quot;watchdog.log&quot;}`}
+	m := screen(t, f)
+	enter(m, &quot;/watchdog gpu 70&quot;)
+	if f.method != &quot;watchdog&quot; || f.params[&quot;text&quot;] != &quot;gpu 70&quot; {
+		t.Errorf(&quot;ran %q with %v&quot;, f.method, f.params)
+	}
+	got := ansi.Strip(render(&quot;watchdog&quot;, json.RawMessage(f.reply), false))
+	for _, want := range []string{&quot;heat&quot;, &quot;graphics card 82 °C&quot;, &quot;no battery&quot;, &quot;processor 80%, graphics card 70%, heat 75 °C&quot;, &quot;watchdog.log&quot;} {
+		if !strings.Contains(got, want) {
+			t.Errorf(&quot;%q is missing in\n%s&quot;, want, got)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L184-L197">ui/internal/tui/tui_test.go, lines 184 to 197</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-test-testskillsappearandrun.html">← TestSkillsAppearAndRun in…</a></span><span>1227</span><span><a rel="next" href="../source/ui-tui-tui-test-testthecloudkeyissentbutnevershown.html">TestTheCloudKeyIsSentButNeverShow… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

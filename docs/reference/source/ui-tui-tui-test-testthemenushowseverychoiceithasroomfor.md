@@ -24,7 +24,7 @@ func TestTheMenuShowsEveryChoiceItHasRoomFor(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 177 to 187](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L177-L187)
+[ui/internal/tui/tui_test.go, lines 236 to 246](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L236-L246)
 
 ## See also
 

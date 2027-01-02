@@ -25,14 +25,7 @@ func openBrowser(url string) {
 			}
 		}
 	}
-	name, args := "xdg-open", []string{url}
-	switch runtime.GOOS {
-	case "windows":
-		name, args = "rundll32", []string{"url.dll,FileProtocolHandler", url}
-	case "darwin":
-		name = "open"
-	}
-	_ = exec.Command(name, args...).Start()
+	openPage(url)
 }
 ```
 
@@ -40,7 +33,7 @@ func openBrowser(url string) {
 
 - [ui/main.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go)
 
-[ui/main.go, lines 111 to 131](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L111-L131)
+[ui/main.go, lines 175 to 188](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L175-L188)
 
 ## See also
 

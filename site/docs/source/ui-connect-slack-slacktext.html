@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slackText in ui/internal/connect/slack.go | Fenvyr</title>
+<meta name="description" content="slackText in ui/internal/connect/slack.go. slackText turns Slack&#x27;s own marks for people, channels and links into Markdown.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slacktext.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="slackText in ui/internal/connect/slack.go | Fenvyr">
+<meta property="og:description" content="slackText in ui/internal/connect/slack.go. slackText turns Slack&#x27;s own marks for people, channels and links into Markdown.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slacktext.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "slackText in ui/internal/connect/slack.go", "description": "slackText in ui/internal/connect/slack.go. slackText turns Slack's own marks for people, channels and links into Markdown.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slacktext.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "slackText in ui/internal/connect/slack.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slacktext.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>slackText in ui/internal/connect/slack.go</h1>
+<p>slackText turns Slack&#x27;s own marks for people, channels and links into Markdown.</p><h2>Signature</h2><pre><code>func slackText(t string, who func(string) string) string</code></pre><h2>Source</h2><pre><code>func slackText(t string, who func(string) string) string {
+	t = slackMark.ReplaceAllStringFunc(t, func(s string) string {
+		to, shown, _ := strings.Cut(s[1:len(s)-1], &quot;|&quot;)
+		switch {
+		case strings.HasPrefix(to, &quot;@&quot;):
+			if shown == &quot;&quot; {
+				shown = who(to[1:])
+			}
+			return &quot;@&quot; + label(shown)
+		case strings.HasPrefix(to, &quot;#&quot;), strings.HasPrefix(to, &quot;!&quot;):
+			if shown == &quot;&quot; {
+				shown = to[1:]
+			}
+			return string(&quot;#@&quot;[strings.Index(&quot;#!&quot;, to[:1])]) + label(strings.TrimLeft(shown, &quot;@#&quot;))
+		case shown != &quot;&quot; &amp;&amp; shown != to:
+			return linked(shown, to)
+		}
+		return to
+	})
+	return html.UnescapeString(t)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/slack.go">ui/internal/connect/slack.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/slack.go#L221-L241">ui/internal/connect/slack.go, lines 221 to 241</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-slack.html">ui/internal/connect/slack.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-slack-useslack.html">← useSlack in…</a></span><span>1158</span><span><a rel="next" href="../source/ui-engine-engine-text.html">Text in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

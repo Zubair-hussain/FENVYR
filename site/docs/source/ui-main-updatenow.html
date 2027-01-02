@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>updateNow in ui/main.go | Fenvyr</title>
+<meta name="description" content="updateNow in ui/main.go. updateNow is &quot;fenvyr update&quot;.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-updatenow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="updateNow in ui/main.go | Fenvyr">
+<meta property="og:description" content="updateNow in ui/main.go. updateNow is &quot;fenvyr update&quot;.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-updatenow.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "updateNow in ui/main.go", "description": "updateNow in ui/main.go. updateNow is \"fenvyr update\".", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-updatenow.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "updateNow in ui/main.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-updatenow.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>updateNow in ui/main.go</h1>
+<p>updateNow is &quot;fenvyr update&quot;.</p><h2>Signature</h2><pre><code>func updateNow() error</code></pre><h2>Source</h2><pre><code>func updateNow() error {
+	var u update.Updater
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	s, err := u.Check(ctx)
+	switch {
+	case err != nil:
+		return fmt.Errorf(&quot;cannot look for a new version: %w&quot;, err)
+	case s.Latest == &quot;&quot;:
+		fmt.Println(&quot;Looking for new versions is switched off, because FENVYR_NO_UPDATE is set.&quot;)
+		return nil
+	case !s.Can:
+		fmt.Printf(&quot;You have Fenvyr %s, and the newest release is %s.\n&quot;, s.Current, s.Latest)
+		return update.ErrSource
+	case !s.Newer:
+		fmt.Printf(&quot;Fenvyr %s is the newest version.\n&quot;, s.Current)
+		return nil
+	}
+	fmt.Printf(&quot;Updating Fenvyr %s to %s\n&quot;, s.Current, s.Latest)
+	if _, err := u.Install(ctx); err != nil {
+		return err
+	}
+	fmt.Printf(&quot;Done. What changed: %s\n&quot;, s.Notes)
+	return nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L148-L172">ui/main.go, lines 148 to 172</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-main.html">ui/main.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-main-run.html">← run in ui/main.go</a></span><span>1314</span><span><a rel="next" href="../source/ui-main-openbrowser.html">openBrowser in ui/main.go →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

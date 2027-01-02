@@ -24,7 +24,7 @@ func plural(n, word string) string {
 - [ui/internal/tui/render.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go)
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 
-[ui/internal/tui/render.go, lines 176 to 181](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L176-L181)
+[ui/internal/tui/render.go, lines 196 to 201](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L196-L201)
 
 ## See also
 

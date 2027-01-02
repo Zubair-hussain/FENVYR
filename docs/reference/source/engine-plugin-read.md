@@ -27,7 +27,7 @@ pub fn read(from: &Path) -> Result<Plugin> {
 }
 ```
 
-[engine/src/plugin.rs, lines 64 to 75](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L64-L75)
+[engine/src/plugin.rs, lines 82 to 93](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L82-L93)
 
 ## See also
 

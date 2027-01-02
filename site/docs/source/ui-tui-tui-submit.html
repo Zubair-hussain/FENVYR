@@ -23,7 +23,7 @@
 <p class="crumbs">Source reference</p>
 <h1>submit in ui/internal/tui/tui.go</h1>
 <h2>Signature</h2><pre><code>func (m *Model) submit(text string) tea.Cmd</code></pre><h2>Source</h2><pre><code>func (m *Model) submit(text string) tea.Cmd {
-	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang(&quot;❯ &quot;, first(text, 12), m.w-2)))
+	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang(&quot;❯ &quot;, first(hideKey(text), 12), m.w-2)))
 	defer m.layout(true)
 	if !strings.HasPrefix(text, &quot;/&quot;) {
 		if pastedError.MatchString(text) {
@@ -39,10 +39,22 @@
 		return tea.Quit
 	case &quot;/clear&quot;:
 		m.log = nil
+	case &quot;/update&quot;:
+		if m.up == nil {
+			return nil
+		}
+		m.busy, m.step, m.started = &quot;update&quot;, &quot;updating&quot;, time.Now()
+		return tea.Batch(m.spin.Tick, func() tea.Msg {
+			v, err := m.up.Install(context.Background())
+			return updatedMsg{v, err}
+		})
 	case &quot;/help&quot;:
 		var b strings.Builder
 		for _, c := range m.commands() {
 			fmt.Fprintf(&amp;b, &quot;  %s %s\n&quot;, title.Render(fmt.Sprintf(&quot;%-10s&quot;, c.name)), fmt.Sprintf(&quot;%-28s %s&quot;, c.args, dim.Render(c.about)))
+		}
+		if len(m.skills) &gt; 0 {
+			fmt.Fprintf(&amp;b, &quot;\n  %s\n&quot;, dim.Render(fmt.Sprintf(&quot;And %d skills. Type / and a few letters, or /skills to see where they come from.&quot;, len(m.skills))))
 		}
 		b.WriteString(dim.Render(&quot;\n  Enter sends, Alt+Enter adds a line, Page Up scrolls, Esc stops, Ctrl+C leaves.&quot;))
 		m.log = append(m.log, b.String())
@@ -61,7 +73,7 @@
 			return m.call(&quot;fix&quot;, map[string]any{&quot;run&quot;: strings.Trim(strings.TrimSpace(cmd), `&quot;`)})
 		}
 		return m.call(&quot;fix&quot;, args)
-	case &quot;/errors&quot;, &quot;/undo&quot;, &quot;/image&quot;, &quot;/edit&quot;, &quot;/video&quot;, &quot;/chat&quot;, &quot;/new&quot;, &quot;/plugins&quot;, &quot;/plugin&quot;, &quot;/explain&quot;, &quot;/search&quot;, &quot;/find&quot;, &quot;/symbol&quot;, &quot;/docs&quot;, &quot;/index&quot;, &quot;/models&quot;, &quot;/trust&quot;, &quot;/untrust&quot;:
+	case &quot;/errors&quot;, &quot;/undo&quot;, &quot;/image&quot;, &quot;/edit&quot;, &quot;/video&quot;, &quot;/chat&quot;, &quot;/new&quot;, &quot;/plugins&quot;, &quot;/plugin&quot;, &quot;/skills&quot;, &quot;/explain&quot;, &quot;/search&quot;, &quot;/find&quot;, &quot;/symbol&quot;, &quot;/docs&quot;, &quot;/index&quot;, &quot;/models&quot;, &quot;/watchdog&quot;, &quot;/cloud&quot;, &quot;/trust&quot;, &quot;/untrust&quot;:
 		return m.call(name[1:], args)
 	default:
 		for _, c := range m.plugins {
@@ -69,12 +81,10 @@
 				return m.call(&quot;plugin_run&quot;, map[string]any{&quot;command&quot;: name[1:], &quot;text&quot;: rest})
 			}
 		}
-		m.log = append(m.log, &quot;There is no command &quot;+clean(name)+&quot;. Type /help to see them all.&quot;)
-	}
-	return nil
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L451-L501">ui/internal/tui/tui.go, lines 451 to 501</a></p>
+		// Connectors that are not connected yet say how to do that.
+// … 11 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L534-L604">ui/internal/tui/tui.go, lines 534 to 604</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-key.html">← key in ui/internal/tui/tui.go</a></span><span>767</span><span><a rel="next" href="../source/ui-tui-tui-commands.html">commands in ui/internal/tui/tui.go →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-hidekey.html">← hideKey in ui/internal/tui/tui.go</a></span><span>1208</span><span><a rel="next" href="../source/ui-tui-tui-commands.html">commands in ui/internal/tui/tui.go →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

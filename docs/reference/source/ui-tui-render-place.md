@@ -20,8 +20,9 @@ func (p place) place() string { return p.String() }
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 - [ui/internal/tui/render.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go)
+- [ui/internal/update/update.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go)
 
-[ui/internal/tui/render.go, lines 370 to 370](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L370-L370)
+[ui/internal/tui/render.go, lines 456 to 456](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L456-L456)
 
 ## See also
 

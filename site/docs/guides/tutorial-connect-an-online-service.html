@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect an online service | Fenvyr</title>
+<meta name="description" content="Connect an online service. This step is optional. Fenvyr does everything above without it. The first line tells you where to get a key and asks for it. In the…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-connect-an-online-service.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Connect an online service | Fenvyr">
+<meta property="og:description" content="Connect an online service. This step is optional. Fenvyr does everything above without it. The first line tells you where to get a key and asks for it. In the…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-connect-an-online-service.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Connect an online service", "description": "Connect an online service. This step is optional. Fenvyr does everything above without it. The first line tells you where to get a key and asks for it. In the…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-connect-an-online-service.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Connect an online service", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-connect-an-online-service.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Tutorial</p>
+<h1>Connect an online service</h1>
+<p>This step is optional. Fenvyr does everything above without it.</p>
+<pre><code>fenvyr connect openai
+fenvyr openai &quot;What does @src/main.rs do?&quot;
+fenvyr disconnect openai</code></pre>
+<p>The first line tells you where to get a key and asks for it. In the window, use <strong>Plugins</strong>, then <strong>Connect</strong>. There are eight: <code>claude</code>, <code>openai</code>, <code>figma</code>, <code>canva</code>, <code>github</code>, <code>gitlab</code>, <code>notion</code> and <code>slack</code>. Canva has no personal keys, so you make a small app of your own in its Developer Portal first, and Slack needs an app for your own workspace: the window explains how. Where a service lets you choose what a key may do, let it only read: Fenvyr does not change anything in your designs, projects, pages or channels. The keys stay in <code>~/.fenvyr/connect.json</code>, which only your user can read on macOS and Linux. They are not encrypted.</p>
+<p>Files that usually hold secrets, such as <code>.env</code>, are never sent, even if you name them.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Source of this page: docs/TUTORIAL.md</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/tutorial-call-a-skill-from-claude-code-or-codex.html">← Call a skill from Claude Code or…</a></span><span>27</span><span><a rel="next" href="../guides/tutorial-use-it-in-scripts.html">Use it in scripts →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

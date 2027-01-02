@@ -8,6 +8,7 @@ The rule engine behind /sightaud and every other audit plugin. It needs no model
 
 - [`parse`](../source/engine-audit-parse.md) 
 - [`compile`](../source/engine-audit-compile.md) 
+- [`markup`](../source/engine-audit-markup.md) A page without its comments and without what is inside scripts and styles. Everything stays at its place, so positions…
 - [`scan`](../source/engine-audit-scan.md) 
 - [`rank`](../source/engine-audit-rank.md) 
 - [`audit`](../source/engine-audit-audit.md) 

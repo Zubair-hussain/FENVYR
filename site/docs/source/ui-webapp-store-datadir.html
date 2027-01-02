@@ -22,15 +22,9 @@
 <main>
 <p class="crumbs">Source reference</p>
 <h1>dataDir in ui/internal/webapp/store.go</h1>
-<h2>Signature</h2><pre><code>func dataDir() string</code></pre><h2>Source</h2><pre><code>func dataDir() string {
-	if d := os.Getenv(&quot;FENVYR_HOME&quot;); d != &quot;&quot; {
-		return d
-	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, &quot;.fenvyr&quot;)
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go">ui/internal/webapp/store.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L29-L35">ui/internal/webapp/store.go, lines 29 to 35</a></p>
+<h2>Signature</h2><pre><code>func dataDir() string</code></pre><h2>Source</h2><pre><code>func dataDir() string { return home.Dir() }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go">ui/internal/webapp/store.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L31-L31">ui/internal/webapp/store.go, lines 31 to 31</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-store.html">ui/internal/webapp/store.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-sign-first.html">← first in…</a></span><span>793</span><span><a rel="next" href="../source/ui-webapp-store-gallery.html">gallery in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-sign-first.html">← first in…</a></span><span>1274</span><span><a rel="next" href="../source/ui-webapp-store-gallery.html">gallery in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

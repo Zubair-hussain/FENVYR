@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>saveCanva in ui/internal/connect/canva.go | Fenvyr</title>
+<meta name="description" content="saveCanva in ui/internal/connect/canva.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-savecanva.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="saveCanva in ui/internal/connect/canva.go | Fenvyr">
+<meta property="og:description" content="saveCanva in ui/internal/connect/canva.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-savecanva.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "saveCanva in ui/internal/connect/canva.go", "description": "saveCanva in ui/internal/connect/canva.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-savecanva.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "saveCanva in ui/internal/connect/canva.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-savecanva.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>saveCanva in ui/internal/connect/canva.go</h1>
+<h2>Signature</h2><pre><code>func saveCanva(ctx context.Context, head map[string]string, id string, film bool, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func saveCanva(ctx context.Context, head map[string]string, id string, film bool, emit func(string, any)) (result, error) {
+	format := map[string]any{&quot;type&quot;: &quot;png&quot;, &quot;pages&quot;: []int{1}}
+	if film {
+		format = map[string]any{&quot;type&quot;: &quot;mp4&quot;, &quot;quality&quot;: &quot;horizontal_1080p&quot;}
+	}
+	body, err := json.Marshal(map[string]any{&quot;design_id&quot;: id, &quot;format&quot;: format})
+	if err != nil {
+		return result{}, err
+	}
+	post := map[string]string{&quot;Authorization&quot;: head[&quot;Authorization&quot;], &quot;Content-Type&quot;: &quot;application/json&quot;}
+	res, err := fetch(ctx, &quot;Canva&quot;, http.MethodPost, canvaAPI+&quot;/exports&quot;, post, body)
+	if err != nil {
+		return result{}, err
+	}
+	var job struct {
+		Job struct {
+			ID, Status string
+			URLs       []string
+			Error      struct{ Message string }
+		}
+	}
+	if err := decode(&quot;Canva&quot;, res, &amp;job); err != nil {
+		return result{}, err
+	}
+	emit(&quot;progress&quot;, &quot;Canva is preparing the file&quot;)
+	for end := time.Now().Add(10 * time.Minute); job.Job.Status == &quot;in_progress&quot;; {
+		if time.Now().After(end) {
+			return result{}, errors.New(&quot;Canva took longer than 10 minutes. Try again later&quot;)
+		}
+		select {
+		case &lt;-ctx.Done():
+			return result{}, ctx.Err()
+		case &lt;-time.After(canvaPoll):
+		}
+		if err := getJSON(ctx, &quot;Canva&quot;, canvaAPI+&quot;/exports/&quot;+url.PathEscape(job.Job.ID), head, &amp;job); err != nil {
+			return result{}, err
+		}
+	}
+	if job.Job.Status != &quot;success&quot; || len(job.Job.URLs) == 0 {
+		return result{}, errors.New(&quot;Canva could not save this design: &quot; + job.Job.Error.Message)
+	}
+	emit(&quot;progress&quot;, &quot;downloading it&quot;)
+	name, file, err := keep(ctx, &quot;Canva&quot;, job.Job.URLs[0], &quot;canva&quot;)
+	if err != nil {
+		return result{}, err
+	}
+	return result{Answer: &quot;Saved as `&quot; + file + &quot;`&quot;, Name: name, File: file}, nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go">ui/internal/connect/canva.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go#L192-L239">ui/internal/connect/canva.go, lines 192 to 239</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-canva.html">ui/internal/connect/canva.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-canva-usecanva.html">← useCanva in…</a></span><span>1067</span><span><a rel="next" href="../source/ui-connect-cli-command.html">Command in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

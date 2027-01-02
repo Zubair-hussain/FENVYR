@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="Find in ui/internal/browser/browser.go. Find returns a browser that is installed, or &quot;&quot;.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-find.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Find in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="Find in ui/internal/browser/browser.go. Find returns a browser that is installed, or &quot;&quot;.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-find.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Find in ui/internal/browser/browser.go", "description": "Find in ui/internal/browser/browser.go. Find returns a browser that is installed, or \"\".", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-find.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Find in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-find.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Find in ui/internal/browser/browser.go</h1>
+<p>Find returns a browser that is installed, or &quot;&quot;.</p><h2>Signature</h2><pre><code>func Find() string</code></pre><h2>Source</h2><pre><code>func Find() string {
+	var at []string
+	switch runtime.GOOS {
+	case &quot;windows&quot;:
+		for _, root := range []string{os.Getenv(&quot;ProgramFiles(x86)&quot;), os.Getenv(&quot;ProgramFiles&quot;), os.Getenv(&quot;LOCALAPPDATA&quot;)} {
+			if root != &quot;&quot; {
+				at = append(at, filepath.Join(root, &quot;Microsoft&quot;, &quot;Edge&quot;, &quot;Application&quot;, &quot;msedge.exe&quot;), filepath.Join(root, &quot;Google&quot;, &quot;Chrome&quot;, &quot;Application&quot;, &quot;chrome.exe&quot;))
+			}
+		}
+	case &quot;darwin&quot;:
+		at = []string{&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot;, &quot;/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge&quot;, &quot;/Applications/Chromium.app/Contents/MacOS/Chromium&quot;}
+	default:
+		for _, name := range []string{&quot;google-chrome&quot;, &quot;chromium&quot;, &quot;chromium-browser&quot;, &quot;microsoft-edge&quot;} {
+			if p, err := exec.LookPath(name); err == nil &amp;&amp; filepath.IsAbs(p) {
+				at = append(at, p)
+			}
+		}
+	}
+	for _, p := range at {
+		if st, err := os.Stat(p); err == nil &amp;&amp; !st.IsDir() {
+			return p
+		}
+	}
+	return &quot;&quot;
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L62-L86">ui/internal/browser/browser.go, lines 62 to 86</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-mod-sleeper.html">← sleeper in…</a></span><span>1037</span><span><a rel="next" href="../source/ui-browser-browser-address.html">Address in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

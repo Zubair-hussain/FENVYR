@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>request in engine/src/cloud.rs | Fenvyr</title>
+<meta name="description" content="request in engine/src/cloud.rs. What curl reads from its input. Arguments would be visible to other programs.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-request.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="request in engine/src/cloud.rs | Fenvyr">
+<meta property="og:description" content="request in engine/src/cloud.rs. What curl reads from its input. Arguments would be visible to other programs.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-request.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "request in engine/src/cloud.rs", "description": "request in engine/src/cloud.rs. What curl reads from its input. Arguments would be visible to other programs.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-request.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "request in engine/src/cloud.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-request.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>request in engine/src/cloud.rs</h1>
+<p>What curl reads from its input. Arguments would be visible to other programs.</p><h2>Signature</h2><pre><code>fn request(&amp;self, path: &amp;str, body: Option&lt;&amp;str&gt;, seconds: u32) -&gt; String</code></pre><h2>Source</h2><pre><code>    fn request(&amp;self, path: &amp;str, body: Option&lt;&amp;str&gt;, seconds: u32) -&gt; String {
+        let quote = |s: &amp;str| format!(&quot;\&quot;{}\&quot;&quot;, s.replace(&#x27;\\&#x27;, &quot;\\\\&quot;).replace(&#x27;&quot;&#x27;, &quot;\\\&quot;&quot;).replace(&#x27;\n&#x27;, &quot;\\n&quot;).replace(&#x27;\r&#x27;, &quot;\\r&quot;).replace(&#x27;\t&#x27;, &quot;\\t&quot;));
+        let proto = if self.address.starts_with(&quot;https&quot;) { &quot;=https&quot; } else { &quot;=http&quot; };
+        let mut c = format!(&quot;url = {}\nproto = \&quot;{proto}\&quot;\nsilent\nno-buffer\nconnect-timeout = 15\nmax-time = {seconds}\nheader = {}\nwrite-out = \&quot;\\n%{{http_code}} %{{time_appconnect}}\&quot;\n&quot;, quote(&amp;format!(&quot;{}{path}&quot;, self.address)), quote(&amp;format!(&quot;Authorization: Bearer {}&quot;, self.key)));
+        if let Some(b) = body { c += &amp;format!(&quot;header = \&quot;Content-Type: application/json\&quot;\nheader = \&quot;Expect:\&quot;\ndata-raw = {}\n&quot;, quote(b)); }
+        c
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs#L128-L134">engine/src/cloud.rs, lines 128 to 134</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-cloud.html">engine/src/cloud.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-cloud-ways.html">← ways in engine/src/cloud.rs</a></span><span>700</span><span><a rel="next" href="../source/engine-cloud-chat.html">chat in engine/src/cloud.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>judge in engine/src/watchdog/circuits/gpu.rs | Fenvyr</title>
+<meta name="description" content="judge in engine/src/watchdog/circuits/gpu.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-judge.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="judge in engine/src/watchdog/circuits/gpu.rs | Fenvyr">
+<meta property="og:description" content="judge in engine/src/watchdog/circuits/gpu.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-judge.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "judge in engine/src/watchdog/circuits/gpu.rs", "description": "judge in engine/src/watchdog/circuits/gpu.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-judge.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "judge in engine/src/watchdog/circuits/gpu.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-judge.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>judge in engine/src/watchdog/circuits/gpu.rs</h1>
+<h2>Signature</h2><pre><code>pub fn judge(r: &amp;Reading, l: &amp;Limits) -&gt; (State, String)</code></pre><h2>Source</h2><pre><code>pub fn judge(r: &amp;Reading, l: &amp;Limits) -&gt; (State, String) {
+    let most = l.battery(r.on_battery).gpu;
+    let Some(now) = r.gpu else { return not_measured(&quot;the load is not known here, so models get a break of a fixed length&quot;) };
+    (if now &gt; most { State::Slow } else { State::Ok }, format!(&quot;{now}% in use, models stay near {most}% on average&quot;))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/battery.rs">engine/src/watchdog/circuits/battery.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/disk.rs">engine/src/watchdog/circuits/disk.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/heat.rs">engine/src/watchdog/circuits/heat.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/memory.rs">engine/src/watchdog/circuits/memory.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/mod.rs">engine/src/watchdog/circuits/mod.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/gpu.rs#L13-L17">engine/src/watchdog/circuits/gpu.rs, lines 13 to 17</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-circuits-gpu.html">engine/src/watchdog/circuits/gpu.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-disk-judge.html">← judge in…</a></span><span>929</span><span><a rel="next" href="../source/engine-watchdog-circuits-gpu-new.html">new in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

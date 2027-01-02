@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="Do in ui/internal/browser/browser.go. Do carries out one action and returns how the page looks then.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-do.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Do in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="Do in ui/internal/browser/browser.go. Do carries out one action and returns how the page looks then.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-do.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Do in ui/internal/browser/browser.go", "description": "Do in ui/internal/browser/browser.go. Do carries out one action and returns how the page looks then.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-do.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Do in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-do.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Do in ui/internal/browser/browser.go</h1>
+<p>Do carries out one action and returns how the page looks then.</p><h2>Signature</h2><pre><code>func (b *Browser) Do(a Action) (View, error)</code></pre><h2>Source</h2><pre><code>func (b *Browser) Do(a Action) (View, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	var address string
+	if a.Do == &quot;open&quot; || a.Do == &quot;newtab&quot; &amp;&amp; a.URL != &quot;&quot; {
+		var err error
+		if address, err = Address(a.URL); err != nil {
+			return View{}, err
+		}
+	}
+	if err := b.start(); err != nil {
+		return View{}, err
+	}
+	if a.Width == 0 || a.Height == 0 {
+		a.Width, a.Height = b.width, b.height
+	}
+	var err error
+	switch a.Do {
+	case &quot;newtab&quot;:
+		err = b.newTab()
+	case &quot;switch&quot;:
+		var now map[string]target
+		if now, err = b.pages(); err == nil {
+			err = b.show(a.Tab, now)
+		}
+	case &quot;close&quot;:
+		err = b.closeTab(a.Tab)
+	}
+	if err == nil {
+		err = b.size(a.Width, a.Height)
+	}
+	if err != nil {
+		return View{}, err
+	}
+	if a.Do == &quot;newtab&quot; &amp;&amp; address != &quot;&quot; {
+		a.Do = &quot;open&quot;
+	}
+	switch a.Do {
+	case &quot;newtab&quot;, &quot;switch&quot;, &quot;close&quot;:
+	case &quot;open&quot;:
+		var r struct {
+			Error string `json:&quot;errorText&quot;`
+		}
+		if err = b.call(&quot;Page.navigate&quot;, map[string]any{&quot;url&quot;: address}, &amp;r); err == nil &amp;&amp; r.Error != &quot;&quot; {
+			err = errors.New(&quot;that page could not be opened: &quot; + r.Error)
+		}
+	case &quot;back&quot;, &quot;forward&quot;:
+		err = b.move(a.Do == &quot;back&quot;)
+	case &quot;reload&quot;:
+		err = b.call(&quot;Page.reload&quot;, nil, nil)
+	case &quot;click&quot;:
+		for _, kind := range []string{&quot;mousePressed&quot;, &quot;mouseReleased&quot;} {
+			if err == nil {
+				err = b.call(&quot;Input.dispatchMouseEvent&quot;, map[string]any{&quot;type&quot;: kind, &quot;x&quot;: a.X, &quot;y&quot;: a.Y, &quot;button&quot;: &quot;left&quot;, &quot;clickCount&quot;: 1}, nil)
+			}
+		}
+	case &quot;scroll&quot;:
+		err = b.call(&quot;Input.dispatchMouseEvent&quot;, map[string]any{&quot;type&quot;: &quot;mouseWheel&quot;, &quot;x&quot;: a.X, &quot;y&quot;: a.Y, &quot;deltaX&quot;: a.DX, &quot;deltaY&quot;: a.DY}, nil)
+	case &quot;type&quot;:
+		err = b.call(&quot;Input.insertText&quot;, map[string]any{&quot;text&quot;: a.Text}, nil)
+// … 32 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L211-L302">ui/internal/browser/browser.go, lines 211 to 302</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-value.html">← value in…</a></span><span>1042</span><span><a rel="next" href="../source/ui-browser-browser-size.html">size in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

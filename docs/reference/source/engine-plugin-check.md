@@ -16,6 +16,7 @@ fn check(m: &Manifest) -> Result<()> {
     if !good(&m.name) { bail!("\"name\" must be small letters, digits and dashes, such as my-rules"); }
     if !good(&m.command) { bail!("\"command\" must be small letters, digits and dashes, such as my-rules"); }
     if TAKEN.contains(&m.command.as_str()) { bail!("the command /{} already belongs to Fenvyr. Choose another", m.command); }
+    if !matches!(m.model.as_str(), "" | "code" | "words") { bail!("\"model\" must be code or words"); }
     match m.kind.as_str() {
         "audit" if m.rules.is_empty() => bail!("an audit plugin needs \"rules\", the name of its rules file"),
         "prompt" if m.prompt.is_empty() => bail!("a prompt plugin needs \"prompt\""),
@@ -34,7 +35,7 @@ fn check(m: &Manifest) -> Result<()> {
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[engine/src/plugin.rs, lines 49 to 61](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L49-L61)
+[engine/src/plugin.rs, lines 66 to 79](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L66-L79)
 
 ## See also
 

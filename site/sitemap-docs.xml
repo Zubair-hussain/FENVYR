@@ -3,6 +3,7 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-install.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-what-you-need.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-install-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-updates.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-good-to-know.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-build-it-yourself.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/install-use-another-model.html</loc></url>
@@ -22,7 +23,120 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-use-the-app-window.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-make-pictures-and-videos.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-add-a-plugin.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-call-a-skill-from-claude-code-or-codex.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-connect-an-online-service.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/tutorial-use-it-in-scripts.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-call-a-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-find-a-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-what-happens-when-you-call-one.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-what-does-not-work.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-the-repositories.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-anthropics-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-openai-codex.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-anthropics-claude-plugins-official.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-anthropics-financial-services.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-anthropics-knowledge-work-plugins.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-openai-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-openai-plugins.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-mattpocock-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-obra-superpowers.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-affaan-m-ecc.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-multica-ai-andrej-karpathy-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-firecrawl-firecrawl.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-dietrichgebert-ponytail.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-nextlevelbuilder-ui-ux-pro-max-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-garrytan-gstack.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-leonxlnx-taste-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-pbakaus-impeccable.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-juliusbrussee-caveman.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-addyosmani-agent-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-thedotmack-claude-mem.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-browser-use-browser-use.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-heygen-com-hyperframes.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-tt-a1i-archify.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-cloudflare-security-audit-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-mvanhorn-last30days-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-hugohe3-ppt-master.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-blader-humanizer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-cathrynlavery-diagram-design.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-composiohq-awesome-claude-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-fission-ai-openspec.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-shanraisshan-claude-code-best-practice.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-thedaviddias-front-end-checklist.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-nutlope-hallmark.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-coreyhaines31-marketingskills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-emilkowalski-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-ayghri-i-have-adhd.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-upstash-context7.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-chromedevtools-chrome-devtools-mcp.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-k-dense-ai-scientific-agent-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-imbad0202-academic-research-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-obsidianmd-obsidian-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-vercel-labs-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-wshobson-agents.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-github-awesome-copilot.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-alchaincyf-nuwa-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-virgiliojr94-book-to-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-agricidaniel-claude-seo.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-vercel-labs-agent-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-heydamir-unslop.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-zarazhangrui-frontend-slides.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-wheresryan22-anatomy.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-googleworkspace-cli.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-alirezarezvani-claude-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-phuryn-pm-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-othmanadi-planning-with-files.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-jimliu-baoyu-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-google-elephant-goldfish-model.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-google-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-titanwings-distilly.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-latent-spaces-brag.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-janestreet-agent-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-wanshuiyin-auto-claude-code-research-in-sleep.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-greensock-gsap-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-composio-community-awesome-codex-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-nidhinjs-prompt-master.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-agricidaniel-claude-obsidian.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-leonxlnx-cinetic.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-0x0funky-agent-sprite-forge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-rindig-icm-architect.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-yusufkaraaslan-skill-seekers.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-orchestra-research-ai-research-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-mengto-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-jakubkrehel-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-patch-gg-pixelfx.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-deadinternetstudios-100x-engineer-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-ryze-ai-adgent-open-seo-mcp-claude-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-jakeschincariol-youtube-agent-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-jeffallan-claude-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-zubair-trabzada-geo-seo-claude.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-agricidaniel-claude-ads.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-nicobailon-visual-explainer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-huggingface-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-agents365-ai-drawio-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-remotion-dev-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-arjun988-blender-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-backnotprop-pstack.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-kaankiziltug-logo-design-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-scrapecreators-social-media-research-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-ykdojo-claude-code-tips.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-ryze-ai-adgent-marketing-engineering-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-diet103-claude-code-infrastructure-showcase.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-sergebulaev-linkedin-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-revfactory-harness.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-master-cai-research-paper-writing-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-trailofbits-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-google-gemini-gemini-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-automazeio-ccpm.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-deanpeters-product-manager-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-aiscientists-dev-academic-humanizer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-htdt-godogen.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/skills-add-a-repository.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-cloud-models.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-use-them.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-what-leaves-your-computer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-run-the-service.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-how-it-works.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-reading-millions-of-lines.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-finding-errors.html</loc></url>
@@ -30,7 +144,11 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-answering-from-documentation-not-the-internet.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-pictures-and-videos.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-plugins.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-skills.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-connectors.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-updates.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-sightaud-plugin.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-the-watchdog.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-safety.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-benchmarks.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/benchmarks-fixing-mistakes-fenvyrbench.html</loc></url>
@@ -61,9 +179,16 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-video-text.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-video-text-pictures-a-b.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-plugins.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-skills-words.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-skill-text.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-sightaud-path.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-seo-path-access-path.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-trust-untrust.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-models.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-cloud.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-cloud-connect-address.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-watchdog.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-watchdog-cpu-n.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/fenvyr-serve.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-errors.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-fix.html</loc></url>
@@ -81,13 +206,37 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-plugins.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-plugin.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-skills.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-models.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-model.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-cloud.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-watchdog.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-trust.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-untrust.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-update.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-clear.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-help.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/slash-quit.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/access.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/architect.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/diagram.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/humanize.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/picture.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/post.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/review.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/seo.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/sightaud.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/storyboard.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/tests.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/youtube.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/claude.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/openai.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/figma.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/canva.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/github.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/gitlab.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/notion.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/slack.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/options/root.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/options/json.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/options/limit.html</loc></url>
@@ -119,6 +268,9 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-engine.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-port.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-no-browser.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-no-update.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-claude-model.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-openai-model.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-debug.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-download.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/fenvyr-bin.html</loc></url>
@@ -308,6 +460,7 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/errors/git-detected-dubious-ownership.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-parse.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-compile.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-markup.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-rank.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-audit.html</loc></url>
@@ -316,6 +469,30 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-rules.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit-scan-2.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-audit.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-file.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-account.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-models.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-command.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-new.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-save.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-show.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-about.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-reach.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-ways.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-request.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-chat.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-answer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-status.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-failed.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-curl.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-refused.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-cover.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-uncover.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-key.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-server.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-reply.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-ask.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-first.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-kit.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-create-gallery.html</loc></url>
@@ -464,15 +641,21 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-main.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-installed.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-best.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-usable.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-start.html</loc></url>
-  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-launch.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-cloud.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-chat.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-chat-with.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-start-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-launch.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-answer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-piece.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-device.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-pick-device.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-random-key.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-code-block.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-model.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-bundled-rules.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-dir.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-off-file.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-plugin-off.html</loc></url>
@@ -489,8 +672,11 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-home.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-app-dir.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-run.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-run-with-secrets.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-no-window-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-helper.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-helper-2.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-own-group.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-end-group.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-proc-own-group-2.html</loc></url>
@@ -505,6 +691,7 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-place.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-call.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-plugin.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-skill.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-route.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-chat.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-picture-in.html</loc></url>
@@ -516,7 +703,281 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-say.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-split-place.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-serve.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-names-a-file.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-name.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-find.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-saved.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-shown.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-list.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-is-repo.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-page.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-read.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-body.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-prompt.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery-judge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery-must-stop.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu-judge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu-share.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-cpu.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-disk-judge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-disk.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-judge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-new.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-only-when-needed.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-measured.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-rest.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-heat-over.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-heat-hottest.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-heat-judge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-heat-cool-enough.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-heat.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-memory-judge.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-memory.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-new.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-open.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-all.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod-not-measured.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-mod.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-local.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-leaves.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-from-proc.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-from-lsof.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-c.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-secrets-looks-secret.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-secrets-hide.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-secrets.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ask.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-graphics.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-nvidia.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-rest-of.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-new.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-read.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ntsuspendprocess.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-ntresumeprocess.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-new-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-pause.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-resume.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-end.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-table.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-behave.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-limit-processor.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-memory-free.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-disk-free-mb.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-battery.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-processor-heat.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-new-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-send.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-pause-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-resume-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-end-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-cores.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-behave-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-keep-to.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-keep-to-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-limit-processor-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-mach-host-self.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-host-statistics.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-disk-free-mb-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-number.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-inside.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-memory-free-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-battery-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-processor-heat-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-memory-free-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-battery-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-processor-heat-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics-3.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-percent-after.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-mac-battery.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-file.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-read.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-load.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-safe.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-battery.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-change.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits-save.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-limits.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-folder.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-file.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-write.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-write-to.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-recent.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-date.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-name.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-private.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-works.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-stopped.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-rested.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-work.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-begin.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-drop.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-lock.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-limits.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-start.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-watch-from-now-on.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-guard.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-hide-secrets.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-sent.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-before.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-refuse.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-read-graphics.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-watch.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-note.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-stop.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-command.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod-sleeper.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-mod.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-find.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-address.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-start.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-call.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-value.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-do.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-size.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-move.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-view.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-close.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-stop.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test-testaddress.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test-testbrowsing.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-test.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-dial.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-write.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-read.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-ask.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-pages.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-sync.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-show.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-newtab.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-closetab.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-tabs.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-drop.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvaback.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-randomtext.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-signintocanva.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvatoken.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvahead.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-usecanva.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-savecanva.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-cli-command.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-cli.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-bearer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-githubhead.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-day.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-cut.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-label.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-linked.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-listed.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-whole.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-entry.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegithub.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-githubentries.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-entry-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-gitlabplace.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegitlab.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-init.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-find.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keysfile.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-readkeys.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keys.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-savekeys.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-wrap.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-close.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-cancel.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-states.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-text.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-call.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-do.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-connect.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-ask.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-attach.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-read.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-talk.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-remember.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-fetch.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-unreachable.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-reason.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-refused.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-getjson.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-decode.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keep.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-call.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-cancel.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-services.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-say.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-refuse.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-run.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-join.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testnothingisusedbeforeitisconnected.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testakeyischeckedkeptandnevershown.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-sent.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-events.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlynamedfilesaresenttoopenai.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testaninterruptedorrefusedanswerisanerror.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-claudeevents.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudeanswers.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testclaudemaydecline.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-teststopendsarequest.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfigmadescribesaframe.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlysafepicturesarekept.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testlongerrorsandlostconnectionsarereadable.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-figmaplace.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-readfigma.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-size.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-describe.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-often.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-chosen.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-online.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-anthropicclient.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-claudeerror.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askclaude.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-orempty.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-finish.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askopenai.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionhead.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionpage.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-usenotion.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-with.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-holds.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testeachnewservicechecksitskey.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testgithub.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testgitlab.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testnotion.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testslack.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testkeysdonotfollowtoanothersite.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slackcall.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-channels.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-useslack.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slacktext.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-text.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-path.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-engine-start.html</loc></url>
@@ -538,6 +999,10 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-window-other.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-window-windows-hidewindow.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-engine-window-windows.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-home-home-dir.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-home-home-gallery.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-home-home-write.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-home-home.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-picture-picture.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-picture.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-record-test-testrecord.html</loc></url>
@@ -552,13 +1017,16 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-plural.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-fixes.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-render.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-where.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render-place.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-render.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-new.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-run.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-init.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findupdate.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findtrust.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findplugins.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findskills.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-welcome.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-hang.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-say.html</loc></url>
@@ -566,6 +1034,7 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-call.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-update.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-key.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-hidekey.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-submit.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-commands.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-matches.html</loc></url>
@@ -585,11 +1054,53 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testescapestopsworkanddoesnotquit.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testprojecttextcannotcontroltheterminal.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testplugincommandsappearandrun.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testskillsappearandrun.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthewatchdogshowseverycircuit.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthecloudkeyissentbutnevershown.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testpicturesaredrawnwithblocks.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthemenushowseverychoiceithasroomfor.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testchangesarenumbered.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testthewelcomefitsnarrowscreens.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-check.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-install.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testanewversionisofferedonceandinstalledwhenasked.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testconnectorsarecommandsintheterminal.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-version.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-newer.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-check.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-newest.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-self.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-installed.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-archive.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-arch.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-install.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-install-2.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-wanted.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-download.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-place.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-unzip.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-untar.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-swap.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-clean.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-start.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testversionsarecomparedbynumber.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-exe.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-pack.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-tarball.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-releases.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-folder.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-read.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-whole.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testanewversionreplacestheoldone.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testabaddownloadchangesnothing.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testlinksinanarchivearerefused.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testafailedswapputseverythingback.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testhelper.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testaprogramthatrunscanbereplaced.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testtheuseristoldonlyaboutnewerversions.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-sign-newguard.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-sign-code.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-sign-check.html</loc></url>
@@ -606,6 +1117,7 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-new.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-now.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-root.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-close.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-open.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-allowed.html</loc></url>
@@ -614,6 +1126,8 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-handler.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-readin.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-error.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-is.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-call.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-cancel.html</loc></url>
@@ -629,13 +1143,20 @@
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testfilesoutsidetheprojectarerefused.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testanotherprojectcanbeopened.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testonlypicturescanbeadded.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testbrowserneedsthekeyandopensonlywebpages.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testanupdateneedsthekeyandanewerversion.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testafteranupdatethepagegoesonwithitskey.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-main.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-run.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-updatenow.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openbrowser.html</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-main-openpage.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/source/ui-main.html</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/guides/</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/commands/</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/plugins/</loc></url>
+  <url><loc>https://zubair-hussain.github.io/FENVYR/docs/connectors/</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/options/</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/settings/</loc></url>
   <url><loc>https://zubair-hussain.github.io/FENVYR/docs/audit/</loc></url>

@@ -24,7 +24,7 @@ func (g *guard) check(w http.ResponseWriter, r *http.Request) error {
 		return errors.New("open the app from the link Fenvyr printed")
 	}
 	ms, err := strconv.ParseInt(at, 10, 64)
-	if age := time.Since(time.UnixMilli(ms)); err != nil || age > signLife || age < -signLife {
+	if age := time.Since(time.UnixMilli(ms)); err != nil || age > signLife || age < -signLife || time.UnixMilli(ms).Before(g.from) {
 		return errors.New("this request is too old. Try again")
 	}
 	if !g.first(nonce) {
@@ -50,7 +50,7 @@ func (g *guard) check(w http.ResponseWriter, r *http.Request) error {
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/sign.go, lines 46 to 72](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go#L46-L72)
+[ui/internal/webapp/sign.go, lines 48 to 74](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/sign.go#L48-L74)
 
 ## See also
 

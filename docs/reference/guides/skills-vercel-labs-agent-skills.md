@@ -1,0 +1,9 @@
+# vercel-labs/agent-skills
+
+[Documentation](../README.md) · Skills
+
+Vercel's official collection of agent skills. [The version Fenvyr uses](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97).
+
+<table><tr><th>Call</th><th>What it does</th></tr><tr><td><code>/vercel-composition-patterns</code></td><td>React composition patterns that scale. Use when refactoring components with boolean prop proliferation…</td></tr><tr><td><code>/deploy-to-vercel</code></td><td>Deploy applications and websites to Vercel. Use when the user requests deployment actions like &quot;deploy my…</td></tr><tr><td><code>/vercel-react-best-practices</code></td><td>React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used…</td></tr><tr><td><code>/vercel-react-native-skills</code></td><td>React Native and Expo best practices for building performant mobile apps. Use when building React Native…</td></tr><tr><td><code>/vercel-react-view-transitions</code></td><td>Guide for implementing smooth, native-feeling animations using React's View Transition API (`` component…</td></tr><tr><td><code>/vercel-cli-with-tokens</code></td><td>Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI…</td></tr><tr><td><code>/vercel-optimize</code></td><td>Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt…</td></tr><tr><td><code>/web-design-guidelines</code></td><td>Review UI code for Web Interface Guidelines compliance. Use when asked to &quot;review my UI&quot;, &quot;check…</td></tr><tr><td><code>/writing-guidelines</code></td><td>Review docs/prose for Writing Guidelines compliance. Use when asked to &quot;review my docs&quot;, &quot;check writing…</td></tr></table>
+
+[Source of this page: docs/SKILLS.md](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/SKILLS.md)

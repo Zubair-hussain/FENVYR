@@ -19,7 +19,7 @@ func (m *Model) findTrust() tea.Msg {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 128 to 133](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L128-L133)
+[ui/internal/tui/tui.go, lines 170 to 175](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L170-L175)
 
 ## See also
 

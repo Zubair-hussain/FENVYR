@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chat in engine/src/cloud.rs | Fenvyr</title>
+<meta name="description" content="chat in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-chat.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="chat in engine/src/cloud.rs | Fenvyr">
+<meta property="og:description" content="chat in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-chat.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "chat in engine/src/cloud.rs", "description": "chat in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-chat.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "chat in engine/src/cloud.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-chat.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>chat in engine/src/cloud.rs</h1>
+<h2>Signature</h2><pre><code>pub fn chat(&amp;self, model: &amp;str, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, extra: &amp;Value, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt;</code></pre><h2>Source</h2><pre><code>    pub fn chat(&amp;self, model: &amp;str, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, extra: &amp;Value, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt; {
+        let name = MODELS.iter().map(|m| m.0).find(|m| *m == model).context(&quot;there is no such cloud model&quot;)?;
+        let mut hidden = Hidden::default();
+        // What is only true for a model on this computer is left out.
+        let messages: Vec&lt;Value&gt; = messages.iter().map(|(r, c)| {
+            let c = if *r == &quot;system&quot; { c.replace(&quot; that runs entirely on the user&#x27;s own computer, without the internet&quot;, &quot;&quot;).replace(&quot; that runs on the user&#x27;s own computer&quot;, &quot;&quot;) } else { hidden.cover(c) };
+            json!({ &quot;role&quot;: r, &quot;content&quot;: c })
+        }).collect();
+        let mut body = json!({ &quot;model&quot;: name, &quot;messages&quot;: messages, &quot;temperature&quot;: temperature, &quot;max_tokens&quot;: max_tokens });
+        if !extra[&quot;response_format&quot;].is_null() { body[&quot;response_format&quot;] = extra[&quot;response_format&quot;].clone(); }
+        let body = body.to_string();
+        let start = Instant::now();
+        for wait in [3, 6, 12, 0] {
+            watchdog::sent(name, body.len(), hidden.0.len());
+            match self.reach(|way| self.answer(way, &amp;body, &amp;hidden, cancel, on)) {
+                // Too many questions at once: a repair asks several in a row.
+                Err(Failed::Busy(_)) if wait &gt; 0 =&gt; for _ in 0..wait * 5 { if cancel.load(Relaxed) { bail!(&quot;stopped&quot;); } std::thread::sleep(Duration::from_millis(200)); },
+                Err(e) =&gt; return Err(e.into()),
+                Ok((text, tokens)) =&gt; return Ok((text, Usage { tokens, seconds: start.elapsed().as_secs_f64() })),
+            }
+        }
+        unreachable!(&quot;the last try always returns&quot;)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs#L136-L158">engine/src/cloud.rs, lines 136 to 158</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-cloud.html">engine/src/cloud.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-cloud-request.html">← request in engine/src/cloud.rs</a></span><span>701</span><span><a rel="next" href="../source/engine-cloud-answer.html">answer in engine/src/cloud.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

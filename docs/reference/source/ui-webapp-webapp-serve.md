@@ -2,48 +2,63 @@
 
 [Documentation](../README.md) · Source reference
 
-Serve runs until ctx ends. ready receives the address to open.
+Serve runs until ctx ends, or returns update.ErrRestart after an update. ready receives the address to open. After an update, port and key are those of the page that is still open, so it goes on with the new version.
 
 ## Signature
 
 ```
-func Serve(ctx context.Context, a *App, port string, ready func(url string)) error
+func Serve(ctx context.Context, a *App, port, key string, ready func(url string)) error
 ```
 
 ## Source
 
 ```
-func Serve(ctx context.Context, a *App, port string, ready func(url string)) error {
+func Serve(ctx context.Context, a *App, port, key string, ready func(url string)) error {
 	l, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", port))
 	if err != nil {
 		return err
 	}
-	b := make([]byte, 24)
-	if _, err := rand.Read(b); err != nil {
-		return err
+	if a.resumed = key != ""; !a.resumed {
+		b := make([]byte, 24)
+		if _, err := rand.Read(b); err != nil {
+			return err
+		}
+		key = hex.EncodeToString(b)
 	}
-	key, host := hex.EncodeToString(b), l.Addr().String()
+	host := l.Addr().String()
 	srv := &http.Server{Handler: Handler(a, host, key), ReadHeaderTimeout: 5 * time.Second}
+	stopped := make(chan error, 1)
 	go func() {
-		<-ctx.Done()
-		_ = srv.Close()
+		select {
+		case <-ctx.Done():
+			stopped <- srv.Close()
+		case <-a.again:
+			// The page still gets its answer.
+			end, stop := context.WithTimeout(context.Background(), 5*time.Second)
+			defer stop()
+			_ = srv.Shutdown(end)
+			_ = srv.Close()
+			stopped <- &Restart{Port: l.Addr().(*net.TCPAddr).Port, Key: key}
+		}
 	}()
 	// After the #, so the key is never part of a request or a log.
 	ready("http://" + host + "/#" + key)
 	if err := srv.Serve(l); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
-	return nil
+	return <-stopped
 }
 ```
 
 ## Called from
 
 - [engine/src/index.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs)
+- [ui/internal/connect/canva.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go)
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
+- [ui/internal/webapp/webapp_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go)
 - [ui/main.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go)
 
-[ui/internal/webapp/webapp.go, lines 303 to 324](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L303-L324)
+[ui/internal/webapp/webapp.go, lines 351 to 385](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L351-L385)
 
 ## See also
 

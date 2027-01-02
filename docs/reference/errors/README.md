@@ -1,6 +1,6 @@
 # Error guide: Fenvyr documentation
 
-[Documentation](../README.md) · Chapter VII
+[Documentation](../README.md) · Chapter IX
 
 Common compiler and runtime errors, and how to fix them.
 

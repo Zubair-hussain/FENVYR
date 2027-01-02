@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>signIntoCanva in ui/internal/connect/canva.go | Fenvyr</title>
+<meta name="description" content="signIntoCanva in ui/internal/connect/canva.go. signIntoCanva sends the user to Canva and waits for the browser to come back.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-signintocanva.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="signIntoCanva in ui/internal/connect/canva.go | Fenvyr">
+<meta property="og:description" content="signIntoCanva in ui/internal/connect/canva.go. signIntoCanva sends the user to Canva and waits for the browser to come back.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-signintocanva.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "signIntoCanva in ui/internal/connect/canva.go", "description": "signIntoCanva in ui/internal/connect/canva.go. signIntoCanva sends the user to Canva and waits for the browser to come back.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-signintocanva.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "signIntoCanva in ui/internal/connect/canva.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-signintocanva.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>signIntoCanva in ui/internal/connect/canva.go</h1>
+<p>signIntoCanva sends the user to Canva and waits for the browser to come back.</p><h2>Signature</h2><pre><code>func signIntoCanva(ctx context.Context, h *Hub, with map[string]string, tell func(string)) error</code></pre><h2>Source</h2><pre><code>func signIntoCanva(ctx context.Context, h *Hub, with map[string]string, tell func(string)) error {
+	l, err := net.Listen(&quot;tcp&quot;, &quot;127.0.0.1:&quot;+canvaPort)
+	if err != nil {
+		return errors.New(&quot;another program uses port &quot; + canvaPort + &quot;, where Canva sends its answer. Close it and try again&quot;)
+	}
+	state, proof := randomText(), randomText()
+	sum := sha256.Sum256([]byte(proof))
+	type answer struct {
+		code string
+		err  error
+	}
+	got := make(chan answer, 1)
+	mux := http.NewServeMux()
+	mux.HandleFunc(&quot;GET /oauth/redirect&quot;, func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		if subtle.ConstantTimeCompare([]byte(q.Get(&quot;state&quot;)), []byte(state)) != 1 {
+			http.Error(w, &quot;This answer does not belong to your request.&quot;, http.StatusForbidden)
+			return
+		}
+		a, say := answer{code: q.Get(&quot;code&quot;)}, &quot;Canva is connected. You can close this page and go back to Fenvyr.&quot;
+		if a.code == &quot;&quot; {
+			a.err, say = errors.New(&quot;Canva was not connected: you did not approve it&quot;), &quot;Canva was not connected. You can close this page.&quot;
+		}
+		w.Header().Set(&quot;Content-Type&quot;, &quot;text/plain; charset=utf-8&quot;)
+		_, _ = w.Write([]byte(say))
+		select {
+		case got &lt;- a:
+		default:
+		}
+	})
+	srv := &amp;http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	go func() { _ = srv.Serve(l) }()
+	defer func() {
+		// Lets the last page reach the browser before the server ends.
+		end, stop := context.WithTimeout(context.Background(), 2*time.Second)
+		defer stop()
+		_ = srv.Shutdown(end)
+	}()
+	page := canvaSignIn + &quot;?&quot; + url.Values{&quot;client_id&quot;: {with[&quot;id&quot;]}, &quot;response_type&quot;: {&quot;code&quot;}, &quot;scope&quot;: {canvaScopes}, &quot;redirect_uri&quot;: {canvaBack()}, &quot;state&quot;: {state},
+		&quot;code_challenge&quot;: {base64.RawURLEncoding.EncodeToString(sum[:])}, &quot;code_challenge_method&quot;: {&quot;S256&quot;}}.Encode()
+	tell(&quot;waiting for you to approve it in your browser&quot;)
+	h.open(page)
+	select {
+	case &lt;-ctx.Done():
+		return ctx.Err()
+	case &lt;-time.After(5 * time.Minute):
+		return errors.New(&quot;Canva did not answer within 5 minutes. Try again&quot;)
+	case a := &lt;-got:
+		if a.err != nil {
+			return a.err
+		}
+		return canvaToken(ctx, with, url.Values{&quot;grant_type&quot;: {&quot;authorization_code&quot;}, &quot;code&quot;: {a.code}, &quot;code_verifier&quot;: {proof}, &quot;redirect_uri&quot;: {canvaBack()}})
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go#L48-L101">ui/internal/connect/canva.go, lines 48 to 101</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-canva.html">ui/internal/connect/canva.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-canva-randomtext.html">← randomText in…</a></span><span>1063</span><span><a rel="next" href="../source/ui-connect-canva-canvatoken.html">canvaToken in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

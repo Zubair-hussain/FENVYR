@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>place in ui/internal/update/update.go | Fenvyr</title>
+<meta name="description" content="place in ui/internal/update/update.go. place writes one file of an archive. A name that leads out of the folder is refused.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-place.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="place in ui/internal/update/update.go | Fenvyr">
+<meta property="og:description" content="place in ui/internal/update/update.go. place writes one file of an archive. A name that leads out of the folder is refused.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-place.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "place in ui/internal/update/update.go", "description": "place in ui/internal/update/update.go. place writes one file of an archive. A name that leads out of the folder is refused.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-place.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "place in ui/internal/update/update.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-place.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>place in ui/internal/update/update.go</h1>
+<p>place writes one file of an archive. A name that leads out of the folder is refused.</p><h2>Signature</h2><pre><code>func place(dir, name string, mode fs.FileMode, from io.Reader) error</code></pre><h2>Source</h2><pre><code>func place(dir, name string, mode fs.FileMode, from io.Reader) error {
+	name = filepath.FromSlash(strings.ReplaceAll(name, `\`, &quot;/&quot;))
+	if !filepath.IsLocal(name) {
+		return fmt.Errorf(&quot;%q leads out of the folder&quot;, name)
+	}
+	to := filepath.Join(dir, name)
+	if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+		return err
+	}
+	f, err := os.OpenFile(to, os.O_CREATE|os.O_EXCL|os.O_WRONLY, mode&amp;0o755|0o600)
+	if err != nil {
+		return err
+	}
+	// The archive was checked against its hash, so its size is what was published.
+	_, err = io.Copy(f, from)
+	return errors.Join(err, f.Close())
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go">ui/internal/tui/render.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go">ui/internal/update/update.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go#L269-L285">ui/internal/update/update.go, lines 269 to 285</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-update-update.html">ui/internal/update/update.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-update-update-download.html">← download in…</a></span><span>1249</span><span><a rel="next" href="../source/ui-update-update-unzip.html">unzip in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

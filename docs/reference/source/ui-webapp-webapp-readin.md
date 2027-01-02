@@ -33,7 +33,7 @@ func readIn(dir, name string, limit int64) ([]byte, error) {
 
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/webapp.go, lines 285 to 300](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L285-L300)
+[ui/internal/webapp/webapp.go, lines 331 to 346](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L331-L346)
 
 ## See also
 

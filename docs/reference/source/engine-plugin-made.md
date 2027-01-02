@@ -19,7 +19,7 @@ fn made(json: &str, rules: &str) -> Result<Plugin>
     }
 ```
 
-[engine/src/plugin.rs, lines 132 to 137](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L132-L137)
+[engine/src/plugin.rs, lines 150 to 155](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L150-L155)
 
 ## See also
 

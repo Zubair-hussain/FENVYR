@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestCanvaSignsInRenewsAndSaves in… | Fenvyr</title>
+<meta name="description" content="TestCanvaSignsInRenewsAndSaves in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestCanvaSignsInRenewsAndSaves in… | Fenvyr">
+<meta property="og:description" content="TestCanvaSignsInRenewsAndSaves in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestCanvaSignsInRenewsAndSaves in…", "description": "TestCanvaSignsInRenewsAndSaves in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestCanvaSignsInRenewsAndSaves in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestCanvaSignsInRenewsAndSaves in…</h1>
+<h2>Signature</h2><pre><code>func TestCanvaSignsInRenewsAndSaves(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestCanvaSignsInRenewsAndSaves(t *testing.T) {
+	var forms []url.Values
+	var at string
+	token := func(w http.ResponseWriter, r *http.Request) {
+		_ = r.ParseForm()
+		forms = append(forms, r.PostForm)
+		if id, pass, _ := r.BasicAuth(); id != &quot;me&quot; || pass != &quot;shh&quot; {
+			refuse(401, `{}`)(w, r)
+			return
+		}
+		say(fmt.Sprintf(`{&quot;access_token&quot;:&quot;a%d&quot;,&quot;refresh_token&quot;:&quot;r%d&quot;,&quot;expires_in&quot;:14400}`, len(forms), len(forms)))(w, r)
+	}
+	asked := 0
+	h, _, _ := services(t, map[string]http.HandlerFunc{
+		&quot;POST /canva/oauth/token&quot;: token,
+		&quot;GET /canva/designs&quot;: func(w http.ResponseWriter, r *http.Request) {
+			if r.Header.Get(&quot;Authorization&quot;) != fmt.Sprintf(&quot;Bearer a%d&quot;, len(forms)) {
+				t.Error(&quot;an old token was used:&quot;, r.Header.Get(&quot;Authorization&quot;))
+			}
+			say(`{&quot;items&quot;:[{&quot;id&quot;:&quot;DAFabc123&quot;,&quot;title&quot;:&quot;Poster&quot;,&quot;updated_at&quot;:1700000000}]}`)(w, r)
+		},
+		&quot;POST /canva/exports&quot;: say(`{&quot;job&quot;:{&quot;id&quot;:&quot;j1&quot;,&quot;status&quot;:&quot;in_progress&quot;}}`),
+		&quot;GET /canva/exports/j1&quot;: func(w http.ResponseWriter, r *http.Request) {
+			if asked++; asked &lt; 3 {
+				say(`{&quot;job&quot;:{&quot;id&quot;:&quot;j1&quot;,&quot;status&quot;:&quot;in_progress&quot;}}`)(w, r)
+				return
+			}
+			say(`{&quot;job&quot;:{&quot;id&quot;:&quot;j1&quot;,&quot;status&quot;:&quot;success&quot;,&quot;urls&quot;:[&quot;`+at+`/poster.png&quot;]}}`)(w, r)
+		},
+		&quot;GET /poster.png&quot;: say(picture),
+	})
+	at = testing_
+	old := canvaPort
+	canvaPort = &quot;39417&quot;
+	defer func() { canvaPort = old }()
+	// The user&#x27;s browser: first somebody else&#x27;s answer, then the real one.
+	h.open = func(page string) {
+		go func() {
+			u, _ := url.Parse(page)
+			q := u.Query()
+			for state, want := range map[string]int{&quot;forged&quot;: 403} {
+				if res, err := http.Get(q.Get(&quot;redirect_uri&quot;) + &quot;?code=evil&amp;state=&quot; + state); err != nil || res.StatusCode != want {
+					t.Error(&quot;a forged answer was accepted&quot;, err)
+				}
+			}
+			if q.Get(&quot;code_challenge_method&quot;) != &quot;S256&quot; || q.Get(&quot;code_challenge&quot;) == &quot;&quot; {
+				t.Error(&quot;no proof was sent along&quot;)
+			}
+			_, _ = http.Get(q.Get(&quot;redirect_uri&quot;) + &quot;?code=real&amp;state=&quot; + url.QueryEscape(q.Get(&quot;state&quot;)))
+		}()
+	}
+	if err := join(h, &quot;canva&quot;, map[string]any{&quot;id&quot;: &quot;me&quot;, &quot;secret&quot;: &quot;shh&quot;}); err != nil {
+		t.Fatal(err)
+	}
+	if len(forms) != 1 || forms[0].Get(&quot;code&quot;) != &quot;real&quot; || len(forms[0].Get(&quot;code_verifier&quot;)) &lt; 43 {
+		t.Fatalf(&quot;%v&quot;, forms)
+	}
+	if r, _, err := run(h, &quot;canva&quot;, &quot;poster&quot;); err != nil || !strings.Contains(r.Answer, &quot;DAFabc123&quot;) || len(forms) != 1 {
+		t.Error(r, err)
+	}
+// … 15 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L353-L427">ui/internal/connect/connect_test.go, lines 353 to 427</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testfigmadescribesaframe.html">← TestFigmaDescribesAFrame in…</a></span><span>1128</span><span><a rel="next" href="../source/ui-connect-connect-test-testonlysafepicturesarekept.html">TestOnlySafePicturesAreKept in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

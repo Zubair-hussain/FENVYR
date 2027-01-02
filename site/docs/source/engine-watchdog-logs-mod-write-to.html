@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>write_to in engine/src/watchdog/logs/mod.rs | Fenvyr</title>
+<meta name="description" content="write_to in engine/src/watchdog/logs/mod.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-write-to.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="write_to in engine/src/watchdog/logs/mod.rs | Fenvyr">
+<meta property="og:description" content="write_to in engine/src/watchdog/logs/mod.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-write-to.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "write_to in engine/src/watchdog/logs/mod.rs", "description": "write_to in engine/src/watchdog/logs/mod.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-write-to.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "write_to in engine/src/watchdog/logs/mod.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-logs-mod-write-to.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>write_to in engine/src/watchdog/logs/mod.rs</h1>
+<h2>Signature</h2><pre><code>fn write_to(dir: &amp;Path, e: Entry, most: u64) -&gt; std::io::Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>fn write_to(dir: &amp;Path, e: Entry, most: u64) -&gt; std::io::Result&lt;()&gt; {
+    std::fs::create_dir_all(dir)?;
+    #[cfg(unix)]
+    { use std::os::unix::fs::PermissionsExt; std::fs::set_permissions(dir, std::fs::Permissions::from_mode(0o700))?; }
+    let f = dir.join(&quot;watchdog.log&quot;);
+    if f.metadata().is_ok_and(|m| m.len() &gt; most) { std::fs::rename(&amp;f, dir.join(&quot;watchdog.old.log&quot;))?; }
+    let mut v = serde_json::to_value(e)?;
+    v[&quot;at&quot;] = date(SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())).into();
+    // One write for the whole line, so two engines cannot mix theirs.
+    std::fs::OpenOptions::new().create(true).append(true).open(&amp;f)?.write_all(format!(&quot;{v}\n&quot;).as_bytes())
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/logs/mod.rs">engine/src/watchdog/logs/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/logs/mod.rs#L41-L51">engine/src/watchdog/logs/mod.rs, lines 41 to 51</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-logs-mod.html">engine/src/watchdog/logs/mod.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-logs-mod-write.html">← write in…</a></span><span>1011</span><span><a rel="next" href="../source/engine-watchdog-logs-mod-recent.html">recent in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

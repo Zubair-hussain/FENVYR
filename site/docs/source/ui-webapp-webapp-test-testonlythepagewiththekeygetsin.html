@@ -35,6 +35,8 @@
 		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `nonsense`, 400},
 		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;plugin&quot;,&quot;params&quot;:{&quot;text&quot;:&quot;off review&quot;}}`, 200},
 		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;plugin&quot;,&quot;params&quot;:{&quot;text&quot;:&quot;add C:/x&quot;}}`, 400},
+		{&quot;127.0.0.1:9&quot;, &quot;secret&quot;, `{&quot;method&quot;:&quot;connect&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;figma&quot;}}`, 200},
+		{&quot;127.0.0.1:9&quot;, &quot;wrong&quot;, `{&quot;method&quot;:&quot;connect&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;figma&quot;}}`, 403},
 	} {
 		f := &amp;fake{}
 		w := post(f, c.host, c.key, c.body)
@@ -42,9 +44,9 @@
 			t.Errorf(&quot;%+v: got %d, called %q&quot;, c, w.Code, f.called)
 		}
 	}
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L51-L71">ui/internal/webapp/webapp_test.go, lines 51 to 71</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L55-L77">ui/internal/webapp/webapp_test.go, lines 55 to 77</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-test-post.html">← post in…</a></span><span>816</span><span><a rel="next" href="../source/ui-webapp-webapp-test-testacodeworksonceandonlyforitsownrequest.html">TestACodeWorksOnceAndOnlyForItsOw… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-test-post.html">← post in…</a></span><span>1300</span><span><a rel="next" href="../source/ui-webapp-webapp-test-testacodeworksonceandonlyforitsownrequest.html">TestACodeWorksOnceAndOnlyForItsOw… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

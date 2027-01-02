@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestAKeyIsCheckedKeptAndNeverShown in… | Fenvyr</title>
+<meta name="description" content="TestAKeyIsCheckedKeptAndNeverShown in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testakeyischeckedkeptandnevershown.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestAKeyIsCheckedKeptAndNeverShown in… | Fenvyr">
+<meta property="og:description" content="TestAKeyIsCheckedKeptAndNeverShown in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testakeyischeckedkeptandnevershown.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestAKeyIsCheckedKeptAndNeverShown in…", "description": "TestAKeyIsCheckedKeptAndNeverShown in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testakeyischeckedkeptandnevershown.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestAKeyIsCheckedKeptAndNeverShown in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testakeyischeckedkeptandnevershown.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestAKeyIsCheckedKeptAndNeverShown in…</h1>
+<h2>Signature</h2><pre><code>func TestAKeyIsCheckedKeptAndNeverShown(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestAKeyIsCheckedKeptAndNeverShown(t *testing.T) {
+	h, _, _ := services(t, map[string]http.HandlerFunc{&quot;GET /openai/models&quot;: func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get(&quot;Authorization&quot;) != &quot;Bearer good-key&quot; {
+			refuse(401, `{&quot;error&quot;:{&quot;message&quot;:&quot;Incorrect API key&quot;}}`)(w, r)
+			return
+		}
+		say(`{&quot;data&quot;:[]}`)(w, r)
+	}})
+	for _, bad := range []string{&quot;&quot;, &quot;two words&quot;, &quot;wrong&quot;} {
+		if err := join(h, &quot;openai&quot;, map[string]any{&quot;key&quot;: bad}); err == nil {
+			t.Errorf(&quot;%q was accepted&quot;, bad)
+		}
+	}
+	if _, err := os.Stat(keysFile()); err == nil {
+		t.Error(&quot;a bad key was kept&quot;)
+	}
+	if err := join(h, &quot;openai&quot;, map[string]any{&quot;key&quot;: &quot; good-key\n&quot;}); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := h.Call(&quot;plugins&quot;, nil, nil)
+	if err != nil || strings.Contains(string(raw), &quot;good-key&quot;) {
+		t.Error(&quot;the key was shown&quot;, err)
+	}
+	var got struct {
+		Connectors []struct {
+			Name string
+			On   bool
+		}
+	}
+	_ = json.Unmarshal(raw, &amp;got)
+	if len(got.Connectors) != len(Services) || got.Connectors[1].Name != &quot;openai&quot; || !got.Connectors[1].On || got.Connectors[0].On {
+		t.Errorf(&quot;%+v&quot;, got)
+	}
+	if st, err := os.Stat(keysFile()); err != nil || runtime.GOOS != &quot;windows&quot; &amp;&amp; st.Mode().Perm() != 0o600 {
+		t.Error(&quot;others can read the keys&quot;, err)
+	}
+	if _, err := h.Call(&quot;disconnect&quot;, map[string]any{&quot;name&quot;: &quot;openai&quot;}, nil); err != nil || keys(openai) != nil {
+		t.Error(&quot;it is still connected&quot;, err)
+	}
+	if b, _ := os.ReadFile(keysFile()); strings.Contains(string(b), &quot;good-key&quot;) {
+		t.Error(&quot;the key is still on disk&quot;)
+	}
+	t.Setenv(&quot;OPENAI_API_KEY&quot;, &quot;from-outside&quot;)
+	if s := states()[1]; !s.On || s.From != &quot;OPENAI_API_KEY&quot; {
+		t.Errorf(&quot;the variable was not used: %+v&quot;, s)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L113-L159">ui/internal/connect/connect_test.go, lines 113 to 159</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testnothingisusedbeforeitisconnected.html">← TestNothingIsUsedBeforeItIsConnec…</a></span><span>1117</span><span><a rel="next" href="../source/ui-connect-connect-test-sent.html">sent in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>

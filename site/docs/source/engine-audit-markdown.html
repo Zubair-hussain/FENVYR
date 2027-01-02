@@ -26,12 +26,12 @@
     let c = |s: &amp;str| a.counts.get(s).copied().unwrap_or(0);
     let mut s = format!(&quot;# Fenvyr audit\n\n{} files and {} lines checked with {} rules.\n\n| Critical | High | Medium | Low |\n|---|---|---|---|\n| {} | {} | {} | {} |\n\n&quot;, a.files, a.lines, a.rules, c(&quot;critical&quot;), c(&quot;high&quot;), c(&quot;medium&quot;), c(&quot;low&quot;));
     for f in &amp;a.findings {
-        s += &amp;format!(&quot;### {}: {} (`{}`, CWE-{})\n\n`{}:{}`\n\n```text\n{}\n```\n\n**Fix:** {}\n\n&quot;, f.severity.to_uppercase(), f.title, f.rule, f.cwe, f.file, f.line, f.text.replace(&quot;```&quot;, &quot;&#x27;&#x27;&#x27;&quot;), f.fix);
+        s += &amp;format!(&quot;### {}: {} (`{}`{})\n\n`{}:{}`\n\n```text\n{}\n```\n\n**Fix:** {}\n\n&quot;, f.severity.to_uppercase(), f.title, f.rule, if f.cwe == 0 { String::new() } else { format!(&quot;, CWE-{}&quot;, f.cwe) }, f.file, f.line, f.text.replace(&quot;```&quot;, &quot;&#x27;&#x27;&#x27;&quot;), f.fix);
     }
     s + &quot;These are pattern checks. They show where to look; a clean result does not prove the project is safe.\n&quot;
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L120-L127">engine/src/audit.rs, lines 120 to 127</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L145-L152">engine/src/audit.rs, lines 145 to 152</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-sarif.html">← sarif in engine/src/audit.rs</a></span><span>532</span><span><a rel="next" href="../source/engine-audit-rules.html">rules in engine/src/audit.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-sarif.html">← sarif in engine/src/audit.rs</a></span><span>687</span><span><a rel="next" href="../source/engine-audit-rules.html">rules in engine/src/audit.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

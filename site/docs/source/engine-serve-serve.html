@@ -25,7 +25,8 @@
 <h2>Signature</h2><pre><code>pub fn serve(mut engine: Engine) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>pub fn serve(mut engine: Engine) -&gt; Result&lt;()&gt; {
     let cancel = engine.cancel.clone();
     let out = Arc::new(Mutex::new(std::io::stdout()));
-    let write = |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, &quot;{v}&quot;); let _ = o.flush(); };
+    let write = { let out = out.clone(); move |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, &quot;{v}&quot;); let _ = o.flush(); } };
+    let also = write.clone();
     let (tx, rx) = std::sync::mpsc::channel::&lt;Value&gt;();
     // Reading on its own thread lets &quot;cancel&quot; arrive while a call is running.
     let stop = cancel.clone();
@@ -33,6 +34,14 @@
         for line in std::io::stdin().lock().lines().map_while(|l| l.ok()) {
             match serde_json::from_str::&lt;Value&gt;(&amp;line) {
                 Ok(v) if v[&quot;method&quot;] == &quot;cancel&quot; =&gt; stop.store(true, Ordering::Relaxed),
+                // Answered beside the work, so that you can watch the computer while a model runs.
+                Ok(v) if v[&quot;method&quot;] == &quot;watchdog&quot; =&gt; {
+                    let write = also.clone();
+                    std::thread::spawn(move || write(match watchdog::command(v[&quot;params&quot;][&quot;text&quot;].as_str().unwrap_or(&quot;&quot;).trim()) {
+                        Ok(mut r) =&gt; { r[&quot;as&quot;] = json!(&quot;watchdog&quot;); json!({ &quot;id&quot;: v[&quot;id&quot;], &quot;result&quot;: r }) }
+                        Err(e) =&gt; json!({ &quot;id&quot;: v[&quot;id&quot;], &quot;error&quot;: format!(&quot;{e:#}&quot;) }),
+                    }));
+                }
                 Ok(v) =&gt; { if tx.send(v).is_err() { break; } }
                 Err(e) =&gt; { let _ = tx.send(json!({ &quot;id&quot;: null, &quot;bad&quot;: e.to_string() })); }
             }
@@ -53,9 +62,9 @@
         }
     }
     Ok(())
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L441-L472">engine/src/serve.rs, lines 441 to 472</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L505-L545">engine/src/serve.rs, lines 505 to 545</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-split-place.html">← split_place in engine/src/serve.rs</a></span><span>724</span><span><a rel="next" href="../source/ui-engine-engine-text.html">Text in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-split-place.html">← split_place in engine/src/serve.rs</a></span><span>912</span><span><a rel="next" href="../source/engine-serve-names-a-file.html">names_a_file in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

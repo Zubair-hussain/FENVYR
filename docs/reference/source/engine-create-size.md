@@ -16,7 +16,7 @@ pub fn size(shape: &str) -> Result<(u32, u32)> {
 }
 ```
 
-[engine/src/create.rs, lines 59 to 61](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L59-L61)
+[engine/src/create.rs, lines 60 to 62](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L60-L62)
 
 ## See also
 

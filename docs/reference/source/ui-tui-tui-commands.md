@@ -22,7 +22,7 @@ func (m *Model) commands() []command {
 
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 
-[ui/internal/tui/tui.go, lines 504 to 506](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L504-L506)
+[ui/internal/tui/tui.go, lines 607 to 609](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L607-L609)
 
 ## See also
 

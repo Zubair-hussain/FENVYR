@@ -24,9 +24,9 @@
 <h1>chat in engine/src/model.rs</h1>
 <p>Sends a chat and calls `on` with each piece of text as it arrives.</p><h2>Signature</h2><pre><code>pub fn chat(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt;</code></pre><h2>Source</h2><pre><code>    pub fn chat(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt; {
         self.chat_with(messages, temperature, max_tokens, json!({}), cancel, on)
-    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L79-L81">engine/src/model.rs, lines 79 to 81</a></p>
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L60-L62">engine/src/model.rs, lines 60 to 62</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-launch.html">← launch in engine/src/model.rs</a></span><span>678</span><span><a rel="next" href="../source/engine-model-chat-with.html">chat_with in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-cloud.html">← cloud in engine/src/model.rs</a></span><span>857</span><span><a rel="next" href="../source/engine-model-chat-with.html">chat_with in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>

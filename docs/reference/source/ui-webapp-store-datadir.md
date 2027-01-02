@@ -11,20 +11,15 @@ func dataDir() string
 ## Source
 
 ```
-func dataDir() string {
-	if d := os.Getenv("FENVYR_HOME"); d != "" {
-		return d
-	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".fenvyr")
-}
+func dataDir() string { return home.Dir() }
 ```
 
 ## Called from
 
 - [ui/internal/webapp/store.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go)
+- [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 29 to 35](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L29-L35)
+[ui/internal/webapp/store.go, lines 31 to 31](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L31-L31)
 
 ## See also
 

@@ -2,8 +2,6 @@
 
 [Documentation](../README.md) · Source reference
 
-gallery is where the engine keeps what it makes. See engine/src/create.rs.
-
 ## Signature
 
 ```
@@ -13,23 +11,18 @@ func gallery() string
 ## Source
 
 ```
-func gallery() string {
-	if d := os.Getenv("FENVYR_GALLERY"); d != "" {
-		return d
-	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, "Fenvyr")
-}
+func gallery() string { return home.Gallery() }
 ```
 
 ## Called from
 
 - [engine/src/create.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
+- [engine/src/watchdog/mod.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs)
 - [ui/internal/webapp/store.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go)
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 38 to 44](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L38-L44)
+[ui/internal/webapp/store.go, lines 33 to 33](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L33-L33)
 
 ## See also
 

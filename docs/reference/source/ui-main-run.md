@@ -20,7 +20,13 @@ func run(args []string) error {
 		fmt.Println(usage)
 		return nil
 	}
-	// A word that is not a folder may be the command of a plugin.
+	if first == "update" {
+		return updateNow()
+	}
+	if done, err := connect.Command(args, ".", openPage); done {
+		return err
+	}
+	// A word that is not a folder may be the command of a plugin or a skill.
 	if word.MatchString(first) && first != "app" {
 		if st, err := os.Stat(first); err != nil || !st.IsDir() {
 			direct[first] = true
@@ -53,28 +59,22 @@ func run(args []string) error {
 	if st, err := os.Stat(root); err != nil || !st.IsDir() {
 		return fmt.Errorf("%s is not a folder or a command. Run fenvyr --help", root)
 	}
-	c, err := engine.Start(root)
+	update.Clean()
+	start := func(root string) (*connect.Hub, error) {
+		c, err := engine.Start(root)
+		if err != nil {
+			return nil, err
+		}
+		return connect.Wrap(c, root, openPage), nil
+	}
+	c, err := start(root)
 	if err != nil {
 		return err
 	}
-	if !app {
-		defer c.Close()
-		return tui.Run(c, root)
-	}
-	window := webapp.New(c, root, func(root string) (webapp.Engine, error) { return engine.Start(root) })
-	defer window.Close()
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
-	defer stop()
-	return webapp.Serve(ctx, window, os.Getenv("FENVYR_PORT"), func(url string) {
-		fmt.Printf("Fenvyr is open at\n\n  %s\n\nKeep this window open. Press Ctrl+C to stop.\n", url)
-		if os.Getenv("FENVYR_NO_BROWSER") == "" {
-			openBrowser(url)
-		}
-	})
-// … 1 more lines
+// … 32 more lines
 ```
 
-[ui/main.go, lines 48 to 108](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L48-L108)
+[ui/main.go, lines 54 to 145](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L54-L145)
 
 ## See also
 
