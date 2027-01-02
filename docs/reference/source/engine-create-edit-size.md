@@ -19,7 +19,7 @@ pub fn edit_size(p: &Path) -> Result<(u32, u32)> { let (w, h) = dimensions(p)?; 
 - [engine/src/create.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/create.rs, lines 293 to 293](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L293-L293)
+[engine/src/create.rs, lines 301 to 301](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L301-L301)
 
 ## See also
 
