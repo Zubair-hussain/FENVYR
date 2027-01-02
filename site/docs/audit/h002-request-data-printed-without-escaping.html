@@ -24,7 +24,7 @@
 <h1>H002: Request data printed without escaping</h1>
 <p>Request data printed without escaping.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-79.html">CWE-79</a>.</p><h2>How to fix it</h2><p>Wrap it in htmlspecialchars.</p><h2>Code the rule reports</h2><pre><code>echo $_GET[&#x27;q&#x27;];</code></pre><h2>Code it accepts</h2><pre><code>echo htmlspecialchars($_GET[&#x27;q&#x27;]);</code></pre><p>Language: PHP.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/h001-runs-text-as-code-or-a-command.html">← H001: Runs text as code or a…</a></span><span>175</span><span><a rel="next" href="../audit/h003-file-path-from-request-data.html">H003: File path from request data →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/h001-runs-text-as-code-or-a-command.html">← H001: Runs text as code or a…</a></span><span>329</span><span><a rel="next" href="../audit/h003-file-path-from-request-data.html">H003: File path from request data →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
