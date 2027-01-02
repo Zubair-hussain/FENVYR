@@ -26,9 +26,9 @@
     let p = all().into_iter().find(|p| p.about.command == name).with_context(|| format!(&quot;unknown command {name}&quot;))?;
     if !p.on { bail!(&quot;the plugin {0} is switched off. Switch it on with: plugin on {0}&quot;, p.about.name); }
     Ok(p)
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L87-L91">engine/src/plugin.rs, lines 87 to 91</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L105-L109">engine/src/plugin.rs, lines 105 to 109</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-plugin.html">engine/src/plugin.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-plugin-all.html">← all in engine/src/plugin.rs</a></span><span>690</span><span><a rel="next" href="../source/engine-plugin-add.html">add in engine/src/plugin.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-plugin-all.html">← all in engine/src/plugin.rs</a></span><span>874</span><span><a rel="next" href="../source/engine-plugin-add.html">add in engine/src/plugin.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
