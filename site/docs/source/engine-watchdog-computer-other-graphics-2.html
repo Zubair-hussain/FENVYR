@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>other_graphics in engine/src/watchdog/computer.rs (2) | Fenvyr</title>
+<meta name="description" content="other_graphics in engine/src/watchdog/computer.rs. Cards of AMD and some others, as Linux shows them.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics-2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="other_graphics in engine/src/watchdog/computer.rs (2) | Fenvyr">
+<meta property="og:description" content="other_graphics in engine/src/watchdog/computer.rs. Cards of AMD and some others, as Linux shows them.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics-2.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "other_graphics in engine/src/watchdog/computer.rs", "description": "other_graphics in engine/src/watchdog/computer.rs. Cards of AMD and some others, as Linux shows them.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics-2.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "other_graphics in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-other-graphics-2.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>other_graphics in engine/src/watchdog/computer.rs</h1>
+<p>Cards of AMD and some others, as Linux shows them.</p><h2>Signature</h2><pre><code>pub fn other_graphics() -&gt; (Option&lt;u32&gt;, Option&lt;u32&gt;)</code></pre><h2>Source</h2><pre><code>    pub fn other_graphics() -&gt; (Option&lt;u32&gt;, Option&lt;u32&gt;) {
+        let cards: Vec&lt;PathBuf&gt; = inside(&quot;/sys/class/drm&quot;).map(|p| p.join(&quot;device&quot;)).collect();
+        let heat = cards.iter().flat_map(|c| inside(&amp;c.join(&quot;hwmon&quot;).to_string_lossy()).collect::&lt;Vec&lt;_&gt;&gt;()).filter_map(|h| number(h.join(&quot;temp1_input&quot;))).map(|t| t / 1000).max();
+        (cards.iter().filter_map(|c| number(c.join(&quot;gpu_busy_percent&quot;))).max(), heat)
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L286-L290">engine/src/watchdog/computer.rs, lines 286 to 290</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-processor-heat-2.html">← processor_heat in…</a></span><span>994</span><span><a rel="next" href="../source/engine-watchdog-computer-memory-free-3.html">memory_free in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
