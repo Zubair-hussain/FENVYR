@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>often in ui/internal/connect/figma.go | Fenvyr</title>
+<meta name="description" content="often in ui/internal/connect/figma.go. often lists the most used first.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-often.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="often in ui/internal/connect/figma.go | Fenvyr">
+<meta property="og:description" content="often in ui/internal/connect/figma.go. often lists the most used first.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-often.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "often in ui/internal/connect/figma.go", "description": "often in ui/internal/connect/figma.go. often lists the most used first.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-often.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "often in ui/internal/connect/figma.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-often.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>often in ui/internal/connect/figma.go</h1>
+<p>often lists the most used first.</p><h2>Signature</h2><pre><code>func often(count map[string]int, most int) string</code></pre><h2>Source</h2><pre><code>func often(count map[string]int, most int) string {
+	var all []string
+	for k := range count {
+		all = append(all, k)
+	}
+	slices.SortFunc(all, func(a, b string) int {
+		if d := count[b] - count[a]; d != 0 {
+			return d
+		}
+		return strings.Compare(a, b)
+	})
+	var b strings.Builder
+	for _, k := range all[:min(most, len(all))] {
+		fmt.Fprintf(&amp;b, &quot;- `%s`, used %d times\n&quot;, k, count[k])
+	}
+	return strings.ReplaceAll(b.String(), &quot;used 1 times&quot;, &quot;used once&quot;)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go">ui/internal/connect/figma.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go#L191-L207">ui/internal/connect/figma.go, lines 191 to 207</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-figma.html">ui/internal/connect/figma.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-figma-describe.html">← describe in…</a></span><span>1135</span><span><a rel="next" href="../source/ui-connect-models-chosen.html">chosen in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
