@@ -24,20 +24,20 @@
 <h1>findPlugins in ui/internal/tui/tui.go</h1>
 <h2>Signature</h2><pre><code>func (m *Model) findPlugins() tea.Msg</code></pre><h2>Source</h2><pre><code>func (m *Model) findPlugins() tea.Msg {
 	raw, err := m.engine.Call(&quot;plugins&quot;, nil, nil)
-	var r struct{ Plugins []pluginInfo }
+	var r struct{ Plugins, Connectors []pluginInfo }
 	if err != nil || json.Unmarshal(raw, &amp;r) != nil {
 		return nil
 	}
 	out := pluginsMsg{}
-	for _, p := range r.Plugins {
+	for _, p := range append(r.Plugins, r.Connectors...) {
 		if p.On {
 			out = append(out, command{&quot;/&quot; + clean(p.Command), clean(p.Args), clean(p.About)})
 		}
 	}
 	return out
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L135-L148">ui/internal/tui/tui.go, lines 135 to 148</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L177-L190">ui/internal/tui/tui.go, lines 177 to 190</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-findtrust.html">← findTrust in…</a></span><span>759</span><span><a rel="next" href="../source/ui-tui-tui-welcome.html">welcome in ui/internal/tui/tui.go →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-findtrust.html">← findTrust in…</a></span><span>1198</span><span><a rel="next" href="../source/ui-tui-tui-findskills.html">findSkills in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
