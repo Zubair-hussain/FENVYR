@@ -22,19 +22,9 @@
 <main>
 <p class="crumbs">Source reference</p>
 <h1>start in engine/src/model.rs</h1>
-<h2>Signature</h2><pre><code>pub fn start(file: &amp;ModelFile, progress: &amp;dyn Fn(&amp;str)) -&gt; Result&lt;Model&gt;</code></pre><h2>Source</h2><pre><code>    pub fn start(file: &amp;ModelFile, progress: &amp;dyn Fn(&amp;str)) -&gt; Result&lt;Model&gt; {
-        let exe = which(&quot;llama-server&quot;).with_context(|| format!(&quot;llama-server is missing. Run {} once (see docs/INSTALL.md)&quot;, crate::proc::SETUP))?;
-        let gpu = std::env::var(&quot;FENVYR_GPU_LAYERS&quot;).unwrap_or_else(|_| &quot;99&quot;.into());
-        progress(&amp;format!(&quot;loading {}&quot;, file.name));
-        match Self::launch(&amp;exe, file, &amp;gpu) {
-            Ok(m) =&gt; Ok(m),
-            // A graphics card that is too small or has an old driver fails here.
-            Err(_) if gpu != &quot;0&quot; =&gt; { progress(&quot;the graphics card could not load it, using the processor&quot;); Self::launch(&amp;exe, file, &quot;0&quot;) }
-            Err(e) =&gt; Err(e),
-        }
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L42-L52">engine/src/model.rs, lines 42 to 52</a></p>
+<h2>Signature</h2><pre><code>pub fn start(file: &amp;ModelFile, progress: &amp;dyn Fn(&amp;str)) -&gt; Result&lt;Model&gt;</code></pre><h2>Source</h2><pre><code>    pub fn start(file: &amp;ModelFile, progress: &amp;dyn Fn(&amp;str)) -&gt; Result&lt;Model&gt; { Ok(Model { name: file.name.clone(), at: At::Here(Server::start(file, progress)?) }) }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs">engine/src/main.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/limits.rs">engine/src/watchdog/limits.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go">ui/internal/browser/browser.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L51-L51">engine/src/model.rs, lines 51 to 51</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-best.html">← best in engine/src/model.rs</a></span><span>676</span><span><a rel="next" href="../source/engine-model-launch.html">launch in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-usable.html">← usable in engine/src/model.rs</a></span><span>855</span><span><a rel="next" href="../source/engine-model-cloud.html">cloud in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
