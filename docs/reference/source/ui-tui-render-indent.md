@@ -19,7 +19,7 @@ func indent(s string) string { return "    " + strings.ReplaceAll(s, "\n", "\n  
 - [ui/internal/tui/render.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go)
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 
-[ui/internal/tui/render.go, lines 134 to 134](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L134-L134)
+[ui/internal/tui/render.go, lines 154 to 154](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L154-L154)
 
 ## See also
 
