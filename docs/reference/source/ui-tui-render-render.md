@@ -73,15 +73,16 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			p("    %s %s", green.Render("checked"), clean(s))
 		}
 		var skipped []string
-// … 84 more lines
+// … 140 more lines
 ```
 
 ## Called from
 
 - [engine/src/main.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs)
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
+- [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[ui/internal/tui/render.go, lines 224 to 367](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L224-L367)
+[ui/internal/tui/render.go, lines 244 to 443](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L244-L443)
 
 ## See also
 
