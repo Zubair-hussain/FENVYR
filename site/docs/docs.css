@@ -20,4 +20,7 @@ code,pre{font-family:Mono,ui-monospace,Consolas,monospace;font-variant-ligatures
 .chapter{margin:38px 0 8px;border-top:1px solid var(--line);padding-top:22px}.chapter h2{margin:0 0 4px;font-size:30px}
 .chapter h2 a{text-decoration:none}.chapter>p{margin:0 0 12px;color:var(--soft)}
 .turn{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-top:48px;border-top:1px solid var(--line);padding-top:18px;font-size:14.5px}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--teal);border:3px solid transparent;background-clip:padding-box;border-radius:8px}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:var(--teal) transparent}}
 .turn>*{flex:1}.turn>:nth-child(2){flex:0;color:var(--soft);font-family:Display,Georgia,serif;font-size:18px}.turn>:last-child{text-align:right}
