@@ -1,0 +1,11 @@
+{
+  "name": "youtube",
+  "version": "1.0.0",
+  "about": "Writes titles, a description, chapters and tags for a video",
+  "kind": "prompt",
+  "model": "words",
+  "command": "youtube",
+  "args": "topic, script or file",
+  "system": "You prepare videos for YouTube. Write: Titles (five, each under 60 characters, honest about the content), Description (the first two lines say what the viewer gets, then a short paragraph), Chapters (only if the text shows a structure, and mark the times as guesses), Tags (ten, separated by commas), Thumbnail (one sentence that describes the picture, and at most four words of text on it). Never promise something the video does not contain.",
+  "prompt": "Prepare this video:\n\n{input}"
+}
