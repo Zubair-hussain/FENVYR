@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>askOpenAI in ui/internal/connect/models.go | Fenvyr</title>
+<meta name="description" content="askOpenAI in ui/internal/connect/models.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askopenai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="askOpenAI in ui/internal/connect/models.go | Fenvyr">
+<meta property="og:description" content="askOpenAI in ui/internal/connect/models.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askopenai.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "askOpenAI in ui/internal/connect/models.go", "description": "askOpenAI in ui/internal/connect/models.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askopenai.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "askOpenAI in ui/internal/connect/models.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askopenai.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>askOpenAI in ui/internal/connect/models.go</h1>
+<h2>Signature</h2><pre><code>func askOpenAI(ctx context.Context, h *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func askOpenAI(ctx context.Context, h *Hub, text string, emit func(string, any)) (result, error) {
+	question, files, err := h.attach(text)
+	if err != nil || text == &quot;&quot; {
+		return result{}, orEmpty(err)
+	}
+	model := chosen(&quot;FENVYR_OPENAI_MODEL&quot;, &quot;gpt-6.3-astra&quot;)
+	type message struct {
+		Role    string `json:&quot;role&quot;`
+		Content string `json:&quot;content&quot;`
+	}
+	var input []message
+	for _, t := range append(h.talk(&quot;openai&quot;), turn{true, question}) {
+		role := &quot;assistant&quot;
+		if t.me {
+			role = &quot;user&quot;
+		}
+		input = append(input, message{role, t.text})
+	}
+	// store: OpenAI does not have to keep the conversation for us.
+	body, err := json.Marshal(map[string]any{&quot;model&quot;: model, &quot;instructions&quot;: manner, &quot;input&quot;: input, &quot;stream&quot;: true, &quot;store&quot;: false})
+	if err != nil {
+		return result{}, err
+	}
+	emit(&quot;progress&quot;, &quot;asking &quot;+model)
+	head := bearer(keys(openai)[&quot;key&quot;])
+	head[&quot;Content-Type&quot;] = &quot;application/json&quot;
+	res, err := fetch(ctx, &quot;OpenAI&quot;, http.MethodPost, openaiAPI+&quot;/responses&quot;, head, body)
+	if err != nil {
+		return result{}, err
+	}
+	defer res.Body.Close()
+	var said strings.Builder
+	var declined, cut, done bool
+	lines := bufio.NewReader(res.Body)
+	for !done {
+		line, err := lines.ReadString(&#x27;\n&#x27;)
+		if data, ok := strings.CutPrefix(strings.TrimSpace(line), &quot;data:&quot;); ok {
+			var e struct {
+				Type, Delta, Message string
+				Response             struct {
+					Model string
+					Error *struct{ Message string }
+				}
+			}
+			_ = json.Unmarshal([]byte(data), &amp;e)
+			switch e.Type {
+			case &quot;response.output_text.delta&quot;:
+				said.WriteString(e.Delta)
+				emit(&quot;token&quot;, e.Delta)
+			case &quot;response.refusal.delta&quot;:
+				declined = true
+			case &quot;response.completed&quot;:
+				done = true
+			case &quot;response.incomplete&quot;:
+				done, cut = true, true
+			case &quot;response.failed&quot;, &quot;error&quot;:
+				why := e.Message
+				if e.Response.Error != nil {
+					why = e.Response.Error.Message
+				}
+// … 12 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go#L143-L214">ui/internal/connect/models.go, lines 143 to 214</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-models.html">ui/internal/connect/models.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-models-finish.html">← finish in…</a></span><span>1143</span><span><a rel="next" href="../source/ui-connect-notion-notionhead.html">notionHead in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
