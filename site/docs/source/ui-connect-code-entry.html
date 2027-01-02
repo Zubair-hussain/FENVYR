@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>entry in ui/internal/connect/code.go | Fenvyr</title>
+<meta name="description" content="entry in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-entry.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="entry in ui/internal/connect/code.go | Fenvyr">
+<meta property="og:description" content="entry in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-entry.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "entry in ui/internal/connect/code.go", "description": "entry in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-entry.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "entry in ui/internal/connect/code.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-entry.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>entry in ui/internal/connect/code.go</h1>
+<h2>Signature</h2><pre><code>func (i githubItem) entry() entry</code></pre><h2>Source</h2><pre><code>func (i githubItem) entry() entry {
+	e := entry{title: i.Title, link: i.Link, state: i.State, author: i.User.Login, made: i.Made, changed: i.Changed, body: i.Body, merge: i.Pull != nil}
+	if m := githubLink.FindStringSubmatch(i.Link); m != nil {
+		e.place = m[1] + &quot;#&quot; + strconv.Itoa(i.Number)
+	}
+	if e.author == &quot;&quot; {
+		e.author = &quot;a deleted account&quot;
+	}
+	if i.Pull != nil &amp;&amp; i.Pull.Merged != &quot;&quot; {
+		e.state = &quot;merged&quot;
+	} else if i.Draft {
+		e.state += &quot; draft&quot;
+	}
+	for _, l := range i.Labels {
+		e.labels = append(e.labels, l.Name)
+	}
+	return e
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs">engine/src/audit.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/code.go">ui/internal/connect/code.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/code.go#L145-L162">ui/internal/connect/code.go, lines 145 to 162</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-code.html">ui/internal/connect/code.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-code-whole.html">← whole in…</a></span><span>1077</span><span><a rel="next" href="../source/ui-connect-code-usegithub.html">useGitHub in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
