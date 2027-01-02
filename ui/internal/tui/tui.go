@@ -53,8 +53,11 @@ var commands = []command{
 	{"/index", "", "read the project again"},
 	{"/plugins", "", "installed plugins"},
 	{"/plugin", "add FOLDER, remove, on, off", "manage plugins"},
+	{"/skills", "[words]", "skills written for Claude Code and Codex: list or search"},
 	{"/models", "", "installed models"},
 	{"/model", "name", "choose the model"},
+	{"/cloud", "[connect ADDRESS KEY, off]", "stronger models with a paid key"},
+	{"/watchdog", "[cpu, gpu or heat N]", "how busy and hot this computer is, and the limits"},
 	{"/trust", "", "allow full compiler checks here"},
 	{"/untrust", "", "stop allowing them"},
 	{"/update", "", "install the newest version"},
@@ -67,7 +70,9 @@ type (
 	eventMsg engine.Event
 	// pluginsMsg holds the commands that plugins add.
 	pluginsMsg []command
-	resultMsg  struct {
+	// skillsMsg holds the commands that call skills.
+	skillsMsg []command
+	resultMsg struct {
 		method string
 		raw    json.RawMessage
 		err    error
@@ -99,6 +104,7 @@ type Model struct {
 	w, h     int
 	ready    bool
 	plugins  []command
+	skills   []command
 	up       Updater
 	newer    update.State
 	again    bool
@@ -138,7 +144,7 @@ func Run(e Engine, root string, up Updater) error {
 }
 
 func (m *Model) Init() tea.Cmd {
-	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findTrust, m.findUpdate)
+	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findSkills, m.findTrust, m.findUpdate)
 }
 
 type (
@@ -179,6 +185,19 @@ func (m *Model) findPlugins() tea.Msg {
 		if p.On {
 			out = append(out, command{"/" + clean(p.Command), clean(p.Args), clean(p.About)})
 		}
+	}
+	return out
+}
+
+func (m *Model) findSkills() tea.Msg {
+	raw, err := m.engine.Call("skills", map[string]any{"all": true}, nil)
+	var r struct{ Skills []skillInfo }
+	if err != nil || json.Unmarshal(raw, &r) != nil {
+		return nil
+	}
+	out := skillsMsg{}
+	for _, s := range r.Skills {
+		out = append(out, command{"/" + clean(s.Call), "what you want", clean(s.About)})
 	}
 	return out
 }
@@ -239,12 +258,13 @@ func (m *Model) did(ok bool, name, args, text string) {
 }
 
 // names says what a method does, the way it is shown in the transcript.
-var names = map[string]string{"index": "Read project", "errors": "Check", "fix": "Fix", "undo": "Undo", "image": "Draw", "edit": "Edit picture", "video": "Film", "search": "Search", "find": "Find", "symbol": "Look up", "docs": "Read docs", "sightaud": "Audit", "plugins": "Plugins", "plugin": "Plugins", "models": "Models", "trust": "Allow builds", "untrust": "Ask before builds", "explain": "Explain", "new": "New conversation"}
+var names = map[string]string{"index": "Read project", "errors": "Check", "fix": "Fix", "undo": "Undo", "image": "Draw", "edit": "Edit picture", "video": "Film", "search": "Search", "find": "Find", "symbol": "Look up", "docs": "Read docs", "sightaud": "Audit", "plugins": "Plugins", "plugin": "Plugins", "skills": "Skills", "models": "Models", "watchdog": "Watchdog", "cloud": "Cloud models", "trust": "Allow builds", "untrust": "Ask before builds", "explain": "Explain", "new": "New conversation"}
 
 func (m *Model) call(method string, params map[string]any) tea.Cmd {
 	m.busy, m.step, m.started, m.streamed = method, "", time.Now(), false
 	m.facts = false
 	m.asked, _ = params["text"].(string)
+	m.asked = hideKey(m.asked)
 	if s, ok := params["run"].(string); ok {
 		m.asked = "until " + s + " passes"
 	}
@@ -327,6 +347,9 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tea.Quit
 	case pluginsMsg:
 		m.plugins = msg
+		return m, nil
+	case skillsMsg:
+		m.skills = msg
 		return m, nil
 	case resultMsg:
 		stick := m.view.AtBottom()
@@ -493,7 +516,7 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 		if text == "" || m.busy != "" {
 			return nil, true
 		}
-		m.history = append(m.history, text)
+		m.history = append(m.history, hideKey(text))
 		m.hpos = len(m.history)
 		m.input.Reset()
 		return m.submit(text), true
@@ -503,8 +526,13 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 
 var pastedError = regexp.MustCompile(`(?i)(traceback \(most recent|panicked at|goroutine \d+ \[|error\[E\d{4}\]|\b\w*(error|exception)\b.*:|\bTS\d{4}\b|segmentation fault|undefined reference|\.\w{1,4}:\d+:\d+)`)
 
+var cloudKey = regexp.MustCompile(`\bfv_[\w-]{8,}`)
+
+// hideKey keeps the key for the cloud models off the screen.
+func hideKey(text string) string { return cloudKey.ReplaceAllString(text, "fv_…") }
+
 func (m *Model) submit(text string) tea.Cmd {
-	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang("❯ ", first(text, 12), m.w-2)))
+	m.log = append(m.log, asked.Width(max(m.w-1, 1)).Render(hang("❯ ", first(hideKey(text), 12), m.w-2)))
 	defer m.layout(true)
 	if !strings.HasPrefix(text, "/") {
 		if pastedError.MatchString(text) {
@@ -534,6 +562,9 @@ func (m *Model) submit(text string) tea.Cmd {
 		for _, c := range m.commands() {
 			fmt.Fprintf(&b, "  %s %s\n", title.Render(fmt.Sprintf("%-10s", c.name)), fmt.Sprintf("%-28s %s", c.args, dim.Render(c.about)))
 		}
+		if len(m.skills) > 0 {
+			fmt.Fprintf(&b, "\n  %s\n", dim.Render(fmt.Sprintf("And %d skills. Type / and a few letters, or /skills to see where they come from.", len(m.skills))))
+		}
 		b.WriteString(dim.Render("\n  Enter sends, Alt+Enter adds a line, Page Up scrolls, Esc stops, Ctrl+C leaves."))
 		m.log = append(m.log, b.String())
 	case "/model":
@@ -551,7 +582,7 @@ func (m *Model) submit(text string) tea.Cmd {
 			return m.call("fix", map[string]any{"run": strings.Trim(strings.TrimSpace(cmd), `"`)})
 		}
 		return m.call("fix", args)
-	case "/errors", "/undo", "/image", "/edit", "/video", "/chat", "/new", "/plugins", "/plugin", "/explain", "/search", "/find", "/symbol", "/docs", "/index", "/models", "/trust", "/untrust":
+	case "/errors", "/undo", "/image", "/edit", "/video", "/chat", "/new", "/plugins", "/plugin", "/skills", "/explain", "/search", "/find", "/symbol", "/docs", "/index", "/models", "/watchdog", "/cloud", "/trust", "/untrust":
 		return m.call(name[1:], args)
 	default:
 		for _, c := range m.plugins {
@@ -561,6 +592,10 @@ func (m *Model) submit(text string) tea.Cmd {
 		}
 		// Connectors that are not connected yet say how to do that.
 		if connect.Find(name[1:]) != nil {
+			return m.call("plugin_run", map[string]any{"command": name[1:], "text": rest})
+		}
+		// The engine knows every skill, also by its longer name, /repository:skill.
+		if len(m.skills) > 0 {
 			return m.call("plugin_run", map[string]any{"command": name[1:], "text": rest})
 		}
 		m.log = append(m.log, "There is no command "+clean(name)+". Type /help to see them all.")
@@ -579,8 +614,11 @@ func (m *Model) matches() []command {
 		return nil
 	}
 	var out []command
-	for _, c := range m.commands() {
-		if strings.HasPrefix(c.name, v) {
+	for _, c := range append(m.commands(), m.skills...) {
+		if c.name == v {
+			// A whole name comes before longer ones that start with it.
+			out = append([]command{c}, out...)
+		} else if strings.HasPrefix(c.name, v) {
 			out = append(out, c)
 		}
 	}

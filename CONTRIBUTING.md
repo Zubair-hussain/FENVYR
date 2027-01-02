@@ -20,7 +20,7 @@ python bench/run.py --validate
 
 - Do not tune prompts on the `heldout` tasks. Use `practice`.
 - Never report a benchmark number that nobody measured.
-- Nothing may send a user's code to the internet, except a connector the user connected, for a command they typed and the files they named.
+- Nothing may send a user's code to the internet, with two exceptions: a question for a cloud model that the user connected, which only `engine/src/cloud.rs` sends, and a connector the user connected, for a command they typed and the files they named.
 
 **A new version**, for the owner
 

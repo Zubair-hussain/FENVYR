@@ -222,6 +222,19 @@ func TestOnlyPicturesCanBeAdded(t *testing.T) {
 	}
 }
 
+func TestBrowserNeedsTheKeyAndOpensOnlyWebPages(t *testing.T) {
+	for key, want := range map[string]int{"wrong": 403, "secret": 400} {
+		r := httptest.NewRequest("POST", "/api/browser", strings.NewReader(`{"do":"open","url":"file:///etc/passwd"}`))
+		r.Host = "127.0.0.1:9"
+		sign(r, key, `{"do":"open","url":"file:///etc/passwd"}`, 0)
+		w := httptest.NewRecorder()
+		Handler(app(&fake{}), "127.0.0.1:9", "secret").ServeHTTP(w, r)
+		if w.Code != want {
+			t.Errorf("%s: got %d %q", key, w.Code, w.Body)
+		}
+	}
+}
+
 func TestAnUpdateNeedsTheKeyAndANewerVersion(t *testing.T) {
 	t.Setenv("FENVYR_HOME", t.TempDir())
 	t.Setenv("FENVYR_NO_UPDATE", "1")

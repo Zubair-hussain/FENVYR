@@ -31,13 +31,14 @@ Create:   image, edit, video
 Talk:     chat
 Plugins:  plugins, plugin, sightaud, review, tests, architect, diagram, seo, access,
           humanize, post, picture, storyboard, youtube
+Skills:   skills, and the name of any skill
 Online:   connect, disconnect, claude, openai, figma, canva, github, gitlab, notion, slack
-Settings: models, trust, untrust, update
+Settings: models, cloud, trust, untrust, watchdog, update
 Run "fenvyr COMMAND --help" for their options.`
 
-var direct = map[string]bool{"index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "sightaud": true, "docs": true, "trust": true, "untrust": true, "models": true, "chat": true, "talk": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "review": true, "serve": true, "status": true, "--version": true}
+var direct = map[string]bool{"index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "sightaud": true, "docs": true, "trust": true, "untrust": true, "models": true, "watchdog": true, "cloud": true, "chat": true, "talk": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "skills": true, "review": true, "serve": true, "status": true, "--version": true}
 
-var word = regexp.MustCompile(`^[a-z][a-z0-9-]+$`)
+var word = regexp.MustCompile(`^[a-z0-9][a-z0-9-]+(:[a-z0-9-]+)?$`)
 
 func main() {
 	if err := run(os.Args[1:]); err != nil {
@@ -65,7 +66,7 @@ func run(args []string) error {
 	if done, err := connect.Command(args, ".", openPage); done {
 		return err
 	}
-	// A word that is not a folder may be the command of a plugin.
+	// A word that is not a folder may be the command of a plugin or a skill.
 	if word.MatchString(first) && first != "app" {
 		if st, err := os.Stat(first); err != nil || !st.IsDir() {
 			direct[first] = true

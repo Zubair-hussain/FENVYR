@@ -1,4 +1,5 @@
 mod audit;
+mod cloud;
 mod create;
 mod diag;
 mod docs;
@@ -9,12 +10,14 @@ mod model;
 mod plugin;
 mod proc;
 mod serve;
+mod skill;
+mod watchdog;
 
 use serde_json::{json, Map, Value};
 use std::io::{Read, Write};
 use std::sync::{atomic::{AtomicBool, Ordering}, Arc};
 
-const HELP: &str = "fenvyr-engine: a local assistant for code, pictures and video. Nothing you give it leaves this computer.
+const HELP: &str = "fenvyr-engine: a local assistant for code, pictures and video. Nothing you give it leaves\nthis computer, unless you connect the cloud models and one of them answers.
 
 Usage: fenvyr-engine [--root DIR] [--json] COMMAND
 
@@ -35,11 +38,17 @@ Usage: fenvyr-engine [--root DIR] [--json] COMMAND
   video TEXT                  a short film from drawn pictures (--seconds N, --music FILE)
   video TEXT --pictures A,B   the same, from pictures you have
   plugins                     list plugins; plugin add FOLDER | remove | on | off NAME
+  skills [WORDS]              skills written for Claude Code and Codex: list or search them
+  SKILL TEXT                  call one, such as: frontend-design \"a page for a bakery\"
   sightaud [PATH]             security and quality audit (a plugin)
   seo [PATH], access [PATH]   check web pages for search engines, and for people (plugins)
   docs QUERY | docs --add DIR offline documentation
   trust | untrust             allow builds here, which can run the project's code
   models                      list installed models
+  cloud                       stronger models with a paid key: how much is used, and until when
+  cloud connect ADDRESS       asks for the key; cloud off removes it
+  watchdog                    how busy and hot this computer is, and the limits for Fenvyr
+  watchdog cpu N              use at most N percent; also gpu N, heat N (°C) and reset
   serve                       JSON lines on stdin and stdout, for user interfaces
 
 Options: --limit N  --model NAME  --methods compiler,patch,context,loop
@@ -80,7 +89,15 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
     let cmd = words.remove(0);
     let mut text = words.join(" ");
     if text == "-" { text.clear(); std::io::stdin().read_to_string(&mut text)?; }
+    // Typed in, the key does not end up in the history of the terminal.
+    if cmd == "cloud" && text.starts_with("connect ") && text.split_whitespace().count() == 2 {
+        note!("Key:");
+        let mut key = String::new();
+        std::io::stdin().read_line(&mut key)?;
+        text = format!("{text} {}", key.trim());
+    }
     p.insert("text".into(), text.into());
+    watchdog::start();
     let mut engine = serve::Engine::new(&root, Arc::new(AtomicBool::new(false)))?;
     if cmd == "serve" { return serve::serve(engine).map(|_| 0); }
 
@@ -158,6 +175,12 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
             if !r["removed_plugin"].is_null() { o += &format!("Removed {}\n", s(&r["removed_plugin"])); }
             for g in list(&r["plugins"]) { o += &format!("{:<4} {:<12} {}{}\n", if g["on"] == true { "on" } else { "off" }, s(&g["command"]), s(&g["about"]), if g["bundled"] == true { "  (comes with Fenvyr)" } else { "" }); }
         }
+        "skills" => {
+            for g in list(&r["repos"]) { o += &format!("{:<26} {:>3} skills  {}\n", s(&g["short"]), g["count"], s(&g["about"])); }
+            for k in list(&r["skills"]) { o += &format!("{:<34} {}\n", s(&k["call"]), s(&k["about"])); }
+            o += &if !r["repos"].is_null() { format!("\n{} skills. See those of one with: fenvyr skills NAME, or search: fenvyr skills landing page\n", r["count"]) }
+                else if o.is_empty() { "No skill fits these words.\n".into() } else { "\nCall one with: fenvyr NAME \"what you want\"\n".to_string() };
+        }
         "explain" | "ask" | "chat" => {
             if !streamed { o += &s(&r["answer"]); }
             let src = list(&r["sources"]);
@@ -180,7 +203,21 @@ fn render(cmd: &str, r: &Value, p: &Map<String, Value>, streamed: bool) -> Strin
         }
         "models" => {
             for m in list(&r["models"]) { o += &format!("{}  {} MB\n", s(&m["name"]), m["bytes"].as_u64().unwrap_or(0) / 1_000_000); }
+            for m in list(&r["cloud"]) { o += &format!("{}  in the cloud\n", s(&m["name"])); }
             if o.is_empty() { o += "No models installed. Put a .gguf file in ~/.fenvyr/models\n"; }
+        }
+        "cloud" => {
+            if r["connected"] != true { o += "The cloud models are not connected, and nothing is sent to them. With a key: fenvyr cloud connect ADDRESS\n"; }
+            else {
+                o += &if r["problem"].is_null() { format!("Connected until {}, {}% of this month used\n", s(&r["until"]).chars().take(10).collect::<String>(), r["used"]) } else { format!("Connected, but {}\n", s(&r["problem"])) };
+                for m in list(&r["models"]) { o += &format!("  {:<15} {}\n", s(&m["name"]), s(&m["about"])); }
+                o += "Use one with --model NAME. Questions for it, and the code they need, leave this computer.\n";
+            }
+        }
+        "watchdog" => {
+            for c in list(&r["circuits"]) { o += &format!("{:<13} {:<12} {}\n", s(&c["name"]), s(&c["state"]).replace('_', " "), s(&c["says"])); }
+            let l = &r["limits"];
+            o += &format!("\nLimits: processor {}%, graphics card {}%, heat {} °C. Change one with: fenvyr watchdog cpu 60\nLog: {}\n", l["cpu"], l["gpu"], l["heat"], s(&r["log"]));
         }
         _ => o += &format!("{}\n", serde_json::to_string_pretty(&json!(r)).unwrap_or_default()),
     }

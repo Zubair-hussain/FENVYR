@@ -13,7 +13,9 @@
 - A ranked search through 11.26 million lines takes about 1.4 seconds on a laptop from 2017.
 - It draws pictures and turns them into short videos.
 - Twelve plugins come with it: architecture, tests, SEO, accessibility, human-sounding text, posts, pictures and videos.
-- It is MIT licensed and needs no account, key or cloud service. If you have one with Claude, OpenAI, Figma, Canva, GitHub, GitLab, Notion or Slack, you can [connect it](#plugins-and-connectors).
+- It calls 1,721 [skills from 100 popular repositories](docs/SKILLS.md) made for Claude Code and Codex: type `/` and the name.
+- A watchdog keeps the processor, graphics card, heat and battery within limits, and ends a model that contacts another computer.
+- It is MIT licensed, and needs no account or key. If you have an account with Claude, OpenAI, Figma, Canva, GitHub, GitLab, Notion or Slack, you can [connect it](#plugins-and-connectors). Stronger [cloud models](docs/CLOUD.md) are a paid extra, and nothing is sent to them before you connect a key.
 
 ## How to install
 
@@ -88,7 +90,11 @@ Fenvyr tells you when a new version is ready. Click **Update now** in the window
 | `/search where is the token checked` | find code by what it is about |
 | `/find text` and `/symbol name` | find exact text, or a definition |
 | `/docs python for loop` | read the [official manuals](docs/languages) offline |
+| `/frontend-design a page for a bakery` | call a [skill made for Claude Code and Codex](docs/SKILLS.md) |
+| `/skills` | find one |
 | `/plugins` | see your plugins |
+| `/cloud` | connect the [cloud models](docs/CLOUD.md), or see how much of your plan is used |
+| `/watchdog` | see how busy and hot the computer is, and change the limits |
 
 ### Plugins and connectors
 
@@ -168,6 +174,7 @@ The engine is written in Rust, and the terminal app and the window in Go. The de
 engine/      Rust: index, errors, fixes, plugins, documentation, pictures, videos
 ui/          Go: terminal app and app window
 plugins/     the plugins that come with it. Yours go in ~/.fenvyr/plugins
+skills/      the list of popular skills that can be called by name
 knowledge/   the offline error guide
 bench/       the benchmark, with every task and result
 examples/    small projects with mistakes, to try it on
@@ -180,7 +187,7 @@ release/     the Hugging Face dataset and the Kaggle training notebook
 
 **Does my code leave my computer?** Not by itself. Only if you connect an online service, and then only the files you name for it. Fenvyr also asks GitHub for the number of the newest version, and sends nothing about you with it. Tools it starts for you, such as cargo, can still download your project's own dependencies.
 
-**Does it work without the internet?** Yes, after the installation.
+**Does it work without the internet?** Yes, after the installation. Only the paid cloud models need it. Only the first call of a [skill](docs/SKILLS.md) downloads its text from GitHub.
 
 **What computer do I need?** 8 GB of memory and 2 GB of disk space. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space. A graphics card is optional.
 

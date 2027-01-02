@@ -140,7 +140,7 @@ def plain(t):
 
 # ---------------------------------------------------------------- Guides: one page per step
 def guides():
-    for file, name in [("INSTALL", "Install"), ("TUTORIAL", "Tutorial"), ("HOW_IT_WORKS", "How it works"),
+    for file, name in [("INSTALL", "Install"), ("TUTORIAL", "Tutorial"), ("SKILLS", "Skills"), ("HOW_IT_WORKS", "How it works"),
                        ("BENCHMARKS", "Benchmarks"), ("TESTING", "Testing")]:
         src = f"docs/{file}.md"
         parts, fence = [[name, []]], False
@@ -366,7 +366,7 @@ FUNC = re.compile(r"^(\s*)(?:(?:pub(?:\([^)]*\))? )?(?:async )?(?:unsafe )?fn|fu
 
 
 def source():
-    files = sorted([*ROOT.glob("engine/src/*.rs"), *ROOT.glob("ui/**/*.go")])
+    files = sorted([*ROOT.glob("engine/src/**/*.rs"), *ROOT.glob("ui/**/*.go")])
     texts = {f.relative_to(ROOT).as_posix(): read(f.relative_to(ROOT)).split("\n") for f in files}
 
     def comment_above(lines, i, marks):

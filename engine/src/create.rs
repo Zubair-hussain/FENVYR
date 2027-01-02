@@ -6,6 +6,7 @@
 //! needs a far larger graphics card than this program is written for.
 
 use crate::proc::{app_dir, end_group, home, no_window, own_group, tie_to_us, which};
+use crate::watchdog::{self, Kind};
 use anyhow::{bail, Context, Result};
 use regex::Regex;
 use std::io::Read;
@@ -91,13 +92,15 @@ fn fit(w: u32, h: u32) -> (u32, u32) {
 }
 
 /// Runs a program, passing on each line it prints. Stops when asked to.
-fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()> {
+fn follow(cmd: &mut Command, kind: Kind, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()> {
     let name = Path::new(cmd.get_program()).file_stem().unwrap_or_default().to_string_lossy().into_owned();
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    watchdog::hide_secrets(cmd);
     no_window(cmd);
     own_group(cmd);
     let mut child = cmd.spawn().with_context(|| format!("cannot start {name}"))?;
     let _job = tie_to_us(&child);
+    let guard = watchdog::guard(&child, kind, true);
     let (tx, rx) = std::sync::mpsc::channel::<String>();
     let pipes: [Box<dyn Read + Send>; 2] = [Box::new(child.stdout.take().unwrap()), Box::new(child.stderr.take().unwrap())];
     for mut p in pipes {
@@ -121,10 +124,13 @@ fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn 
             Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => break,
             Err(_) => {}
         }
+        if let Some(why) = guard.stopped() { return Err(stop(why)); }
         if cancel.load(Ordering::Relaxed) { return Err(stop("stopped")); }
-        if start.elapsed() > limit { return Err(stop(&format!("{name} took longer than {} minutes", limit.as_secs() / 60))); }
+        if start.elapsed() > limit + guard.rested() { return Err(stop(&format!("{name} took longer than {} minutes", limit.as_secs() / 60))); }
     }
-    if !child.wait()?.success() {
+    let ended = child.wait()?;
+    if let Some(why) = guard.stopped() { bail!("{why}"); }
+    if !ended.success() {
         let why = last.iter().rev().find(|l| l.to_lowercase().contains("error") || l.contains("failed")).or(last.back()).cloned().unwrap_or_default();
         bail!("{name} failed: {}", why.trim().chars().take(300).collect::<String>());
     }
@@ -141,6 +147,7 @@ pub fn draw(k: &Kit, d: &Drawing, out: &Path, cancel: &AtomicBool, progress: Pro
     // Windows resets a card that hangs. A second try then hands work over one piece
     // at a time and leaves 0.9 GB of the card's memory to other programs.
     for turn in 0..2 {
+        watchdog::before(Kind::Draw, cancel, &|s| progress(s))?;
         let mut c = Command::new(&k.exe);
         if turn > 0 { c.env("GGML_VK_SERIALIZE_SUBMISSIONS", "1").env("GGML_VK_DISABLE_ASYNC", "1"); }
         c.arg("--diffusion-model").arg(&k.draw).arg("--vae").arg(&k.vae).arg("--llm").arg(&k.text)
@@ -151,7 +158,7 @@ pub fn draw(k: &Kit, d: &Drawing, out: &Path, cancel: &AtomicBool, progress: Pro
         c.arg("-p").arg(d.prompt).arg("-o").arg(&part);
         progress(if turn > 0 { "trying again, more gently" } else if d.from.is_empty() { "loading the picture model" } else { "reading the picture" });
         let drawn = std::cell::Cell::new(false);
-        let r = follow(&mut c, Duration::from_secs(1800), cancel, &mut |l| {
+        let r = follow(&mut c, Kind::Draw, Duration::from_secs(1800), cancel, &mut |l| {
             if l.contains("sampling started") { progress("drawing, step 1 of 4"); }
             // Loading and the tiles of the finished picture print the same kind of line.
             if let Some(m) = STEP.captures(l) {
@@ -173,7 +180,7 @@ pub fn draw(k: &Kit, d: &Drawing, out: &Path, cancel: &AtomicBool, progress: Pro
         progress("enlarging to 4K");
         let long = if d.size.0 >= d.size.1 { "3840:-2" } else { "-2:3840" };
         let big = out.with_extension("4k.png");
-        follow(Command::new(ffmpeg()?).args(["-y", "-loglevel", "error", "-i"]).arg(&part).args(["-vf", &format!("scale={long}:flags=lanczos,unsharp=5:5:0.45:5:5:0"), "-frames:v", "1"]).arg(&big), Duration::from_secs(120), cancel, &mut |_| {})?;
+        follow(Command::new(ffmpeg()?).args(["-y", "-loglevel", "error", "-i"]).arg(&part).args(["-vf", &format!("scale={long}:flags=lanczos,unsharp=5:5:0.45:5:5:0"), "-frames:v", "1"]).arg(&big), Kind::Tool, Duration::from_secs(120), cancel, &mut |_| {})?;
         std::fs::rename(&big, out)?;
         let _ = std::fs::remove_file(&part);
     } else { std::fs::rename(&part, out)?; }
@@ -229,6 +236,7 @@ fn camera(i: usize, frames: u32) -> String {
 
 pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, cancel: &AtomicBool, progress: Progress) -> Result<()> {
     if shots.is_empty() { bail!("a video needs at least one picture"); }
+    watchdog::before(Kind::Tool, cancel, &|s| progress(s))?;
     const FPS: f64 = 30.0;
     let (w, h) = dimensions(&shots[0].picture)?;
     let (w, h) = if w > h { (1920, 1080) } else if h > w { (1080, 1920) } else { (1080, 1080) };
@@ -269,7 +277,7 @@ pub fn film(shots: &[Shot], seconds: f64, out: &Path, music: Option<&Path>, canc
     let all = (total * FPS) as u32;
     static FRAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"frame=\s*(\d+)").unwrap());
     let mut shown = 0;
-    let r = follow(&mut c, Duration::from_secs(1800), cancel, &mut |l| if let Some(m) = FRAME.captures(l) {
+    let r = follow(&mut c, Kind::Tool, Duration::from_secs(1800), cancel, &mut |l| if let Some(m) = FRAME.captures(l) {
         let done = (m[1].parse::<u32>().unwrap_or(0) * 100 / all.max(1)).min(100);
         if done >= shown + 20 { shown = done; progress(&format!("filming, {done}%")); }
     });

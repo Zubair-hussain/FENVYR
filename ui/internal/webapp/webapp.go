@@ -19,6 +19,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/Zubair-hussain/fenvyr/ui/internal/browser"
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
 	"github.com/Zubair-hussain/fenvyr/ui/internal/update"
 )
@@ -39,6 +40,8 @@ type App struct {
 	root   string
 	// start runs an engine for another folder.
 	start func(root string) (Engine, error)
+	// web is the browser in the side panel. It starts when first used.
+	web browser.Browser
 	// updates looks for new versions, and again says that one was installed.
 	updates update.Updater
 	again   chan struct{}
@@ -48,7 +51,7 @@ type App struct {
 
 func New(e Engine, root string, start func(string) (Engine, error)) *App {
 	remember(root)
-	return &App{engine: e, root: root, start: start, again: make(chan struct{}, 1)}
+	return &App{engine: e, root: root, start: start, web: browser.Browser{Profile: filepath.Join(dataDir(), "browser")}, again: make(chan struct{}, 1)}
 }
 
 func (a *App) now() (Engine, string) {
@@ -62,6 +65,7 @@ func (a *App) Root() string { _, root := a.now(); return root }
 
 // Close ends the engine that is running.
 func (a *App) Close() {
+	a.web.Close()
 	e, _ := a.now()
 	if c, ok := e.(interface{ Close() }); ok {
 		c.Close()
@@ -95,7 +99,7 @@ func (a *App) open(root string) error {
 
 // methods lists what the page may call. Adding documents or plugins by path is
 // left to the terminal, where the user names the folder directly.
-var methods = map[string]bool{"status": true, "index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "talk": true, "chat": true, "new": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "plugin_run": true, "docs": true, "models": true, "trust": true, "untrust": true, "connect": true, "disconnect": true}
+var methods = map[string]bool{"status": true, "index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "talk": true, "chat": true, "new": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "plugin_run": true, "skills": true, "docs": true, "models": true, "watchdog": true, "cloud": true, "trust": true, "untrust": true, "connect": true, "disconnect": true}
 
 func allowed(method string, params map[string]any) bool {
 	if method == "plugin" {
@@ -245,6 +249,19 @@ func Handler(a *App, host, key string) http.Handler {
 			return
 		}
 		send(w, map[string]string{"name": name})
+	})
+	handle("POST /api/browser", func(w http.ResponseWriter, r *http.Request) {
+		var act browser.Action
+		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&act); err != nil {
+			fail(w, err)
+			return
+		}
+		view, err := a.web.Do(act)
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		send(w, view)
 	})
 	handle("GET /api/update", func(w http.ResponseWriter, r *http.Request) {
 		// Without the internet there is simply nothing new.

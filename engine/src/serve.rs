@@ -10,7 +10,8 @@ use crate::fix::{self, Fixer, Goal, Outcome};
 use crate::index::{read_text, Index, Stats};
 use crate::lang::Lang;
 use crate::model::{best, installed, Model};
-use crate::{audit, create, docs, plugin};
+use crate::watchdog::{self, Kind};
+use crate::{audit, cloud, create, docs, plugin, skill};
 use anyhow::{bail, Context, Result};
 use serde_json::{json, Value};
 use std::io::{BufRead, Write};
@@ -45,11 +46,15 @@ impl Engine {
     fn load_for(&mut self, p: &Value, code: bool, emit: Emit) -> Result<()> {
         let all = installed();
         let want = p["model"].as_str().unwrap_or("");
+        // Without a choice the cloud only answers when nothing is installed here.
+        let far = if want.starts_with("cloud/") { Some(want) } else { (want.is_empty() && all.is_empty() && cloud::account().is_some()).then_some(cloud::USUAL) };
+        if let Some(name) = far { self.model = None; self.model = Some(Model::cloud(name)?); return Ok(()); }
         let usual = best(code);
         let file = if want.is_empty() { usual.as_ref() } else { all.iter().find(|m| m.name == want).or_else(|| all.iter().find(|m| m.name.contains(want))) };
-        let file = file.with_context(|| if all.is_empty() { "no model is installed. Put a .gguf file in ~/.fenvyr/models".to_string() } else { format!("no installed model matches {want}") })?;
-        if self.model.as_ref().is_some_and(|m| m.name == file.name) { return Ok(()); }
+        let file = file.with_context(|| if all.is_empty() { "no model is installed. Put a .gguf file in ~/.fenvyr/models, or connect the cloud models".to_string() } else { format!("no installed model matches {want}") })?;
+        if self.model.as_ref().is_some_and(|m| m.name == file.name && m.usable()) { return Ok(()); }
         self.model = None;
+        watchdog::before(Kind::Model, &self.cancel, &|s| emit("progress", json!(s)))?;
         self.model = Some(Model::start(file, &|s| emit("progress", json!(s)))?);
         Ok(())
     }
@@ -72,7 +77,7 @@ impl Engine {
         if matches!(method, "index" | "search" | "find" | "symbol" | "errors" | "fix" | "explain" | "ask") { self.refresh(emit)?; }
         let trusted = diag::is_trusted(&self.root);
         Ok::<Value, anyhow::Error>(match method {
-            "status" => json!({ "root": self.root, "trusted": trusted, "models": installed(), "model": self.model.as_ref().map(|m| &m.name), "index": self.stats, "version": env!("CARGO_PKG_VERSION") }),
+            "status" => json!({ "root": self.root, "trusted": trusted, "models": installed(), "cloud": cloud::models(), "model": self.model.as_ref().map(|m| &m.name), "index": self.stats, "version": env!("CARGO_PKG_VERSION") }),
             "index" => { let mut v = json!(self.stats); v["seconds"] = json!(start.elapsed().as_secs_f64()); v }
             "search" => { need("say what to search for")?; json!({ "hits": self.ix.as_ref().unwrap().search(&self.root, &text, limit) }) }
             "find" => { need("say what text to find")?; json!({ "hits": self.ix.as_ref().unwrap().find(&self.root, &text, p["regex"] == true, limit)? }) }
@@ -102,6 +107,7 @@ impl Engine {
             "edit" => { need("say what to change")?; let (from, wish) = self.picture_in(&text)?; self.image(p, &wish, &[from], emit)? }
             "video" => { need("say what the video is about")?; self.video(p, &text, emit)? }
             "plugins" => json!({ "plugins": plugin::all() }),
+            "skills" => skill::list(&text, p["all"] == true),
             "plugin" => {
                 let (what, name) = text.split_once(' ').unwrap_or((&text, ""));
                 let name = name.trim();
@@ -118,11 +124,19 @@ impl Engine {
                 None => { need("say what to look up")?; json!({ "docs": docs::lookup(&text, None) }) }
             },
             "trust" | "untrust" => { diag::set_trusted(&self.root, method == "trust")?; json!({ "trusted": method == "trust", "root": self.root }) }
-            "models" => json!({ "models": installed() }),
-            // Everything else is a plugin's command. Web and terminal use "plugin_run".
+            "models" => json!({ "models": installed(), "cloud": cloud::models() }),
+            "cloud" => cloud::command(&text)?,
+            "watchdog" => watchdog::command(&text)?,
+            // Everything else is the command of a plugin or a skill. Web and terminal use "plugin_run".
             m => {
                 let (name, text) = if m == "plugin_run" { (p["command"].as_str().unwrap_or(""), text) } else { (m, text) };
-                self.plugin(&plugin::command(name)?, p, &text, start, emit)?
+                match (plugin::command(name), skill::find(name)) {
+                    (Ok(g), _) => self.plugin(&g, p, &text, start, emit)?,
+                    (_, Some((r, s))) => self.skill(r, s, p, &text, emit)?,
+                    // The name of a repository shows its skills.
+                    _ if skill::is_repo(name) => { let mut v = skill::list(name, false); v["as"] = json!("skills"); v }
+                    (Err(e), _) => return Err(e),
+                }
             }
         }).map(|mut v: Value| { if v.is_object() && v.get("as").is_none() { v["as"] = json!(method); } v })
     }
@@ -192,6 +206,34 @@ impl Engine {
                 Ok(json!({ "answer": o.stdout.trim(), "sources": [], "as": "ask" }))
             }
         }
+    }
+
+    /// Instructions from a skill, the request, and the first file of the project it names.
+    fn skill(&mut self, r: &skill::Repo, s: &skill::Skill, p: &Value, text: &str, emit: Emit) -> Result<Value> {
+        let body = skill::read(r, s, &|m| emit("progress", json!(m)))?;
+        // Reading a large project takes a while, so only when the request may name a file of it.
+        if text.split_whitespace().any(|w| w.trim_end_matches(['.', ',', '?', '!', ':']).contains(['.', '/', '\\'])) { self.refresh(emit)?; }
+        // The general model follows long instructions better than the one for code.
+        self.load_for(p, false, emit)?;
+        // The laptop this was written on read 27 tokens a second, so a whole long skill would take minutes here.
+        let far = self.model.as_ref().is_some_and(|m| m.name.starts_with("cloud/"));
+        let (mut prompt, cut) = skill::prompt(&body, text, if far { 30_000 } else { skill::ROOM });
+        if cut { emit("progress", json!("the skill is long: only its first part is read")); }
+        let mut sources = vec![];
+        if let Some((f, _)) = text.split_whitespace().find_map(|w| self.place(&format!("{}:1", w.trim_matches(|c: char| "\"'`(),;".contains(c))))) {
+            let src = read_text(&self.root.join(&f))?;
+            let shown: String = src.chars().take(if far { 30_000 } else { skill::ROOM }).collect();
+            if shown.len() < src.len() { emit("progress", json!(format!("{f} is long: only its first part is read"))); }
+            prompt += &format!("\n\n{f}:\n```\n{shown}\n```");
+            sources.push(f);
+        }
+        emit("progress", json!("reading the skill"));
+        let m = self.model.as_ref().context("no model is loaded")?;
+        let (a, u) = m.chat_with(&[("system", skill::SYSTEM.into()), ("user", prompt)], 0.3, 1200, json!({ "chat_template_kwargs": { "enable_thinking": false } }), &self.cancel, &mut |t| emit("token", json!(t)))?;
+        if a.trim().is_empty() { bail!("the model gave no answer to this skill. Say more about what you want, or choose another model"); }
+        let u = json!({ "model": m.name, "tokens": u.tokens, "seconds": u.seconds });
+        sources.push(if cut { format!("the first part of {}", skill::page(r, s)) } else { skill::page(r, s) });
+        Ok(json!({ "answer": a, "sources": sources, "usage": u, "as": "ask" }))
     }
 
     /// Where a plain sentence should go.
@@ -463,7 +505,8 @@ fn split_place(s: &str) -> Option<(String, u32)> {
 pub fn serve(mut engine: Engine) -> Result<()> {
     let cancel = engine.cancel.clone();
     let out = Arc::new(Mutex::new(std::io::stdout()));
-    let write = |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, "{v}"); let _ = o.flush(); };
+    let write = { let out = out.clone(); move |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, "{v}"); let _ = o.flush(); } };
+    let also = write.clone();
     let (tx, rx) = std::sync::mpsc::channel::<Value>();
     // Reading on its own thread lets "cancel" arrive while a call is running.
     let stop = cancel.clone();
@@ -471,6 +514,14 @@ pub fn serve(mut engine: Engine) -> Result<()> {
         for line in std::io::stdin().lock().lines().map_while(|l| l.ok()) {
             match serde_json::from_str::<Value>(&line) {
                 Ok(v) if v["method"] == "cancel" => stop.store(true, Ordering::Relaxed),
+                // Answered beside the work, so that you can watch the computer while a model runs.
+                Ok(v) if v["method"] == "watchdog" => {
+                    let write = also.clone();
+                    std::thread::spawn(move || write(match watchdog::command(v["params"]["text"].as_str().unwrap_or("").trim()) {
+                        Ok(mut r) => { r["as"] = json!("watchdog"); json!({ "id": v["id"], "result": r }) }
+                        Err(e) => json!({ "id": v["id"], "error": format!("{e:#}") }),
+                    }));
+                }
                 Ok(v) => { if tx.send(v).is_err() { break; } }
                 Err(e) => { let _ = tx.send(json!({ "id": null, "bad": e.to_string() })); }
             }

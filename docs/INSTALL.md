@@ -9,7 +9,7 @@ Fenvyr installs with one line on Windows, macOS and Linux. It was built on Windo
 | Disk space | 2 GB. With pictures, videos and chat: 8 GB |
 | Memory | 8 GB or more. 16 GB for pictures and videos |
 | Graphics card | Optional. Without one, answers are slower |
-| Internet | Once, for setup. After that only for updates and services you connect |
+| Internet | Once, for setup. After that only for updates, new skills, services you connect and the paid [cloud models](CLOUD.md) |
 
 ## Install
 

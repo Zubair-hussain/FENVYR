@@ -1,6 +1,7 @@
 //! Running external tools with a time limit, and finding where they live.
 
-use anyhow::{Context, Result};
+use crate::watchdog;
+use anyhow::{bail, Context, Result};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
@@ -36,12 +37,19 @@ pub fn app_dir() -> PathBuf {
 }
 
 pub fn run(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) -> Result<Output> {
+    watchdog::hide_secrets(cmd);
+    run_with_secrets(cmd, dir, input, limit)
+}
+
+/// For a command the user typed: their tests may need the keys in their environment.
+pub fn run_with_secrets(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) -> Result<Output> {
     let name = cmd.get_program().to_string_lossy().into_owned();
     cmd.current_dir(dir).stdin(if input.is_some() { Stdio::piped() } else { Stdio::null() }).stdout(Stdio::piped()).stderr(Stdio::piped());
     no_window(cmd);
     own_group(cmd);
     let mut child = cmd.spawn().with_context(|| format!("cannot start {name}"))?;
     let _job = tie_to_us(&child);
+    let guard = watchdog::guard(&child, watchdog::Kind::Tool, true);
     let (mut so, mut se) = (child.stdout.take().unwrap(), child.stderr.take().unwrap());
     let a = std::thread::spawn(move || { let mut b = vec![]; let _ = so.read_to_end(&mut b); b });
     let b = std::thread::spawn(move || { let mut b = vec![]; let _ = se.read_to_end(&mut b); b });
@@ -53,27 +61,43 @@ pub fn run(cmd: &mut Command, dir: &Path, input: Option<&str>, limit: Duration) 
     let mut timed_out = false;
     let ok = loop {
         if let Some(s) = child.try_wait()? { break s.success(); }
-        if start.elapsed() > limit { timed_out = true; break false; }
+        if guard.stopped().is_some() { break false; }
+        if start.elapsed() > limit + guard.rested() { timed_out = true; break false; }
         std::thread::sleep(Duration::from_millis(10));
     };
-    if timed_out {
+    if timed_out || guard.stopped().is_some() {
         // Grandchildren must end too, or they keep the pipes open.
         drop(_job);
         end_group(&child);
         let _ = child.kill();
         let _ = child.wait();
     }
+    if let Some(why) = guard.stopped() { bail!("{why}"); }
     let text = |h: std::thread::JoinHandle<Vec<u8>>| String::from_utf8_lossy(&h.join().unwrap_or_default()).into_owned();
     Ok(Output { ok, stdout: text(a), stderr: text(b), timed_out })
 }
 
 #[cfg(windows)]
+use windows_sys::Win32::System::Threading::{BELOW_NORMAL_PRIORITY_CLASS, CREATE_NO_WINDOW};
+
+/// For heavy work. Your other programs get the processor first.
+#[cfg(windows)]
 pub fn no_window(cmd: &mut Command) {
     use std::os::windows::process::CommandExt;
-    cmd.creation_flags(0x0800_0000);
+    cmd.creation_flags(CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS);
 }
 #[cfg(not(windows))]
 pub fn no_window(_: &mut Command) {}
+
+/// For a small program that mostly waits, such as curl. At the low priority of heavy
+/// work it got no turn for half a minute while other programs were busy.
+#[cfg(windows)]
+pub fn helper(cmd: &mut Command) {
+    use std::os::windows::process::CommandExt;
+    cmd.creation_flags(CREATE_NO_WINDOW);
+}
+#[cfg(not(windows))]
+pub fn helper(_: &mut Command) {}
 
 /// Outside Windows a program and all it starts share a group that can be ended at once.
 #[cfg(unix)]

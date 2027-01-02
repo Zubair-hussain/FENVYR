@@ -147,6 +147,17 @@ There are three kinds: `audit` (a list of rules, like sightaud), `prompt` (instr
 
 `prompt` texts may hold `{text}` (what was typed), `{file}` (a source file with line numbers) or `{input}` (a text, or a file that holds it). `"model": "words"` uses the general model instead of the one for code. An `audit` plugin with `"alone": true` runs only with its own command, and not as part of `/sightaud`.
 
+### Call a skill from Claude Code or Codex
+
+Skills are instructions that other people wrote and shared on GitHub. Type a slash, the name and what you want:
+
+```text
+/frontend-design a landing page for a coffee shop
+/skills landing page
+```
+
+The first call downloads one text file from GitHub, and after that it works offline. [The list of skills](SKILLS.md) has every name and says what does not work.
+
 ## 12. Connect an online service
 
 This step is optional. Fenvyr does everything above without it.
