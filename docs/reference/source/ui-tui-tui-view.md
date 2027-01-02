@@ -19,7 +19,7 @@ func (m *Model) View() string {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 594 to 599](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L594-L599)
+[ui/internal/tui/tui.go, lines 700 to 705](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L700-L705)
 
 ## See also
 
