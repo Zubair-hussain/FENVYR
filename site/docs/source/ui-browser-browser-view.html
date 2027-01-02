@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>view in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="view in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-view.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="view in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="view in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-view.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "view in ui/internal/browser/browser.go", "description": "view in ui/internal/browser/browser.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-view.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "view in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-view.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>view in ui/internal/browser/browser.go</h1>
+<h2>Signature</h2><pre><code>func (b *Browser) view(read bool) (View, error)</code></pre><h2>Source</h2><pre><code>func (b *Browser) view(read bool) (View, error) {
+	v := View{Width: b.width, Height: b.height, URL: b.value(&quot;location.href&quot;), Title: b.value(&quot;document.title&quot;), Tabs: b.tabs(), Active: b.active}
+	if read {
+		v.Text = b.value(&quot;(document.body ? document.body.innerText : &#x27;&#x27;).slice(0, 20000)&quot;)
+	}
+	var shot struct {
+		Data []byte `json:&quot;data&quot;`
+	}
+	// A page that is changing may refuse once, so a picture is asked for again.
+	var err error
+	for range 3 {
+		if b.s == nil {
+			return v, errors.New(&quot;the browser stopped. Try again&quot;)
+		}
+		if err = b.call(&quot;Page.captureScreenshot&quot;, map[string]any{&quot;format&quot;: &quot;jpeg&quot;, &quot;quality&quot;: 70}, &amp;shot); err == nil {
+			break
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	v.Image = shot.Data
+	return v, err
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L343-L364">ui/internal/browser/browser.go, lines 343 to 364</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-move.html">← move in…</a></span><span>1045</span><span><a rel="next" href="../source/ui-browser-browser-close.html">Close in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
