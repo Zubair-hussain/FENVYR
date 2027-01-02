@@ -24,7 +24,7 @@
 <h1>G001: Error is thrown away</h1>
 <p>Error is thrown away.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-391.html">CWE-391</a>.</p><h2>How to fix it</h2><p>Check err, or explain in a comment why it cannot matter.</p><h2>Code the rule reports</h2><pre><code>v, _ := strconv.Atoi(s)</code></pre><h2>Code it accepts</h2><pre><code>v, err := strconv.Atoi(s)</code></pre><p>Language: Go.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/r006-todo-or-unimplemented-left-in-code.html">← R006: todo!() or…</a></span><span>145</span><span><a rel="next" href="../audit/g002-tls-certificate-checks-are-turned-off.html">G002: TLS certificate checks are… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/r006-todo-or-unimplemented-left-in-code.html">← R006: todo!() or…</a></span><span>299</span><span><a rel="next" href="../audit/g002-tls-certificate-checks-are-turned-off.html">G002: TLS certificate checks are… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
