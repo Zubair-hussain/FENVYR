@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command in ui/internal/connect/cli.go | Fenvyr</title>
+<meta name="description" content="Command in ui/internal/connect/cli.go. Command runs &quot;connect&quot;, &quot;disconnect&quot; and the commands of the connectors from the command line. It reports false for every…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-cli-command.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Command in ui/internal/connect/cli.go | Fenvyr">
+<meta property="og:description" content="Command in ui/internal/connect/cli.go. Command runs &quot;connect&quot;, &quot;disconnect&quot; and the commands of the connectors from the command line. It reports false for every…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-cli-command.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Command in ui/internal/connect/cli.go", "description": "Command in ui/internal/connect/cli.go. Command runs \"connect\", \"disconnect\" and the commands of the connectors from the command line. It reports false for every…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-cli-command.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Command in ui/internal/connect/cli.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-cli-command.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Command in ui/internal/connect/cli.go</h1>
+<p>Command runs &quot;connect&quot;, &quot;disconnect&quot; and the commands of the connectors from the command line. It reports false for every other command.</p><h2>Signature</h2><pre><code>func Command(args []string, root string, open func(string)) (bool, error)</code></pre><h2>Source</h2><pre><code>func Command(args []string, root string, open func(string)) (bool, error) {
+	if len(args) == 0 {
+		return false, nil
+	}
+	s := Find(args[0])
+	if s == nil &amp;&amp; args[0] != &quot;connect&quot; &amp;&amp; args[0] != &quot;disconnect&quot; {
+		return false, nil
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	defer stop()
+	h := Wrap(nil, root, open)
+	if s != nil {
+		t := strings.Join(args[1:], &quot; &quot;)
+		if t == &quot;-&quot; {
+			b, err := io.ReadAll(io.LimitReader(os.Stdin, 8&lt;&lt;20))
+			if err != nil {
+				return true, err
+			}
+			t = string(b)
+		}
+		said := false
+		r, err := h.ask(ctx, s, strings.TrimSpace(t), func(event string, data any) {
+			switch event {
+			case &quot;token&quot;:
+				said = true
+				fmt.Print(data)
+			case &quot;progress&quot;:
+				fmt.Fprintf(os.Stderr, &quot;  %v\n&quot;, data)
+			}
+		})
+		if err == nil &amp;&amp; !said {
+			fmt.Print(r.Answer)
+		}
+		fmt.Println()
+		return true, err
+	}
+	if len(args) == 1 {
+		for _, s := range states() {
+			on := &quot;off&quot;
+			if s.On {
+				on = &quot;on&quot;
+			}
+			fmt.Printf(&quot;%-4s %-8s %s\n&quot;, on, s.Name, s.About)
+		}
+		fmt.Println(&quot;\nConnect one with: fenvyr connect NAME\nNothing is sent to a service unless you use its command.&quot;)
+		return true, nil
+	}
+	if s = Find(args[1]); s == nil || len(args) &gt; 2 {
+		// A key on the command line would stay in the history of the terminal.
+		return true, errors.New(&quot;use: fenvyr connect NAME. You are asked for the key after that. See the names with: fenvyr connect&quot;)
+	}
+	if args[0] == &quot;disconnect&quot; {
+		if err := saveKeys(s, nil); err != nil {
+			return true, err
+		}
+		fmt.Printf(&quot;%s is disconnected, and its key was removed from this computer.\n&quot;, s.Title)
+		if keys(s) != nil {
+			fmt.Printf(&quot;The variable %s still holds a key, and it is used while it is set.\n&quot;, s.env)
+		}
+		return true, nil
+// … 26 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go">ui/internal/browser/browser.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go">ui/internal/engine/engine.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine_test.go">ui/internal/engine/engine_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go">ui/internal/update/update.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update_test.go">ui/internal/update/update_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/cli.go#L18-L103">ui/internal/connect/cli.go, lines 18 to 103</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-cli.html">ui/internal/connect/cli.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-canva-savecanva.html">← saveCanva in…</a></span><span>1068</span><span><a rel="next" href="../source/ui-connect-code-bearer.html">bearer in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
