@@ -1,0 +1,9 @@
+# google/elephant-goldfish-model
+
+[Documentation](../README.md) · Skills
+
+Open-source plugin for designing and reviewing software with agents. [The version Fenvyr uses](https://github.com/google/elephant-goldfish-model/tree/74cb79cc3eaf0a0061aaeede6444529af1acfde0).
+
+<table><tr><th>Call</th><th>What it does</th></tr><tr><td><code>/egm-bootstrap</code></td><td>Bootstrap directory README.md files across a repository subtree.</td></tr><tr><td><code>/egm-brainstorm</code></td><td>Interactive ideation and brainstorming skill for the Elephant &amp; Goldfish Model (EGM). Helps turn half-baked…</td></tr><tr><td><code>/egm-draft</code></td><td>Drafts a design document section-by-section using the concepts brief from egm-brainstorm (or user notes)…</td></tr><tr><td><code>/egm-drift-report</code></td><td>Runs drift detection on all design documents to check for document and code consistency. Produces an…</td></tr><tr><td><code>/egm-lite</code></td><td>Executes a lightweight 5-step EGM (Elephant-Goldfish-Model) protocol for small, rapid iterations…</td></tr><tr><td><code>/egm-resolve</code></td><td>The Elephant resolution skill. Ingests flat deficiency reports from concurrent Goldfish reviewers, applies…</td></tr><tr><td><code>/egm-review-loop</code></td><td>Executes the Antagonistic-Review process from the Elephant-Goldfish Model (EGM) via an automated multi-agent…</td></tr><tr><td><code>/egm-review</code></td><td>Orchestrates the EGM Goldfish Review Protocol. Used as part of the EGM process to perform design document…</td></tr><tr><td><code>/egm</code></td><td>Start or resume EGM from the user's task, project context, and available tools. Use when the user asks to…</td></tr><tr><td><code>/egm-in-chat</code></td><td>Use for a lightweight, document-first EGM brainstorm, plan, or proposal review in ChatGPT on web or desktop…</td></tr></table>
+
+[Source of this page: docs/SKILLS.md](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/SKILLS.md)
