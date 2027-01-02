@@ -57,7 +57,7 @@ func (m *Model) fixes(raw json.RawMessage) {
 
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 
-[ui/internal/tui/render.go, lines 184 to 221](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L184-L221)
+[ui/internal/tui/render.go, lines 204 to 241](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L204-L241)
 
 ## See also
 
