@@ -7,19 +7,21 @@ Runs a program, passing on each line it prints. Stops when asked to.
 ## Signature
 
 ```
-fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()>
+fn follow(cmd: &mut Command, kind: Kind, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()>
 ```
 
 ## Source
 
 ```
-fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()> {
+fn follow(cmd: &mut Command, kind: Kind, limit: Duration, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<()> {
     let name = Path::new(cmd.get_program()).file_stem().unwrap_or_default().to_string_lossy().into_owned();
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    watchdog::hide_secrets(cmd);
     no_window(cmd);
     own_group(cmd);
     let mut child = cmd.spawn().with_context(|| format!("cannot start {name}"))?;
     let _job = tie_to_us(&child);
+    let guard = watchdog::guard(&child, kind, true);
     let (tx, rx) = std::sync::mpsc::channel::<String>();
     let pipes: [Box<dyn Read + Send>; 2] = [Box::new(child.stdout.take().unwrap()), Box::new(child.stderr.take().unwrap())];
     for mut p in pipes {
@@ -43,10 +45,13 @@ fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn 
             Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => break,
             Err(_) => {}
         }
+        if let Some(why) = guard.stopped() { return Err(stop(why)); }
         if cancel.load(Ordering::Relaxed) { return Err(stop("stopped")); }
-        if start.elapsed() > limit { return Err(stop(&format!("{name} took longer than {} minutes", limit.as_secs() / 60))); }
+        if start.elapsed() > limit + guard.rested() { return Err(stop(&format!("{name} took longer than {} minutes", limit.as_secs() / 60))); }
     }
-    if !child.wait()?.success() {
+    let ended = child.wait()?;
+    if let Some(why) = guard.stopped() { bail!("{why}"); }
+    if !ended.success() {
         let why = last.iter().rev().find(|l| l.to_lowercase().contains("error") || l.contains("failed")).or(last.back()).cloned().unwrap_or_default();
         bail!("{name} failed: {}", why.trim().chars().take(300).collect::<String>());
     }
@@ -58,7 +63,7 @@ fn follow(cmd: &mut Command, limit: Duration, cancel: &AtomicBool, on: &mut dyn 
 
 - [engine/src/create.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs)
 
-[engine/src/create.rs, lines 94 to 132](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L94-L132)
+[engine/src/create.rs, lines 95 to 138](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L95-L138)
 
 ## See also
 
