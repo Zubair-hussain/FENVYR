@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canvaHead in ui/internal/connect/canva.go | Fenvyr</title>
+<meta name="description" content="canvaHead in ui/internal/connect/canva.go. canvaHead renews the access in time. A refresh token works only once, so the new one is saved before anything else…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvahead.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="canvaHead in ui/internal/connect/canva.go | Fenvyr">
+<meta property="og:description" content="canvaHead in ui/internal/connect/canva.go. canvaHead renews the access in time. A refresh token works only once, so the new one is saved before anything else…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvahead.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "canvaHead in ui/internal/connect/canva.go", "description": "canvaHead in ui/internal/connect/canva.go. canvaHead renews the access in time. A refresh token works only once, so the new one is saved before anything else…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvahead.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "canvaHead in ui/internal/connect/canva.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-canva-canvahead.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>canvaHead in ui/internal/connect/canva.go</h1>
+<p>canvaHead renews the access in time. A refresh token works only once, so the new one is saved before anything else happens.</p><h2>Signature</h2><pre><code>func canvaHead(ctx context.Context) (map[string]string, error)</code></pre><h2>Source</h2><pre><code>func canvaHead(ctx context.Context) (map[string]string, error) {
+	canvaMu.Lock()
+	defer canvaMu.Unlock()
+	k := keys(canva)
+	if k == nil {
+		return nil, errors.New(&quot;Canva is not connected any more&quot;)
+	}
+	if until, _ := strconv.ParseInt(k[&quot;until&quot;], 10, 64); time.Now().Unix() &gt; until-120 {
+		if err := canvaToken(ctx, k, url.Values{&quot;grant_type&quot;: {&quot;refresh_token&quot;}, &quot;refresh_token&quot;: {k[&quot;refresh&quot;]}}); err != nil {
+			return nil, err
+		}
+		if err := saveKeys(canva, k); err != nil {
+			return nil, err
+		}
+	}
+	return bearer(k[&quot;access&quot;]), nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go">ui/internal/connect/canva.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go#L130-L146">ui/internal/connect/canva.go, lines 130 to 146</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-canva.html">ui/internal/connect/canva.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-canva-canvatoken.html">← canvaToken in…</a></span><span>1065</span><span><a rel="next" href="../source/ui-connect-canva-usecanva.html">useCanva in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
