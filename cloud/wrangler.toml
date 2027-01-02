@@ -3,3 +3,20 @@ main = "gate.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
+
+# The most that Cloudflare's models may cost in a month, in dollars. Questions that could go
+# above it are refused. EACH is the share of one key, ALL is for every key together.
+[vars]
+DOLLARS_A_MONTH_EACH = "10"
+DOLLARS_A_MONTH_ALL = "20"
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Meter"]
