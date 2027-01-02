@@ -145,6 +145,17 @@ fenvyr plugins
 
 There are three kinds: `audit` (a list of rules, like sightaud), `prompt` (instructions for the model) and `run` (a program). Look at [`plugins`](../plugins) for examples. A plugin of the kind `run` can do anything a program can, so add only the ones you trust.
 
+### Call a skill from Claude Code or Codex
+
+Skills are instructions that other people wrote and shared on GitHub. Type a slash, the name and what you want:
+
+```text
+/frontend-design a landing page for a coffee shop
+/skills landing page
+```
+
+The first call downloads one text file from GitHub, and after that it works offline. [The list of skills](SKILLS.md) has every name and says what does not work.
+
 ## 12. Use it in scripts
 
 Every command works without the interface, and `--json` gives output that other programs can read. Exit codes: `0` is fine, `1` means errors were found or left, `2` means the command could not run.
