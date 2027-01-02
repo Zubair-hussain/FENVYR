@@ -29,7 +29,7 @@ func TestResultsAndProblemsAreShown(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 86 to 101](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L86-L101)
+[ui/internal/tui/tui_test.go, lines 88 to 103](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L88-L103)
 
 ## See also
 
