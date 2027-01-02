@@ -25,9 +25,9 @@
 <h2>Signature</h2><pre><code>fn scan(src: &amp;str, lang: Lang, path: &amp;str) -&gt; (Vec&lt;Finding&gt;, usize)</code></pre><h2>Source</h2><pre><code>    fn scan(src: &amp;str, lang: Lang, path: &amp;str) -&gt; (Vec&lt;Finding&gt;, usize) {
         static C: std::sync::LazyLock&lt;Vec&lt;Compiled&gt;&gt; = std::sync::LazyLock::new(|| compile(&amp;rules()).unwrap());
         super::scan(&amp;C, src, lang, path)
-    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L134-L137">engine/src/audit.rs, lines 134 to 137</a></p>
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L159-L162">engine/src/audit.rs, lines 159 to 162</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-rules.html">← rules in engine/src/audit.rs</a></span><span>534</span><span><a rel="next" href="../source/engine-create-first.html">first in engine/src/create.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-rules.html">← rules in engine/src/audit.rs</a></span><span>689</span><span><a rel="next" href="../source/engine-cloud-file.html">file in engine/src/cloud.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
