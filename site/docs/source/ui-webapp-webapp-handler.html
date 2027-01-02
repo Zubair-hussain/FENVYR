@@ -24,6 +24,9 @@
 <h1>Handler in ui/internal/webapp/webapp.go</h1>
 <p>Handler checks every request twice. Its one-time code (see sign.go) stops other programs and web pages from using the engine; the host check stops a website from pointing its own name at this address.</p><h2>Signature</h2><pre><code>func Handler(a *App, host, key string) http.Handler</code></pre><h2>Source</h2><pre><code>func Handler(a *App, host, key string) http.Handler {
 	mux, guard := http.NewServeMux(), newGuard(key)
+	if a.resumed {
+		guard.from = time.Now().Truncate(time.Millisecond) // the page counts in milliseconds
+	}
 	for path, kind := range map[string]string{&quot;index.html&quot;: &quot;text/html&quot;, &quot;app.css&quot;: &quot;text/css&quot;, &quot;app.js&quot;: &quot;text/javascript&quot;} {
 		body, _ := files.ReadFile(path)
 		at := &quot;GET /&quot; + path
@@ -79,12 +82,9 @@
 		path, err := chatPath(r.PathValue(&quot;id&quot;))
 		if err == nil {
 			err = json.NewDecoder(http.MaxBytesReader(w, r.Body, 16&lt;&lt;20)).Decode(&amp;c)
-		}
-		if err == nil {
-			c.ID, c.Updated = r.PathValue(&quot;id&quot;), time.Now()
-// … 115 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L109-L283">ui/internal/webapp/webapp.go, lines 109 to 283</a></p>
+// … 148 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L122-L329">ui/internal/webapp/webapp.go, lines 122 to 329</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp.html">ui/internal/webapp/webapp.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-send.html">← send in…</a></span><span>808</span><span><a rel="next" href="../source/ui-webapp-webapp-readin.html">readIn in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-send.html">← send in…</a></span><span>1290</span><span><a rel="next" href="../source/ui-webapp-webapp-readin.html">readIn in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
