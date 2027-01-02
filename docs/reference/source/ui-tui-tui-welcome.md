@@ -30,7 +30,7 @@ func (m *Model) welcome() string {
 		"/sightaud " + dim.Render("looks for security problems"),
 		"",
 		title.Render("Private"),
-		dim.Render("Everything runs on this computer."),
+		dim.Render("Only connectors you add go online."),
 	}
 	body := left
 	if w >= 76 {
@@ -47,7 +47,7 @@ func (m *Model) welcome() string {
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 - [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[ui/internal/tui/tui.go, lines 151 to 177](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L151-L177)
+[ui/internal/tui/tui.go, lines 206 to 232](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L206-L232)
 
 ## See also
 
