@@ -90,7 +90,7 @@ func (a *App) open(root string) error {
 
 // methods lists what the page may call. Adding documents or plugins by path is
 // left to the terminal, where the user names the folder directly.
-var methods = map[string]bool{"status": true, "index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "talk": true, "chat": true, "new": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "plugin_run": true, "docs": true, "models": true, "trust": true, "untrust": true}
+var methods = map[string]bool{"status": true, "index": true, "search": true, "find": true, "symbol": true, "errors": true, "fix": true, "undo": true, "explain": true, "ask": true, "talk": true, "chat": true, "new": true, "image": true, "edit": true, "video": true, "plugins": true, "plugin": true, "plugin_run": true, "skills": true, "docs": true, "models": true, "watchdog": true, "cloud": true, "trust": true, "untrust": true}
 
 func allowed(method string, params map[string]any) bool {
 	if method == "plugin" {
