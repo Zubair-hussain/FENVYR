@@ -37,7 +37,7 @@ func (a *App) open(root string) error {
 }
 ```
 
-[ui/internal/webapp/webapp.go, lines 62 to 85](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L62-L85)
+[ui/internal/webapp/webapp.go, lines 75 to 98](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L75-L98)
 
 ## See also
 
