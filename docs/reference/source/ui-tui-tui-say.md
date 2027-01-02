@@ -16,7 +16,7 @@ func (m *Model) say(text string)
 func (m *Model) say(text string) { m.log = append(m.log, hang("● ", strings.TrimSpace(text), m.w)) }
 ```
 
-[ui/internal/tui/tui.go, lines 187 to 187](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L187-L187)
+[ui/internal/tui/tui.go, lines 242 to 242](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L242-L242)
 
 ## See also
 
