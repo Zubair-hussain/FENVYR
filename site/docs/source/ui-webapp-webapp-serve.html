@@ -4,48 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Serve in ui/internal/webapp/webapp.go | Fenvyr</title>
-<meta name="description" content="Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends. ready receives the address to open.">
+<meta name="description" content="Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends, or returns update.ErrRestart after an update. ready receives the address to open. After an…">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fenvyr">
 <meta property="og:title" content="Serve in ui/internal/webapp/webapp.go | Fenvyr">
-<meta property="og:description" content="Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends. ready receives the address to open.">
+<meta property="og:description" content="Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends, or returns update.ErrRestart after an update. ready receives the address to open. After an…">
 <meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html">
 <meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Serve in ui/internal/webapp/webapp.go", "description": "Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends. ready receives the address to open.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Serve in ui/internal/webapp/webapp.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Serve in ui/internal/webapp/webapp.go", "description": "Serve in ui/internal/webapp/webapp.go. Serve runs until ctx ends, or returns update.ErrRestart after an update. ready receives the address to open. After an…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Serve in ui/internal/webapp/webapp.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-serve.html"}]}]}</script>
 </head>
 <body>
 <header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Source reference</p>
 <h1>Serve in ui/internal/webapp/webapp.go</h1>
-<p>Serve runs until ctx ends. ready receives the address to open.</p><h2>Signature</h2><pre><code>func Serve(ctx context.Context, a *App, port string, ready func(url string)) error</code></pre><h2>Source</h2><pre><code>func Serve(ctx context.Context, a *App, port string, ready func(url string)) error {
+<p>Serve runs until ctx ends, or returns update.ErrRestart after an update. ready receives the address to open. After an update, port and key are those of the page that is still open, so it goes on with the new version.</p><h2>Signature</h2><pre><code>func Serve(ctx context.Context, a *App, port, key string, ready func(url string)) error</code></pre><h2>Source</h2><pre><code>func Serve(ctx context.Context, a *App, port, key string, ready func(url string)) error {
 	l, err := net.Listen(&quot;tcp&quot;, net.JoinHostPort(&quot;127.0.0.1&quot;, port))
 	if err != nil {
 		return err
 	}
-	b := make([]byte, 24)
-	if _, err := rand.Read(b); err != nil {
-		return err
+	if a.resumed = key != &quot;&quot;; !a.resumed {
+		b := make([]byte, 24)
+		if _, err := rand.Read(b); err != nil {
+			return err
+		}
+		key = hex.EncodeToString(b)
 	}
-	key, host := hex.EncodeToString(b), l.Addr().String()
+	host := l.Addr().String()
 	srv := &amp;http.Server{Handler: Handler(a, host, key), ReadHeaderTimeout: 5 * time.Second}
+	stopped := make(chan error, 1)
 	go func() {
-		&lt;-ctx.Done()
-		_ = srv.Close()
+		select {
+		case &lt;-ctx.Done():
+			stopped &lt;- srv.Close()
+		case &lt;-a.again:
+			// The page still gets its answer.
+			end, stop := context.WithTimeout(context.Background(), 5*time.Second)
+			defer stop()
+			_ = srv.Shutdown(end)
+			_ = srv.Close()
+			stopped &lt;- &amp;Restart{Port: l.Addr().(*net.TCPAddr).Port, Key: key}
+		}
 	}()
 	// After the #, so the key is never part of a request or a log.
 	ready(&quot;http://&quot; + host + &quot;/#&quot; + key)
 	if err := srv.Serve(l); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
-	return nil
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L303-L324">ui/internal/webapp/webapp.go, lines 303 to 324</a></p>
+	return &lt;-stopped
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go">ui/internal/connect/canva.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L351-L385">ui/internal/webapp/webapp.go, lines 351 to 385</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp.html">ui/internal/webapp/webapp.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-readin.html">← readIn in…</a></span><span>810</span><span><a rel="next" href="../source/ui-webapp-webapp-test-call.html">Call in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-readin.html">← readIn in…</a></span><span>1292</span><span><a rel="next" href="../source/ui-webapp-webapp-error.html">Error in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
