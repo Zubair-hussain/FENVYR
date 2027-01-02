@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>must_stop in engine/src/watchdog/circuits/battery.rs | Fenvyr</title>
+<meta name="description" content="must_stop in engine/src/watchdog/circuits/battery.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery-must-stop.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="must_stop in engine/src/watchdog/circuits/battery.rs | Fenvyr">
+<meta property="og:description" content="must_stop in engine/src/watchdog/circuits/battery.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery-must-stop.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "must_stop in engine/src/watchdog/circuits/battery.rs", "description": "must_stop in engine/src/watchdog/circuits/battery.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery-must-stop.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "must_stop in engine/src/watchdog/circuits/battery.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-battery-must-stop.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>must_stop in engine/src/watchdog/circuits/battery.rs</h1>
+<h2>Signature</h2><pre><code>pub fn must_stop(r: &amp;Reading) -&gt; State</code></pre><h2>Source</h2><pre><code>pub fn must_stop(r: &amp;Reading) -&gt; State { if r.on_battery &amp;&amp; r.battery.is_some_and(|b| b &lt; LEAST) { State::Open } else { State::Ok } }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/battery.rs">engine/src/watchdog/circuits/battery.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/battery.rs#L18-L18">engine/src/watchdog/circuits/battery.rs, lines 18 to 18</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-circuits-battery.html">engine/src/watchdog/circuits/battery.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-battery-judge.html">← judge in…</a></span><span>925</span><span><a rel="next" href="../source/engine-watchdog-circuits-cpu-judge.html">judge in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
