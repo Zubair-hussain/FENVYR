@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>read in ui/internal/browser/socket.go | Fenvyr</title>
+<meta name="description" content="read in ui/internal/browser/socket.go. read returns the next whole message.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-read.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="read in ui/internal/browser/socket.go | Fenvyr">
+<meta property="og:description" content="read in ui/internal/browser/socket.go. read returns the next whole message.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-read.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "read in ui/internal/browser/socket.go", "description": "read in ui/internal/browser/socket.go. read returns the next whole message.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-read.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "read in ui/internal/browser/socket.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-socket-read.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>read in ui/internal/browser/socket.go</h1>
+<p>read returns the next whole message.</p><h2>Signature</h2><pre><code>func (s *socket) read() ([]byte, error)</code></pre><h2>Source</h2><pre><code>func (s *socket) read() ([]byte, error) {
+	var out []byte
+	for {
+		h := make([]byte, 2)
+		if _, err := io.ReadFull(s.r, h); err != nil {
+			return nil, err
+		}
+		n := uint64(h[1] &amp; 0x7f)
+		if n &gt;= 126 {
+			size := 2
+			if n == 127 {
+				size = 8
+			}
+			b := make([]byte, 8)
+			if _, err := io.ReadFull(s.r, b[8-size:]); err != nil {
+				return nil, err
+			}
+			n = binary.BigEndian.Uint64(b)
+		}
+		if n &gt; maxMessage || uint64(len(out))+n &gt; maxMessage {
+			return nil, errors.New(&quot;the page is too large&quot;)
+		}
+		data := make([]byte, n)
+		if _, err := io.ReadFull(s.r, data); err != nil {
+			return nil, err
+		}
+		switch h[0] &amp; 0x0f {
+		case 8:
+			return nil, io.EOF
+		case 9:
+			if err := s.write(10, data); err != nil {
+				return nil, err
+			}
+		case 10:
+		default:
+			out = append(out, data...)
+			if h[0]&amp;0x80 != 0 {
+				return out, nil
+			}
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/socket.go#L73-L114">ui/internal/browser/socket.go, lines 73 to 114</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-socket.html">ui/internal/browser/socket.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-socket-write.html">← write in…</a></span><span>1052</span><span><a rel="next" href="../source/ui-browser-tabs-ask.html">ask in ui/internal/browser/tabs.go →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
