@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>notionHead in ui/internal/connect/notion.go | Fenvyr</title>
+<meta name="description" content="notionHead in ui/internal/connect/notion.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionhead.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="notionHead in ui/internal/connect/notion.go | Fenvyr">
+<meta property="og:description" content="notionHead in ui/internal/connect/notion.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionhead.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "notionHead in ui/internal/connect/notion.go", "description": "notionHead in ui/internal/connect/notion.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionhead.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "notionHead in ui/internal/connect/notion.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-notionhead.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>notionHead in ui/internal/connect/notion.go</h1>
+<h2>Signature</h2><pre><code>func notionHead(key string) map[string]string</code></pre><h2>Source</h2><pre><code>func notionHead(key string) map[string]string {
+	h := bearer(key)
+	h[&quot;Notion-Version&quot;], h[&quot;Content-Type&quot;] = &quot;2026-12-01&quot;, &quot;application/json&quot;
+	return h
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go">ui/internal/connect/notion.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go#L26-L30">ui/internal/connect/notion.go, lines 26 to 30</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-notion.html">ui/internal/connect/notion.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-models-askopenai.html">← askOpenAI in…</a></span><span>1144</span><span><a rel="next" href="../source/ui-connect-notion-notionpage.html">notionPage in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
