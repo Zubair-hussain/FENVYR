@@ -24,7 +24,7 @@
 <h1>SQL built by joining text in C#</h1>
 <p>Rule X001 reads C# files (.cs).</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-89.html">CWE-89</a>.</p><h2>How to fix it</h2><p>Use placeholders and pass the values separately.</p><h2>Code the rule reports</h2><pre><code>db.query(&quot;SELECT * FROM users WHERE id=&quot; + id)</code></pre><h2>Code it accepts</h2><pre><code>db.query(&quot;SELECT * FROM users WHERE id=?&quot;, id)</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on high</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/x001-sql-built-by-joining-text.html">Rule X001</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/x006-in-java-java.html">← Any website can call this API in…</a></span><span>290</span><span><a rel="next" href="../audit/x002-in-c-csharp.html">Private key in the project in C# →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/x006-in-java-java.html">← Any website can call this API in…</a></span><span>444</span><span><a rel="next" href="../audit/x002-in-c-csharp.html">Private key in the project in C# →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
