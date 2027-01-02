@@ -56,7 +56,16 @@ type pluginInfo struct {
 	On, Bundled                bool
 }
 
+type skillInfo struct{ Call, About string }
+
+type repoInfo struct {
+	Short, About string
+	Count        int
+}
+
 type result struct {
+	Repos          []repoInfo
+	Skills         []skillInfo
 	File           string
 	Width, Height  int
 	Length         float64
@@ -102,11 +111,21 @@ type result struct {
 	Docs   []struct{ Title, Source, Body string }
 	Models []struct {
 		Name  string
+		About string
 		Bytes int64
 	}
-	Answer  string
-	Sources []string
-	Usage   *struct {
+	Circuits []struct{ Name, State, Says string }
+	Cloud    []cloudModel
+	// Connected and what follows describe the cloud models.
+	Connected bool
+	Until     string
+	Used      int
+	Problem   string
+	Limits    struct{ CPU, GPU, Heat int }
+	Log       string
+	Answer    string
+	Sources   []string
+	Usage     *struct {
 		Model   string
 		Tokens  int
 		Seconds float64
@@ -341,6 +360,19 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			}
 			p("%s  %s  %s", state, title.Render(fmt.Sprintf("/%-12s", clean(g.Command))), clean(g.About))
 		}
+	case "skills":
+		for _, g := range r.Repos {
+			p("%s %s  %s", title.Render(fmt.Sprintf("%-26s", clean(g.Short))), dim.Render(fmt.Sprintf("%3d", g.Count)), clean(g.About))
+		}
+		for _, k := range r.Skills {
+			p("%s  %s", title.Render(fmt.Sprintf("/%-32s", clean(k.Call))), dim.Render(clean(k.About)))
+		}
+		switch {
+		case len(r.Repos) > 0:
+			p("%s", dim.Render("See the skills of one with /skills NAME, or search: /skills landing page"))
+		case len(r.Skills) == 0:
+			p("No skill fits these words.")
+		}
 	case "explain", "ask", "chat":
 		if !streamed && r.Answer != "" {
 			p("%s", clean(r.Answer))
@@ -349,21 +381,61 @@ func render(method string, raw json.RawMessage, streamed bool) string {
 			p("%s", dim.Render("Read: "+clean(strings.Join(r.Sources, ", "))))
 		}
 		if u := r.Usage; u != nil && u.Seconds > 0 {
-			p("%s", dim.Render(fmt.Sprintf("%s, %.0f tokens a second, on this computer", u.Model, float64(u.Tokens)/u.Seconds)))
+			p("%s", dim.Render(fmt.Sprintf("%s, %.0f tokens a second, %s", u.Model, float64(u.Tokens)/u.Seconds, where(u.Model))))
 		}
 	case "models":
 		for _, m := range r.Models {
 			p("%s  %s", m.Name, dim.Render(fmt.Sprintf("%d MB", m.Bytes/1e6)))
 		}
-		if len(r.Models) == 0 {
+		for _, m := range r.Cloud {
+			p("%s  %s", clean(m.Name), dim.Render("in the cloud. "+clean(m.About)))
+		}
+		if len(r.Models)+len(r.Cloud) == 0 {
 			p("No models are installed. Put a .gguf file in ~/.fenvyr/models")
 		}
+	case "cloud":
+		switch {
+		case !r.Connected:
+			p("The cloud models are not connected, and nothing is sent to them. With a key: /cloud connect ADDRESS KEY")
+		case r.Problem != "":
+			p("%s", yellow.Render(clean(r.Problem)))
+		default:
+			day, _, _ := strings.Cut(r.Until, "T")
+			p("Connected until %s, %d%% of this month used. Choose one with /model cloud/strong", clean(day), r.Used)
+		}
+		if r.Connected {
+			for _, m := range r.Models {
+				p("%s  %s", clean(m.Name), dim.Render(clean(m.About)))
+			}
+			p("%s", dim.Render("Questions for a cloud model, and the code they need, leave this computer."))
+		}
+	case "watchdog":
+		for _, c := range r.Circuits {
+			paint := map[string]lipgloss.Style{"ok": green, "slow": yellow, "open": red}
+			style, known := paint[c.State]
+			if !known {
+				style = dim
+			}
+			p("%s %s", style.Render(fmt.Sprintf("%-14s", clean(c.Name))), clean(c.Says))
+		}
+		p("%s", dim.Render(fmt.Sprintf("Limits: processor %d%%, graphics card %d%%, heat %d °C. Change one: /watchdog cpu 60", r.Limits.CPU, r.Limits.GPU, r.Limits.Heat)))
+		p("%s", dim.Render("Log: "+clean(r.Log)))
 	case "trust":
 		p("%s Builds may now run in %s", green.Render("Trusted."), clean(r.Root))
 	case "untrust":
 		p("Builds will no longer run in %s", clean(r.Root))
 	}
 	return strings.TrimRight(b.String(), "\n")
+}
+
+type cloudModel struct{ Name, About string }
+
+// where says which computer answered.
+func where(model string) string {
+	if strings.HasPrefix(model, "cloud/") {
+		return "in the cloud"
+	}
+	return "on this computer"
 }
 
 // place lets hits print themselves without repeating the conversion above.
