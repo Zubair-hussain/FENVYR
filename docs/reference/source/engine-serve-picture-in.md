@@ -30,7 +30,7 @@ fn picture_in(&self, text: &str) -> Result<(PathBuf, String)>
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/serve.rs, lines 202 to 212](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L202-L212)
+[engine/src/serve.rs, lines 266 to 276](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L266-L276)
 
 ## See also
 
