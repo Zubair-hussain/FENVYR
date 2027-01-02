@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub connector | Fenvyr</title>
+<meta name="description" content="Use GitHub in Fenvyr with /github. Shows your open issues and pull requests, or reads one with its comments.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/connectors/github.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="GitHub connector | Fenvyr">
+<meta property="og:description" content="Use GitHub in Fenvyr with /github. Shows your open issues and pull requests, or reads one with its comments.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/connectors/github.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "GitHub connector", "description": "Use GitHub in Fenvyr with /github. Shows your open issues and pull requests, or reads one with its comments.", "url": "https://zubair-hussain.github.io/FENVYR/docs/connectors/github.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "GitHub connector", "item": "https://zubair-hussain.github.io/FENVYR/docs/connectors/github.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Connectors</p>
+<h1>GitHub connector</h1>
+<p>Shows your open issues and pull requests, or reads one with its comments.</p><h2>Connect it once</h2><p>On GitHub, generate a fine-grained personal access token. Give it read access to Issues and to Pull requests, and nothing else.</p><p><a href="https://github.com/settings/personal-access-tokens/new">https://github.com/settings/personal-access-tokens/new</a></p><p>In the app window, open Plugins and choose GitHub. In a terminal:</p><pre><code>fenvyr connect github</code></pre><p>You are asked for: Personal access token.</p><h2>Use it</h2><pre><code>/github [owner/name | owner/name#12 | link | words]</code></pre><p>From a terminal or a script:</p><pre><code>fenvyr github [owner/name | owner/name#12 | link | words]</code></pre><p>Write your own words, file or link after the command. Parts in [brackets] can be left out.</p><h2>What is sent to GitHub</h2><p>Only what you type after the command, to find what you ask for. Fenvyr reads from GitHub and changes nothing there. Nothing is sent before you connect it and type its command.</p><h2>Where the key is kept</h2><p>In <code>~/.fenvyr/connect.json</code> on your computer. The file is not encrypted. If you set the variable <code>GITHUB_TOKEN</code>, its key is used while none is connected here.</p><h2>Disconnect it</h2><p>This removes the key from your computer.</p><pre><code>fenvyr disconnect github</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/code.go">Source: ui/internal/connect/code.go</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../connectors/canva.html">← Canva connector</a></span><span>239</span><span><a rel="next" href="../connectors/gitlab.html">GitLab connector →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
