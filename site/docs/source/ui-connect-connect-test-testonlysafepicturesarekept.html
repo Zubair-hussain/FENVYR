@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestOnlySafePicturesAreKept in… | Fenvyr</title>
+<meta name="description" content="TestOnlySafePicturesAreKept in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlysafepicturesarekept.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestOnlySafePicturesAreKept in… | Fenvyr">
+<meta property="og:description" content="TestOnlySafePicturesAreKept in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlysafepicturesarekept.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestOnlySafePicturesAreKept in…", "description": "TestOnlySafePicturesAreKept in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlysafepicturesarekept.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestOnlySafePicturesAreKept in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlysafepicturesarekept.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestOnlySafePicturesAreKept in…</h1>
+<h2>Signature</h2><pre><code>func TestOnlySafePicturesAreKept(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestOnlySafePicturesAreKept(t *testing.T) {
+	services(t, map[string]http.HandlerFunc{&quot;GET /page&quot;: say(&quot;&lt;html&gt;&quot;)})
+	if _, _, err := keep(context.Background(), &quot;Figma&quot;, testing_+&quot;/page&quot;, &quot;x&quot;); err == nil {
+		t.Error(&quot;a page was kept as a picture&quot;)
+	}
+	if _, _, err := keep(context.Background(), &quot;Figma&quot;, &quot;http://example.com/x.png&quot;, &quot;x&quot;); err == nil {
+		t.Error(&quot;a picture came over an open connection&quot;)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L429-L437">ui/internal/connect/connect_test.go, lines 429 to 437</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html">← TestCanvaSignsInRenewsAndSaves in…</a></span><span>1129</span><span><a rel="next" href="../source/ui-connect-connect-test-testlongerrorsandlostconnectionsarereadable.html">TestLongErrorsAndLostConnectionsA… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
