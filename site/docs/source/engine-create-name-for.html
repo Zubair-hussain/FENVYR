@@ -28,9 +28,9 @@
     let slug: String = if slug.is_empty() { &quot;picture&quot;.into() } else { slug.chars().take(60).collect() };
     std::fs::create_dir_all(gallery())?;
     Ok((1..).map(|i| gallery().join(if i == 1 { format!(&quot;{slug}.{ext}&quot;) } else { format!(&quot;{slug}-{i}.{ext}&quot;) })).find(|p| !p.exists()).unwrap())
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L45-L51">engine/src/create.rs, lines 45 to 51</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L46-L52">engine/src/create.rs, lines 46 to 52</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-gallery.html">← gallery in engine/src/create.rs</a></span><span>538</span><span><a rel="next" href="../source/engine-create-newest-picture.html">newest_picture in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-gallery.html">← gallery in engine/src/create.rs</a></span><span>716</span><span><a rel="next" href="../source/engine-create-newest-picture.html">newest_picture in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
