@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"image"
@@ -16,6 +17,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/Zubair-hussain/fenvyr/ui/internal/engine"
+	"github.com/Zubair-hussain/fenvyr/ui/internal/update"
 )
 
 type fake struct {
@@ -205,5 +207,61 @@ func TestTheWelcomeFitsNarrowScreens(t *testing.T) {
 		if box := ansi.Strip(m.welcome()); strings.Contains(box, "/video") && !strings.Contains(box, "the fox finds its way home") {
 			t.Errorf("the tips are broken at %d:\n%s", w, box)
 		}
+	}
+}
+
+type updater struct {
+	state     update.State
+	err       error
+	installed bool
+}
+
+func (u *updater) Check(context.Context) (update.State, error) { return u.state, nil }
+func (u *updater) Install(context.Context) (string, error) {
+	u.installed = true
+	return u.state.Latest, u.err
+}
+
+func TestANewVersionIsOfferedOnceAndInstalledWhenAsked(t *testing.T) {
+	u := &updater{state: update.State{Current: "0.1.2", Latest: "0.1.3", Newer: true, Can: true}}
+	m := screen(t, &fake{reply: "{}"})
+	m.up = u
+	m.Update(m.findUpdate())
+	m.Update(m.findUpdate())
+	if n := strings.Count(ansi.Strip(strings.Join(m.log, "\n")), "Fenvyr 0.1.3 is ready. Type /update"); n != 1 || u.installed {
+		t.Errorf("offered %d times, installed %v", n, u.installed)
+	}
+	finish := func() {
+		m.input.SetValue("/update")
+		_, c := m.Update(tea.KeyMsg{Type: tea.KeyEnter})
+		for _, c := range c().(tea.BatchMsg) {
+			if msg, ok := c().(updatedMsg); ok {
+				m.Update(msg)
+			}
+		}
+	}
+	u.err = errors.New("no internet")
+	if finish(); m.again || m.busy != "" || !strings.Contains(ansi.Strip(strings.Join(m.log, "\n")), "no internet") {
+		t.Error("a failed update was not reported")
+	}
+	u.err = nil
+	if finish(); !m.again {
+		t.Error("the new version is not started")
+	}
+}
+
+func TestConnectorsAreCommandsInTheTerminal(t *testing.T) {
+	f := &fake{reply: `{"answer":"Hello.","as":"ask","usage":{"model":"gpt-test, online"}}`}
+	m := screen(t, f)
+	enter(m, "/openai hi there")
+	if f.method != "plugin_run" || f.params["command"] != "openai" || f.params["text"] != "hi there" {
+		t.Errorf("%s %v", f.method, f.params)
+	}
+	if got := ansi.Strip(strings.Join(m.log, "\n")); !strings.Contains(got, "Answered by gpt-test, online") {
+		t.Error(got)
+	}
+	f.method = ""
+	if enter(m, "/nonsense"); f.method != "" {
+		t.Error("an unknown command was sent")
 	}
 }
