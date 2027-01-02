@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>useGitHub in ui/internal/connect/code.go | Fenvyr</title>
+<meta name="description" content="useGitHub in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegithub.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="useGitHub in ui/internal/connect/code.go | Fenvyr">
+<meta property="og:description" content="useGitHub in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegithub.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "useGitHub in ui/internal/connect/code.go", "description": "useGitHub in ui/internal/connect/code.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegithub.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "useGitHub in ui/internal/connect/code.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-usegithub.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>useGitHub in ui/internal/connect/code.go</h1>
+<h2>Signature</h2><pre><code>func useGitHub(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func useGitHub(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error) {
+	head := githubHead(keys(github)[&quot;key&quot;])
+	m := githubLink.FindStringSubmatch(text)
+	if m == nil {
+		m = githubShort.FindStringSubmatch(text)
+	}
+	switch {
+	case m == nil &amp;&amp; strings.HasPrefix(text, &quot;https://&quot;):
+		return result{}, errors.New(&quot;paste a link of a repository, an issue or a pull request on github.com&quot;)
+	case m == nil:
+		// Without a place in it, a search would go through all of GitHub.
+		words := text
+		if words == &quot;&quot; {
+			words = &quot;is:open&quot;
+		}
+		if !scoped.MatchString(words) {
+			words += &quot; involves:@me&quot;
+		}
+		emit(&quot;progress&quot;, &quot;asking GitHub&quot;)
+		find := func(kind string) ([]entry, error) {
+			var got struct{ Items []githubItem }
+			err := getJSON(ctx, &quot;GitHub&quot;, githubAPI+&quot;/search/issues?per_page=30&amp;sort=updated&amp;q=&quot;+url.QueryEscape(words+&quot; &quot;+kind), head, &amp;got)
+			return githubEntries(got.Items), err
+		}
+		pulls, err := find(&quot;is:pull-request&quot;)
+		if err != nil {
+			return result{}, err
+		}
+		issues, err := find(&quot;is:issue&quot;)
+		return result{Answer: listed(&quot;Pull requests&quot;, pulls) + &quot;\n&quot; + listed(&quot;Issues&quot;, issues)}, err
+	case m[2] == &quot;&quot;:
+		emit(&quot;progress&quot;, &quot;reading &quot;+m[1])
+		var got []githubItem
+		if err := getJSON(ctx, &quot;GitHub&quot;, githubAPI+&quot;/repos/&quot;+m[1]+&quot;/issues?state=open&amp;sort=updated&amp;per_page=60&quot;, head, &amp;got); err != nil {
+			return result{}, err
+		}
+		var pulls, issues []entry
+		for _, e := range githubEntries(got) {
+			if e.merge {
+				pulls = append(pulls, e)
+			} else {
+				issues = append(issues, e)
+			}
+		}
+		out := listed(&quot;Open pull requests in &quot;+m[1], pulls) + &quot;\n&quot; + listed(&quot;Open issues in &quot;+m[1], issues)
+		if len(got) == 60 {
+			out += &quot;\nThese are the 60 that changed last. There may be more.&quot;
+		}
+		return result{Answer: out}, nil
+	}
+	emit(&quot;progress&quot;, &quot;reading &quot;+m[1]+&quot;#&quot;+m[2])
+	at := githubAPI + &quot;/repos/&quot; + m[1]
+	var item githubItem
+	if err := getJSON(ctx, &quot;GitHub&quot;, at+&quot;/issues/&quot;+m[2], head, &amp;item); err != nil {
+		return result{}, err
+	}
+	var files []string
+	more := false
+	if item.Pull != nil {
+		var got []struct {
+// … 29 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/code.go#L170-L258">ui/internal/connect/code.go, lines 170 to 258</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-code.html">ui/internal/connect/code.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-code-entry.html">← entry in…</a></span><span>1078</span><span><a rel="next" href="../source/ui-connect-code-githubentries.html">githubEntries in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
