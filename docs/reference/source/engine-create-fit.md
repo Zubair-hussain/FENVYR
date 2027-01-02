@@ -20,7 +20,7 @@ fn fit(w: u32, h: u32) -> (u32, u32) {
 }
 ```
 
-[engine/src/create.rs, lines 87 to 91](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L87-L91)
+[engine/src/create.rs, lines 88 to 92](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L88-L92)
 
 ## See also
 
