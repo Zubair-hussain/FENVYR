@@ -24,6 +24,7 @@
 <h1>film in engine/src/create.rs</h1>
 <h2>Signature</h2><pre><code>pub fn film(shots: &amp;[Shot], seconds: f64, out: &amp;Path, music: Option&lt;&amp;Path&gt;, cancel: &amp;AtomicBool, progress: Progress) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>pub fn film(shots: &amp;[Shot], seconds: f64, out: &amp;Path, music: Option&lt;&amp;Path&gt;, cancel: &amp;AtomicBool, progress: Progress) -&gt; Result&lt;()&gt; {
     if shots.is_empty() { bail!(&quot;a video needs at least one picture&quot;); }
+    watchdog::before(Kind::Tool, cancel, &amp;|s| progress(s))?;
     const FPS: f64 = 30.0;
     let (w, h) = dimensions(&amp;shots[0].picture)?;
     let (w, h) = if w &gt; h { (1920, 1080) } else if h &gt; w { (1080, 1920) } else { (1080, 1080) };
@@ -64,7 +65,7 @@
     let all = (total * FPS) as u32;
     static FRAME: LazyLock&lt;Regex&gt; = LazyLock::new(|| Regex::new(r&quot;frame=\s*(\d+)&quot;).unwrap());
     let mut shown = 0;
-    let r = follow(&amp;mut c, Duration::from_secs(1800), cancel, &amp;mut |l| if let Some(m) = FRAME.captures(l) {
+    let r = follow(&amp;mut c, Kind::Tool, Duration::from_secs(1800), cancel, &amp;mut |l| if let Some(m) = FRAME.captures(l) {
         let done = (m[1].parse::&lt;u32&gt;().unwrap_or(0) * 100 / all.max(1)).min(100);
         if done &gt;= shown + 20 { shown = done; progress(&amp;format!(&quot;filming, {done}%&quot;)); }
     });
@@ -72,9 +73,9 @@
     if let Err(e) = r { let _ = std::fs::remove_file(&amp;part); return Err(e); }
     std::fs::rename(&amp;part, out)?;
     Ok(())
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L230-L280">engine/src/create.rs, lines 230 to 280</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L237-L288">engine/src/create.rs, lines 237 to 288</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-camera.html">← camera in engine/src/create.rs</a></span><span>555</span><span><a rel="next" href="../source/engine-create-wrap.html">wrap in engine/src/create.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-camera.html">← camera in engine/src/create.rs</a></span><span>733</span><span><a rel="next" href="../source/engine-create-wrap.html">wrap in engine/src/create.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
