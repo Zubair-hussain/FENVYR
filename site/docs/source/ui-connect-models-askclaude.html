@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>askClaude in ui/internal/connect/models.go | Fenvyr</title>
+<meta name="description" content="askClaude in ui/internal/connect/models.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askclaude.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="askClaude in ui/internal/connect/models.go | Fenvyr">
+<meta property="og:description" content="askClaude in ui/internal/connect/models.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askclaude.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "askClaude in ui/internal/connect/models.go", "description": "askClaude in ui/internal/connect/models.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askclaude.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "askClaude in ui/internal/connect/models.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-askclaude.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>askClaude in ui/internal/connect/models.go</h1>
+<h2>Signature</h2><pre><code>func askClaude(ctx context.Context, h *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func askClaude(ctx context.Context, h *Hub, text string, emit func(string, any)) (result, error) {
+	question, files, err := h.attach(text)
+	if err != nil || text == &quot;&quot; {
+		return result{}, orEmpty(err)
+	}
+	model := chosen(&quot;FENVYR_CLAUDE_MODEL&quot;, &quot;claude-opus-5-6&quot;)
+	var messages []anthropic.BetaMessageParam
+	for _, t := range append(h.talk(&quot;claude&quot;), turn{true, question}) {
+		if t.me {
+			messages = append(messages, anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(t.text)))
+		} else {
+			messages = append(messages, anthropic.BetaMessageParam{OfAssistant: &amp;anthropic.BetaAssistantMessageParam{Content: []anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(t.text)}}})
+		}
+	}
+	emit(&quot;progress&quot;, &quot;asking &quot;+model)
+	c := anthropicClient(keys(claude)[&quot;key&quot;])
+	stream := c.Beta.Messages.NewStreaming(ctx, anthropic.BetaMessageNewParams{
+		Model: model, MaxTokens: 64000, Messages: messages,
+		System:       []anthropic.BetaTextBlockParam{{Text: manner}},
+		OutputConfig: anthropic.BetaOutputConfigParam{Effort: anthropic.BetaOutputConfigEffortMedium},
+		// When a request is declined, another Claude model may answer it in the same call.
+		Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaServerSideFallback2026_07_01},
+		Fallbacks: anthropic.BetaFallbacksParamOfDefault(),
+	})
+	defer stream.Close()
+	var said strings.Builder
+	why := anthropic.BetaStopReason(&quot;&quot;)
+	for stream.Next() {
+		switch e := stream.Current().AsAny().(type) {
+		case anthropic.BetaRawMessageStartEvent:
+			model = e.Message.Model
+		case anthropic.BetaRawContentBlockDeltaEvent:
+			if d, ok := e.Delta.AsAny().(anthropic.BetaTextDelta); ok {
+				said.WriteString(d.Text)
+				emit(&quot;token&quot;, d.Text)
+			}
+		case anthropic.BetaRawMessageDeltaEvent:
+			why = e.Delta.StopReason
+		}
+	}
+	if err := stream.Err(); err != nil {
+		return result{}, claudeError(err)
+	}
+	return finish(h, &quot;claude&quot;, model, question, said.String(), files, why == anthropic.BetaStopReasonRefusal, why == anthropic.BetaStopReasonMaxTokens)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go#L60-L104">ui/internal/connect/models.go, lines 60 to 104</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-models.html">ui/internal/connect/models.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-models-claudeerror.html">← claudeError in…</a></span><span>1140</span><span><a rel="next" href="../source/ui-connect-models-orempty.html">orEmpty in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
