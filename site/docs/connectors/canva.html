@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canva connector | Fenvyr</title>
+<meta name="description" content="Use Canva in Fenvyr with /canva. Finds your designs, and saves one as a picture or a video.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/connectors/canva.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Canva connector | Fenvyr">
+<meta property="og:description" content="Use Canva in Fenvyr with /canva. Finds your designs, and saves one as a picture or a video.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/connectors/canva.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Canva connector", "description": "Use Canva in Fenvyr with /canva. Finds your designs, and saves one as a picture or a video.", "url": "https://zubair-hussain.github.io/FENVYR/docs/connectors/canva.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Canva connector", "item": "https://zubair-hussain.github.io/FENVYR/docs/connectors/canva.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Connectors</p>
+<h1>Canva connector</h1>
+<p>Finds your designs, and saves one as a picture or a video.</p><h2>Connect it once</h2><p>Canva has no personal keys, so you make a small app of your own first. Create it in the Developer Portal, allow design:meta and design:content to be read, and add this redirect URL: http://127.0.0.1:3001/oauth/redirect. Then copy its client ID and secret here. Canva asks you to approve it in your browser.</p><p><a href="https://www.canva.com/developers/apps">https://www.canva.com/developers/apps</a></p><p>In the app window, open Plugins and choose Canva. In a terminal:</p><pre><code>fenvyr connect canva</code></pre><p>You are asked for: Client ID, Client secret.</p><h2>Use it</h2><pre><code>/canva [words | save ID | film ID]</code></pre><p>From a terminal or a script:</p><pre><code>fenvyr canva [words | save ID | film ID]</code></pre><p>Write your own words, file or link after the command. Parts in [brackets] can be left out.</p><h2>What is sent to Canva</h2><p>Only what you type after the command, to find what you ask for. Fenvyr reads from Canva and changes nothing there. Nothing is sent before you connect it and type its command.</p><h2>Where the key is kept</h2><p>In <code>~/.fenvyr/connect.json</code> on your computer. The file is not encrypted.</p><h2>Disconnect it</h2><p>This removes the key from your computer.</p><pre><code>fenvyr disconnect canva</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/canva.go">Source: ui/internal/connect/canva.go</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../connectors/figma.html">← Figma connector</a></span><span>238</span><span><a rel="next" href="../connectors/github.html">GitHub connector →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
