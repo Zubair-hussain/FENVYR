@@ -27,7 +27,7 @@ func TestTheWelcomeFitsNarrowScreens(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 196 to 209](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L196-L209)
+[ui/internal/tui/tui_test.go, lines 255 to 268](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L255-L268)
 
 ## See also
 
