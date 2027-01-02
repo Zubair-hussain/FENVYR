@@ -28,19 +28,34 @@
                 self.refresh(emit)?;
                 // /sightaud runs the rules of every audit plugin that is on. Another audit command runs its own.
                 let mut rules = vec![];
-                for q in plugin::all().iter().filter(|q| q.on &amp;&amp; q.about.kind == &quot;audit&quot; &amp;&amp; (g.about.name == &quot;sightaud&quot; || q.about.name == g.about.name)) { rules.extend(audit::parse(&amp;q.rules_json)?); }
+                for q in plugin::all().iter().filter(|q| q.on &amp;&amp; q.about.kind == &quot;audit&quot; &amp;&amp; (q.about.name == g.about.name || (g.about.name == &quot;sightaud&quot; &amp;&amp; !q.about.alone))) { rules.extend(audit::parse(&amp;q.rules_json)?); }
                 let a = audit::audit(&amp;rules, &amp;self.root, self.ix.as_ref().unwrap(), Some(text), p[&quot;tests&quot;] == true)?;
                 if a.files == 0 { bail!(&quot;there are no source files in {}&quot;, if text.is_empty() { &quot;this folder&quot; } else { text }); }
                 let mut v = json!(a);
                 match p[&quot;format&quot;].as_str() { Some(&quot;md&quot;) =&gt; v[&quot;markdown&quot;] = json!(audit::markdown(&amp;a)), Some(&quot;sarif&quot;) =&gt; v[&quot;sarif&quot;] = audit::sarif(&amp;a, &amp;rules), _ =&gt; {} }
                 v[&quot;seconds&quot;] = json!(start.elapsed().as_secs_f64());
                 v[&quot;as&quot;] = json!(&quot;sightaud&quot;);
+                v[&quot;plugin&quot;] = json!(g.about.name);
                 Ok(v)
             }
             &quot;prompt&quot; =&gt; {
                 self.refresh(emit)?;
                 let mut prompt = g.about.prompt.replace(&quot;{text}&quot;, text);
                 let mut sources = vec![];
+                if prompt.contains(&quot;{text}&quot;) &amp;&amp; text.trim().is_empty() { bail!(&quot;say what you want after /{}: {}&quot;, g.about.command, g.about.args); }
+                // The words themselves, or a file of the project that holds them.
+                if prompt.contains(&quot;{input}&quot;) {
+                    let name = text.trim();
+                    if name.is_empty() { bail!(&quot;write or paste something after /{}: {}&quot;, g.about.command, g.about.args); }
+                    let said = match self.place(&amp;format!(&quot;{name}:1&quot;)) {
+                        Some((f, _)) =&gt; { let t = read_text(&amp;self.root.join(&amp;f))?; sources.push(f); t }
+                        None if names_a_file(name) =&gt; bail!(&quot;there is no file {name} in this project&quot;),
+                        None =&gt; name.to_string(),
+                    };
+                    let shown: String = said.chars().take(9000).collect();
+                    if shown.len() &lt; said.len() { emit(&quot;progress&quot;, json!(&quot;the text is long: only its first part is read&quot;)); }
+                    prompt = prompt.replace(&quot;{input}&quot;, &amp;shown);
+                }
                 if prompt.contains(&quot;{file}&quot;) {
                     let (f, _) = self.place(&amp;format!(&quot;{}:1&quot;, text.trim())).with_context(|| format!(&quot;name a source file in this project, such as: /{} src/main.rs&quot;, g.about.command))?;
                     let src = read_text(&amp;self.root.join(&amp;f))?;
@@ -49,9 +64,16 @@
                     prompt = prompt.replace(&quot;{file}&quot;, &amp;format!(&quot;{f}, with line numbers:\n```\n{shown}```&quot;));
                     sources.push(f);
                 }
-                self.load_model(p, emit)?;
+                let words = g.about.model == &quot;words&quot;;
+                self.load_for(p, !words, emit)?;
                 let system = if g.about.system.is_empty() { &quot;You are Fenvyr, a careful assistant that runs on the user&#x27;s own computer.&quot; } else { &amp;g.about.system };
-                let (a, u) = self.say(system, prompt, 700, emit)?;
+                let (a, u) = if words {
+                    // The general model knows many languages, and mixes them when it is not told.
+                    let system = format!(&quot;{system} Write only in the language of the user&#x27;s text, and in English if that is not clear.&quot;);
+                    let model = self.model.as_ref().context(&quot;no model is loaded&quot;)?;
+                    let (a, u) = model.chat_with(&amp;[(&quot;system&quot;, system), (&quot;user&quot;, prompt)], 0.5, 1800, json!({ &quot;chat_template_kwargs&quot;: { &quot;enable_thinking&quot;: false }, &quot;seed&quot;: -1 }), &amp;self.cancel, &amp;mut |t| emit(&quot;token&quot;, json!(t)))?;
+                    (a, json!({ &quot;model&quot;: model.name, &quot;tokens&quot;: u.tokens, &quot;seconds&quot;: u.seconds }))
+                } else { self.say(system, prompt, 900, emit)? };
                 Ok(json!({ &quot;answer&quot;: a, &quot;sources&quot;: sources, &quot;usage&quot;: u, &quot;as&quot;: &quot;ask&quot; }))
             }
             _ =&gt; {
@@ -60,14 +82,9 @@
                 let exe = if Path::new(&amp;argv[0]).is_absolute() { PathBuf::from(&amp;argv[0]) } else { crate::proc::which(&amp;argv[0]).with_context(|| format!(&quot;the plugin needs {}, which is not installed&quot;, argv[0]))? };
                 emit(&quot;progress&quot;, json!(format!(&quot;running the plugin {}&quot;, g.about.name)));
                 let o = crate::proc::run(std::process::Command::new(exe).args(&amp;argv[1..]), &amp;self.root, Some(&amp;json!({ &quot;text&quot;: text, &quot;root&quot;: self.root }).to_string()), std::time::Duration::from_secs(300))?;
-                if o.timed_out { bail!(&quot;the plugin took longer than 5 minutes&quot;); }
-                if !o.ok { bail!(&quot;the plugin failed: {}&quot;, o.stderr.trim().chars().take(600).collect::&lt;String&gt;()); }
-                Ok(json!({ &quot;answer&quot;: o.stdout.trim(), &quot;sources&quot;: [], &quot;as&quot;: &quot;ask&quot; }))
-            }
-        }
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L130-L173">engine/src/serve.rs, lines 130 to 173</a></p>
+// … 6 more lines</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L144-L209">engine/src/serve.rs, lines 144 to 209</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-call.html">← call in engine/src/serve.rs</a></span><span>713</span><span><a rel="next" href="../source/engine-serve-route.html">route in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-call.html">← call in engine/src/serve.rs</a></span><span>900</span><span><a rel="next" href="../source/engine-serve-skill.html">skill in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
