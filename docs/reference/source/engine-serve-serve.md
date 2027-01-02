@@ -14,7 +14,8 @@ pub fn serve(mut engine: Engine) -> Result<()>
 pub fn serve(mut engine: Engine) -> Result<()> {
     let cancel = engine.cancel.clone();
     let out = Arc::new(Mutex::new(std::io::stdout()));
-    let write = |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, "{v}"); let _ = o.flush(); };
+    let write = { let out = out.clone(); move |v: Value| { let mut o = out.lock().unwrap(); let _ = writeln!(o, "{v}"); let _ = o.flush(); } };
+    let also = write.clone();
     let (tx, rx) = std::sync::mpsc::channel::<Value>();
     // Reading on its own thread lets "cancel" arrive while a call is running.
     let stop = cancel.clone();
@@ -22,6 +23,14 @@ pub fn serve(mut engine: Engine) -> Result<()> {
         for line in std::io::stdin().lock().lines().map_while(|l| l.ok()) {
             match serde_json::from_str::<Value>(&line) {
                 Ok(v) if v["method"] == "cancel" => stop.store(true, Ordering::Relaxed),
+                // Answered beside the work, so that you can watch the computer while a model runs.
+                Ok(v) if v["method"] == "watchdog" => {
+                    let write = also.clone();
+                    std::thread::spawn(move || write(match watchdog::command(v["params"]["text"].as_str().unwrap_or("").trim()) {
+                        Ok(mut r) => { r["as"] = json!("watchdog"); json!({ "id": v["id"], "result": r }) }
+                        Err(e) => json!({ "id": v["id"], "error": format!("{e:#}") }),
+                    }));
+                }
                 Ok(v) => { if tx.send(v).is_err() { break; } }
                 Err(e) => { let _ = tx.send(json!({ "id": null, "bad": e.to_string() })); }
             }
@@ -48,8 +57,9 @@ pub fn serve(mut engine: Engine) -> Result<()> {
 ## Called from
 
 - [engine/src/main.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs)
+- [ui/internal/webapp/webapp_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go)
 
-[engine/src/serve.rs, lines 441 to 472](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L441-L472)
+[engine/src/serve.rs, lines 505 to 545](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L505-L545)
 
 ## See also
 
