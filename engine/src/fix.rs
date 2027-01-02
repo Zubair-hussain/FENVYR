@@ -14,7 +14,7 @@ use crate::docs;
 use crate::index::{read_text, state_dir, words, Index};
 use crate::lang::{lex, Kind, Lang};
 use crate::model::{code_block, Model};
-use crate::proc::{run, which};
+use crate::proc::{run_with_secrets, which};
 use anyhow::{bail, Context, Result};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -277,7 +277,7 @@ fn is_test(file: &str, line: &str) -> bool {
 
 pub fn run_command(root: &Path, argv: &[String]) -> Result<crate::proc::Output> {
     let exe = which(&argv[0]).with_context(|| format!("{} was not found", argv[0]))?;
-    let o = run(Command::new(exe).args(&argv[1..]).env("GOTOOLCHAIN", "local"), root, None, Duration::from_secs(120))?;
+    let o = run_with_secrets(Command::new(exe).args(&argv[1..]).env("GOTOOLCHAIN", "local"), root, None, Duration::from_secs(120))?;
     if o.timed_out { bail!("`{}` ran for more than 2 minutes", argv.join(" ")); }
     Ok(o)
 }
