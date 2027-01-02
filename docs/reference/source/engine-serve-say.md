@@ -18,7 +18,7 @@ fn say(&self, system: &str, prompt: String, max: usize, emit: Emit) -> Result<(S
     }
 ```
 
-[engine/src/serve.rs, lines 426 to 430](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L426-L430)
+[engine/src/serve.rs, lines 490 to 494](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L490-L494)
 
 ## See also
 
