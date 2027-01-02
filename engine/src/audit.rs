@@ -27,6 +27,8 @@ pub struct Rule {
     pub title: String,
     pub fix: String,
     /// "code", or "text" to look inside strings too: for SQL, keys and URLs.
+    /// For pages there is also "tag", where `unless` is looked for in the whole
+    /// tag, and "missing", which reports a page that does not have the pattern.
     #[serde(rename = "match")] pub on: String,
     pub pattern: String,
     /// Skip the match when its line also matches this.
@@ -50,13 +52,25 @@ pub fn parse(json: &str) -> Result<Vec<Rule>> { serde_json::from_str(json).conte
 pub fn compile(rules: &[Rule]) -> Result<Vec<Compiled>> {
     rules.par_iter().map(|r| {
         if !matches!(r.severity.as_str(), "critical" | "high" | "medium" | "low") { bail!("rule {}: severity must be critical, high, medium or low", r.id); }
-        if !matches!(r.on.as_str(), "code" | "text") { bail!("rule {}: match must be code or text", r.id); }
+        if !matches!(r.on.as_str(), "code" | "text" | "tag" | "missing") { bail!("rule {}: match must be code, text, tag or missing", r.id); }
         Ok(Compiled {
             re: Regex::new(&format!("(?m){}", r.pattern)).with_context(|| format!("rule {}: the pattern is not valid", r.id))?,
             unless: if r.unless.is_empty() { None } else { Some(Regex::new(&r.unless).with_context(|| format!("rule {}: \"unless\" is not valid", r.id))?) },
             rule: r.clone(),
         })
     }).collect()
+}
+
+/// A page without its comments and without what is inside scripts and styles.
+/// Everything stays at its place, so positions are still right.
+fn markup(src: &str) -> String {
+    static OUT: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| Regex::new(r"(?is)<!--.*?-->|<script\b[^>]*>(.*?)</script>|<style\b[^>]*>(.*?)</style>").unwrap());
+    let mut b = src.as_bytes().to_vec();
+    for c in OUT.captures_iter(src) {
+        let m = c.get(1).or_else(|| c.get(2)).or_else(|| c.get(0)).unwrap();
+        for x in &mut b[m.range()] { if *x != b'\n' { *x = b' '; } }
+    }
+    String::from_utf8(b).unwrap_or_default()
 }
 
 fn scan(rules: &[Compiled], src: &str, lang: Lang, path: &str) -> (Vec<Finding>, usize) {
@@ -71,15 +85,26 @@ fn scan(rules: &[Compiled], src: &str, lang: Lang, path: &str) -> (Vec<Finding>,
     // Rust keeps its tests in the same file, below this marker.
     let tests_from = if lang == Rust { lines.iter().position(|l| l.trim() == "#[cfg(test)]").unwrap_or(usize::MAX) } else { usize::MAX };
     let (mut out, mut suppressed): (Vec<Finding>, usize) = (vec![], 0);
+    let tags = if !rules.iter().any(|c| matches!(c.rule.on.as_str(), "tag" | "missing")) { String::new() } else if lang == Lang::Html { markup(src) } else { text.clone() };
+    static PAGE: std::sync::LazyLock<Regex> = std::sync::LazyLock::new(|| Regex::new(r"(?i)<!doctype html|<html\b").unwrap());
     for c in rules.iter().filter(|c| c.rule.languages.contains(&lang)) {
-        let hay = if c.rule.on == "text" { &text } else { &code };
+        if c.rule.on == "missing" {
+            // Only whole pages: a part of a page does not need a title of its own.
+            let Some(m) = PAGE.find(&tags) else { continue };
+            if c.re.is_match(&tags) || c.unless.as_ref().is_some_and(|u| u.is_match(&tags)) { continue; }
+            if src.lines().any(|l| l.split_once("sightaud:ignore").is_some_and(|(_, r)| r.contains(&c.rule.id))) { suppressed += 1; continue; }
+            let li = starts.partition_point(|&s| s <= m.start()) - 1;
+            out.push(Finding { rule: c.rule.id.clone(), severity: c.rule.severity.clone(), cwe: c.rule.cwe, title: c.rule.title.clone(), fix: c.rule.fix.clone(), file: path.into(), line: li as u32 + 1, text: clip(lines[li]), in_test: test_file });
+            continue;
+        }
+        let hay = match c.rule.on.as_str() { "text" => &text, "tag" => &tags, _ => &code };
         for caps in c.re.captures_iter(hay) {
             let m = caps.get(0).unwrap();
             // Skip leading blanks so the line number points at the code.
             let at = m.start() + m.as_str().len() - m.as_str().trim_start().len();
             let li = starts.partition_point(|&s| s <= at) - 1;
             let raw = lines[li];
-            if c.unless.as_ref().is_some_and(|u| u.is_match(raw)) { continue; }
+            if c.unless.as_ref().is_some_and(|u| u.is_match(if c.rule.on == "tag" { m.as_str() } else { raw })) { continue; }
             if c.rule.id == "C006" && caps.get(1).map(|x| x.as_str()) != caps.get(2).map(|x| x.as_str()) { continue; }
             let hushed = |l: &str| l.split_once("sightaud:ignore").is_some_and(|(_, r)| { let r = r.trim(); r.is_empty() || r.contains(&c.rule.id) || !r.chars().any(|c| c.is_ascii_digit()) });
             if hushed(raw) || (li > 0 && code_lines[li - 1].trim().is_empty() && hushed(lines[li - 1])) { suppressed += 1; continue; }
@@ -112,7 +137,7 @@ pub fn sarif(a: &Audit, rules: &[Rule]) -> serde_json::Value {
     let level = |s: &str| match s { "critical" | "high" => "error", "medium" => "warning", _ => "note" };
     json!({ "version": "2.1.0", "$schema": "https://json.schemastore.org/sarif-2.1.0.json", "runs": [{
         "tool": { "driver": { "name": "Fenvyr sightaud", "version": env!("CARGO_PKG_VERSION"),
-            "rules": rules.iter().map(|r| json!({ "id": r.id, "shortDescription": { "text": r.title }, "help": { "text": r.fix }, "properties": { "tags": [format!("external/cwe/cwe-{:03}", r.cwe)] } })).collect::<Vec<_>>() } },
+            "rules": rules.iter().map(|r| json!({ "id": r.id, "shortDescription": { "text": r.title }, "help": { "text": r.fix }, "properties": { "tags": if r.cwe == 0 { vec![] } else { vec![format!("external/cwe/cwe-{:03}", r.cwe)] } } })).collect::<Vec<_>>() } },
         "results": a.findings.iter().map(|f| json!({ "ruleId": f.rule, "level": level(&f.severity), "message": { "text": format!("{}. {}", f.title, f.fix) },
             "locations": [{ "physicalLocation": { "artifactLocation": { "uri": f.file }, "region": { "startLine": f.line } } }] })).collect::<Vec<_>>() }] })
 }
@@ -121,7 +146,7 @@ pub fn markdown(a: &Audit) -> String {
     let c = |s: &str| a.counts.get(s).copied().unwrap_or(0);
     let mut s = format!("# Fenvyr audit\n\n{} files and {} lines checked with {} rules.\n\n| Critical | High | Medium | Low |\n|---|---|---|---|\n| {} | {} | {} | {} |\n\n", a.files, a.lines, a.rules, c("critical"), c("high"), c("medium"), c("low"));
     for f in &a.findings {
-        s += &format!("### {}: {} (`{}`, CWE-{})\n\n`{}:{}`\n\n```text\n{}\n```\n\n**Fix:** {}\n\n", f.severity.to_uppercase(), f.title, f.rule, f.cwe, f.file, f.line, f.text.replace("```", "'''"), f.fix);
+        s += &format!("### {}: {} (`{}`{})\n\n`{}:{}`\n\n```text\n{}\n```\n\n**Fix:** {}\n\n", f.severity.to_uppercase(), f.title, f.rule, if f.cwe == 0 { String::new() } else { format!(", CWE-{}", f.cwe) }, f.file, f.line, f.text.replace("```", "'''"), f.fix);
     }
     s + "These are pattern checks. They show where to look; a clean result does not prove the project is safe.\n"
 }
@@ -136,7 +161,9 @@ mod tests {
         super::scan(&C, src, lang, path)
     }
     #[test] fn every_rule_catches_its_bad_example_and_not_the_good_one() {
-        let all = rules();
+        let all: Vec<Rule> = crate::plugin::bundled_rules().into_iter().flat_map(|r| parse(r).unwrap()).collect();
+        let compiled = compile(&all).unwrap();
+        let scan = |src: &str, lang: Lang, path: &str| super::scan(&compiled, src, lang, path);
         for r in &all {
             // The mark keeps the rules file itself from being flagged.
             let (bad, good) = (r.bad.replace('¦', ""), r.good.replace('¦', ""));
@@ -150,6 +177,21 @@ mod tests {
         let mut ids: Vec<_> = all.iter().map(|r| &r.id).collect();
         ids.sort(); ids.dedup();
         assert_eq!(ids.len(), all.len());
+    }
+    #[test] fn pages_are_read_without_comments_and_scripts() {
+        let seo = compile(&parse(include_str!("../../plugins/seo/rules.json")).unwrap()).unwrap();
+        let ids = |s: &str| super::scan(&seo, s, Html, "a.html").0.into_iter().map(|f| (f.rule, f.line)).collect::<Vec<_>>();
+        let has = |s: &str, id: &str| ids(s).iter().any(|(r, _)| r == id);
+        assert!(has("<html><!-- <title>Fox</title> --></html>", "E001"));
+        assert!(has("<html><script>const a = '<title>Fox</title>'</script></html>", "E001"));
+        assert!(!has("<html><title>\n  きつね</title></html>", "E001"));
+        // A part of a page, and a page that only leads to another one, need none of this.
+        assert!(ids("<p>Foxes</p>").is_empty());
+        assert!(ids("<html><meta http-equiv=\"refresh\" content=\"0;url=/fox\"></html>").is_empty());
+        assert!(!has("<html>\n<!-- sightaud:ignore E001 -->\n</html>", "E001"));
+        // A tag can be longer than one line, and the finding names the line where it starts.
+        assert!(!has("<img src=\"a.png\"\n alt=\"A fox\">", "E014"));
+        assert_eq!(ids("<p>é</p>\n\n<img\n src=\"a.png\">"), [("E014".to_string(), 3)]);
     }
     #[test] fn comments_and_ignores_are_respected() {
         assert!(scan("// eval(x)\n", JavaScript, "a.js").0.is_empty());
