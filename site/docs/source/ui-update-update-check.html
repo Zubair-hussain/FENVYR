@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check in ui/internal/update/update.go | Fenvyr</title>
+<meta name="description" content="Check in ui/internal/update/update.go. Check finds out whether there is a newer version.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-check.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Check in ui/internal/update/update.go | Fenvyr">
+<meta property="og:description" content="Check in ui/internal/update/update.go. Check finds out whether there is a newer version.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-check.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Check in ui/internal/update/update.go", "description": "Check in ui/internal/update/update.go. Check finds out whether there is a newer version.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-check.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Check in ui/internal/update/update.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-check.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Check in ui/internal/update/update.go</h1>
+<p>Check finds out whether there is a newer version.</p><h2>Signature</h2><pre><code>func (u *Updater) Check(ctx context.Context) (State, error)</code></pre><h2>Source</h2><pre><code>func (u *Updater) Check(ctx context.Context) (State, error) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	if u.current == &quot;&quot; {
+		u.current = version()
+	}
+	s := State{Current: u.current, Can: installed()}
+	if os.Getenv(&quot;FENVYR_NO_UPDATE&quot;) != &quot;&quot; || u.current == &quot;&quot; {
+		return s, nil
+	}
+	if u.latest == &quot;&quot; || time.Since(u.asked) &gt; again {
+		v, err := newest(ctx)
+		if err != nil {
+			return s, err
+		}
+		u.latest, u.asked = v, time.Now()
+	}
+	s.Latest, s.Newer, s.Notes = u.latest, s.Can &amp;&amp; Newer(u.latest, u.current), Releases+&quot;/tag/v&quot;+u.latest
+	return s, nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go">ui/internal/update/update.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update_test.go">ui/internal/update/update_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go#L98-L117">ui/internal/update/update.go, lines 98 to 117</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-update-update.html">ui/internal/update/update.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-update-update-newer.html">← Newer in…</a></span><span>1239</span><span><a rel="next" href="../source/ui-update-update-newest.html">newest in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
