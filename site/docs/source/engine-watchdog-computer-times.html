@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>times in engine/src/watchdog/computer.rs | Fenvyr</title>
+<meta name="description" content="times in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="times in engine/src/watchdog/computer.rs | Fenvyr">
+<meta property="og:description" content="times in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "times in engine/src/watchdog/computer.rs", "description": "times in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "times in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-times.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>times in engine/src/watchdog/computer.rs</h1>
+<h2>Signature</h2><pre><code>pub fn times() -&gt; Option&lt;Times&gt;</code></pre><h2>Source</h2><pre><code>    pub fn times() -&gt; Option&lt;Times&gt; {
+        let t = |f: FILETIME| (f.dwHighDateTime as u64) &lt;&lt; 32 | f.dwLowDateTime as u64;
+        unsafe {
+            let (mut idle, mut kernel, mut user) = (std::mem::zeroed(), std::mem::zeroed(), std::mem::zeroed());
+            if GetSystemTimes(&amp;mut idle, &amp;mut kernel, &amp;mut user) == 0 { return None; }
+            let mut ours = 0;
+            if let Some(Some(job)) = JOB.get() {
+                let mut a: JOBOBJECT_BASIC_ACCOUNTING_INFORMATION = std::mem::zeroed();
+                if QueryInformationJobObject(job.0, JobObjectBasicAccountingInformation, &amp;mut a as *mut _ as *mut _, std::mem::size_of_val(&amp;a) as u32, std::ptr::null_mut()) != 0 { ours = (a.TotalUserTime + a.TotalKernelTime) as u64; }
+            }
+            // The kernel&#x27;s time includes the idle time.
+            let total = t(kernel) + t(user);
+            Some(Times { busy: total.saturating_sub(t(idle)), total, ours })
+        }
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs">engine/src/watchdog/computer.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L139-L153">engine/src/watchdog/computer.rs, lines 139 to 153</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-limit-processor.html">← limit_processor in…</a></span><span>966</span><span><a rel="next" href="../source/engine-watchdog-computer-memory-free.html">memory_free in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
