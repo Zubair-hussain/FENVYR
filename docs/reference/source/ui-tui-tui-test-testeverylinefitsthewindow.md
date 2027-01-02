@@ -32,7 +32,7 @@ func TestEveryLineFitsTheWindow(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 103 to 121](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L103-L121)
+[ui/internal/tui/tui_test.go, lines 105 to 123](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L105-L123)
 
 ## See also
 
