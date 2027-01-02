@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slackCall in ui/internal/connect/slack.go | Fenvyr</title>
+<meta name="description" content="slackCall in ui/internal/connect/slack.go. slackCall asks Slack, which reports most errors inside a good answer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slackcall.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="slackCall in ui/internal/connect/slack.go | Fenvyr">
+<meta property="og:description" content="slackCall in ui/internal/connect/slack.go. slackCall asks Slack, which reports most errors inside a good answer.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slackcall.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "slackCall in ui/internal/connect/slack.go", "description": "slackCall in ui/internal/connect/slack.go. slackCall asks Slack, which reports most errors inside a good answer.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slackcall.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "slackCall in ui/internal/connect/slack.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-slackcall.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>slackCall in ui/internal/connect/slack.go</h1>
+<p>slackCall asks Slack, which reports most errors inside a good answer.</p><h2>Signature</h2><pre><code>func slackCall(ctx context.Context, key, method string, with url.Values, out any) error</code></pre><h2>Source</h2><pre><code>func slackCall(ctx context.Context, key, method string, with url.Values, out any) error {
+	var raw json.RawMessage
+	if err := getJSON(ctx, &quot;Slack&quot;, slackAPI+&quot;/&quot;+method+&quot;?&quot;+with.Encode(), bearer(key), &amp;raw); err != nil {
+		return err
+	}
+	var said struct {
+		OK            bool
+		Error, Needed string
+	}
+	if err := json.Unmarshal(raw, &amp;said); err != nil {
+		return fmt.Errorf(&quot;Slack sent something that cannot be read: %w&quot;, err)
+	}
+	if said.OK {
+		return json.Unmarshal(raw, out)
+	}
+	switch said.Error {
+	case &quot;invalid_auth&quot;, &quot;not_authed&quot;, &quot;account_inactive&quot;, &quot;token_revoked&quot;, &quot;token_expired&quot;:
+		return refused(&quot;Slack&quot;, 401, said.Error)
+	case &quot;missing_scope&quot;:
+		return fmt.Errorf(&quot;the Slack app lacks a permission: %s. Add it under OAuth &amp; Permissions, install the app again, and connect with its new token&quot;, said.Needed)
+	case &quot;channel_not_found&quot;, &quot;not_in_channel&quot;:
+		return errors.New(&quot;Slack cannot find this channel, or you are not in it&quot;)
+	case &quot;ratelimited&quot;:
+		return refused(&quot;Slack&quot;, 429, &quot;&quot;)
+	}
+	return fmt.Errorf(&quot;Slack answered: %s&quot;, said.Error)
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/slack.go">ui/internal/connect/slack.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/slack.go#L30-L56">ui/internal/connect/slack.go, lines 30 to 56</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-slack.html">ui/internal/connect/slack.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-places-test-testkeysdonotfollowtoanothersite.html">← TestKeysDoNotFollowToAnotherSite…</a></span><span>1155</span><span><a rel="next" href="../source/ui-connect-slack-channels.html">channels in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
