@@ -26,7 +26,7 @@ func severity(s string) string {
 
 - [ui/internal/tui/render.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go)
 
-[ui/internal/tui/render.go, lines 116 to 124](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L116-L124)
+[ui/internal/tui/render.go, lines 136 to 144](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go#L136-L144)
 
 ## See also
 
