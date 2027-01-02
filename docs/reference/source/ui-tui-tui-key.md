@@ -74,7 +74,7 @@ func (m *Model) key(k tea.KeyMsg) (tea.Cmd, bool) {
 // … 18 more lines
 ```
 
-[ui/internal/tui/tui.go, lines 370 to 447](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L370-L447)
+[ui/internal/tui/tui.go, lines 448 to 525](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L448-L525)
 
 ## See also
 
