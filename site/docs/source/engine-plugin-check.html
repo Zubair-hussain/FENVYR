@@ -27,6 +27,7 @@
     if !good(&amp;m.name) { bail!(&quot;\&quot;name\&quot; must be small letters, digits and dashes, such as my-rules&quot;); }
     if !good(&amp;m.command) { bail!(&quot;\&quot;command\&quot; must be small letters, digits and dashes, such as my-rules&quot;); }
     if TAKEN.contains(&amp;m.command.as_str()) { bail!(&quot;the command /{} already belongs to Fenvyr. Choose another&quot;, m.command); }
+    if !matches!(m.model.as_str(), &quot;&quot; | &quot;code&quot; | &quot;words&quot;) { bail!(&quot;\&quot;model\&quot; must be code or words&quot;); }
     match m.kind.as_str() {
         &quot;audit&quot; if m.rules.is_empty() =&gt; bail!(&quot;an audit plugin needs \&quot;rules\&quot;, the name of its rules file&quot;),
         &quot;prompt&quot; if m.prompt.is_empty() =&gt; bail!(&quot;a prompt plugin needs \&quot;prompt\&quot;&quot;),
@@ -34,9 +35,9 @@
         &quot;audit&quot; | &quot;prompt&quot; | &quot;run&quot; =&gt; Ok(()),
         k =&gt; bail!(&quot;\&quot;kind\&quot; is \&quot;{k}\&quot;, but it must be audit, prompt or run&quot;),
     }
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L49-L61">engine/src/plugin.rs, lines 49 to 61</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs">engine/src/diag.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs">engine/src/plugin.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L66-L79">engine/src/plugin.rs, lines 66 to 79</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-plugin.html">engine/src/plugin.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-plugin-off.html">← off in engine/src/plugin.rs</a></span><span>687</span><span><a rel="next" href="../source/engine-plugin-read.html">read in engine/src/plugin.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-plugin-off.html">← off in engine/src/plugin.rs</a></span><span>871</span><span><a rel="next" href="../source/engine-plugin-read.html">read in engine/src/plugin.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
