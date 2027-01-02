@@ -28,7 +28,7 @@ func creations() []made {
 
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 103 to 113](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L103-L113)
+[ui/internal/webapp/store.go, lines 79 to 89](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L79-L89)
 
 ## See also
 
