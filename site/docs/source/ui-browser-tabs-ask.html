@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ask in ui/internal/browser/tabs.go | Fenvyr</title>
+<meta name="description" content="ask in ui/internal/browser/tabs.go. ask uses the browser&#x27;s own list of tabs.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-ask.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="ask in ui/internal/browser/tabs.go | Fenvyr">
+<meta property="og:description" content="ask in ui/internal/browser/tabs.go. ask uses the browser&#x27;s own list of tabs.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-ask.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "ask in ui/internal/browser/tabs.go", "description": "ask in ui/internal/browser/tabs.go. ask uses the browser's own list of tabs.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-ask.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "ask in ui/internal/browser/tabs.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-ask.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>ask in ui/internal/browser/tabs.go</h1>
+<p>ask uses the browser&#x27;s own list of tabs.</p><h2>Signature</h2><pre><code>func (b *Browser) ask(method, path string, out any) error</code></pre><h2>Source</h2><pre><code>func (b *Browser) ask(method, path string, out any) error {
+	req, err := http.NewRequest(method, &quot;http://127.0.0.1:&quot;+b.port+&quot;/json/&quot;+path, nil)
+	if err != nil {
+		return err
+	}
+	res, err := (&amp;http.Client{Timeout: 5 * time.Second}).Do(req)
+	if err != nil {
+		return err
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return errors.New(&quot;the browser refused: &quot; + res.Status)
+	}
+	if out == nil {
+		return nil
+	}
+	return json.NewDecoder(io.LimitReader(res.Body, 4&lt;&lt;20)).Decode(out)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/tabs.go#L29-L46">ui/internal/browser/tabs.go, lines 29 to 46</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-tabs.html">ui/internal/browser/tabs.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-socket-read.html">← read in…</a></span><span>1053</span><span><a rel="next" href="../source/ui-browser-tabs-pages.html">pages in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
