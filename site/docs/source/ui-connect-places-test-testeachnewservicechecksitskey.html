@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestEachNewServiceChecksItsKey in… | Fenvyr</title>
+<meta name="description" content="TestEachNewServiceChecksItsKey in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testeachnewservicechecksitskey.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestEachNewServiceChecksItsKey in… | Fenvyr">
+<meta property="og:description" content="TestEachNewServiceChecksItsKey in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testeachnewservicechecksitskey.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestEachNewServiceChecksItsKey in…", "description": "TestEachNewServiceChecksItsKey in ui/internal/connect/places_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testeachnewservicechecksitskey.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestEachNewServiceChecksItsKey in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-places-test-testeachnewservicechecksitskey.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestEachNewServiceChecksItsKey in…</h1>
+<h2>Signature</h2><pre><code>func TestEachNewServiceChecksItsKey(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestEachNewServiceChecksItsKey(t *testing.T) {
+	no := refuse(401, `{&quot;message&quot;:&quot;bad key&quot;}`)
+	h, _, _ := services(t, map[string]http.HandlerFunc{
+		&quot;GET /github/user&quot;: no, &quot;GET /gitlab/user&quot;: no, &quot;GET /notion/users/me&quot;: no, &quot;GET /slack/auth.test&quot;: say(`{&quot;ok&quot;:false,&quot;error&quot;:&quot;invalid_auth&quot;}`)})
+	for _, s := range []*Service{github, gitlab, notion, slack} {
+		if err := join(h, s.Name, map[string]any{&quot;key&quot;: &quot;wrong&quot;}); err == nil || !strings.Contains(err.Error(), &quot;did not accept the key&quot;) || keys(s) != nil {
+			t.Errorf(&quot;%s: %v&quot;, s.Name, err)
+		}
+	}
+	h, _, _ = services(t, map[string]http.HandlerFunc{
+		&quot;GET /github/user&quot;: with(t, nil, say(`{&quot;login&quot;:&quot;a&quot;}`)), &quot;GET /gitlab/user&quot;: with(t, nil, say(`{&quot;username&quot;:&quot;a&quot;}`)),
+		&quot;GET /notion/users/me&quot;: with(t, nil, say(`{&quot;id&quot;:&quot;a&quot;}`)), &quot;GET /slack/auth.test&quot;: with(t, nil, say(`{&quot;ok&quot;:true}`))})
+	for _, s := range []*Service{github, gitlab, notion, slack} {
+		if err := join(h, s.Name, map[string]any{&quot;key&quot;: &quot;k&quot;}); err != nil || keys(s)[&quot;key&quot;] != &quot;k&quot; {
+			t.Errorf(&quot;%s: %v&quot;, s.Name, err)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/places_test.go#L36-L53">ui/internal/connect/places_test.go, lines 36 to 53</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-places-test.html">ui/internal/connect/places_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-places-test-holds.html">← holds in…</a></span><span>1149</span><span><a rel="next" href="../source/ui-connect-places-test-testgithub.html">TestGitHub in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
