@@ -13,6 +13,7 @@ One engine, two front doors: the command line calls `Engine::call` directly, and
 - [`place`](../source/engine-serve-place.md) `file.rs:12`, checked to be a real file inside the project.
 - [`call`](../source/engine-serve-call.md) 
 - [`plugin`](../source/engine-serve-plugin.md) 
+- [`skill`](../source/engine-serve-skill.md) Instructions from a skill, the request, and the first file of the project it names.
 - [`route`](../source/engine-serve-route.md) Where a plain sentence should go.
 - [`chat`](../source/engine-serve-chat.md) 
 - [`picture_in`](../source/engine-serve-picture-in.md) `/edit fox.png make it snow`, or `/edit make it snow` for the newest picture.
@@ -24,5 +25,6 @@ One engine, two front doors: the command line calls `Engine::call` directly, and
 - [`say`](../source/engine-serve-say.md) 
 - [`split_place`](../source/engine-serve-split-place.md) Reads FILE:LINE, and FILE:LINE:COLUMN as the list of errors prints it.
 - [`serve`](../source/engine-serve-serve.md) 
+- [`names_a_file`](../source/engine-serve-names-a-file.md) One word with an ending, such as notes.md, is meant as a file and not as a text.
 
 [engine/src/serve.rs on GitHub](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
