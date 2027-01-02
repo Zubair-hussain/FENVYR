@@ -16,6 +16,7 @@ clean removes control codes, so text from a project file cannot recolour, move o
 - [`plural`](../source/ui-tui-render-plural.md) 
 - [`fixes`](../source/ui-tui-render-fixes.md) fixes shows each repair as a step of its own, with the change below it.
 - [`render`](../source/ui-tui-render-render.md) render turns an engine result into text for the transcript.
+- [`where`](../source/ui-tui-render-where.md) where says which computer answered.
 - [`place`](../source/ui-tui-render-place.md) place lets hits print themselves without repeating the conversion above.
 
 [ui/internal/tui/render.go on GitHub](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go)
