@@ -18,7 +18,7 @@ func (f *fake) Call(m string, _ map[string]any, on func(engine.Event)) (json.Raw
 }
 ```
 
-[ui/internal/webapp/webapp_test.go, lines 23 to 27](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L23-L27)
+[ui/internal/webapp/webapp_test.go, lines 27 to 31](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L27-L31)
 
 ## See also
 
