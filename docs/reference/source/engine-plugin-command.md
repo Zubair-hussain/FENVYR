@@ -22,7 +22,7 @@ pub fn command(name: &str) -> Result<Plugin> {
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/plugin.rs, lines 87 to 91](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L87-L91)
+[engine/src/plugin.rs, lines 105 to 109](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L105-L109)
 
 ## See also
 
