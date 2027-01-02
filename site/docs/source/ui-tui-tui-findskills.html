@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>findSkills in ui/internal/tui/tui.go | Fenvyr</title>
+<meta name="description" content="findSkills in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findskills.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="findSkills in ui/internal/tui/tui.go | Fenvyr">
+<meta property="og:description" content="findSkills in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findskills.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "findSkills in ui/internal/tui/tui.go", "description": "findSkills in ui/internal/tui/tui.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findskills.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "findSkills in ui/internal/tui/tui.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-findskills.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>findSkills in ui/internal/tui/tui.go</h1>
+<h2>Signature</h2><pre><code>func (m *Model) findSkills() tea.Msg</code></pre><h2>Source</h2><pre><code>func (m *Model) findSkills() tea.Msg {
+	raw, err := m.engine.Call(&quot;skills&quot;, map[string]any{&quot;all&quot;: true}, nil)
+	var r struct{ Skills []skillInfo }
+	if err != nil || json.Unmarshal(raw, &amp;r) != nil {
+		return nil
+	}
+	out := skillsMsg{}
+	for _, s := range r.Skills {
+		out = append(out, command{&quot;/&quot; + clean(s.Call), &quot;what you want&quot;, clean(s.About)})
+	}
+	return out
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L192-L203">ui/internal/tui/tui.go, lines 192 to 203</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-findplugins.html">← findPlugins in…</a></span><span>1199</span><span><a rel="next" href="../source/ui-tui-tui-welcome.html">welcome in ui/internal/tui/tui.go →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
