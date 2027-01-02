@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestSkillsAppearAndRun in ui/internal/tui/tui_test.go | Fenvyr</title>
+<meta name="description" content="TestSkillsAppearAndRun in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testskillsappearandrun.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestSkillsAppearAndRun in ui/internal/tui/tui_test.go | Fenvyr">
+<meta property="og:description" content="TestSkillsAppearAndRun in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testskillsappearandrun.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestSkillsAppearAndRun in ui/internal/tui/tui_test.go", "description": "TestSkillsAppearAndRun in ui/internal/tui/tui_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testskillsappearandrun.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestSkillsAppearAndRun in ui/internal/tui/tui_test.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-tui-tui-test-testskillsappearandrun.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestSkillsAppearAndRun in ui/internal/tui/tui_test.go</h1>
+<h2>Signature</h2><pre><code>func TestSkillsAppearAndRun(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestSkillsAppearAndRun(t *testing.T) {
+	f := &amp;fake{reply: `{&quot;skills&quot;:[{&quot;call&quot;:&quot;brand-voice&quot;,&quot;about&quot;:&quot;Long&quot;},{&quot;call&quot;:&quot;brand&quot;,&quot;about&quot;:&quot;Short&quot;},{&quot;call&quot;:&quot;acme:brand&quot;,&quot;about&quot;:&quot;Other&quot;}]}`}
+	m := screen(t, f)
+	m.Update(m.findSkills())
+	m.input.SetValue(&quot;/brand&quot;)
+	if got := m.matches(); len(got) != 2 || got[0].name != &quot;/brand&quot; {
+		t.Fatalf(&quot;menu shows %v&quot;, got)
+	}
+	for _, name := range []string{&quot;brand&quot;, &quot;acme:brand&quot;, &quot;acme:other&quot;} {
+		enter(m, &quot;/&quot;+name+&quot; a bakery&quot;)
+		if f.method != &quot;plugin_run&quot; || f.params[&quot;command&quot;] != name || f.params[&quot;text&quot;] != &quot;a bakery&quot; {
+			t.Errorf(&quot;ran %q with %v&quot;, f.method, f.params)
+		}
+	}
+	enter(m, &quot;/skills landing page&quot;)
+	if f.method != &quot;skills&quot; || f.params[&quot;text&quot;] != &quot;landing page&quot; {
+		t.Errorf(&quot;ran %q with %v&quot;, f.method, f.params)
+	}
+	got := ansi.Strip(render(&quot;skills&quot;, json.RawMessage(`{&quot;repos&quot;:[{&quot;short&quot;:&quot;acme&quot;,&quot;about&quot;:&quot;Tools\u001b[2J&quot;,&quot;count&quot;:3}]}`), false))
+	if !strings.Contains(got, &quot;acme&quot;) || !strings.Contains(got, &quot;Tools&quot;) || strings.Contains(got, &quot;\x1b&quot;) {
+		t.Errorf(&quot;got %q&quot;, got)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L160-L182">ui/internal/tui/tui_test.go, lines 160 to 182</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-tui-tui-test.html">ui/internal/tui/tui_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-test-testplugincommandsappearandrun.html">← TestPluginCommandsAppearAndRun…</a></span><span>1226</span><span><a rel="next" href="../source/ui-tui-tui-test-testthewatchdogshowseverycircuit.html">TestTheWatchdogShowsEveryCircuit… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
