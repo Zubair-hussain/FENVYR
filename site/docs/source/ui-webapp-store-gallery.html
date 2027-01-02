@@ -4,33 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gallery in ui/internal/webapp/store.go | Fenvyr</title>
-<meta name="description" content="gallery in ui/internal/webapp/store.go. gallery is where the engine keeps what it makes. See engine/src/create.rs.">
+<meta name="description" content="gallery in ui/internal/webapp/store.go. Signature, source code and callers of this function in Fenvyr.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-gallery.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fenvyr">
 <meta property="og:title" content="gallery in ui/internal/webapp/store.go | Fenvyr">
-<meta property="og:description" content="gallery in ui/internal/webapp/store.go. gallery is where the engine keeps what it makes. See engine/src/create.rs.">
+<meta property="og:description" content="gallery in ui/internal/webapp/store.go. Signature, source code and callers of this function in Fenvyr.">
 <meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-gallery.html">
 <meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
 <link rel="icon" href="../../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../docs.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "gallery in ui/internal/webapp/store.go", "description": "gallery in ui/internal/webapp/store.go. gallery is where the engine keeps what it makes. See engine/src/create.rs.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-gallery.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "gallery in ui/internal/webapp/store.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-gallery.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "gallery in ui/internal/webapp/store.go", "description": "gallery in ui/internal/webapp/store.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-gallery.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "gallery in ui/internal/webapp/store.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-store-gallery.html"}]}]}</script>
 </head>
 <body>
 <header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
 <main>
 <p class="crumbs">Source reference</p>
 <h1>gallery in ui/internal/webapp/store.go</h1>
-<p>gallery is where the engine keeps what it makes. See engine/src/create.rs.</p><h2>Signature</h2><pre><code>func gallery() string</code></pre><h2>Source</h2><pre><code>func gallery() string {
-	if d := os.Getenv(&quot;FENVYR_GALLERY&quot;); d != &quot;&quot; {
-		return d
-	}
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, &quot;Fenvyr&quot;)
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go">ui/internal/webapp/store.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L38-L44">ui/internal/webapp/store.go, lines 38 to 44</a></p>
+<h2>Signature</h2><pre><code>func gallery() string</code></pre><h2>Source</h2><pre><code>func gallery() string { return home.Gallery() }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go">ui/internal/webapp/store.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L33-L33">ui/internal/webapp/store.go, lines 33 to 33</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-store.html">ui/internal/webapp/store.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-store-datadir.html">← dataDir in…</a></span><span>794</span><span><a rel="next" href="../source/ui-webapp-store-chatpath.html">chatPath in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-store-datadir.html">← dataDir in…</a></span><span>1275</span><span><a rel="next" href="../source/ui-webapp-store-chatpath.html">chatPath in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
