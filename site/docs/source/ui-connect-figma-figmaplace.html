@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>figmaPlace in ui/internal/connect/figma.go | Fenvyr</title>
+<meta name="description" content="figmaPlace in ui/internal/connect/figma.go. figmaPlace finds the file and the frame in a link.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-figmaplace.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="figmaPlace in ui/internal/connect/figma.go | Fenvyr">
+<meta property="og:description" content="figmaPlace in ui/internal/connect/figma.go. figmaPlace finds the file and the frame in a link.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-figmaplace.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "figmaPlace in ui/internal/connect/figma.go", "description": "figmaPlace in ui/internal/connect/figma.go. figmaPlace finds the file and the frame in a link.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-figmaplace.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "figmaPlace in ui/internal/connect/figma.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-figmaplace.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>figmaPlace in ui/internal/connect/figma.go</h1>
+<p>figmaPlace finds the file and the frame in a link.</p><h2>Signature</h2><pre><code>func figmaPlace(text string) (file, node string, err error)</code></pre><h2>Source</h2><pre><code>func figmaPlace(text string) (file, node string, err error) {
+	text = strings.Trim(strings.TrimSpace(text), &quot;&lt;&gt;\&quot;&#x27;&quot;)
+	m := figmaLink.FindStringSubmatch(text)
+	u, bad := url.Parse(text)
+	if m == nil || bad != nil {
+		return &quot;&quot;, &quot;&quot;, errors.New(&quot;paste the link of a Figma file or frame, such as https://www.figma.com/design/...&quot;)
+	}
+	file = m[1]
+	if m[2] != &quot;&quot; {
+		file = m[2]
+	}
+	node = strings.ReplaceAll(u.Query().Get(&quot;node-id&quot;), &quot;-&quot;, &quot;:&quot;)
+	if node != &quot;&quot; &amp;&amp; !regexp.MustCompile(`^[A-Za-z0-9:;]+$`).MatchString(node) {
+		return &quot;&quot;, &quot;&quot;, errors.New(&quot;the frame in this link cannot be read&quot;)
+	}
+	return file, node, nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go">ui/internal/connect/figma.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go#L53-L69">ui/internal/connect/figma.go, lines 53 to 69</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-figma.html">ui/internal/connect/figma.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-testlongerrorsandlostconnectionsarereadable.html">← TestLongErrorsAndLostConnectionsA…</a></span><span>1131</span><span><a rel="next" href="../source/ui-connect-figma-readfigma.html">readFigma in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
