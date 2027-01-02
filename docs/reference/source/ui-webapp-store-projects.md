@@ -25,7 +25,7 @@ func projects() []string {
 - [ui/internal/webapp/store.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go)
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 
-[ui/internal/webapp/store.go, lines 83 to 89](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L83-L89)
+[ui/internal/webapp/store.go, lines 59 to 65](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L59-L65)
 
 ## See also
 
