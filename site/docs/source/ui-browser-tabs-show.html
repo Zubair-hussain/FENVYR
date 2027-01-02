@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>show in ui/internal/browser/tabs.go | Fenvyr</title>
+<meta name="description" content="show in ui/internal/browser/tabs.go. show connects to a tab and brings it to the front.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-show.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="show in ui/internal/browser/tabs.go | Fenvyr">
+<meta property="og:description" content="show in ui/internal/browser/tabs.go. show connects to a tab and brings it to the front.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-show.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "show in ui/internal/browser/tabs.go", "description": "show in ui/internal/browser/tabs.go. show connects to a tab and brings it to the front.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-show.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "show in ui/internal/browser/tabs.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-tabs-show.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>show in ui/internal/browser/tabs.go</h1>
+<p>show connects to a tab and brings it to the front.</p><h2>Signature</h2><pre><code>func (b *Browser) show(id string, now map[string]target) error</code></pre><h2>Source</h2><pre><code>func (b *Browser) show(id string, now map[string]target) error {
+	t, ok := now[id]
+	if !ok || !slices.Contains(b.order, id) {
+		return errors.New(&quot;that tab is closed&quot;)
+	}
+	if id == b.active &amp;&amp; b.s != nil {
+		return nil
+	}
+	s, err := dial(t.Socket)
+	if err != nil {
+		return err
+	}
+	b.drop()
+	b.s, b.active = s, id
+	return b.ask(http.MethodGet, &quot;activate/&quot;+id, nil)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/tabs.go#L97-L112">ui/internal/browser/tabs.go, lines 97 to 112</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-tabs.html">ui/internal/browser/tabs.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-tabs-sync.html">← sync in…</a></span><span>1056</span><span><a rel="next" href="../source/ui-browser-tabs-newtab.html">newTab in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
