@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>connections in engine/src/watchdog/computer.rs | Fenvyr</title>
+<meta name="description" content="connections in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="connections in engine/src/watchdog/computer.rs | Fenvyr">
+<meta property="og:description" content="connections in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "connections in engine/src/watchdog/computer.rs", "description": "connections in engine/src/watchdog/computer.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "connections in engine/src/watchdog/computer.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-computer-connections.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>connections in engine/src/watchdog/computer.rs</h1>
+<h2>Signature</h2><pre><code>pub fn connections(&amp;self) -&gt; Vec&lt;Connection&gt;</code></pre><h2>Source</h2><pre><code>        pub fn connections(&amp;self) -&gt; Vec&lt;Connection&gt; {
+            let ours4 = table::&lt;MIB_TCPROW_OWNER_PID&gt;(2).into_iter().filter(|r| r.dwOwningPid == self.pid).map(|r| {
+                let ip = |a: u32| Ipv4Addr::from(a.to_ne_bytes()).into();
+                (ip(r.dwLocalAddr), (r.dwState != MIB_TCP_STATE_LISTEN as u32).then(|| ip(r.dwRemoteAddr)))
+            });
+            let ours6 = table::&lt;MIB_TCP6ROW_OWNER_PID&gt;(23).into_iter().filter(|r| r.dwOwningPid == self.pid).map(|r| {
+                (Ipv6Addr::from(r.ucLocalAddr).into(), (r.dwState != MIB_TCP_STATE_LISTEN as u32).then(|| Ipv6Addr::from(r.ucRemoteAddr).into()))
+            });
+            ours4.chain(ours6).collect()
+        }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs">engine/src/watchdog/computer.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/mod.rs">engine/src/watchdog/mod.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs#L90-L99">engine/src/watchdog/computer.rs, lines 90 to 99</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-computer.html">engine/src/watchdog/computer.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-computer-end.html">← end in…</a></span><span>962</span><span><a rel="next" href="../source/engine-watchdog-computer-table.html">table in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
