@@ -52,26 +52,26 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case trustMsg:
 		m.trusted = bool(msg)
 		return m, nil
-	case pluginsMsg:
-		m.plugins = msg
-		return m, nil
-	case resultMsg:
-		stick := m.view.AtBottom()
-		if m.stream.Len() > 0 {
-			m.say(clean(m.stream.String()))
-			m.stream.Reset()
+	case lookMsg:
+		return m, m.findUpdate
+	case newerMsg:
+		s := update.State(msg)
+		if s.Newer && s.Latest != m.newer.Latest {
+			m.log = append(m.log, title.Render("Fenvyr "+s.Latest+" is ready. Type /update to install it."))
+			m.layout(m.view.AtBottom())
 		}
-		switch {
-		case msg.err != nil && msg.err.Error() == "stopped":
-			m.log = append(m.log, hang(dim.Render("  ⎿  "), red.Render("Stopped. What should I do instead?"), m.w))
-		case msg.err != nil:
-			name := names[msg.method]
-			if name == "" {
-				name = "Answer"
-			}
-			m.did(false, name, m.asked, red.Render("Error: "+clean(msg.err.Error())))
-		default:
-// … 77 more lines
+		m.newer = s
+		return m, tea.Tick(30*time.Minute, func(time.Time) tea.Msg { return lookMsg{} })
+	case updatedMsg:
+		m.busy = ""
+		if msg.err != nil {
+			m.did(false, "Update", "", red.Render(clean(msg.err.Error())))
+			m.layout(true)
+			return m, nil
+		}
+		m.again = true
+		return m, tea.Quit
+// … 99 more lines
 ```
 
 ## Called from
@@ -80,7 +80,7 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 - [ui/internal/tui/tui.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go)
 - [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[ui/internal/tui/tui.go, lines 232 to 368](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L232-L368)
+[ui/internal/tui/tui.go, lines 288 to 446](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L288-L446)
 
 ## See also
 
