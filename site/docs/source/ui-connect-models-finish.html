@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>finish in ui/internal/connect/models.go | Fenvyr</title>
+<meta name="description" content="finish in ui/internal/connect/models.go. finish turns what a model said into a result, and remembers it for the next question.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-finish.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="finish in ui/internal/connect/models.go | Fenvyr">
+<meta property="og:description" content="finish in ui/internal/connect/models.go. finish turns what a model said into a result, and remembers it for the next question.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-finish.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "finish in ui/internal/connect/models.go", "description": "finish in ui/internal/connect/models.go. finish turns what a model said into a result, and remembers it for the next question.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-finish.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "finish in ui/internal/connect/models.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-models-finish.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>finish in ui/internal/connect/models.go</h1>
+<p>finish turns what a model said into a result, and remembers it for the next question.</p><h2>Signature</h2><pre><code>func finish(h *Hub, name, model, question, answer string, files []string, declined, cut bool) (result, error)</code></pre><h2>Source</h2><pre><code>func finish(h *Hub, name, model, question, answer string, files []string, declined, cut bool) (result, error) {
+	if declined {
+		return result{}, errors.New(Find(name).Title + &quot; declined to answer this. Ask it in another way&quot;)
+	}
+	if answer == &quot;&quot; {
+		return result{}, errors.New(Find(name).Title + &quot; sent an empty answer. Try again&quot;)
+	}
+	h.remember(name, question, answer)
+	if cut {
+		answer += &quot;\n\nThe answer was cut off here because it reached the longest allowed length.&quot;
+	}
+	return result{Answer: answer, Sources: files, Usage: online(model)}, nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/index.rs">engine/src/index.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go">ui/internal/connect/models.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go#L114-L126">ui/internal/connect/models.go, lines 114 to 126</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-models.html">ui/internal/connect/models.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-models-orempty.html">← orEmpty in…</a></span><span>1142</span><span><a rel="next" href="../source/ui-connect-models-askopenai.html">askOpenAI in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
