@@ -24,7 +24,7 @@
 <h1>R005: Shell command built with format!</h1>
 <p>Shell command built with format!.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Call the program directly and pass each value with .arg().</p><h2>Code the rule reports</h2><pre><code>Command::new(&quot;sh&quot;).arg(&quot;-c&quot;).arg(format!(&quot;ls {}&quot;, d))</code></pre><h2>Code it accepts</h2><pre><code>Command::new(&quot;ls&quot;).arg(d)</code></pre><p>Language: Rust.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/r004-uninitialised-or-zeroed-memory.html">← R004: Uninitialised or zeroed…</a></span><span>143</span><span><a rel="next" href="../audit/r006-todo-or-unimplemented-left-in-code.html">R006: todo!() or… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/r004-uninitialised-or-zeroed-memory.html">← R004: Uninitialised or zeroed…</a></span><span>297</span><span><a rel="next" href="../audit/r006-todo-or-unimplemented-left-in-code.html">R006: todo!() or… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
