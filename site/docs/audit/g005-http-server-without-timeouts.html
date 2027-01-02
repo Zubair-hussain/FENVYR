@@ -24,7 +24,7 @@
 <h1>G005: HTTP server without timeouts</h1>
 <p>HTTP server without timeouts.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-400.html">CWE-400</a>.</p><h2>How to fix it</h2><p>Use http.Server with ReadHeaderTimeout set.</p><h2>Code the rule reports</h2><pre><code>http.ListenAndServe(a, h)</code></pre><h2>Code it accepts</h2><pre><code>srv.ListenAndServe()</code></pre><p>Language: Go.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/g004-math-rand-is-predictable.html">← G004: math/rand is predictable</a></span><span>149</span><span><a rel="next" href="../audit/g006-marks-text-as-safe-html.html">G006: Marks text as safe HTML →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/g004-math-rand-is-predictable.html">← G004: math/rand is predictable</a></span><span>303</span><span><a rel="next" href="../audit/g006-marks-text-as-safe-html.html">G006: Marks text as safe HTML →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
