@@ -24,7 +24,7 @@
 <h1>J004: Shell command from a variable</h1>
 <p>Shell command from a variable.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Use execFile or spawn with an argument list.</p><h2>Code the rule reports</h2><pre><code>execSync(`rm ${dir}`)</code></pre><h2>Code it accepts</h2><pre><code>execFile(&#x27;rm&#x27;, [dir])</code></pre><h2>By language</h2><ul><li><a href="../audit/j004-in-javascript-javascript.html">JavaScript</a></li><li><a href="../audit/j004-in-jsx-jsx.html">JSX</a></li><li><a href="../audit/j004-in-typescript-typescript.html">TypeScript</a></li><li><a href="../audit/j004-in-tsx-tsx.html">TSX</a></li></ul><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j003-raw-html-written-to-the-page.html">← J003: Raw HTML written to the page</a></span><span>154</span><span><a rel="next" href="../audit/j005-math-random-used-for-something-secret.html">J005: Math.random used for… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j003-raw-html-written-to-the-page.html">← J003: Raw HTML written to the page</a></span><span>308</span><span><a rel="next" href="../audit/j005-math-random-used-for-something-secret.html">J005: Math.random used for… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
