@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>new in engine/src/watchdog/circuits/gpu.rs | Fenvyr</title>
+<meta name="description" content="new in engine/src/watchdog/circuits/gpu.rs. For the graphics card. A model that writes uses all of it, so the usual break comes at once: a card at full speed for…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-new.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="new in engine/src/watchdog/circuits/gpu.rs | Fenvyr">
+<meta property="og:description" content="new in engine/src/watchdog/circuits/gpu.rs. For the graphics card. A model that writes uses all of it, so the usual break comes at once: a card at full speed for…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-new.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "new in engine/src/watchdog/circuits/gpu.rs", "description": "new in engine/src/watchdog/circuits/gpu.rs. For the graphics card. A model that writes uses all of it, so the usual break comes at once: a card at full speed for…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-new.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "new in engine/src/watchdog/circuits/gpu.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-gpu-new.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>new in engine/src/watchdog/circuits/gpu.rs</h1>
+<p>For the graphics card. A model that writes uses all of it, so the usual break comes at once: a card at full speed for the allowed time is at its limit.</p><h2>Signature</h2><pre><code>pub fn new(limit: u32) -&gt; Pace</code></pre><h2>Source</h2><pre><code>    pub fn new(limit: u32) -&gt; Pace { Pace { rest: 1.0 - limit as f32 / 100.0, load: None, usual: true } }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/gpu.rs#L24-L24">engine/src/watchdog/circuits/gpu.rs, lines 24 to 24</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-circuits-gpu.html">engine/src/watchdog/circuits/gpu.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-gpu-judge.html">← judge in…</a></span><span>930</span><span><a rel="next" href="../source/engine-watchdog-circuits-gpu-only-when-needed.html">only_when_needed in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
