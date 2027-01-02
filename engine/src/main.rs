@@ -36,6 +36,7 @@ Usage: fenvyr-engine [--root DIR] [--json] COMMAND
   video TEXT --pictures A,B   the same, from pictures you have
   plugins                     list plugins; plugin add FOLDER | remove | on | off NAME
   sightaud [PATH]             security and quality audit (a plugin)
+  seo [PATH], access [PATH]   check web pages for search engines, and for people (plugins)
   docs QUERY | docs --add DIR offline documentation
   trust | untrust             allow builds here, which can run the project's code
   models                      list installed models
