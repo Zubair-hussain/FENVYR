@@ -21,11 +21,12 @@ pub fn remove(name: &str) -> Result<()> {
 
 ## Called from
 
+- [engine/src/cloud.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs)
 - [engine/src/fix.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs)
 - [engine/src/main.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 
-[engine/src/plugin.rs, lines 112 to 117](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L112-L117)
+[engine/src/plugin.rs, lines 130 to 135](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/plugin.rs#L130-L135)
 
 ## See also
 
