@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestFigmaDescribesAFrame in… | Fenvyr</title>
+<meta name="description" content="TestFigmaDescribesAFrame in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfigmadescribesaframe.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestFigmaDescribesAFrame in… | Fenvyr">
+<meta property="og:description" content="TestFigmaDescribesAFrame in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfigmadescribesaframe.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestFigmaDescribesAFrame in…", "description": "TestFigmaDescribesAFrame in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfigmadescribesaframe.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestFigmaDescribesAFrame in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testfigmadescribesaframe.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestFigmaDescribesAFrame in…</h1>
+<h2>Signature</h2><pre><code>func TestFigmaDescribesAFrame(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestFigmaDescribesAFrame(t *testing.T) {
+	var at string
+	h, _, _ := services(t, map[string]http.HandlerFunc{
+		&quot;GET /figma/files/{key}&quot;: func(w http.ResponseWriter, r *http.Request) {
+			switch {
+			case r.Header.Get(&quot;X-Figma-Token&quot;) != &quot;good&quot;:
+				refuse(403, `{&quot;status&quot;:403,&quot;err&quot;:&quot;Invalid token&quot;}`)(w, r)
+			case r.PathValue(&quot;key&quot;) == &quot;fenvyr&quot;:
+				refuse(404, `{&quot;status&quot;:404,&quot;err&quot;:&quot;Not found&quot;}`)(w, r)
+			default:
+				say(`{&quot;name&quot;:&quot;Shop&quot;,&quot;document&quot;:{&quot;children&quot;:[{&quot;name&quot;:&quot;Page 1&quot;,&quot;children&quot;:[{&quot;name&quot;:&quot;Home&quot;,&quot;absoluteBoundingBox&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}]}]}}`)(w, r)
+			}
+		},
+		&quot;GET /figma/files/Abc123/nodes&quot;: say(`{&quot;name&quot;:&quot;Shop&quot;,&quot;nodes&quot;:{&quot;1:2&quot;:{&quot;document&quot;:{&quot;name&quot;:&quot;Home&quot;,&quot;type&quot;:&quot;FRAME&quot;,&quot;layoutMode&quot;:&quot;VERTICAL&quot;,&quot;itemSpacing&quot;:16,&quot;absoluteBoundingBox&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;fills&quot;:[{&quot;type&quot;:&quot;SOLID&quot;,&quot;color&quot;:{&quot;r&quot;:1,&quot;g&quot;:0.5,&quot;b&quot;:0}}],&quot;children&quot;:[
+			{&quot;name&quot;:&quot;Title&quot;,&quot;type&quot;:&quot;TEXT&quot;,&quot;characters&quot;:&quot;Buy bread&quot;,&quot;style&quot;:{&quot;fontFamily&quot;:&quot;Inter&quot;,&quot;fontWeight&quot;:600,&quot;fontSize&quot;:24}},{&quot;name&quot;:&quot;Hidden&quot;,&quot;type&quot;:&quot;TEXT&quot;,&quot;visible&quot;:false,&quot;characters&quot;:&quot;Hidden words&quot;}]}}}}`),
+		&quot;GET /figma/images/Abc123&quot;: func(w http.ResponseWriter, r *http.Request) { say(`{&quot;images&quot;:{&quot;1:2&quot;:&quot;`+at+`/frame.png&quot;}}`)(w, r) },
+		&quot;GET /frame.png&quot;:           say(picture),
+	})
+	at = testing_
+	if err := join(h, &quot;figma&quot;, map[string]any{&quot;key&quot;: &quot;bad&quot;}); err == nil {
+		t.Error(&quot;a bad token was accepted&quot;)
+	}
+	if err := join(h, &quot;figma&quot;, map[string]any{&quot;key&quot;: &quot;good&quot;}); err != nil {
+		t.Fatal(err)
+	}
+	r, _, err := run(h, &quot;figma&quot;, &quot;https://www.figma.com/design/Abc123/Shop?node-id=1-2&amp;t=x&quot;)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{&quot;#ff8000&quot;, &quot;Inter 600, 24 px&quot;, &quot;Buy bread&quot;, &quot;vertical with gap 16&quot;, &quot;390 x 844&quot;} {
+		if !strings.Contains(r.Answer, want) {
+			t.Errorf(&quot;%q is missing in %s&quot;, want, r.Answer)
+		}
+	}
+	if b, _ := os.ReadFile(r.File); strings.Contains(r.Answer, &quot;Hidden words&quot;) || string(b) != picture || r.Name != filepath.Base(r.File) {
+		t.Errorf(&quot;%+v&quot;, r)
+	}
+	if r, _, err = run(h, &quot;figma&quot;, &quot;https://figma.com/file/Abc123/Shop&quot;); err != nil || !strings.Contains(r.Answer, &quot;Home, 390 x 844&quot;) {
+		t.Error(r.Answer, err)
+	}
+	for _, bad := range []string{&quot;&quot;, &quot;hello&quot;, &quot;https://evil.example/design/Abc123&quot;, &quot;https://www.figma.com/design/Abc123?node-id=1%2F2&quot;} {
+		if _, _, err := run(h, &quot;figma&quot;, bad); err == nil {
+			t.Errorf(&quot;%q was accepted&quot;, bad)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L306-L351">ui/internal/connect/connect_test.go, lines 306 to 351</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-teststopendsarequest.html">← TestStopEndsARequest in…</a></span><span>1127</span><span><a rel="next" href="../source/ui-connect-connect-test-testcanvasignsinrenewsandsaves.html">TestCanvaSignsInRenewsAndSaves in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
