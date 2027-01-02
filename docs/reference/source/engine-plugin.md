@@ -6,6 +6,7 @@ Plugins: a folder with a `plugin.json`. Three kinds:    audit   adds rules to /s
 
 ## Functions
 
+- [`bundled_rules`](../source/engine-plugin-bundled-rules.md) 
 - [`dir`](../source/engine-plugin-dir.md) 
 - [`off_file`](../source/engine-plugin-off-file.md) 
 - [`off`](../source/engine-plugin-off.md) 
