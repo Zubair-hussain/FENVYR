@@ -34,7 +34,7 @@ func TestOnlyFilesFromTheGalleryAreServed(t *testing.T) {
 }
 ```
 
-[ui/internal/webapp/webapp_test.go, lines 119 to 139](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L119-L139)
+[ui/internal/webapp/webapp_test.go, lines 125 to 145](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L125-L145)
 
 ## See also
 
