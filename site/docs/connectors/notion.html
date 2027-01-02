@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion connector | Fenvyr</title>
+<meta name="description" content="Use Notion in Fenvyr with /notion. Finds your pages, and reads one.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/connectors/notion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Notion connector | Fenvyr">
+<meta property="og:description" content="Use Notion in Fenvyr with /notion. Finds your pages, and reads one.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/connectors/notion.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Notion connector", "description": "Use Notion in Fenvyr with /notion. Finds your pages, and reads one.", "url": "https://zubair-hussain.github.io/FENVYR/docs/connectors/notion.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Notion connector", "item": "https://zubair-hussain.github.io/FENVYR/docs/connectors/notion.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Connectors</p>
+<h1>Notion connector</h1>
+<p>Finds your pages, and reads one.</p><h2>Connect it once</h2><p>In Notion&#x27;s developer portal, make a new connection with an API token. Under Configuration let it only read content and copy the token, and under Content access choose the pages it may see.</p><p><a href="https://app.notion.com/developers/connections">https://app.notion.com/developers/connections</a></p><p>In the app window, open Plugins and choose Notion. In a terminal:</p><pre><code>fenvyr connect notion</code></pre><p>You are asked for: API token.</p><h2>Use it</h2><pre><code>/notion [words | link to a page]</code></pre><p>From a terminal or a script:</p><pre><code>fenvyr notion [words | link to a page]</code></pre><p>Write your own words, file or link after the command. Parts in [brackets] can be left out.</p><h2>What is sent to Notion</h2><p>Only what you type after the command, to find what you ask for. Fenvyr reads from Notion and changes nothing there. Nothing is sent before you connect it and type its command.</p><h2>Where the key is kept</h2><p>In <code>~/.fenvyr/connect.json</code> on your computer. The file is not encrypted. If you set the variable <code>NOTION_TOKEN</code>, its key is used while none is connected here.</p><h2>Disconnect it</h2><p>This removes the key from your computer.</p><pre><code>fenvyr disconnect notion</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go">Source: ui/internal/connect/notion.go</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../connectors/gitlab.html">← GitLab connector</a></span><span>241</span><span><a rel="next" href="../connectors/slack.html">Slack connector →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
