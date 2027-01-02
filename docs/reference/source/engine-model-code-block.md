@@ -26,7 +26,7 @@ pub fn code_block(reply: &str) -> Option<String> {
 - [engine/src/fix.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs)
 - [engine/src/model.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs)
 
-[engine/src/model.rs, lines 126 to 131](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L126-L131)
+[engine/src/model.rs, lines 169 to 174](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L169-L174)
 
 ## See also
 
