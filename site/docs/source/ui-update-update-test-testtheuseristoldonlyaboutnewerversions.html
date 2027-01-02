@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestTheUserIsToldOnlyAboutNewerVersions in… | Fenvyr</title>
+<meta name="description" content="TestTheUserIsToldOnlyAboutNewerVersions in ui/internal/update/update_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testtheuseristoldonlyaboutnewerversions.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestTheUserIsToldOnlyAboutNewerVersions in… | Fenvyr">
+<meta property="og:description" content="TestTheUserIsToldOnlyAboutNewerVersions in ui/internal/update/update_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testtheuseristoldonlyaboutnewerversions.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestTheUserIsToldOnlyAboutNewerVersions in…", "description": "TestTheUserIsToldOnlyAboutNewerVersions in ui/internal/update/update_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testtheuseristoldonlyaboutnewerversions.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestTheUserIsToldOnlyAboutNewerVersions in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testtheuseristoldonlyaboutnewerversions.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestTheUserIsToldOnlyAboutNewerVersions in…</h1>
+<h2>Signature</h2><pre><code>func TestTheUserIsToldOnlyAboutNewerVersions(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestTheUserIsToldOnlyAboutNewerVersions(t *testing.T) {
+	folder(t)
+	releases(t, nil, &quot;&quot;)
+	// This test does not run from the app folder, like a copy built from source.
+	source := Updater{current: &quot;0.1.2&quot;}
+	if s, err := source.Check(context.Background()); err != nil || s.Newer || s.Can || s.Latest != &quot;9.0.0&quot; {
+		t.Errorf(&quot;%+v %v&quot;, s, err)
+	}
+	if _, err := source.Install(context.Background()); err != ErrSource {
+		t.Error(&quot;a copy built from source was replaced&quot;, err)
+	}
+	old := appDir
+	appDir = self
+	defer func() { appDir = old }()
+	for current, want := range map[string]bool{&quot;0.1.2&quot;: true, &quot;9.0.0&quot;: false, &quot;10.0.0&quot;: false} {
+		u := Updater{current: current}
+		s, err := u.Check(context.Background())
+		if err != nil || s.Newer != want || s.Latest != &quot;9.0.0&quot; || !s.Can {
+			t.Errorf(&quot;%s: %+v %v&quot;, current, s, err)
+		}
+	}
+	t.Setenv(&quot;FENVYR_NO_UPDATE&quot;, &quot;1&quot;)
+	Releases = &quot;http://127.0.0.1:1&quot;
+	u := Updater{current: &quot;0.1.2&quot;}
+	if s, err := u.Check(context.Background()); err != nil || s.Newer {
+		t.Error(&quot;it looked although it is switched off&quot;, s, err)
+	}
+	t.Setenv(&quot;FENVYR_NO_UPDATE&quot;, &quot;&quot;)
+	if s, err := u.Check(context.Background()); err == nil || s.Newer {
+		t.Error(&quot;no internet must not look like a new version&quot;, s)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update_test.go#L229-L260">ui/internal/update/update_test.go, lines 229 to 260</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-update-update-test.html">ui/internal/update/update_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-update-update-test-testaprogramthatrunscanbereplaced.html">← TestAProgramThatRunsCanBeReplaced…</a></span><span>1269</span><span><a rel="next" href="../source/ui-webapp-sign-newguard.html">newGuard in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
