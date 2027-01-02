@@ -24,8 +24,10 @@ func Start(root string) (*Client, error) {
 
 ## Called from
 
+- [ui/internal/browser/browser.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go)
 - [ui/internal/engine/engine.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go)
 - [ui/internal/tui/record_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/record_test.go)
+- [ui/internal/update/update_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update_test.go)
 - [ui/main.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go)
 
 [ui/internal/engine/engine.go, lines 87 to 93](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go#L87-L93)
