@@ -26,9 +26,9 @@
         let m = self.model.as_ref().context(&quot;no model is loaded&quot;)?;
         let (a, u) = m.chat(&amp;[(&quot;system&quot;, system.into()), (&quot;user&quot;, prompt)], 0.1, max, &amp;self.cancel, &amp;mut |t| emit(&quot;token&quot;, json!(t)))?;
         Ok((a, json!({ &quot;model&quot;: m.name, &quot;tokens&quot;: u.tokens, &quot;seconds&quot;: u.seconds })))
-    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L426-L430">engine/src/serve.rs, lines 426 to 430</a></p>
+    }</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L490-L494">engine/src/serve.rs, lines 490 to 494</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-ask.html">← ask in engine/src/serve.rs</a></span><span>722</span><span><a rel="next" href="../source/engine-serve-split-place.html">split_place in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-ask.html">← ask in engine/src/serve.rs</a></span><span>910</span><span><a rel="next" href="../source/engine-serve-split-place.html">split_place in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
