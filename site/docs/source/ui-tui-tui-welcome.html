@@ -39,7 +39,7 @@
 		&quot;/sightaud &quot; + dim.Render(&quot;looks for security problems&quot;),
 		&quot;&quot;,
 		title.Render(&quot;Private&quot;),
-		dim.Render(&quot;Everything runs on this computer.&quot;),
+		dim.Render(&quot;Only connectors you add go online.&quot;),
 	}
 	body := left
 	if w &gt;= 76 {
@@ -48,9 +48,9 @@
 		body = lipgloss.JoinHorizontal(lipgloss.Center, lipgloss.PlaceHorizontal(side, lipgloss.Center, left), line, &quot;  &quot;, strings.Join(tips, &quot;\n&quot;))
 	}
 	return lipgloss.NewStyle().Border(lipgloss.RoundedBorder()).BorderForeground(accent).Width(max(w, 1)).MaxWidth(max(m.w, 1)).Render(body)
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L151-L177">ui/internal/tui/tui.go, lines 151 to 177</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go">ui/internal/tui/tui.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L206-L232">ui/internal/tui/tui.go, lines 206 to 232</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-tui-tui.html">ui/internal/tui/tui.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-findplugins.html">← findPlugins in…</a></span><span>760</span><span><a rel="next" href="../source/ui-tui-tui-hang.html">hang in ui/internal/tui/tui.go →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-findskills.html">← findSkills in…</a></span><span>1200</span><span><a rel="next" href="../source/ui-tui-tui-hang.html">hang in ui/internal/tui/tui.go →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
