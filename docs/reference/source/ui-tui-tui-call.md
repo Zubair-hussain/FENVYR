@@ -15,6 +15,7 @@ func (m *Model) call(method string, params map[string]any) tea.Cmd {
 	m.busy, m.step, m.started, m.streamed = method, "", time.Now(), false
 	m.facts = false
 	m.asked, _ = params["text"].(string)
+	m.asked = hideKey(m.asked)
 	if s, ok := params["run"].(string); ok {
 		m.asked = "until " + s + " passes"
 	}
@@ -36,7 +37,7 @@ func (m *Model) call(method string, params map[string]any) tea.Cmd {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 208 to 230](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L208-L230)
+[ui/internal/tui/tui.go, lines 263 to 286](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L263-L286)
 
 ## See also
 
