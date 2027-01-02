@@ -24,7 +24,7 @@
 <h1>G004: math/rand is predictable</h1>
 <p>math/rand is predictable.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-338.html">CWE-338</a>.</p><h2>How to fix it</h2><p>Use crypto/rand for tokens and keys.</p><h2>Code the rule reports</h2><pre><code>import &quot;math/rand&quot;</code></pre><h2>Code it accepts</h2><pre><code>import &quot;crypto/rand&quot;</code></pre><p>Language: Go.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/g003-shell-command-from-a-variable.html">← G003: Shell command from a…</a></span><span>148</span><span><a rel="next" href="../audit/g005-http-server-without-timeouts.html">G005: HTTP server without timeouts →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/g003-shell-command-from-a-variable.html">← G003: Shell command from a…</a></span><span>302</span><span><a rel="next" href="../audit/g005-http-server-without-timeouts.html">G005: HTTP server without timeouts →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
