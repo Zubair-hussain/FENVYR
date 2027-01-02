@@ -1,0 +1,10 @@
+{
+  "name": "seo",
+  "version": "1.0.0",
+  "about": "Checks web pages for search engines: titles, descriptions, headings, sharing pictures",
+  "kind": "audit",
+  "command": "seo",
+  "args": "[path]",
+  "alone": true,
+  "rules": "rules.json"
+}

@@ -12,7 +12,8 @@
 - `/sightaud` checks a project with 56 security rules and needs no model.
 - A ranked search through 11.26 million lines takes about 1.4 seconds on a laptop from 2017.
 - It draws pictures and turns them into short videos.
-- It is MIT licensed, with no account, key or cloud service.
+- Twelve plugins come with it: architecture, tests, SEO, accessibility, human-sounding text, posts, pictures and videos.
+- It is MIT licensed and needs no account, key or cloud service. If you have one with Claude, OpenAI, Figma, Canva, GitHub, GitLab, Notion or Slack, you can [connect it](#plugins-and-connectors).
 
 ## How to install
 
@@ -59,7 +60,7 @@ For a window instead of the terminal, use `fenvyr app path/to/your/project`. The
 
 ### Update, remove and options
 
-Run the same line again to update. To remove Fenvyr, delete the folder `.fenvyr` in your user folder; on macOS and Linux also delete `fenvyr` and `fenvyr-engine` in `~/.local/bin`. The [install guide](docs/INSTALL.md) has the smaller model for slow computers, pictures and videos (5.3 GB more), settings and building it yourself.
+Fenvyr tells you when a new version is ready. Click **Update now** in the window, type `/update`, or run `fenvyr update`. Version 0.1.2 and older do not ask yet: run the same line again once. To remove Fenvyr, delete the folder `.fenvyr` in your user folder; on macOS and Linux also delete `fenvyr` and `fenvyr-engine` in `~/.local/bin`. The [install guide](docs/INSTALL.md) has the smaller model for slow computers, pictures and videos (5.3 GB more), settings and building it yourself.
 
 | System | Needs | Tested |
 |---|---|---|
@@ -88,6 +89,26 @@ Run the same line again to update. To remove Fenvyr, delete the folder `.fenvyr`
 | `/find text` and `/symbol name` | find exact text, or a definition |
 | `/docs python for loop` | read the [official manuals](docs/languages) offline |
 | `/plugins` | see your plugins |
+
+### Plugins and connectors
+
+| Type | To |
+|---|---|
+| `/architect an app for bakery orders` | plan its parts, data, choices and risks |
+| `/diagram how a login works` | get a diagram in Mermaid |
+| `/tests src/cart.py` | get tests for one file. Run them before you trust them |
+| `/seo` and `/access` | check web pages for search engines, and for everyone who uses them. No model needed |
+| `/humanize about.md` | make stiff text sound like a person wrote it |
+| `/post`, `/youtube` | get a post about your work, or titles, chapters and tags for a video |
+| `/picture`, `/storyboard` | get descriptions to draw, or a video planned shot by shot |
+| `/claude`, `/openai` and a question | ask an online model. `@src/cart.py` sends that file along |
+| `/figma` and a link | read a design, and save a picture of it |
+| `/canva poster` | find your designs, and save one as a picture or a video |
+| `/github` and `/gitlab` | see your open issues and the changes waiting to be merged. `/github owner/name#12` reads one with its comments |
+| `/notion plan` | find your pages. With a link, read one |
+| `/slack #general` | read the latest messages of a channel |
+
+The last six rows are connectors, and they only read. They are off until you connect them with your own account, under Plugins in the window or with `fenvyr connect NAME`. Claude and OpenAI bill your account for what you use. A service gets only what you write after its command. Claude and OpenAI also get the files you name with `@`, and your earlier messages to them in the same chat.
 
 `fenvyr app` opens the same thing in a window. Every command also works in scripts: `fenvyr sightaud --fail-on high`.
 
@@ -146,7 +167,7 @@ The engine is written in Rust, and the terminal app and the window in Go. The de
 ```
 engine/      Rust: index, errors, fixes, plugins, documentation, pictures, videos
 ui/          Go: terminal app and app window
-plugins/     sightaud and review. Yours go in ~/.fenvyr/plugins
+plugins/     the plugins that come with it. Yours go in ~/.fenvyr/plugins
 knowledge/   the offline error guide
 bench/       the benchmark, with every task and result
 examples/    small projects with mistakes, to try it on
@@ -157,7 +178,7 @@ release/     the Hugging Face dataset and the Kaggle training notebook
 
 ## Questions
 
-**Does my code leave my computer?** Fenvyr sends it nowhere. Tools it starts for you, such as cargo, can still download your project's own dependencies.
+**Does my code leave my computer?** Not by itself. Only if you connect an online service, and then only the files you name for it. Fenvyr also asks GitHub for the number of the newest version, and sends nothing about you with it. Tools it starts for you, such as cargo, can still download your project's own dependencies.
 
 **Does it work without the internet?** Yes, after the installation.
 

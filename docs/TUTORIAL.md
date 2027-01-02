@@ -145,7 +145,23 @@ fenvyr plugins
 
 There are three kinds: `audit` (a list of rules, like sightaud), `prompt` (instructions for the model) and `run` (a program). Look at [`plugins`](../plugins) for examples. A plugin of the kind `run` can do anything a program can, so add only the ones you trust.
 
-## 12. Use it in scripts
+`prompt` texts may hold `{text}` (what was typed), `{file}` (a source file with line numbers) or `{input}` (a text, or a file that holds it). `"model": "words"` uses the general model instead of the one for code. An `audit` plugin with `"alone": true` runs only with its own command, and not as part of `/sightaud`.
+
+## 12. Connect an online service
+
+This step is optional. Fenvyr does everything above without it.
+
+```powershell
+fenvyr connect openai
+fenvyr openai "What does @src/main.rs do?"
+fenvyr disconnect openai
+```
+
+The first line tells you where to get a key and asks for it. In the window, use **Plugins**, then **Connect**. There are eight: `claude`, `openai`, `figma`, `canva`, `github`, `gitlab`, `notion` and `slack`. Canva has no personal keys, so you make a small app of your own in its Developer Portal first, and Slack needs an app for your own workspace: the window explains how. Where a service lets you choose what a key may do, let it only read: Fenvyr does not change anything in your designs, projects, pages or channels. The keys stay in `~/.fenvyr/connect.json`, which only your user can read on macOS and Linux. They are not encrypted.
+
+Files that usually hold secrets, such as `.env`, are never sent, even if you name them.
+
+## 13. Use it in scripts
 
 Every command works without the interface, and `--json` gives output that other programs can read. Exit codes: `0` is fine, `1` means errors were found or left, `2` means the command could not run.
 

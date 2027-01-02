@@ -1,0 +1,10 @@
+{
+  "name": "access",
+  "version": "1.0.0",
+  "about": "Checks that everyone can use your pages: screen readers, keyboard, zoom",
+  "kind": "audit",
+  "command": "access",
+  "args": "[path]",
+  "alone": true,
+  "rules": "rules.json"
+}

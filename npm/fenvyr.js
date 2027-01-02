@@ -12,7 +12,7 @@ const { version } = require("../package.json");
 const windows = process.platform === "win32", exe = windows ? ".exe" : "";
 const base = process.env.FENVYR_HOME || join(homedir(), ".fenvyr"), app = join(base, "app");
 // These work without a model.
-const PLAIN = /^(errors|undo|search|find|symbol|docs|index|sightaud|plugins?|models|trust|untrust|status|help|-h|--help|--version)$/;
+const PLAIN = /^(errors|undo|search|find|symbol|docs|index|sightaud|seo|access|connect|disconnect|claude|openai|figma|canva|github|gitlab|notion|slack|update|plugins?|models|trust|untrust|status|help|-h|--help|--version)$/;
 const OPTIONS = { "--small": "-Small", "--large": "-Large", "--create": "-Create" };
 
 // Runs one of our scripts and tells whether it worked.

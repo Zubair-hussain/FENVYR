@@ -75,6 +75,14 @@ Only one large model is in memory at a time, so a 4 GB graphics card is enough. 
 
 `engine/src/plugin.rs` reads a `plugin.json` from `plugins/` and from `~/.fenvyr/plugins`. A plugin cannot take the name of a built-in command or read files outside its own folder. The app window can switch plugins on and off, but only the command line can add one.
 
+## Connectors
+
+`ui/internal/connect` talks to Claude, OpenAI, Figma, Canva, GitHub, GitLab, Notion and Slack. It sits in front of the engine, which has no part in it and stays offline. A connector runs only after the user connected it and typed its command. It sends the text after the command. Claude and OpenAI also get the files named with `@`, and the earlier turns with the same service in that chat. The others are only read from. Files outside the project and files that usually hold secrets are refused. A key is never sent back to the window.
+
+## Updates
+
+After every change of the program on `main` that passes all checks, `scripts/next_version.py` picks the next number, and the workflow tags and publishes it. `ui/internal/update` reads the number of the newest release from GitHub. When the user agrees, it downloads the archive, compares its SHA-256 with the published one, and swaps the files one by one. If a step fails, everything goes back. The hash protects against damaged downloads; that the file comes from the project rests on GitHub and HTTPS. The new version takes over the address and the key of the open window.
+
 ## The sightaud plugin
 
 `plugins/sightaud/rules.json` has 56 rules, and `engine/src/audit.rs` runs them. Comments, and usually the contents of strings, are blanked out first, so a rule about `eval(` does not react to the word in a comment. Every rule has an example it must catch and one it must not, and the tests run both.
@@ -82,6 +90,7 @@ Only one large model is in memory at a time, so a 4 GB graphics card is enough. 
 ## Safety
 
 - The engine makes no network requests except to the language model on `127.0.0.1`, which uses a random port and a random key. Tools it runs for you, such as `cargo`, can download your project's dependencies.
+- The interface goes online for two things: services the user connected, and the check for a new version.
 - Builds and commands only run in folders you trusted.
 - Every request of the app window carries a code of its own: an HMAC-SHA256 over the time, a random number, the address and the hash of its content. The key behind it is new at every start and is never sent, so a code that somebody copies is useless: it works once, for that request only, and for one minute. The app also checks the address on every request, and never treats project text as HTML.
 - Control codes are removed from project text before it reaches your terminal.

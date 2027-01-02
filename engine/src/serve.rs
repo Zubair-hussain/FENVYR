@@ -133,19 +133,34 @@ impl Engine {
                 self.refresh(emit)?;
                 // /sightaud runs the rules of every audit plugin that is on. Another audit command runs its own.
                 let mut rules = vec![];
-                for q in plugin::all().iter().filter(|q| q.on && q.about.kind == "audit" && (g.about.name == "sightaud" || q.about.name == g.about.name)) { rules.extend(audit::parse(&q.rules_json)?); }
+                for q in plugin::all().iter().filter(|q| q.on && q.about.kind == "audit" && (q.about.name == g.about.name || (g.about.name == "sightaud" && !q.about.alone))) { rules.extend(audit::parse(&q.rules_json)?); }
                 let a = audit::audit(&rules, &self.root, self.ix.as_ref().unwrap(), Some(text), p["tests"] == true)?;
                 if a.files == 0 { bail!("there are no source files in {}", if text.is_empty() { "this folder" } else { text }); }
                 let mut v = json!(a);
                 match p["format"].as_str() { Some("md") => v["markdown"] = json!(audit::markdown(&a)), Some("sarif") => v["sarif"] = audit::sarif(&a, &rules), _ => {} }
                 v["seconds"] = json!(start.elapsed().as_secs_f64());
                 v["as"] = json!("sightaud");
+                v["plugin"] = json!(g.about.name);
                 Ok(v)
             }
             "prompt" => {
                 self.refresh(emit)?;
                 let mut prompt = g.about.prompt.replace("{text}", text);
                 let mut sources = vec![];
+                if prompt.contains("{text}") && text.trim().is_empty() { bail!("say what you want after /{}: {}", g.about.command, g.about.args); }
+                // The words themselves, or a file of the project that holds them.
+                if prompt.contains("{input}") {
+                    let name = text.trim();
+                    if name.is_empty() { bail!("write or paste something after /{}: {}", g.about.command, g.about.args); }
+                    let said = match self.place(&format!("{name}:1")) {
+                        Some((f, _)) => { let t = read_text(&self.root.join(&f))?; sources.push(f); t }
+                        None if names_a_file(name) => bail!("there is no file {name} in this project"),
+                        None => name.to_string(),
+                    };
+                    let shown: String = said.chars().take(9000).collect();
+                    if shown.len() < said.len() { emit("progress", json!("the text is long: only its first part is read")); }
+                    prompt = prompt.replace("{input}", &shown);
+                }
                 if prompt.contains("{file}") {
                     let (f, _) = self.place(&format!("{}:1", text.trim())).with_context(|| format!("name a source file in this project, such as: /{} src/main.rs", g.about.command))?;
                     let src = read_text(&self.root.join(&f))?;
@@ -154,9 +169,16 @@ impl Engine {
                     prompt = prompt.replace("{file}", &format!("{f}, with line numbers:\n```\n{shown}```"));
                     sources.push(f);
                 }
-                self.load_model(p, emit)?;
+                let words = g.about.model == "words";
+                self.load_for(p, !words, emit)?;
                 let system = if g.about.system.is_empty() { "You are Fenvyr, a careful assistant that runs on the user's own computer." } else { &g.about.system };
-                let (a, u) = self.say(system, prompt, 700, emit)?;
+                let (a, u) = if words {
+                    // The general model knows many languages, and mixes them when it is not told.
+                    let system = format!("{system} Write only in the language of the user's text, and in English if that is not clear.");
+                    let model = self.model.as_ref().context("no model is loaded")?;
+                    let (a, u) = model.chat_with(&[("system", system), ("user", prompt)], 0.5, 1800, json!({ "chat_template_kwargs": { "enable_thinking": false }, "seed": -1 }), &self.cancel, &mut |t| emit("token", json!(t)))?;
+                    (a, json!({ "model": model.name, "tokens": u.tokens, "seconds": u.seconds }))
+                } else { self.say(system, prompt, 900, emit)? };
                 Ok(json!({ "answer": a, "sources": sources, "usage": u, "as": "ask" }))
             }
             _ => {
@@ -471,8 +493,17 @@ pub fn serve(mut engine: Engine) -> Result<()> {
     Ok(())
 }
 
+/// One word with an ending, such as notes.md, is meant as a file and not as a text.
+fn names_a_file(s: &str) -> bool {
+    !s.contains(char::is_whitespace) && s.rsplit_once('.').is_some_and(|(a, e)| !a.is_empty() && (1..=5).contains(&e.len()) && e.chars().all(|c| c.is_ascii_alphanumeric()))
+}
+
 #[cfg(test)]
 mod tests {
+    #[test] fn a_missing_file_is_not_a_text() {
+        for f in ["notes.md", "src/about.html", "a.b.txt"] { assert!(super::names_a_file(f), "{f}"); }
+        for t in ["bread", "We sell rye.", "Read notes.md", "Hello!", ".env", "wait..."] { assert!(!super::names_a_file(t), "{t}"); }
+    }
     use super::*;
     #[test] fn a_place_can_have_a_column() {
         for s in ["web/a.js:2", "web/a.js:2:22", " ./web\\a.js:2:1 "] { assert_eq!(split_place(s), Some(("web/a.js".into(), 2)), "{s}"); }
