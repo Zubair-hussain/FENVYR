@@ -317,7 +317,7 @@ func TestFigmaDescribesAFrame(t *testing.T) {
 			}
 		},
 		"GET /figma/files/Abc123/nodes": say(`{"name":"Shop","nodes":{"1:2":{"document":{"name":"Home","type":"FRAME","layoutMode":"VERTICAL","itemSpacing":16,"absoluteBoundingBox":{"width":390,"height":844},"fills":[{"type":"SOLID","color":{"r":1,"g":0.5,"b":0}}],"children":[
-			{"name":"Title","type":"TEXT","characters":"Buy bread","style":{"fontFamily":"Inter","fontWeight":600,"fontSize":24}},{"name":"Hidden","type":"TEXT","visible":false,"characters":"old"}]}}}}`),
+			{"name":"Title","type":"TEXT","characters":"Buy bread","style":{"fontFamily":"Inter","fontWeight":600,"fontSize":24}},{"name":"Hidden","type":"TEXT","visible":false,"characters":"Hidden words"}]}}}}`),
 		"GET /figma/images/Abc123": func(w http.ResponseWriter, r *http.Request) { say(`{"images":{"1:2":"`+at+`/frame.png"}}`)(w, r) },
 		"GET /frame.png":           say(picture),
 	})
@@ -337,7 +337,7 @@ func TestFigmaDescribesAFrame(t *testing.T) {
 			t.Errorf("%q is missing in %s", want, r.Answer)
 		}
 	}
-	if b, _ := os.ReadFile(r.File); strings.Contains(r.Answer, "old") || string(b) != picture || r.Name != filepath.Base(r.File) {
+	if b, _ := os.ReadFile(r.File); strings.Contains(r.Answer, "Hidden words") || string(b) != picture || r.Name != filepath.Base(r.File) {
 		t.Errorf("%+v", r)
 	}
 	if r, _, err = run(h, "figma", "https://figma.com/file/Abc123/Shop"); err != nil || !strings.Contains(r.Answer, "Home, 390 x 844") {
