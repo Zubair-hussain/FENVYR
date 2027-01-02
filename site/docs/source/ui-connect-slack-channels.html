@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>channels in ui/internal/connect/slack.go | Fenvyr</title>
+<meta name="description" content="channels in ui/internal/connect/slack.go. channels goes through the channels until the function has seen enough.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-channels.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="channels in ui/internal/connect/slack.go | Fenvyr">
+<meta property="og:description" content="channels in ui/internal/connect/slack.go. channels goes through the channels until the function has seen enough.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-channels.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "channels in ui/internal/connect/slack.go", "description": "channels in ui/internal/connect/slack.go. channels goes through the channels until the function has seen enough.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-channels.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "channels in ui/internal/connect/slack.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-slack-channels.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>channels in ui/internal/connect/slack.go</h1>
+<p>channels goes through the channels until the function has seen enough.</p><h2>Signature</h2><pre><code>func channels(ctx context.Context, key string, each func(slackChannel) bool) error</code></pre><h2>Source</h2><pre><code>func channels(ctx context.Context, key string, each func(slackChannel) bool) error {
+	with := url.Values{&quot;types&quot;: {&quot;public_channel,private_channel&quot;}, &quot;exclude_archived&quot;: {&quot;true&quot;}, &quot;limit&quot;: {&quot;200&quot;}}
+	for range 20 {
+		var got struct {
+			Channels []slackChannel
+			Meta     struct {
+				Next string `json:&quot;next_cursor&quot;`
+			} `json:&quot;response_metadata&quot;`
+		}
+		if err := slackCall(ctx, key, &quot;conversations.list&quot;, with, &amp;got); err != nil {
+			return err
+		}
+		for _, c := range got.Channels {
+			if each(c) {
+				return nil
+			}
+		}
+		if got.Meta.Next == &quot;&quot; {
+			return nil
+		}
+		with.Set(&quot;cursor&quot;, got.Meta.Next)
+	}
+	return nil
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/slack.go">ui/internal/connect/slack.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/slack.go#L66-L89">ui/internal/connect/slack.go, lines 66 to 89</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-slack.html">ui/internal/connect/slack.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-slack-slackcall.html">← slackCall in…</a></span><span>1156</span><span><a rel="next" href="../source/ui-connect-slack-useslack.html">useSlack in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
