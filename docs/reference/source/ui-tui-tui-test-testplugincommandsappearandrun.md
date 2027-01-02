@@ -31,7 +31,7 @@ func TestPluginCommandsAppearAndRun(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 139 to 156](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L139-L156)
+[ui/internal/tui/tui_test.go, lines 141 to 158](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L141-L158)
 
 ## See also
 
