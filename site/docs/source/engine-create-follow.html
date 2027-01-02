@@ -22,13 +22,15 @@
 <main>
 <p class="crumbs">Source reference</p>
 <h1>follow in engine/src/create.rs</h1>
-<p>Runs a program, passing on each line it prints. Stops when asked to.</p><h2>Signature</h2><pre><code>fn follow(cmd: &amp;mut Command, limit: Duration, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>fn follow(cmd: &amp;mut Command, limit: Duration, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;()&gt; {
+<p>Runs a program, passing on each line it prints. Stops when asked to.</p><h2>Signature</h2><pre><code>fn follow(cmd: &amp;mut Command, kind: Kind, limit: Duration, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>fn follow(cmd: &amp;mut Command, kind: Kind, limit: Duration, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;()&gt; {
     let name = Path::new(cmd.get_program()).file_stem().unwrap_or_default().to_string_lossy().into_owned();
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    watchdog::hide_secrets(cmd);
     no_window(cmd);
     own_group(cmd);
     let mut child = cmd.spawn().with_context(|| format!(&quot;cannot start {name}&quot;))?;
     let _job = tie_to_us(&amp;child);
+    let guard = watchdog::guard(&amp;child, kind, true);
     let (tx, rx) = std::sync::mpsc::channel::&lt;String&gt;();
     let pipes: [Box&lt;dyn Read + Send&gt;; 2] = [Box::new(child.stdout.take().unwrap()), Box::new(child.stderr.take().unwrap())];
     for mut p in pipes {
@@ -52,17 +54,20 @@
             Err(std::sync::mpsc::RecvTimeoutError::Disconnected) =&gt; break,
             Err(_) =&gt; {}
         }
+        if let Some(why) = guard.stopped() { return Err(stop(why)); }
         if cancel.load(Ordering::Relaxed) { return Err(stop(&quot;stopped&quot;)); }
-        if start.elapsed() &gt; limit { return Err(stop(&amp;format!(&quot;{name} took longer than {} minutes&quot;, limit.as_secs() / 60))); }
+        if start.elapsed() &gt; limit + guard.rested() { return Err(stop(&amp;format!(&quot;{name} took longer than {} minutes&quot;, limit.as_secs() / 60))); }
     }
-    if !child.wait()?.success() {
+    let ended = child.wait()?;
+    if let Some(why) = guard.stopped() { bail!(&quot;{why}&quot;); }
+    if !ended.success() {
         let why = last.iter().rev().find(|l| l.to_lowercase().contains(&quot;error&quot;) || l.contains(&quot;failed&quot;)).or(last.back()).cloned().unwrap_or_default();
         bail!(&quot;{name} failed: {}&quot;, why.trim().chars().take(300).collect::&lt;String&gt;());
     }
     Ok(())
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L94-L132">engine/src/create.rs, lines 94 to 132</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs">engine/src/create.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L95-L138">engine/src/create.rs, lines 95 to 138</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-fit.html">← fit in engine/src/create.rs</a></span><span>545</span><span><a rel="next" href="../source/engine-create-draw.html">draw in engine/src/create.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-fit.html">← fit in engine/src/create.rs</a></span><span>723</span><span><a rel="next" href="../source/engine-create-draw.html">draw in engine/src/create.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
