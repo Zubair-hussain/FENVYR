@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skill in engine/src/serve.rs | Fenvyr</title>
+<meta name="description" content="skill in engine/src/serve.rs. Instructions from a skill, the request, and the first file of the project it names.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-skill.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="skill in engine/src/serve.rs | Fenvyr">
+<meta property="og:description" content="skill in engine/src/serve.rs. Instructions from a skill, the request, and the first file of the project it names.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-skill.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "skill in engine/src/serve.rs", "description": "skill in engine/src/serve.rs. Instructions from a skill, the request, and the first file of the project it names.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-skill.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "skill in engine/src/serve.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-serve-skill.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>skill in engine/src/serve.rs</h1>
+<p>Instructions from a skill, the request, and the first file of the project it names.</p><h2>Signature</h2><pre><code>fn skill(&amp;mut self, r: &amp;skill::Repo, s: &amp;skill::Skill, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt;</code></pre><h2>Source</h2><pre><code>    fn skill(&amp;mut self, r: &amp;skill::Repo, s: &amp;skill::Skill, p: &amp;Value, text: &amp;str, emit: Emit) -&gt; Result&lt;Value&gt; {
+        let body = skill::read(r, s, &amp;|m| emit(&quot;progress&quot;, json!(m)))?;
+        // Reading a large project takes a while, so only when the request may name a file of it.
+        if text.split_whitespace().any(|w| w.trim_end_matches([&#x27;.&#x27;, &#x27;,&#x27;, &#x27;?&#x27;, &#x27;!&#x27;, &#x27;:&#x27;]).contains([&#x27;.&#x27;, &#x27;/&#x27;, &#x27;\\&#x27;])) { self.refresh(emit)?; }
+        // The general model follows long instructions better than the one for code.
+        self.load_for(p, false, emit)?;
+        // The laptop this was written on read 27 tokens a second, so a whole long skill would take minutes here.
+        let far = self.model.as_ref().is_some_and(|m| m.name.starts_with(&quot;cloud/&quot;));
+        let (mut prompt, cut) = skill::prompt(&amp;body, text, if far { 30_000 } else { skill::ROOM });
+        if cut { emit(&quot;progress&quot;, json!(&quot;the skill is long: only its first part is read&quot;)); }
+        let mut sources = vec![];
+        if let Some((f, _)) = text.split_whitespace().find_map(|w| self.place(&amp;format!(&quot;{}:1&quot;, w.trim_matches(|c: char| &quot;\&quot;&#x27;`(),;&quot;.contains(c))))) {
+            let src = read_text(&amp;self.root.join(&amp;f))?;
+            let shown: String = src.chars().take(if far { 30_000 } else { skill::ROOM }).collect();
+            if shown.len() &lt; src.len() { emit(&quot;progress&quot;, json!(format!(&quot;{f} is long: only its first part is read&quot;))); }
+            prompt += &amp;format!(&quot;\n\n{f}:\n```\n{shown}\n```&quot;);
+            sources.push(f);
+        }
+        emit(&quot;progress&quot;, json!(&quot;reading the skill&quot;));
+        let m = self.model.as_ref().context(&quot;no model is loaded&quot;)?;
+        let (a, u) = m.chat_with(&amp;[(&quot;system&quot;, skill::SYSTEM.into()), (&quot;user&quot;, prompt)], 0.3, 1200, json!({ &quot;chat_template_kwargs&quot;: { &quot;enable_thinking&quot;: false } }), &amp;self.cancel, &amp;mut |t| emit(&quot;token&quot;, json!(t)))?;
+        if a.trim().is_empty() { bail!(&quot;the model gave no answer to this skill. Say more about what you want, or choose another model&quot;); }
+        let u = json!({ &quot;model&quot;: m.name, &quot;tokens&quot;: u.tokens, &quot;seconds&quot;: u.seconds });
+        sources.push(if cut { format!(&quot;the first part of {}&quot;, skill::page(r, s)) } else { skill::page(r, s) });
+        Ok(json!({ &quot;answer&quot;: a, &quot;sources&quot;: sources, &quot;usage&quot;: u, &quot;as&quot;: &quot;ask&quot; }))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L212-L237">engine/src/serve.rs, lines 212 to 237</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-plugin.html">← plugin in engine/src/serve.rs</a></span><span>901</span><span><a rel="next" href="../source/engine-serve-route.html">route in engine/src/serve.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
