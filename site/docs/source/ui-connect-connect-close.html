@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close in ui/internal/connect/connect.go | Fenvyr</title>
+<meta name="description" content="Close in ui/internal/connect/connect.go. Close ends the engine behind it.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-close.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Close in ui/internal/connect/connect.go | Fenvyr">
+<meta property="og:description" content="Close in ui/internal/connect/connect.go. Close ends the engine behind it.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-close.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Close in ui/internal/connect/connect.go", "description": "Close in ui/internal/connect/connect.go. Close ends the engine behind it.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-close.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Close in ui/internal/connect/connect.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-close.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>Close in ui/internal/connect/connect.go</h1>
+<p>Close ends the engine behind it.</p><h2>Signature</h2><pre><code>func (h *Hub) Close()</code></pre><h2>Source</h2><pre><code>func (h *Hub) Close() {
+	h.Cancel()
+	if c, ok := h.Engine.(interface{ Close() }); ok {
+		c.Close()
+	}
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go">ui/internal/browser/browser.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser_test.go">ui/internal/browser/browser_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/socket.go">ui/internal/browser/socket.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/tabs.go">ui/internal/browser/tabs.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go">ui/internal/connect/connect.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go">ui/internal/connect/connect_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go">ui/internal/connect/figma.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go">ui/internal/connect/models.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/places_test.go">ui/internal/connect/places_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/engine/engine.go">ui/internal/engine/engine.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/picture.go">ui/internal/tui/picture.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/record_test.go">ui/internal/tui/record_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go">ui/internal/tui/tui_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go">ui/internal/update/update.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update_test.go">ui/internal/update/update_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go">ui/internal/webapp/webapp_test.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go">ui/main.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go#L150-L155">ui/internal/connect/connect.go, lines 150 to 155</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect.html">ui/internal/connect/connect.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-wrap.html">← Wrap in…</a></span><span>1090</span><span><a rel="next" href="../source/ui-connect-connect-cancel.html">Cancel in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
