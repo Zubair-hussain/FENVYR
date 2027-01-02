@@ -68,11 +68,14 @@ impl Model {
         let mut m = Model { child, _job: job, port, key, name: file.name.clone(), agent };
         let start = Instant::now();
         loop {
-            if m.agent.get(&format!("http://127.0.0.1:{port}/health")).call().is_ok() { return Ok(m); }
+            if m.agent.get(&format!("http://127.0.0.1:{port}/health")).call().is_ok() { break; }
             if let Some(s) = m.child.try_wait()? { bail!("the model server stopped while loading ({s})"); }
             if start.elapsed() > Duration::from_secs(120) { bail!("the model took longer than 2 minutes to load"); }
             std::thread::sleep(Duration::from_millis(100));
         }
+        // A full graphics card loads a model and then fails at the first question, so one is asked here.
+        if gpu != "0" { m.chat_with(&[("user", "word ".repeat(150))], 0.0, 1, json!({}), &AtomicBool::new(false), &mut |_| {})?; }
+        Ok(m)
     }
 
     /// Sends a chat and calls `on` with each piece of text as it arrives.
@@ -95,11 +98,17 @@ impl Model {
             let line = line.context("the model stopped in the middle of an answer")?;
             let Some(data) = line.strip_prefix("data: ") else { continue };
             if data == "[DONE]" { break; }
-            let v: Value = serde_json::from_str(data).unwrap_or_default();
-            if let Some(t) = v["choices"][0]["delta"]["content"].as_str() { tokens += 1; out.push_str(t); on(t); }
+            if let Some(t) = piece(data)? { tokens += 1; out.push_str(&t); on(&t); }
         }
         Ok((out, Usage { tokens, seconds: start.elapsed().as_secs_f64() }))
     }
+}
+
+/// The next words of an answer. A server that fails in the middle says so here.
+fn piece(data: &str) -> Result<Option<String>> {
+    let v: Value = serde_json::from_str(data).unwrap_or_default();
+    if !v["error"].is_null() { bail!("the model could not answer ({}). Other programs may be using the graphics card: close some, or set FENVYR_GPU_LAYERS=0", v["error"]["message"].as_str().unwrap_or("unknown reason").trim_end_matches('.')); }
+    Ok(v["choices"][0]["delta"]["content"].as_str().map(String::from))
 }
 
 /// Laptops often list a slow built-in graphics chip first. On the machine this
@@ -132,7 +141,12 @@ pub fn code_block(reply: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{code_block, pick_device};
+    use super::{code_block, pick_device, piece};
+    #[test] fn a_failing_model_is_not_an_empty_answer() {
+        assert_eq!(piece(r#"{"choices":[{"delta":{"content":"Hi"}}]}"#).unwrap().as_deref(), Some("Hi"));
+        assert_eq!(piece(r#"{"choices":[{"delta":{"role":"assistant","content":null}}]}"#).unwrap(), None);
+        assert!(piece(r#"{"error":{"code":500,"message":"Compute error.","type":"server_error"}}"#).unwrap_err().to_string().contains("(Compute error)"));
+    }
     #[test] fn the_separate_graphics_card_wins() {
         let l = "Available devices:\n  Vulkan0: Intel(R) HD Graphics 630 (8117 MiB)\n  Vulkan1: NVIDIA GeForce GTX 1050 (4234 MiB)\n";
         assert_eq!(pick_device(l).as_deref(), Some("Vulkan1"));
