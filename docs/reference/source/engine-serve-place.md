@@ -24,8 +24,9 @@ fn place(&self, s: &str) -> Option<(String, u32)>
 
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
 - [ui/internal/tui/render.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/render.go)
+- [ui/internal/update/update.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go)
 
-[engine/src/serve.rs, lines 58 to 62](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L58-L62)
+[engine/src/serve.rs, lines 63 to 67](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L63-L67)
 
 ## See also
 
