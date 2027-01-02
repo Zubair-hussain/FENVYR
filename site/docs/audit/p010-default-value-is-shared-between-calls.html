@@ -24,7 +24,7 @@
 <h1>P010: Default value is shared between calls</h1>
 <p>Default value is shared between calls.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-665.html">CWE-665</a>.</p><h2>How to fix it</h2><p>Default to None and create the list inside.</p><h2>Code the rule reports</h2><pre><code>def f(a=[]):</code></pre><h2>Code it accepts</h2><pre><code>def f(a=None):</code></pre><p>Language: Python.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p009-archive-can-write-outside-the-folder.html">← P009: Archive can write outside…</a></span><span>170</span><span><a rel="next" href="../audit/v001-shell-command-from-a-variable.html">V001: Shell command from a… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p009-archive-can-write-outside-the-folder.html">← P009: Archive can write outside…</a></span><span>324</span><span><a rel="next" href="../audit/v001-shell-command-from-a-variable.html">V001: Shell command from a… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
