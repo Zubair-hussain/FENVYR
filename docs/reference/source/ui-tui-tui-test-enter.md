@@ -22,7 +22,7 @@ func enter(m *Model, text string) {
 
 - [ui/internal/tui/tui_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go)
 
-[ui/internal/tui/tui_test.go, lines 42 to 46](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L42-L46)
+[ui/internal/tui/tui_test.go, lines 44 to 48](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L44-L48)
 
 ## See also
 
