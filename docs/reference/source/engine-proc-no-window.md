@@ -2,6 +2,8 @@
 
 [Documentation](../README.md) · Source reference
 
+For heavy work. Your other programs get the processor first.
+
 ## Signature
 
 ```
@@ -13,7 +15,7 @@ pub fn no_window(cmd: &mut Command)
 ```
 pub fn no_window(cmd: &mut Command) {
     use std::os::windows::process::CommandExt;
-    cmd.creation_flags(0x0800_0000);
+    cmd.creation_flags(CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS);
 }
 ```
 
@@ -23,7 +25,7 @@ pub fn no_window(cmd: &mut Command) {
 - [engine/src/model.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs)
 - [engine/src/proc.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs)
 
-[engine/src/proc.rs, lines 71 to 74](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L71-L74)
+[engine/src/proc.rs, lines 85 to 88](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L85-L88)
 
 ## See also
 
