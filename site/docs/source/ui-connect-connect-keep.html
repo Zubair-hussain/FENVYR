@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keep in ui/internal/connect/connect.go | Fenvyr</title>
+<meta name="description" content="keep in ui/internal/connect/connect.go. keep downloads a picture or film into the gallery.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keep.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="keep in ui/internal/connect/connect.go | Fenvyr">
+<meta property="og:description" content="keep in ui/internal/connect/connect.go. keep downloads a picture or film into the gallery.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keep.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "keep in ui/internal/connect/connect.go", "description": "keep in ui/internal/connect/connect.go. keep downloads a picture or film into the gallery.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keep.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "keep in ui/internal/connect/connect.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-keep.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>keep in ui/internal/connect/connect.go</h1>
+<p>keep downloads a picture or film into the gallery.</p><h2>Signature</h2><pre><code>func keep(ctx context.Context, title, url, name string) (string, string, error)</code></pre><h2>Source</h2><pre><code>func keep(ctx context.Context, title, url, name string) (string, string, error) {
+	if !strings.HasPrefix(url, &quot;https://&quot;) &amp;&amp; !strings.HasPrefix(url, testing_) {
+		return &quot;&quot;, &quot;&quot;, fmt.Errorf(&quot;%s gave an address that is not safe to open&quot;, title)
+	}
+	res, err := fetch(ctx, title, http.MethodGet, url, nil, nil)
+	if err != nil {
+		return &quot;&quot;, &quot;&quot;, err
+	}
+	defer res.Body.Close()
+	const most = 500 &lt;&lt; 20
+	b, err := io.ReadAll(io.LimitReader(res.Body, most+1))
+	if err != nil || len(b) &gt; most {
+		return &quot;&quot;, &quot;&quot;, fmt.Errorf(&quot;the file from %s could not be downloaded&quot;, title)
+	}
+	ext := map[string]string{&quot;image/png&quot;: &quot;.png&quot;, &quot;image/jpeg&quot;: &quot;.jpg&quot;, &quot;video/mp4&quot;: &quot;.mp4&quot;}[http.DetectContentType(b)]
+	if ext == &quot;&quot; {
+		return &quot;&quot;, &quot;&quot;, fmt.Errorf(&quot;%s did not send a picture or a video&quot;, title)
+	}
+	file := name + &quot;-&quot; + time.Now().Format(&quot;20060102-150405&quot;) + ext
+	if err := os.MkdirAll(home.Gallery(), 0o755); err != nil {
+		return &quot;&quot;, &quot;&quot;, err
+	}
+	path := filepath.Join(home.Gallery(), file)
+	return file, path, os.WriteFile(path, b, 0o644)
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go#L472-L496">ui/internal/connect/connect.go, lines 472 to 496</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect.html">ui/internal/connect/connect.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-decode.html">← decode in…</a></span><span>1108</span><span><a rel="next" href="../source/ui-connect-connect-test-call.html">Call in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
