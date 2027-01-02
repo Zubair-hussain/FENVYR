@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What leaves your computer | Fenvyr</title>
+<meta name="description" content="What leaves your computer. The key is in ~/.fenvyr/cloud.json.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-what-leaves-your-computer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="What leaves your computer | Fenvyr">
+<meta property="og:description" content="What leaves your computer. The key is in ~/.fenvyr/cloud.json.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-what-leaves-your-computer.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "What leaves your computer", "description": "What leaves your computer. The key is in ~/.fenvyr/cloud.json.", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-what-leaves-your-computer.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "What leaves your computer", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/cloud-models-what-leaves-your-computer.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Cloud models</p>
+<h1>What leaves your computer</h1>
+<ul><li>Your question, and the parts of files that Fenvyr would show to a model on your computer. Nothing is sent in the background.</li><li>Passwords and keys found in that text are replaced by a name such as <code>FENVYR_HIDDEN_0_</code>, and put back into the answer on your computer. This finds the usual forms, not every one.</li><li>Every question is listed on the Watchdog page with its size, without its text.</li><li>The service passes questions on and does not store or log them. Cloudflare, which runs the models, <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/">says</a> that it does not keep them after answering and does not train models with them.</li><li>The service keeps the name the owner gave your key, when it ends, and how much was used. It keeps the key itself only as a hash.</li></ul>
+<p>The key is in <code>~/.fenvyr/cloud.json</code>.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/CLOUD.md">Source of this page: docs/CLOUD.md</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/cloud-models-use-them.html">← Use them</a></span><span>138</span><span><a rel="next" href="../guides/cloud-models-run-the-service.html">Run the service →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
