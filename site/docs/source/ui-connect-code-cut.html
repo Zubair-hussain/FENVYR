@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cut in ui/internal/connect/code.go | Fenvyr</title>
+<meta name="description" content="cut in ui/internal/connect/code.go. cut shortens a text without breaking a letter.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-cut.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="cut in ui/internal/connect/code.go | Fenvyr">
+<meta property="og:description" content="cut in ui/internal/connect/code.go. cut shortens a text without breaking a letter.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-cut.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "cut in ui/internal/connect/code.go", "description": "cut in ui/internal/connect/code.go. cut shortens a text without breaking a letter.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-cut.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "cut in ui/internal/connect/code.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-code-cut.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>cut in ui/internal/connect/code.go</h1>
+<p>cut shortens a text without breaking a letter.</p><h2>Signature</h2><pre><code>func cut(s string, most int) string</code></pre><h2>Source</h2><pre><code>func cut(s string, most int) string {
+	if s = strings.TrimSpace(s); len(s) &lt;= most {
+		return s
+	}
+	return strings.ToValidUTF8(s[:most], &quot;&quot;) + &quot;\n\n(cut here, it is longer)&quot;
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/code.go#L64-L69">ui/internal/connect/code.go, lines 64 to 69</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-code.html">ui/internal/connect/code.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-code-day.html">← day in ui/internal/connect/code.go</a></span><span>1072</span><span><a rel="next" href="../source/ui-connect-code-label.html">label in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
