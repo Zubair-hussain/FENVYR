@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piece in engine/src/model.rs | Fenvyr</title>
+<meta name="description" content="piece in engine/src/model.rs. The next words of an answer. A server that fails in the middle says so here.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-piece.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="piece in engine/src/model.rs | Fenvyr">
+<meta property="og:description" content="piece in engine/src/model.rs. The next words of an answer. A server that fails in the middle says so here.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-piece.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "piece in engine/src/model.rs", "description": "piece in engine/src/model.rs. The next words of an answer. A server that fails in the middle says so here.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-piece.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "piece in engine/src/model.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-piece.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>piece in engine/src/model.rs</h1>
+<p>The next words of an answer. A server that fails in the middle says so here.</p><h2>Signature</h2><pre><code>fn piece(data: &amp;str) -&gt; Result&lt;Option&lt;String&gt;&gt;</code></pre><h2>Source</h2><pre><code>fn piece(data: &amp;str) -&gt; Result&lt;Option&lt;String&gt;&gt; {
+    let v: Value = serde_json::from_str(data).unwrap_or_default();
+    if !v[&quot;error&quot;].is_null() { bail!(&quot;the model could not answer ({}). Other programs may be using the graphics card: close some, or set FENVYR_GPU_LAYERS=0&quot;, v[&quot;error&quot;][&quot;message&quot;].as_str().unwrap_or(&quot;unknown reason&quot;).trim_end_matches(&#x27;.&#x27;)); }
+    Ok(v[&quot;choices&quot;][0][&quot;delta&quot;][&quot;content&quot;].as_str().map(String::from))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L142-L146">engine/src/model.rs, lines 142 to 146</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-answer.html">← answer in engine/src/model.rs</a></span><span>862</span><span><a rel="next" href="../source/engine-model-device.html">device in engine/src/model.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
