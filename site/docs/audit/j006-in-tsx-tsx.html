@@ -24,7 +24,7 @@
 <h1>postMessage sent to any site in TSX</h1>
 <p>Rule J006 reads TSX files (.tsx).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-346.html">CWE-346</a>.</p><h2>How to fix it</h2><p>Name the exact target origin.</p><h2>Code the rule reports</h2><pre><code>w.postMessage(d, &#x27;*&#x27;)</code></pre><h2>Code it accepts</h2><pre><code>w.postMessage(d, &#x27;https://a.com&#x27;)</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/j006-postmessage-sent-to-any-site.html">Rule J006</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j005-in-tsx-tsx.html">← Math.random used for something…</a></span><span>261</span><span><a rel="next" href="../audit/j007-in-tsx-tsx.html">TLS certificate checks are… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j005-in-tsx-tsx.html">← Math.random used for something…</a></span><span>415</span><span><a rel="next" href="../audit/j007-in-tsx-tsx.html">TLS certificate checks are… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
