@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>engine/src/skill.rs: source of Fenvyr</title>
+<meta name="description" content="engine/src/skill.rs in Fenvyr. Skills: instructions that other people wrote for Claude Code and Codex, called with /name. The program contains a list of popular…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="engine/src/skill.rs: source of Fenvyr">
+<meta property="og:description" content="engine/src/skill.rs in Fenvyr. Skills: instructions that other people wrote for Claude Code and Codex, called with /name. The program contains a list of popular…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "engine/src/skill.rs: source of Fenvyr", "description": "engine/src/skill.rs in Fenvyr. Skills: instructions that other people wrote for Claude Code and Codex, called with /name. The program contains a list of popular…", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "engine/src/skill.rs: source of Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source files</p>
+<h1>engine/src/skill.rs: source of Fenvyr</h1>
+<p>Skills: instructions that other people wrote for Claude Code and Codex, called with /name.  The program contains a list of popular repositories and not their texts. The first call of a skill downloads its SKILL.md from GitHub, and later calls read the saved copy. The list names one exact commit of every repository, so a change made there later has no effect until the list itself is checked again (scripts/build_skills.py).  A skill is only ever text for the model. Its scripts, hooks and tools are not downloaded and never run.</p><h2>Functions</h2><ul><li><a href="../source/engine-skill-name.html"><code>name</code></a> </li><li><a href="../source/engine-skill-find.html"><code>find</code></a> `frontend-design`, or `anthropics:frontend-design` when several repositories have one.</li><li><a href="../source/engine-skill-saved.html"><code>saved</code></a> </li><li><a href="../source/engine-skill-shown.html"><code>shown</code></a> </li><li><a href="../source/engine-skill-list.html"><code>list</code></a> Without words: the repositories. With words: one repository, or the skills that fit.</li><li><a href="../source/engine-skill-is-repo.html"><code>is_repo</code></a> </li><li><a href="../source/engine-skill-page.html"><code>page</code></a> </li><li><a href="../source/engine-skill-read.html"><code>read</code></a> The instructions of a skill. Goes to GitHub the first time only.</li><li><a href="../source/engine-skill-body.html"><code>body</code></a> The text below the header between two lines of dashes.</li><li><a href="../source/engine-skill-prompt.html"><code>prompt</code></a> What the model is told: the skill, then the request. Says whether the skill was cut.</li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs">engine/src/skill.rs on GitHub</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve.html">← engine/src/serve.rs: source of…</a></span><span>1330</span><span><a rel="next" href="../source/engine-watchdog-circuits-battery.html">engine/src/watchdog/circuits/batt… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
