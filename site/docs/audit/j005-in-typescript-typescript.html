@@ -24,7 +24,7 @@
 <h1>Math.random used for something secret in TypeScript</h1>
 <p>Rule J005 reads TypeScript files (.ts, .mts, .cts).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-338.html">CWE-338</a>.</p><h2>How to fix it</h2><p>Use crypto.randomUUID or crypto.getRandomValues.</p><h2>Code the rule reports</h2><pre><code>const token = Math.random()</code></pre><h2>Code it accepts</h2><pre><code>const jitter = Math.random()</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/j005-math-random-used-for-something-secret.html">Rule J005</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j004-in-typescript-typescript.html">← Shell command from a variable in…</a></span><span>244</span><span><a rel="next" href="../audit/j006-in-typescript-typescript.html">postMessage sent to any site in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j004-in-typescript-typescript.html">← Shell command from a variable in…</a></span><span>398</span><span><a rel="next" href="../audit/j006-in-typescript-typescript.html">postMessage sent to any site in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
