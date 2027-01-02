@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>readFigma in ui/internal/connect/figma.go | Fenvyr</title>
+<meta name="description" content="readFigma in ui/internal/connect/figma.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-readfigma.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="readFigma in ui/internal/connect/figma.go | Fenvyr">
+<meta property="og:description" content="readFigma in ui/internal/connect/figma.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-readfigma.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "readFigma in ui/internal/connect/figma.go", "description": "readFigma in ui/internal/connect/figma.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-readfigma.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "readFigma in ui/internal/connect/figma.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-figma-readfigma.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>readFigma in ui/internal/connect/figma.go</h1>
+<h2>Signature</h2><pre><code>func readFigma(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func readFigma(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error) {
+	file, id, err := figmaPlace(text)
+	if err != nil {
+		return result{}, err
+	}
+	head := map[string]string{&quot;X-Figma-Token&quot;: keys(figma)[&quot;key&quot;]}
+	emit(&quot;progress&quot;, &quot;reading the design&quot;)
+	if id == &quot;&quot; {
+		var f struct {
+			Name     string
+			Document figmaNode
+		}
+		if err := getJSON(ctx, &quot;Figma&quot;, figmaAPI+&quot;/files/&quot;+file+&quot;?depth=2&quot;, head, &amp;f); err != nil {
+			return result{}, err
+		}
+		var b strings.Builder
+		fmt.Fprintf(&amp;b, &quot;### %s\n\n%d pages.\n&quot;, f.Name, len(f.Document.Children))
+		for _, p := range f.Document.Children {
+			fmt.Fprintf(&amp;b, &quot;\n**%s**\n\n&quot;, p.Name)
+			for i, c := range p.Children {
+				if i == 40 {
+					fmt.Fprintf(&amp;b, &quot;- and %d more\n&quot;, len(p.Children)-i)
+					break
+				}
+				fmt.Fprintf(&amp;b, &quot;- %s%s\n&quot;, c.Name, c.size())
+			}
+		}
+		b.WriteString(&quot;\nSelect a frame in Figma, copy its link, and give me that to see its layers, colours and texts.&quot;)
+		return result{Answer: b.String()}, nil
+	}
+	var f struct {
+		Name  string
+		Nodes map[string]*struct{ Document figmaNode }
+	}
+	if err := getJSON(ctx, &quot;Figma&quot;, figmaAPI+&quot;/files/&quot;+file+&quot;/nodes?ids=&quot;+url.QueryEscape(id), head, &amp;f); err != nil {
+		return result{}, err
+	}
+	n := f.Nodes[id]
+	if n == nil {
+		return result{}, errors.New(&quot;this frame is not in the file any more&quot;)
+	}
+	r := result{Answer: n.Document.describe(f.Name)}
+	emit(&quot;progress&quot;, &quot;saving a picture of it&quot;)
+	var pictures struct{ Images map[string]string }
+	err = getJSON(ctx, &quot;Figma&quot;, figmaAPI+&quot;/images/&quot;+file+&quot;?format=png&amp;scale=2&amp;ids=&quot;+url.QueryEscape(id), head, &amp;pictures)
+	if err == nil &amp;&amp; pictures.Images[id] != &quot;&quot; {
+		r.Name, r.File, err = keep(ctx, &quot;Figma&quot;, pictures.Images[id], &quot;figma&quot;)
+	}
+	if err != nil {
+		r.Answer += &quot;\n\nThe picture could not be saved: &quot; + err.Error()
+	} else if r.File != &quot;&quot; {
+		r.Answer += &quot;\n\nSaved as `&quot; + r.File + &quot;`&quot;
+	}
+	return r, nil
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go#L71-L125">ui/internal/connect/figma.go, lines 71 to 125</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-figma.html">ui/internal/connect/figma.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-figma-figmaplace.html">← figmaPlace in…</a></span><span>1132</span><span><a rel="next" href="../source/ui-connect-figma-size.html">size in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
