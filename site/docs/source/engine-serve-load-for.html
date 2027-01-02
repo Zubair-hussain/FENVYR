@@ -25,16 +25,20 @@
 <h2>Signature</h2><pre><code>fn load_for(&amp;mut self, p: &amp;Value, code: bool, emit: Emit) -&gt; Result&lt;()&gt;</code></pre><h2>Source</h2><pre><code>    fn load_for(&amp;mut self, p: &amp;Value, code: bool, emit: Emit) -&gt; Result&lt;()&gt; {
         let all = installed();
         let want = p[&quot;model&quot;].as_str().unwrap_or(&quot;&quot;);
+        // Without a choice the cloud only answers when nothing is installed here.
+        let far = if want.starts_with(&quot;cloud/&quot;) { Some(want) } else { (want.is_empty() &amp;&amp; all.is_empty() &amp;&amp; cloud::account().is_some()).then_some(cloud::USUAL) };
+        if let Some(name) = far { self.model = None; self.model = Some(Model::cloud(name)?); return Ok(()); }
         let usual = best(code);
         let file = if want.is_empty() { usual.as_ref() } else { all.iter().find(|m| m.name == want).or_else(|| all.iter().find(|m| m.name.contains(want))) };
-        let file = file.with_context(|| if all.is_empty() { &quot;no model is installed. Put a .gguf file in ~/.fenvyr/models&quot;.to_string() } else { format!(&quot;no installed model matches {want}&quot;) })?;
-        if self.model.as_ref().is_some_and(|m| m.name == file.name) { return Ok(()); }
+        let file = file.with_context(|| if all.is_empty() { &quot;no model is installed. Put a .gguf file in ~/.fenvyr/models, or connect the cloud models&quot;.to_string() } else { format!(&quot;no installed model matches {want}&quot;) })?;
+        if self.model.as_ref().is_some_and(|m| m.name == file.name &amp;&amp; m.usable()) { return Ok(()); }
         self.model = None;
+        watchdog::before(Kind::Model, &amp;self.cancel, &amp;|s| emit(&quot;progress&quot;, json!(s)))?;
         self.model = Some(Model::start(file, &amp;|s| emit(&quot;progress&quot;, json!(s)))?);
         Ok(())
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L45-L55">engine/src/serve.rs, lines 45 to 55</a></p>
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L46-L60">engine/src/serve.rs, lines 46 to 60</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-load-model.html">← load_model in engine/src/serve.rs</a></span><span>710</span><span><a rel="next" href="../source/engine-serve-place.html">place in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-load-model.html">← load_model in engine/src/serve.rs</a></span><span>897</span><span><a rel="next" href="../source/engine-serve-place.html">place in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
