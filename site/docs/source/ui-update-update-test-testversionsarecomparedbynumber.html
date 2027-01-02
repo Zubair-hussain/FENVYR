@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestVersionsAreComparedByNumber in… | Fenvyr</title>
+<meta name="description" content="TestVersionsAreComparedByNumber in ui/internal/update/update_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testversionsarecomparedbynumber.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestVersionsAreComparedByNumber in… | Fenvyr">
+<meta property="og:description" content="TestVersionsAreComparedByNumber in ui/internal/update/update_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testversionsarecomparedbynumber.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestVersionsAreComparedByNumber in…", "description": "TestVersionsAreComparedByNumber in ui/internal/update/update_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testversionsarecomparedbynumber.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestVersionsAreComparedByNumber in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-test-testversionsarecomparedbynumber.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestVersionsAreComparedByNumber in…</h1>
+<h2>Signature</h2><pre><code>func TestVersionsAreComparedByNumber(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestVersionsAreComparedByNumber(t *testing.T) {
+	for _, c := range []struct {
+		a, b string
+		want bool
+	}{{&quot;0.1.10&quot;, &quot;0.1.9&quot;, true}, {&quot;0.1.9&quot;, &quot;0.1.10&quot;, false}, {&quot;1.0.0&quot;, &quot;0.9.9&quot;, true}, {&quot;0.1.2&quot;, &quot;0.1.2&quot;, false}, {&quot;&quot;, &quot;0.1.2&quot;, false}, {&quot;0.1&quot;, &quot;0.0.1&quot;, false}, {&quot;x.y.z&quot;, &quot;0.0.1&quot;, false}} {
+		if Newer(c.a, c.b) != c.want {
+			t.Errorf(&quot;%+v&quot;, c)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update_test.go#L22-L31">ui/internal/update/update_test.go, lines 22 to 31</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-update-update-test.html">ui/internal/update/update_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-update-update-start.html">← Start in…</a></span><span>1255</span><span><a rel="next" href="../source/ui-update-update-test-exe.html">exe in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
