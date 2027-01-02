@@ -24,7 +24,7 @@
 <h1>P002: Shell command</h1>
 <p>Shell command.</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-78.html">CWE-78</a>.</p><h2>How to fix it</h2><p>Pass a list of arguments and leave shell=True out.</p><h2>Code the rule reports</h2><pre><code>subprocess.run(c, shell=True)</code></pre><h2>Code it accepts</h2><pre><code>subprocess.run([c])</code></pre><p>Language: Python.</p><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p001-runs-text-as-code.html">← P001: Runs text as code</a></span><span>162</span><span><a rel="next" href="../audit/p003-loading-this-data-can-run-code.html">P003: Loading this data can run… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/p001-runs-text-as-code.html">← P001: Runs text as code</a></span><span>316</span><span><a rel="next" href="../audit/p003-loading-this-data-can-run-code.html">P003: Loading this data can run… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
