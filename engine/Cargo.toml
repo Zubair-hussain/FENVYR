@@ -3,7 +3,7 @@ name = "fenvyr-engine"
 version = "0.1.2"
 edition = "2021"
 license = "MIT"
-description = "Local-first code engine: index, search, find errors, fix and audit. No cloud calls."
+description = "Local-first code engine: index, search, find errors, fix and audit."
 
 [[bin]]
 name = "fenvyr-engine"
@@ -20,7 +20,10 @@ postcard = { version = "1", features = ["use-std"] }
 ureq = { version = "2", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_Security", "Win32_System_Threading"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_Security", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_System_Power", "Win32_Storage_FileSystem", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [dev-dependencies]
 tempfile = { version = "3", default-features = false }
