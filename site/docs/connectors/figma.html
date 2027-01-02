@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figma connector | Fenvyr</title>
+<meta name="description" content="Use Figma in Fenvyr with /figma. Reads a design: layers, colours, fonts and texts, and saves a picture of a frame.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/connectors/figma.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Figma connector | Fenvyr">
+<meta property="og:description" content="Use Figma in Fenvyr with /figma. Reads a design: layers, colours, fonts and texts, and saves a picture of a frame.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/connectors/figma.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Figma connector", "description": "Use Figma in Fenvyr with /figma. Reads a design: layers, colours, fonts and texts, and saves a picture of a frame.", "url": "https://zubair-hussain.github.io/FENVYR/docs/connectors/figma.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Figma connector", "item": "https://zubair-hussain.github.io/FENVYR/docs/connectors/figma.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Connectors</p>
+<h1>Figma connector</h1>
+<p>Reads a design: layers, colours, fonts and texts, and saves a picture of a frame.</p><h2>Connect it once</h2><p>In Figma, open Settings, then Security, and generate a personal access token that may read file content.</p><p><a href="https://www.figma.com/settings">https://www.figma.com/settings</a></p><p>In the app window, open Plugins and choose Figma. In a terminal:</p><pre><code>fenvyr connect figma</code></pre><p>You are asked for: Personal access token.</p><h2>Use it</h2><pre><code>/figma link to a file or frame</code></pre><p>From a terminal or a script:</p><pre><code>fenvyr figma link to a file or frame</code></pre><p>Write your own words, file or link after the command. Parts in [brackets] can be left out.</p><h2>What is sent to Figma</h2><p>Only what you type after the command, to find what you ask for. Fenvyr reads from Figma and changes nothing there. Nothing is sent before you connect it and type its command.</p><h2>Where the key is kept</h2><p>In <code>~/.fenvyr/connect.json</code> on your computer. The file is not encrypted. If you set the variable <code>FIGMA_TOKEN</code>, its key is used while none is connected here.</p><h2>Disconnect it</h2><p>This removes the key from your computer.</p><pre><code>fenvyr disconnect figma</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/figma.go">Source: ui/internal/connect/figma.go</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../connectors/openai.html">← OpenAI connector</a></span><span>237</span><span><a rel="next" href="../connectors/canva.html">Canva connector →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
