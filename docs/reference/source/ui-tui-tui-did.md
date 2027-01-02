@@ -28,7 +28,7 @@ func (m *Model) did(ok bool, name, args, text string) {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 189 to 203](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L189-L203)
+[ui/internal/tui/tui.go, lines 244 to 258](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L244-L258)
 
 ## See also
 
