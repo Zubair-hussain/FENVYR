@@ -22,7 +22,7 @@ pub fn call(&mut self, method: &str, p: &Value, emit: Emit) -> Result<Value>
         if matches!(method, "index" | "search" | "find" | "symbol" | "errors" | "fix" | "explain" | "ask") { self.refresh(emit)?; }
         let trusted = diag::is_trusted(&self.root);
         Ok::<Value, anyhow::Error>(match method {
-            "status" => json!({ "root": self.root, "trusted": trusted, "models": installed(), "model": self.model.as_ref().map(|m| &m.name), "index": self.stats, "version": env!("CARGO_PKG_VERSION") }),
+            "status" => json!({ "root": self.root, "trusted": trusted, "models": installed(), "cloud": cloud::models(), "model": self.model.as_ref().map(|m| &m.name), "index": self.stats, "version": env!("CARGO_PKG_VERSION") }),
             "index" => { let mut v = json!(self.stats); v["seconds"] = json!(start.elapsed().as_secs_f64()); v }
             "search" => { need("say what to search for")?; json!({ "hits": self.ix.as_ref().unwrap().search(&self.root, &text, limit) }) }
             "find" => { need("say what text to find")?; json!({ "hits": self.ix.as_ref().unwrap().find(&self.root, &text, p["regex"] == true, limit)? }) }
@@ -52,6 +52,7 @@ pub fn call(&mut self, method: &str, p: &Value, emit: Emit) -> Result<Value>
             "edit" => { need("say what to change")?; let (from, wish) = self.picture_in(&text)?; self.image(p, &wish, &[from], emit)? }
             "video" => { need("say what the video is about")?; self.video(p, &text, emit)? }
             "plugins" => json!({ "plugins": plugin::all() }),
+            "skills" => skill::list(&text, p["all"] == true),
             "plugin" => {
                 let (what, name) = text.split_once(' ').unwrap_or((&text, ""));
                 let name = name.trim();
@@ -68,13 +69,12 @@ pub fn call(&mut self, method: &str, p: &Value, emit: Emit) -> Result<Value>
                 None => { need("say what to look up")?; json!({ "docs": docs::lookup(&text, None) }) }
             },
             "trust" | "untrust" => { diag::set_trusted(&self.root, method == "trust")?; json!({ "trusted": method == "trust", "root": self.root }) }
-            "models" => json!({ "models": installed() }),
-            // Everything else is a plugin's command. Web and terminal use "plugin_run".
-            m => {
-// … 5 more lines
+            "models" => json!({ "models": installed(), "cloud": cloud::models() }),
+            "cloud" => cloud::command(&text)?,
+// … 14 more lines
 ```
 
-[engine/src/serve.rs, lines 64 to 128](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L64-L128)
+[engine/src/serve.rs, lines 69 to 142](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L69-L142)
 
 ## See also
 
