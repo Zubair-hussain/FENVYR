@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestBrowserNeedsTheKeyAndOpensOnlyWebPages in… | Fenvyr</title>
+<meta name="description" content="TestBrowserNeedsTheKeyAndOpensOnlyWebPages in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testbrowserneedsthekeyandopensonlywebpages.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestBrowserNeedsTheKeyAndOpensOnlyWebPages in… | Fenvyr">
+<meta property="og:description" content="TestBrowserNeedsTheKeyAndOpensOnlyWebPages in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testbrowserneedsthekeyandopensonlywebpages.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestBrowserNeedsTheKeyAndOpensOnlyWebPages in…", "description": "TestBrowserNeedsTheKeyAndOpensOnlyWebPages in ui/internal/webapp/webapp_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testbrowserneedsthekeyandopensonlywebpages.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestBrowserNeedsTheKeyAndOpensOnlyWebPages in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-webapp-webapp-test-testbrowserneedsthekeyandopensonlywebpages.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestBrowserNeedsTheKeyAndOpensOnlyWebPages in…</h1>
+<h2>Signature</h2><pre><code>func TestBrowserNeedsTheKeyAndOpensOnlyWebPages(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestBrowserNeedsTheKeyAndOpensOnlyWebPages(t *testing.T) {
+	for key, want := range map[string]int{&quot;wrong&quot;: 403, &quot;secret&quot;: 400} {
+		r := httptest.NewRequest(&quot;POST&quot;, &quot;/api/browser&quot;, strings.NewReader(`{&quot;do&quot;:&quot;open&quot;,&quot;url&quot;:&quot;file:///etc/passwd&quot;}`))
+		r.Host = &quot;127.0.0.1:9&quot;
+		sign(r, key, `{&quot;do&quot;:&quot;open&quot;,&quot;url&quot;:&quot;file:///etc/passwd&quot;}`, 0)
+		w := httptest.NewRecorder()
+		Handler(app(&amp;fake{}), &quot;127.0.0.1:9&quot;, &quot;secret&quot;).ServeHTTP(w, r)
+		if w.Code != want {
+			t.Errorf(&quot;%s: got %d %q&quot;, key, w.Code, w.Body)
+		}
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L225-L236">ui/internal/webapp/webapp_test.go, lines 225 to 236</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-webapp-webapp-test.html">ui/internal/webapp/webapp_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-webapp-test-testonlypicturescanbeadded.html">← TestOnlyPicturesCanBeAdded in…</a></span><span>1309</span><span><a rel="next" href="../source/ui-webapp-webapp-test-testanupdateneedsthekeyandanewerversion.html">TestAnUpdateNeedsTheKeyAndANewerV… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
