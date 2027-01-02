@@ -33,7 +33,15 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
     let cmd = words.remove(0);
     let mut text = words.join(" ");
     if text == "-" { text.clear(); std::io::stdin().read_to_string(&mut text)?; }
+    // Typed in, the key does not end up in the history of the terminal.
+    if cmd == "cloud" && text.starts_with("connect ") && text.split_whitespace().count() == 2 {
+        note!("Key:");
+        let mut key = String::new();
+        std::io::stdin().read_line(&mut key)?;
+        text = format!("{text} {}", key.trim());
+    }
     p.insert("text".into(), text.into());
+    watchdog::start();
     let mut engine = serve::Engine::new(&root, Arc::new(AtomicBool::new(false)))?;
     if cmd == "serve" { return serve::serve(engine).map(|_| 0); }
 
@@ -57,7 +65,7 @@ fn run(args: Vec<String>) -> anyhow::Result<i32> {
 }
 ```
 
-[engine/src/main.rs, lines 60 to 103](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L60-L103)
+[engine/src/main.rs, lines 70 to 121](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/main.rs#L70-L121)
 
 ## See also
 
