@@ -24,7 +24,7 @@
 <h1>Rust error: E0382</h1>
 <p><strong>A value was used after it was moved.</strong></p><h2>The message contains</h2><pre><code>E0382</code></pre><h2>How to fix it</h2><p>Assigning or passing a non-Copy value (String, Vec, Box) gives it away. Pass a reference (<code>&amp;x</code>), call <code>.clone()</code> if you truly need two copies, or restructure so the last use does the move.</p><h2>The same advice applies to</h2><ul><li><code>use of moved value</code></li><li><code>borrow of moved value</code></li></ul><h2>Ask Fenvyr about your own error</h2><pre><code>fenvyr explain &quot;paste the error here&quot;</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../errors/index.html">← Error guide: Fenvyr documentation</a></span><span>393</span><span><a rel="next" href="../errors/rust-use-of-moved-value.html">Rust error: use of moved value →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../errors/index.html">← Error guide: Fenvyr documentation</a></span><span>547</span><span><a rel="next" href="../errors/rust-use-of-moved-value.html">Rust error: use of moved value →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
