@@ -14,7 +14,7 @@ func fail(w http.ResponseWriter, err error)
 func fail(w http.ResponseWriter, err error) { http.Error(w, err.Error(), http.StatusBadRequest) }
 ```
 
-[ui/internal/webapp/webapp.go, lines 99 to 99](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L99-L99)
+[ui/internal/webapp/webapp.go, lines 112 to 112](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L112-L112)
 
 ## See also
 
