@@ -26,9 +26,9 @@
 	all := slices.DeleteFunc(projects(), func(p string) bool { return strings.EqualFold(p, root) })
 	all = append([]string../, all...)
 	_ = write(filepath.Join(dataDir(), &quot;projects.json&quot;), all[:min(len(all), 12)])
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L92-L96">ui/internal/webapp/store.go, lines 92 to 96</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/models.go">ui/internal/connect/models.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go">ui/internal/webapp/webapp.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/store.go#L68-L72">ui/internal/webapp/store.go, lines 68 to 72</a></p>
 <h2>See also</h2><ul><li><a href="../source/ui-webapp-store.html">ui/internal/webapp/store.go</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-store-projects.html">← projects in…</a></span><span>799</span><span><a rel="next" href="../source/ui-webapp-store-creations.html">creations in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-webapp-store-projects.html">← projects in…</a></span><span>1280</span><span><a rel="next" href="../source/ui-webapp-store-creations.html">creations in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
