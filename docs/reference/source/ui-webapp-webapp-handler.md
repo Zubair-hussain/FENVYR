@@ -15,6 +15,9 @@ func Handler(a *App, host, key string) http.Handler
 ```
 func Handler(a *App, host, key string) http.Handler {
 	mux, guard := http.NewServeMux(), newGuard(key)
+	if a.resumed {
+		guard.from = time.Now().Truncate(time.Millisecond) // the page counts in milliseconds
+	}
 	for path, kind := range map[string]string{"index.html": "text/html", "app.css": "text/css", "app.js": "text/javascript"} {
 		body, _ := files.ReadFile(path)
 		at := "GET /" + path
@@ -70,10 +73,7 @@ func Handler(a *App, host, key string) http.Handler {
 		path, err := chatPath(r.PathValue("id"))
 		if err == nil {
 			err = json.NewDecoder(http.MaxBytesReader(w, r.Body, 16<<20)).Decode(&c)
-		}
-		if err == nil {
-			c.ID, c.Updated = r.PathValue("id"), time.Now()
-// … 115 more lines
+// … 148 more lines
 ```
 
 ## Called from
@@ -81,7 +81,7 @@ func Handler(a *App, host, key string) http.Handler {
 - [ui/internal/webapp/webapp.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go)
 - [ui/internal/webapp/webapp_test.go](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go)
 
-[ui/internal/webapp/webapp.go, lines 109 to 283](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L109-L283)
+[ui/internal/webapp/webapp.go, lines 122 to 329](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp.go#L122-L329)
 
 ## See also
 
