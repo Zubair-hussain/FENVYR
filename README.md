@@ -12,7 +12,9 @@
 - `/sightaud` checks a project with 56 security rules and needs no model.
 - A ranked search through 11.26 million lines takes about 1.4 seconds on a laptop from 2017.
 - It draws pictures and turns them into short videos.
-- It is MIT licensed, with no account, key or cloud service.
+- It calls 1,721 [skills from 100 popular repositories](docs/SKILLS.md) made for Claude Code and Codex: type `/` and the name.
+- A watchdog keeps the processor, graphics card, heat and battery within limits, and ends a model that contacts another computer.
+- It is MIT licensed, and needs no account or key. Stronger [cloud models](docs/CLOUD.md) are a paid extra, and nothing is sent to them before you connect a key.
 
 ## How to install
 
@@ -87,7 +89,11 @@ Run the same line again to update. To remove Fenvyr, delete the folder `.fenvyr`
 | `/search where is the token checked` | find code by what it is about |
 | `/find text` and `/symbol name` | find exact text, or a definition |
 | `/docs python for loop` | read the [official manuals](docs/languages) offline |
+| `/frontend-design a page for a bakery` | call a [skill made for Claude Code and Codex](docs/SKILLS.md) |
+| `/skills` | find one |
 | `/plugins` | see your plugins |
+| `/cloud` | connect the [cloud models](docs/CLOUD.md), or see how much of your plan is used |
+| `/watchdog` | see how busy and hot the computer is, and change the limits |
 
 `fenvyr app` opens the same thing in a window. Every command also works in scripts: `fenvyr sightaud --fail-on high`.
 
@@ -147,6 +153,7 @@ The engine is written in Rust, and the terminal app and the window in Go. The de
 engine/      Rust: index, errors, fixes, plugins, documentation, pictures, videos
 ui/          Go: terminal app and app window
 plugins/     sightaud and review. Yours go in ~/.fenvyr/plugins
+skills/      the list of popular skills that can be called by name
 knowledge/   the offline error guide
 bench/       the benchmark, with every task and result
 examples/    small projects with mistakes, to try it on
@@ -159,7 +166,7 @@ release/     the Hugging Face dataset and the Kaggle training notebook
 
 **Does my code leave my computer?** Fenvyr sends it nowhere. Tools it starts for you, such as cargo, can still download your project's own dependencies.
 
-**Does it work without the internet?** Yes, after the installation.
+**Does it work without the internet?** Yes, after the installation. Only the paid cloud models need it. Only the first call of a [skill](docs/SKILLS.md) downloads its text from GitHub.
 
 **What computer do I need?** 8 GB of memory and 2 GB of disk space. Pictures, videos and chat need 16 GB of memory and 5.3 GB more disk space. A graphics card is optional.
 
