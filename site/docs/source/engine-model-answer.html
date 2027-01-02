@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>answer in engine/src/model.rs | Fenvyr</title>
+<meta name="description" content="answer in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-answer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="answer in engine/src/model.rs | Fenvyr">
+<meta property="og:description" content="answer in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-answer.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "answer in engine/src/model.rs", "description": "answer in engine/src/model.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-answer.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "answer in engine/src/model.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-model-answer.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>answer in engine/src/model.rs</h1>
+<h2>Signature</h2><pre><code>fn answer(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, extra: Value, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt;</code></pre><h2>Source</h2><pre><code>    fn answer(&amp;self, messages: &amp;[(&amp;str, String)], temperature: f32, max_tokens: usize, extra: Value, cancel: &amp;AtomicBool, on: &amp;mut dyn FnMut(&amp;str)) -&gt; Result&lt;(String, Usage)&gt; {
+        let mut body = json!({ &quot;messages&quot;: messages.iter().map(|(r, c)| json!({ &quot;role&quot;: r, &quot;content&quot;: c })).collect::&lt;Vec&lt;_&gt;&gt;(),
+            &quot;temperature&quot;: temperature, &quot;max_tokens&quot;: max_tokens, &quot;seed&quot;: 7, &quot;stream&quot;: true, &quot;cache_prompt&quot;: true });
+        for (k, v) in extra.as_object().into_iter().flatten() { body[k] = v.clone(); }
+        let start = Instant::now();
+        let res = self.agent.post(&amp;format!(&quot;http://127.0.0.1:{}/v1/chat/completions&quot;, self.port))
+            .set(&quot;Authorization&quot;, &amp;format!(&quot;Bearer {}&quot;, self.key)).set(&quot;Content-Type&quot;, &quot;application/json&quot;).send_string(&amp;body.to_string())
+            .map_err(|e| match e { ureq::Error::Status(c, r) =&gt; anyhow!(&quot;the model refused the request ({c}): {}&quot;, r.into_string().unwrap_or_default()), e =&gt; anyhow!(&quot;the model server is not answering: {e}&quot;) })?;
+        let (mut out, mut tokens) = (String::new(), 0);
+        for line in BufReader::new(res.into_reader()).lines() {
+            if cancel.load(Ordering::Relaxed) { bail!(&quot;stopped&quot;); }
+            let line = line.context(&quot;the model stopped in the middle of an answer&quot;)?;
+            let Some(data) = line.strip_prefix(&quot;data: &quot;) else { continue };
+            if data == &quot;[DONE]&quot; { break; }
+            if let Some(t) = piece(data)? { tokens += 1; out.push_str(&amp;t); on(&amp;t); }
+        }
+        Ok((out, Usage { tokens, seconds: start.elapsed().as_secs_f64() }))
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L121-L138">engine/src/model.rs, lines 121 to 138</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-launch.html">← launch in engine/src/model.rs</a></span><span>861</span><span><a rel="next" href="../source/engine-model-piece.html">piece in engine/src/model.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
