@@ -24,7 +24,7 @@
 <h1>Copy with no size limit in C++</h1>
 <p>Rule C002 reads C++ files (.cc, .cpp, .cxx, .c++, .hpp, .hh, .hxx, .ipp).</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-120.html">CWE-120</a>.</p><h2>How to fix it</h2><p>Use snprintf or strlcpy with the size of the destination.</p><h2>Code the rule reports</h2><pre><code>strcpy(a, b);</code></pre><h2>Code it accepts</h2><pre><code>snprintf(a, sizeof a, &quot;%s&quot;, b);</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on high</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/c002-copy-with-no-size-limit.html">Rule C002</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c001-in-c-cpp.html">← gets() cannot limit how much it…</a></span><span>199</span><span><a rel="next" href="../audit/c003-in-c-cpp.html">Format string comes from a… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c001-in-c-cpp.html">← gets() cannot limit how much it…</a></span><span>353</span><span><a rel="next" href="../audit/c003-in-c-cpp.html">Format string comes from a… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
