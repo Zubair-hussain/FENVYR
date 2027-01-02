@@ -16,6 +16,7 @@
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 3.5 3 3-2.5 5 4"/></symbol>
 <symbol id="i-film" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m10.3 9.3 4.7 2.7-4.7 2.700Z" fill="currentColor"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-5 5-5 12 0 17M12 3.5c5 5 5 12 0 17"/></symbol>
 <symbol id="i-plug" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/><path d="M16.750 4v6.500M13.5 7.250H20"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.500a2.5 2.5 0 0 1 2.5-2.500h3l2.2 2.500H18a2.5 2.5 0 0 1 2.5 2.500v6.500A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.500Z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -44,11 +45,12 @@
   <h2>Projects<button class="icon" id="openp" title="Open a folder" aria-label="Open a folder"><svg><use href="#i-plus"/></svg></button></h2><div id="projects"></div>
   <h2>Recents</h2><div id="chats"></div>
  </div>
+ <div id="update" role="status" hidden></div>
  <footer><span class="dot"></span><span id="local">Runs on this computer</span></footer>
 </aside>
 
 <section id="main">
- <header><button class="icon" id="show" aria-label="Show the sidebar" title="Show the sidebar (Ctrl+B)"><svg><use href="#i-side"/></svg></button><span id="title"></span><span class="grow"></span><button class="icon" id="toggle" aria-label="Show the side panel" title="Side panel" hidden><svg><use href="#i-panel"/></svg></button></header>
+ <header><button class="icon" id="show" aria-label="Show the sidebar" title="Show the sidebar (Ctrl+B)"><svg><use href="#i-side"/></svg></button><span id="title"></span><span class="grow"></span><button class="btn" id="newer" hidden>Update</button><button class="icon" id="toggle" aria-label="Show the side panel" title="Side panel" hidden><svg><use href="#i-panel"/></svg></button></header>
  <main id="log" tabindex="-1"></main>
  <div id="dock">
   <div id="home"><svg class="big"><use href="#i-mark"/></svg><h1>What do you want to make?</h1><button id="where"><svg><use href="#i-folder"/></svg><span></span><svg><use href="#i-down"/></svg></button></div>
@@ -58,7 +60,7 @@
    <div class="tools"><button type="button" class="icon" id="plus" aria-label="Add a picture or choose an action"><svg><use href="#i-plus"/></svg></button><button type="button" class="chip" id="access"><svg><use href="#i-shield"/></svg><span></span></button><span class="grow"></span><button type="button" class="chip" id="model"><span>Auto</span><svg><use href="#i-down"/></svg></button><button id="go" class="round" aria-label="Send" disabled><svg><use href="#i-up"/></svg></button><button type="button" id="stop" class="round" aria-label="Stop" hidden><svg><use href="#i-stop"/></svg></button></div>
   </form></div>
   <div id="ideas"></div>
-  <p id="note">Small models can be wrong. Nothing you type leaves this computer.</p>
+  <p id="note">Small models can be wrong. Only services you connect and the check for updates go online.</p>
  </div>
 </section>
 
