@@ -23,7 +23,7 @@ func main() {
 }
 ```
 
-[ui/main.go, lines 37 to 46](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L37-L46)
+[ui/main.go, lines 43 to 52](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/main.go#L43-L52)
 
 ## See also
 
