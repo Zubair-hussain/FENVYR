@@ -1,0 +1,9 @@
+# ykdojo/claude-code-tips
+
+[Documentation](../README.md) · Skills
+
+45+ tips for getting the most out of Claude Code, from basics to advanced - includes a custom status line script and Claude Code running itself in a…. [The version Fenvyr uses](https://github.com/ykdojo/claude-code-tips/tree/577ac89252195d61283b334c4b9d292b52c82203).
+
+<table><tr><th>Call</th><th>What it does</th></tr><tr><td><code>/gha</code></td><td>Analyze GitHub Actions failures and identify root causes</td></tr><tr><td><code>/half-clone</code></td><td>Clone the later half of the current conversation, discarding earlier context to reduce token usage while…</td></tr><tr><td><code>/claude-code-tips:handoff</code></td><td>Write or update a handoff document so the next agent with fresh context can continue this work.</td></tr><tr><td><code>/hn-summarize</code></td><td>Fetch and summarize Hacker News / hckrnews.com top stories, articles, and their comment threads. Use when…</td></tr><tr><td><code>/private-github-search</code></td><td>Full-text search across all of the user's GitHub repos (including private ones) using a local mirror and…</td></tr><tr><td><code>/quarter-clone</code></td><td>Clone the last quarter of the current conversation, discarding earlier context to reduce token usage while…</td></tr><tr><td><code>/reddit-fetch</code></td><td>Fetch content from Reddit via its JSON API using a browser session (DuckDuckGo-hop unlock). Use when…</td></tr><tr><td><code>/review-claudemd</code></td><td>Review recent conversations to find improvements for CLAUDE.md files.</td></tr><tr><td><code>/version-check</code></td><td>Recommend which Claude Code version to run, or whether to update. Use when asked which Claude Code version…</td></tr></table>
+
+[Source of this page: docs/SKILLS.md](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/SKILLS.md)
