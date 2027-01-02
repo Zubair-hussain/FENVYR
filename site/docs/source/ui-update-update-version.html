@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>version in ui/internal/update/update.go | Fenvyr</title>
+<meta name="description" content="version in ui/internal/update/update.go. version asks the engine, because both programs are always installed together.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-version.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="version in ui/internal/update/update.go | Fenvyr">
+<meta property="og:description" content="version in ui/internal/update/update.go. version asks the engine, because both programs are always installed together.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-version.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "version in ui/internal/update/update.go", "description": "version in ui/internal/update/update.go. version asks the engine, because both programs are always installed together.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-version.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "version in ui/internal/update/update.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-update-update-version.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>version in ui/internal/update/update.go</h1>
+<p>version asks the engine, because both programs are always installed together.</p><h2>Signature</h2><pre><code>func version() string</code></pre><h2>Source</h2><pre><code>func version() string {
+	path, err := engine.Path()
+	if err != nil {
+		return &quot;&quot;
+	}
+	out, err := exec.Command(path, &quot;--version&quot;).Output()
+	if err != nil {
+		return &quot;&quot;
+	}
+	return number.FindString(string(out))
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go">ui/internal/update/update.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/update/update.go#L66-L76">ui/internal/update/update.go, lines 66 to 76</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-update-update.html">ui/internal/update/update.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-tui-tui-test-testconnectorsarecommandsintheterminal.html">← TestConnectorsAreCommandsInTheTer…</a></span><span>1237</span><span><a rel="next" href="../source/ui-update-update-newer.html">Newer in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
