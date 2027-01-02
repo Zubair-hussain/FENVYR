@@ -35,7 +35,7 @@ func TestChatsAreKept(t *testing.T) {
 }
 ```
 
-[ui/internal/webapp/webapp_test.go, lines 150 to 171](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L150-L171)
+[ui/internal/webapp/webapp_test.go, lines 156 to 177](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/webapp/webapp_test.go#L156-L177)
 
 ## See also
 
