@@ -1,0 +1,9 @@
+# Ryze-AI-Adgent/open-seo-mcp-claude-skills
+
+[Documentation](../README.md) · Skills
+
+Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector. [The version Fenvyr uses](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills/tree/27c5c4909cabaa6bc0335f0b5c87d74fd62bdd02).
+
+<table><tr><th>Call</th><th>What it does</th></tr><tr><td><code>/ai-visibility</code></td><td>Measure real AI-engine visibility - traffic from ChatGPT, Perplexity, Claude, Gemini and which pages they…</td></tr><tr><td><code>/backlink-check</code></td><td>Backlink profile for any domain - referring domains, authority, anchors, new/lost links, and a side-by-side…</td></tr><tr><td><code>/competitor-gap</code></td><td>Find keywords a competitor ranks for that the user's site doesn't - the content gap, prioritized by volume…</td></tr><tr><td><code>/content-brief</code></td><td>SERP-driven content brief for a target keyword - what ranks, what to cover, headings, questions, internal…</td></tr><tr><td><code>/keyword-research</code></td><td>Keyword research from a seed topic - ideas, real Google volume/CPC, intent, difficulty, clustered into a…</td></tr><tr><td><code>/rank-tracking</code></td><td>Rank tracking without a tracker subscription - position movers between any two periods from real Search…</td></tr><tr><td><code>/open-seo-mcp-claude-skills:seo-audit</code></td><td>Full SEO audit of a site from its real Search Console + GA4 data - indexation health, CTR anomalies…</td></tr><tr><td><code>/seo-vs-ads</code></td><td>Find money leaking between search ads and SEO - queries you pay for while already ranking organically, and…</td></tr></table>
+
+[Source of this page: docs/SKILLS.md](https://github.com/Zubair-hussain/FENVYR/blob/main/docs/SKILLS.md)
