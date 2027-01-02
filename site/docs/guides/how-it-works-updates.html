@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates (2) | Fenvyr</title>
+<meta name="description" content="Updates. After every change of the program on main that passes all checks, scripts/next_version.py picks the next number, and the workflow tags and publishes it…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-updates.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="Updates (2) | Fenvyr">
+<meta property="og:description" content="Updates. After every change of the program on main that passes all checks, scripts/next_version.py picks the next number, and the workflow tags and publishes it…">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-updates.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Updates", "description": "Updates. After every change of the program on main that passes all checks, scripts/next_version.py picks the next number, and the workflow tags and publishes it…", "url": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-updates.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "Updates", "item": "https://zubair-hussain.github.io/FENVYR/docs/guides/how-it-works-updates.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">How it works</p>
+<h1>Updates</h1>
+<p>After every change of the program on <code>main</code> that passes all checks, <code>scripts/next_version.py</code> picks the next number, and the workflow tags and publishes it. <code>ui/internal/update</code> reads the number of the newest release from GitHub. When the user agrees, it downloads the archive, compares its SHA-256 with the published one, and swaps the files one by one. If a step fails, everything goes back. The hash protects against damaged downloads; that the file comes from the project rests on GitHub and HTTPS. The new version takes over the address and the key of the open window.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/HOW_IT_WORKS.md">Source of this page: docs/HOW_IT_WORKS.md</a></p>
+
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/how-it-works-connectors.html">← Connectors</a></span><span>149</span><span><a rel="next" href="../guides/how-it-works-the-sightaud-plugin.html">The sightaud plugin →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
