@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>find in engine/src/skill.rs | Fenvyr</title>
+<meta name="description" content="find in engine/src/skill.rs. `frontend-design`, or `anthropics:frontend-design` when several repositories have one.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-find.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="find in engine/src/skill.rs | Fenvyr">
+<meta property="og:description" content="find in engine/src/skill.rs. `frontend-design`, or `anthropics:frontend-design` when several repositories have one.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-find.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "find in engine/src/skill.rs", "description": "find in engine/src/skill.rs. `frontend-design`, or `anthropics:frontend-design` when several repositories have one.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-find.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "find in engine/src/skill.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-skill-find.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>find in engine/src/skill.rs</h1>
+<p>`frontend-design`, or `anthropics:frontend-design` when several repositories have one.</p><h2>Signature</h2><pre><code>pub fn find(call: &amp;str) -&gt; Option&lt;(&amp;&#x27;static Repo, &amp;&#x27;static Skill)&gt;</code></pre><h2>Source</h2><pre><code>pub fn find(call: &amp;str) -&gt; Option&lt;(&amp;&#x27;static Repo, &amp;&#x27;static Skill)&gt; {
+    let each = || ALL.iter().flat_map(|r| r.skills.iter().map(move |s| (r, s)));
+    each().find(|(_, s)| s.call == call).or_else(|| call.split_once(&#x27;:&#x27;).and_then(|(short, name)| each().find(|(r, s)| r.short == short &amp;&amp; s.name() == name)))
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs#L44-L47">engine/src/skill.rs, lines 44 to 47</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-skill.html">engine/src/skill.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-skill-name.html">← name in engine/src/skill.rs</a></span><span>915</span><span><a rel="next" href="../source/engine-skill-saved.html">saved in engine/src/skill.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
