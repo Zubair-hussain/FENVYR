@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>from_proc in engine/src/watchdog/circuits/network.rs | Fenvyr</title>
+<meta name="description" content="from_proc in engine/src/watchdog/circuits/network.rs. Reads `/proc/net/tcp` and `/proc/net/tcp6`, for the sockets of one program.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-from-proc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="from_proc in engine/src/watchdog/circuits/network.rs | Fenvyr">
+<meta property="og:description" content="from_proc in engine/src/watchdog/circuits/network.rs. Reads `/proc/net/tcp` and `/proc/net/tcp6`, for the sockets of one program.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-from-proc.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "from_proc in engine/src/watchdog/circuits/network.rs", "description": "from_proc in engine/src/watchdog/circuits/network.rs. Reads `/proc/net/tcp` and `/proc/net/tcp6`, for the sockets of one program.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-from-proc.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "from_proc in engine/src/watchdog/circuits/network.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-watchdog-circuits-network-from-proc.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>from_proc in engine/src/watchdog/circuits/network.rs</h1>
+<p>Reads `/proc/net/tcp` and `/proc/net/tcp6`, for the sockets of one program.</p><h2>Signature</h2><pre><code>pub fn from_proc(table: &amp;str, sockets: &amp;[String]) -&gt; Vec&lt;Connection&gt;</code></pre><h2>Source</h2><pre><code>pub fn from_proc(table: &amp;str, sockets: &amp;[String]) -&gt; Vec&lt;Connection&gt; {
+    let ip = |s: &amp;str| -&gt; Option&lt;IpAddr&gt; {
+        let hex = s.split(&#x27;:&#x27;).next()?;
+        let words: Vec&lt;u32&gt; = (0..hex.len() / 8).map(|i| u32::from_str_radix(&amp;hex[i * 8..i * 8 + 8], 16).ok()).collect::&lt;Option&lt;_&gt;&gt;()?;
+        // Every group of four bytes is written in the order of the processor.
+        let b: Vec&lt;u8&gt; = words.iter().flat_map(|w| w.to_ne_bytes()).collect();
+        match b.len() { 4 =&gt; Some(Ipv4Addr::new(b[0], b[1], b[2], b[3]).into()), 16 =&gt; Some(Ipv6Addr::from(&lt;[u8; 16]&gt;::try_from(b).ok()?).into()), _ =&gt; None }
+    };
+    table.lines().skip(1).filter_map(|l| {
+        let f: Vec&lt;&amp;str&gt; = l.split_whitespace().collect();
+        if !sockets.iter().any(|s| s == f.get(9).unwrap_or(&amp;&quot;&quot;)) { return None; }
+        Some((ip(f[1])?, if f[3] == &quot;0A&quot; { None } else { Some(ip(f[2])?) }))
+    }).collect()
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/network.rs">engine/src/watchdog/circuits/network.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs">engine/src/watchdog/computer.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/circuits/network.rs#L21-L34">engine/src/watchdog/circuits/network.rs, lines 21 to 34</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-watchdog-circuits-network.html">engine/src/watchdog/circuits/network.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-watchdog-circuits-network-leaves.html">← leaves in…</a></span><span>945</span><span><a rel="next" href="../source/engine-watchdog-circuits-network-from-lsof.html">from_lsof in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
