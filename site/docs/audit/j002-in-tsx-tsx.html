@@ -24,7 +24,7 @@
 <h1>React inserts raw HTML in TSX</h1>
 <p>Rule J002 reads TSX files (.tsx).</p><p><strong>Severity:</strong> high. <strong>Weakness:</strong> <a href="../audit/cwe-79.html">CWE-79</a>.</p><h2>How to fix it</h2><p>Render the text normally, or clean it with DOMPurify first.</p><h2>Code the rule reports</h2><pre><code>&lt;p dangerouslySetInnerHTML={{__html: x}} /&gt;</code></pre><h2>Code it accepts</h2><pre><code>&lt;p&gt;{x}&lt;/p&gt;</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on high</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/j002-react-inserts-raw-html.html">Rule J002</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j001-in-tsx-tsx.html">← Runs text as code in TSX</a></span><span>257</span><span><a rel="next" href="../audit/j003-in-tsx-tsx.html">Raw HTML written to the page in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/j001-in-tsx-tsx.html">← Runs text as code in TSX</a></span><span>411</span><span><a rel="next" href="../audit/j003-in-tsx-tsx.html">Raw HTML written to the page in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
