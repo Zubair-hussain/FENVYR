@@ -32,14 +32,17 @@ pub fn which(tool: &str) -> Option<PathBuf> {
 
 ## Called from
 
+- [engine/src/cloud.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs)
 - [engine/src/create.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs)
 - [engine/src/diag.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/diag.rs)
 - [engine/src/docs.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/docs.rs)
 - [engine/src/fix.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs)
 - [engine/src/model.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs)
 - [engine/src/serve.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs)
+- [engine/src/skill.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/skill.rs)
+- [engine/src/watchdog/computer.rs](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/watchdog/computer.rs)
 
-[engine/src/proc.rs, lines 13 to 27](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L13-L27)
+[engine/src/proc.rs, lines 14 to 28](https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/proc.rs#L14-L28)
 
 ## See also
 
