@@ -3,6 +3,7 @@ FROM rust:1-slim-bookworm AS build
 WORKDIR /src
 COPY engine engine
 COPY plugins plugins
+COPY skills skills
 COPY knowledge knowledge
 RUN cargo build --release --locked --manifest-path engine/Cargo.toml
 
