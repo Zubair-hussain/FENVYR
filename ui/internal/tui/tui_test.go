@@ -155,6 +155,63 @@ func TestPluginCommandsAppearAndRun(t *testing.T) {
 	}
 }
 
+func TestSkillsAppearAndRun(t *testing.T) {
+	f := &fake{reply: `{"skills":[{"call":"brand-voice","about":"Long"},{"call":"brand","about":"Short"},{"call":"acme:brand","about":"Other"}]}`}
+	m := screen(t, f)
+	m.Update(m.findSkills())
+	m.input.SetValue("/brand")
+	if got := m.matches(); len(got) != 2 || got[0].name != "/brand" {
+		t.Fatalf("menu shows %v", got)
+	}
+	for _, name := range []string{"brand", "acme:brand", "acme:other"} {
+		enter(m, "/"+name+" a bakery")
+		if f.method != "plugin_run" || f.params["command"] != name || f.params["text"] != "a bakery" {
+			t.Errorf("ran %q with %v", f.method, f.params)
+		}
+	}
+	enter(m, "/skills landing page")
+	if f.method != "skills" || f.params["text"] != "landing page" {
+		t.Errorf("ran %q with %v", f.method, f.params)
+	}
+	got := ansi.Strip(render("skills", json.RawMessage(`{"repos":[{"short":"acme","about":"Tools\u001b[2J","count":3}]}`), false))
+	if !strings.Contains(got, "acme") || !strings.Contains(got, "Tools") || strings.Contains(got, "\x1b") {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestTheWatchdogShowsEveryCircuit(t *testing.T) {
+	f := &fake{reply: `{"as":"watchdog","circuits":[{"name":"heat","state":"slow","says":"graphics card 82 °C"},{"name":"battery","state":"not_measured","says":"no\u001b[2J battery"}],"limits":{"cpu":80,"gpu":70,"heat":75},"log":"watchdog.log"}`}
+	m := screen(t, f)
+	enter(m, "/watchdog gpu 70")
+	if f.method != "watchdog" || f.params["text"] != "gpu 70" {
+		t.Errorf("ran %q with %v", f.method, f.params)
+	}
+	got := ansi.Strip(render("watchdog", json.RawMessage(f.reply), false))
+	for _, want := range []string{"heat", "graphics card 82 °C", "no battery", "processor 80%, graphics card 70%, heat 75 °C", "watchdog.log"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("%q is missing in\n%s", want, got)
+		}
+	}
+}
+
+func TestTheCloudKeyIsSentButNeverShown(t *testing.T) {
+	f := &fake{reply: `{"as":"cloud","connected":true,"until":"2027-02-01T10:00:00Z","used":12,"models":[{"name":"cloud/strong","about":"hard problems"}]}`}
+	m, key := screen(t, f), "fv_"+strings.Repeat("a", 43)
+	enter(m, "/cloud connect https://a.b "+key)
+	if f.method != "cloud" || f.params["text"] != "connect https://a.b "+key {
+		t.Errorf("ran %q with %v", f.method, f.params)
+	}
+	if strings.Contains(strings.Join(m.log, "\n")+m.asked+strings.Join(m.history, "\n")+m.View(), key) {
+		t.Error("the key is on the screen")
+	}
+	got := ansi.Strip(render("cloud", json.RawMessage(f.reply), false))
+	for _, want := range []string{"until 2027-02-01, 12%", "cloud/strong", "leave this computer"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("%q is missing in\n%s", want, got)
+		}
+	}
+}
+
 func TestPicturesAreDrawnWithBlocks(t *testing.T) {
 	img := image.NewRGBA(image.Rect(0, 0, 64, 32))
 	draw.Draw(img, img.Bounds(), image.NewUniform(color.RGBA{200, 30, 40, 255}), image.Point{}, draw.Src)
