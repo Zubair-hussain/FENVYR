@@ -19,7 +19,7 @@ func TestChangesAreNumbered(t *testing.T) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 189 to 194](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L189-L194)
+[ui/internal/tui/tui_test.go, lines 248 to 253](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L248-L253)
 
 ## See also
 
