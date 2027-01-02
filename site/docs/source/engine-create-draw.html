@@ -29,6 +29,7 @@
     // Windows resets a card that hangs. A second try then hands work over one piece
     // at a time and leaves 0.9 GB of the card&#x27;s memory to other programs.
     for turn in 0..2 {
+        watchdog::before(Kind::Draw, cancel, &amp;|s| progress(s))?;
         let mut c = Command::new(&amp;k.exe);
         if turn &gt; 0 { c.env(&quot;GGML_VK_SERIALIZE_SUBMISSIONS&quot;, &quot;1&quot;).env(&quot;GGML_VK_DISABLE_ASYNC&quot;, &quot;1&quot;); }
         c.arg(&quot;--diffusion-model&quot;).arg(&amp;k.draw).arg(&quot;--vae&quot;).arg(&amp;k.vae).arg(&quot;--llm&quot;).arg(&amp;k.text)
@@ -39,7 +40,7 @@
         c.arg(&quot;-p&quot;).arg(d.prompt).arg(&quot;-o&quot;).arg(&amp;part);
         progress(if turn &gt; 0 { &quot;trying again, more gently&quot; } else if d.from.is_empty() { &quot;loading the picture model&quot; } else { &quot;reading the picture&quot; });
         let drawn = std::cell::Cell::new(false);
-        let r = follow(&amp;mut c, Duration::from_secs(1800), cancel, &amp;mut |l| {
+        let r = follow(&amp;mut c, Kind::Draw, Duration::from_secs(1800), cancel, &amp;mut |l| {
             if l.contains(&quot;sampling started&quot;) { progress(&quot;drawing, step 1 of 4&quot;); }
             // Loading and the tiles of the finished picture print the same kind of line.
             if let Some(m) = STEP.captures(l) {
@@ -61,14 +62,14 @@
         progress(&quot;enlarging to 4K&quot;);
         let long = if d.size.0 &gt;= d.size.1 { &quot;3840:-2&quot; } else { &quot;-2:3840&quot; };
         let big = out.with_extension(&quot;4k.png&quot;);
-        follow(Command::new(ffmpeg()?).args([&quot;-y&quot;, &quot;-loglevel&quot;, &quot;error&quot;, &quot;-i&quot;]).arg(&amp;part).args([&quot;-vf&quot;, &amp;format!(&quot;scale={long}:flags=lanczos,unsharp=5:5:0.45:5:5:0&quot;), &quot;-frames:v&quot;, &quot;1&quot;]).arg(&amp;big), Duration::from_secs(120), cancel, &amp;mut |_| {})?;
+        follow(Command::new(ffmpeg()?).args([&quot;-y&quot;, &quot;-loglevel&quot;, &quot;error&quot;, &quot;-i&quot;]).arg(&amp;part).args([&quot;-vf&quot;, &amp;format!(&quot;scale={long}:flags=lanczos,unsharp=5:5:0.45:5:5:0&quot;), &quot;-frames:v&quot;, &quot;1&quot;]).arg(&amp;big), Kind::Tool, Duration::from_secs(120), cancel, &amp;mut |_| {})?;
         std::fs::rename(&amp;big, out)?;
         let _ = std::fs::remove_file(&amp;part);
     } else { std::fs::rename(&amp;part, out)?; }
     Ok(())
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L137-L181">engine/src/create.rs, lines 137 to 181</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/create.rs#L143-L188">engine/src/create.rs, lines 143 to 188</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-create.html">engine/src/create.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-follow.html">← follow in engine/src/create.rs</a></span><span>546</span><span><a rel="next" href="../source/engine-create-settle.html">settle in engine/src/create.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-create-follow.html">← follow in engine/src/create.rs</a></span><span>724</span><span><a rel="next" href="../source/engine-create-settle.html">settle in engine/src/create.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
