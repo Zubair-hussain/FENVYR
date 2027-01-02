@@ -24,7 +24,7 @@
 <h1>C007: rand() is predictable</h1>
 <p>rand() is predictable.</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-338.html">CWE-338</a>.</p><h2>How to fix it</h2><p>Use getrandom, arc4random or std::random_device for anything secret.</p><h2>Code the rule reports</h2><pre><code>int k = rand();</code></pre><h2>Code it accepts</h2><pre><code>int k = grand();</code></pre><h2>By language</h2><ul><li><a href="../audit/c007-in-c-c.html">C</a></li><li><a href="../audit/c007-in-c-cpp.html">C++</a></li></ul><h2>Run the audit</h2><pre><code>fenvyr sightaud path/to/your/project</code></pre>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c006-realloc-result-overwrites-the-only-pointer.html">← C006: realloc result overwrites…</a></span><span>136</span><span><a rel="next" href="../audit/c008-predictable-temporary-file-name.html">C008: Predictable temporary file… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c006-realloc-result-overwrites-the-only-pointer.html">← C006: realloc result overwrites…</a></span><span>290</span><span><a rel="next" href="../audit/c008-predictable-temporary-file-name.html">C008: Predictable temporary file… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
