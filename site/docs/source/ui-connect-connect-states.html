@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>states in ui/internal/connect/connect.go | Fenvyr</title>
+<meta name="description" content="states in ui/internal/connect/connect.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-states.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="states in ui/internal/connect/connect.go | Fenvyr">
+<meta property="og:description" content="states in ui/internal/connect/connect.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-states.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "states in ui/internal/connect/connect.go", "description": "states in ui/internal/connect/connect.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-states.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "states in ui/internal/connect/connect.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-states.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>states in ui/internal/connect/connect.go</h1>
+<h2>Signature</h2><pre><code>func states() []state</code></pre><h2>Source</h2><pre><code>func states() []state {
+	out := []state{}
+	for _, s := range Services {
+		st := state{Service: s, Command: s.Name, On: keys(s) != nil}
+		keysMu.Lock()
+		if st.On &amp;&amp; len(readKeys()[s.Name]) == 0 {
+			st.From = s.env
+		}
+		keysMu.Unlock()
+		out = append(out, st)
+	}
+	return out
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/cli.go">ui/internal/connect/cli.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go">ui/internal/connect/connect.go</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go">ui/internal/connect/connect_test.go</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect.go#L177-L189">ui/internal/connect/connect.go, lines 177 to 189</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect.html">ui/internal/connect/connect.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-cancel.html">← Cancel in…</a></span><span>1092</span><span><a rel="next" href="../source/ui-connect-connect-text.html">text in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
