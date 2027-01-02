@@ -34,9 +34,9 @@
         create::draw(&amp;k, &amp;create::Drawing { prompt: text, size, from, seed, four_k }, &amp;out, &amp;self.cancel, &amp;|s| emit(&quot;progress&quot;, json!(s)))?;
         let (w, h) = create::dimensions(&amp;out)?;
         Ok(json!({ &quot;file&quot;: out, &quot;name&quot;: out.file_name().map(|n| n.to_string_lossy()), &quot;width&quot;: w, &quot;height&quot;: h, &quot;seed&quot;: seed, &quot;seconds&quot;: start.elapsed().as_secs_f64(), &quot;from&quot;: from.first(), &quot;as&quot;: &quot;image&quot; }))
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L214-L226">engine/src/serve.rs, lines 214 to 226</a></p>
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L278-L290">engine/src/serve.rs, lines 278 to 290</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-picture-in.html">← picture_in in engine/src/serve.rs</a></span><span>717</span><span><a rel="next" href="../source/engine-serve-video.html">video in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-picture-in.html">← picture_in in engine/src/serve.rs</a></span><span>905</span><span><a rel="next" href="../source/engine-serve-video.html">video in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
