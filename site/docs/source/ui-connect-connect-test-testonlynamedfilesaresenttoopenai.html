@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestOnlyNamedFilesAreSentToOpenAI in… | Fenvyr</title>
+<meta name="description" content="TestOnlyNamedFilesAreSentToOpenAI in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlynamedfilesaresenttoopenai.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="TestOnlyNamedFilesAreSentToOpenAI in… | Fenvyr">
+<meta property="og:description" content="TestOnlyNamedFilesAreSentToOpenAI in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlynamedfilesaresenttoopenai.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "TestOnlyNamedFilesAreSentToOpenAI in…", "description": "TestOnlyNamedFilesAreSentToOpenAI in ui/internal/connect/connect_test.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlynamedfilesaresenttoopenai.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "TestOnlyNamedFilesAreSentToOpenAI in…", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-connect-test-testonlynamedfilesaresenttoopenai.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>TestOnlyNamedFilesAreSentToOpenAI in…</h1>
+<h2>Signature</h2><pre><code>func TestOnlyNamedFilesAreSentToOpenAI(t *testing.T)</code></pre><h2>Source</h2><pre><code>func TestOnlyNamedFilesAreSentToOpenAI(t *testing.T) {
+	var body string
+	h, _, root := services(t, map[string]http.HandlerFunc{&quot;POST /openai/responses&quot;: sent(&amp;body, events(
+		`{&quot;type&quot;:&quot;response.created&quot;,&quot;response&quot;:{&quot;model&quot;:&quot;gpt-test&quot;}}`,
+		`{&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;It &quot;}`, `{&quot;type&quot;:&quot;response.output_text.delta&quot;,&quot;delta&quot;:&quot;adds.&quot;}`,
+		`{&quot;type&quot;:&quot;response.completed&quot;,&quot;response&quot;:{&quot;model&quot;:&quot;gpt-test&quot;}}`))})
+	t.Setenv(&quot;OPENAI_API_KEY&quot;, &quot;k&quot;)
+	_ = os.WriteFile(filepath.Join(root, &quot;sum.go&quot;), []byte(&quot;func sum()&quot;), 0o644)
+	_ = os.WriteFile(filepath.Join(root, &quot;other.go&quot;), []byte(&quot;func other()&quot;), 0o644)
+	r, streamed, err := run(h, &quot;openai&quot;, &quot;What does @sum.go do?&quot;)
+	if err != nil || r.Answer != &quot;It adds.&quot; || streamed != r.Answer || len(r.Sources) != 1 || r.Usage[&quot;model&quot;] != &quot;gpt-test, online&quot; {
+		t.Fatalf(&quot;%+v %q %v&quot;, r, streamed, err)
+	}
+	if !strings.Contains(body, &quot;func sum()&quot;) || strings.Contains(body, &quot;func other()&quot;) || !strings.Contains(body, `&quot;store&quot;:false`) {
+		t.Error(body)
+	}
+	if _, _, err = run(h, &quot;openai&quot;, &quot;And now?&quot;); err != nil || !strings.Contains(body, &quot;It adds.&quot;) {
+		t.Error(&quot;the conversation was forgotten&quot;, err)
+	}
+	_, _ = h.Call(&quot;new&quot;, nil, nil)
+	if _, _, err = run(h, &quot;openai&quot;, &quot;And now?&quot;); err != nil || strings.Contains(body, &quot;It adds.&quot;) {
+		t.Error(&quot;a new chat still holds the old one&quot;, err)
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/connect_test.go#L181-L204">ui/internal/connect/connect_test.go, lines 181 to 204</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-connect-test.html">ui/internal/connect/connect_test.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-connect-test-events.html">← events in…</a></span><span>1120</span><span><a rel="next" href="../source/ui-connect-connect-test-testfileswithkeysandfilesoutsideareneversent.html">TestFilesWithKeysAndFilesOutsideA… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
