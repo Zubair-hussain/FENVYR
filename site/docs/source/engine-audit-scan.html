@@ -34,15 +34,26 @@
     // Rust keeps its tests in the same file, below this marker.
     let tests_from = if lang == Rust { lines.iter().position(|l| l.trim() == &quot;#[cfg(test)]&quot;).unwrap_or(usize::MAX) } else { usize::MAX };
     let (mut out, mut suppressed): (Vec&lt;Finding&gt;, usize) = (vec![], 0);
+    let tags = if !rules.iter().any(|c| matches!(c.rule.on.as_str(), &quot;tag&quot; | &quot;missing&quot;)) { String::new() } else if lang == Lang::Html { markup(src) } else { text.clone() };
+    static PAGE: std::sync::LazyLock&lt;Regex&gt; = std::sync::LazyLock::new(|| Regex::new(r&quot;(?i)&lt;!doctype html|&lt;html\b&quot;).unwrap());
     for c in rules.iter().filter(|c| c.rule.languages.contains(&amp;lang)) {
-        let hay = if c.rule.on == &quot;text&quot; { &amp;text } else { &amp;code };
+        if c.rule.on == &quot;missing&quot; {
+            // Only whole pages: a part of a page does not need a title of its own.
+            let Some(m) = PAGE.find(&amp;tags) else { continue };
+            if c.re.is_match(&amp;tags) || c.unless.as_ref().is_some_and(|u| u.is_match(&amp;tags)) { continue; }
+            if src.lines().any(|l| l.split_once(&quot;sightaud:ignore&quot;).is_some_and(|(_, r)| r.contains(&amp;c.rule.id))) { suppressed += 1; continue; }
+            let li = starts.partition_point(|&amp;s| s &lt;= m.start()) - 1;
+            out.push(Finding { rule: c.rule.id.clone(), severity: c.rule.severity.clone(), cwe: c.rule.cwe, title: c.rule.title.clone(), fix: c.rule.fix.clone(), file: path.into(), line: li as u32 + 1, text: clip(lines[li]), in_test: test_file });
+            continue;
+        }
+        let hay = match c.rule.on.as_str() { &quot;text&quot; =&gt; &amp;text, &quot;tag&quot; =&gt; &amp;tags, _ =&gt; &amp;code };
         for caps in c.re.captures_iter(hay) {
             let m = caps.get(0).unwrap();
             // Skip leading blanks so the line number points at the code.
             let at = m.start() + m.as_str().len() - m.as_str().trim_start().len();
             let li = starts.partition_point(|&amp;s| s &lt;= at) - 1;
             let raw = lines[li];
-            if c.unless.as_ref().is_some_and(|u| u.is_match(raw)) { continue; }
+            if c.unless.as_ref().is_some_and(|u| u.is_match(if c.rule.on == &quot;tag&quot; { m.as_str() } else { raw })) { continue; }
             if c.rule.id == &quot;C006&quot; &amp;&amp; caps.get(1).map(|x| x.as_str()) != caps.get(2).map(|x| x.as_str()) { continue; }
             let hushed = |l: &amp;str| l.split_once(&quot;sightaud:ignore&quot;).is_some_and(|(_, r)| { let r = r.trim(); r.is_empty() || r.contains(&amp;c.rule.id) || !r.chars().any(|c| c.is_ascii_digit()) });
             if hushed(raw) || (li &gt; 0 &amp;&amp; code_lines[li - 1].trim().is_empty() &amp;&amp; hushed(lines[li - 1])) { suppressed += 1; continue; }
@@ -53,9 +64,9 @@
         }
     }
     (out, suppressed)
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L62-L93">engine/src/audit.rs, lines 62 to 93</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/audit.rs#L76-L118">engine/src/audit.rs, lines 76 to 118</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-audit.html">engine/src/audit.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-compile.html">← compile in engine/src/audit.rs</a></span><span>528</span><span><a rel="next" href="../source/engine-audit-rank.html">rank in engine/src/audit.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-audit-markup.html">← markup in engine/src/audit.rs</a></span><span>683</span><span><a rel="next" href="../source/engine-audit-rank.html">rank in engine/src/audit.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
