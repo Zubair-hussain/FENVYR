@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>call in ui/internal/browser/browser.go | Fenvyr</title>
+<meta name="description" content="call in ui/internal/browser/browser.go. call sends one command and waits for its answer. Events are skipped.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-call.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="call in ui/internal/browser/browser.go | Fenvyr">
+<meta property="og:description" content="call in ui/internal/browser/browser.go. call sends one command and waits for its answer. Events are skipped.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-call.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "call in ui/internal/browser/browser.go", "description": "call in ui/internal/browser/browser.go. call sends one command and waits for its answer. Events are skipped.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-call.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "call in ui/internal/browser/browser.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-browser-browser-call.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>call in ui/internal/browser/browser.go</h1>
+<p>call sends one command and waits for its answer. Events are skipped.</p><h2>Signature</h2><pre><code>func (b *Browser) call(method string, params map[string]any, out any) error</code></pre><h2>Source</h2><pre><code>func (b *Browser) call(method string, params map[string]any, out any) error {
+	b.id++
+	msg, err := json.Marshal(map[string]any{&quot;id&quot;: b.id, &quot;method&quot;: method, &quot;params&quot;: params})
+	if err != nil {
+		return err
+	}
+	_ = b.s.conn.SetDeadline(time.Now().Add(20 * time.Second))
+	if err := b.s.write(1, msg); err != nil {
+		b.drop()
+		return errors.New(&quot;the tab stopped. Try again&quot;)
+	}
+	for {
+		raw, err := b.s.read()
+		if err != nil {
+			b.drop()
+			return errors.New(&quot;the tab stopped. Try again&quot;)
+		}
+		var r struct {
+			ID     int             `json:&quot;id&quot;`
+			Result json.RawMessage `json:&quot;result&quot;`
+			Error  *struct {
+				Message string `json:&quot;message&quot;`
+			} `json:&quot;error&quot;`
+		}
+		if json.Unmarshal(raw, &amp;r) != nil || r.ID != b.id {
+			continue
+		}
+		if r.Error != nil {
+			return errors.New(r.Error.Message)
+		}
+		if out != nil {
+			return json.Unmarshal(r.Result, out)
+		}
+		return nil
+	}
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/browser/browser.go#L161-L196">ui/internal/browser/browser.go, lines 161 to 196</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-browser-browser.html">ui/internal/browser/browser.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-browser-browser-start.html">← start in…</a></span><span>1040</span><span><a rel="next" href="../source/ui-browser-browser-value.html">value in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
