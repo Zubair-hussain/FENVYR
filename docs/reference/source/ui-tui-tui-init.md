@@ -12,11 +12,11 @@ func (m *Model) Init() tea.Cmd
 
 ```
 func (m *Model) Init() tea.Cmd {
-	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findTrust)
+	return tea.Batch(textarea.Blink, m.call("index", nil), m.findPlugins, m.findSkills, m.findTrust, m.findUpdate)
 }
 ```
 
-[ui/internal/tui/tui.go, lines 122 to 124](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L122-L124)
+[ui/internal/tui/tui.go, lines 146 to 148](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L146-L148)
 
 ## See also
 
