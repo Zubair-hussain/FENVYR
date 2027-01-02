@@ -57,9 +57,9 @@
         let out = create::name_for(text, &quot;mp4&quot;)?;
         create::film(&amp;shots, seconds, &amp;out, music.as_deref(), &amp;self.cancel, &amp;progress)?;
         Ok(json!({ &quot;file&quot;: out, &quot;name&quot;: out.file_name().map(|n| n.to_string_lossy()), &quot;video&quot;: true, &quot;length&quot;: seconds, &quot;shots&quot;: shots.iter().map(|s| json!({ &quot;file&quot;: s.picture, &quot;caption&quot;: s.caption })).collect::&lt;Vec&lt;_&gt;&gt;(), &quot;seconds&quot;: start.elapsed().as_secs_f64(), &quot;as&quot;: &quot;video&quot; }))
-    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L228-L263">engine/src/serve.rs, lines 228 to 263</a></p>
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs#L292-L327">engine/src/serve.rs, lines 292 to 327</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-serve.html">engine/src/serve.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-image.html">← image in engine/src/serve.rs</a></span><span>718</span><span><a rel="next" href="../source/engine-serve-fix.html">fix in engine/src/serve.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-serve-image.html">← image in engine/src/serve.rs</a></span><span>906</span><span><a rel="next" href="../source/engine-serve-fix.html">fix in engine/src/serve.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
