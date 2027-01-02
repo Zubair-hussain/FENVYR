@@ -1,7 +1,10 @@
-//! The local model. llama-server runs on this computer, on a random port that
-//! only accepts connections from this machine and only with a random key.
+//! The model. Usually llama-server runs on this computer, on a random port that
+//! only accepts connections from this machine and only with a random key. A cloud
+//! model answers only when you connected one and chose it: see `cloud`.
 
+use crate::cloud;
 use crate::proc::{app_dir, no_window, run, tie_to_us, which, Job};
+use crate::watchdog::{self, Guard, Kind};
 use anyhow::{anyhow, bail, Context, Result};
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -23,8 +26,11 @@ pub fn installed() -> Vec<ModelFile> {
     v
 }
 
-pub struct Model { child: Child, _job: Option<Job>, port: u16, key: String, pub name: String, agent: ureq::Agent }
-impl Drop for Model { fn drop(&mut self) { let _ = self.child.kill(); let _ = self.child.wait(); } }
+pub struct Model { pub name: String, at: At }
+enum At { Here(Server), Cloud(cloud::Account) }
+
+struct Server { child: Child, guard: Guard, _job: Option<Job>, port: u16, key: String, agent: ureq::Agent }
+impl Drop for Server { fn drop(&mut self) { let _ = self.child.kill(); let _ = self.child.wait(); } }
 
 #[derive(Default, Clone, Copy, Debug, Serialize)]
 pub struct Usage { pub tokens: u64, pub seconds: f64 }
@@ -39,40 +45,15 @@ pub fn best(code: bool) -> Option<ModelFile> {
 }
 
 impl Model {
-    pub fn start(file: &ModelFile, progress: &dyn Fn(&str)) -> Result<Model> {
-        let exe = which("llama-server").with_context(|| format!("llama-server is missing. Run {} once (see docs/INSTALL.md)", crate::proc::SETUP))?;
-        let gpu = std::env::var("FENVYR_GPU_LAYERS").unwrap_or_else(|_| "99".into());
-        progress(&format!("loading {}", file.name));
-        match Self::launch(&exe, file, &gpu) {
-            Ok(m) => Ok(m),
-            // A graphics card that is too small or has an old driver fails here.
-            Err(_) if gpu != "0" => { progress("the graphics card could not load it, using the processor"); Self::launch(&exe, file, "0") }
-            Err(e) => Err(e),
-        }
-    }
+    /// False after the watchdog ended it.
+    pub fn usable(&self) -> bool { match &self.at { At::Here(s) => s.guard.stopped().is_none(), At::Cloud(_) => true } }
 
-    fn launch(exe: &std::path::Path, file: &ModelFile, gpu: &str) -> Result<Model> {
-        let port = std::net::TcpListener::bind("127.0.0.1:0")?.local_addr()?.port();
-        let key = random_key();
-        let mut cmd = Command::new(exe);
-        // The key goes through the environment: arguments are visible to other programs.
-        cmd.args(["--host", "127.0.0.1", "--port", &port.to_string(), "-c", &CONTEXT.to_string(), "-ngl", gpu, "-np", "1", "--no-webui", "-m"]).arg(&file.path)
-            .env("LLAMA_API_KEY", &key).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
-        // A larger model leaves less room for its memory of the conversation, so that is packed.
-        if file.bytes > 2_000_000_000 { cmd.args(["-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"]); }
-        if gpu != "0" { if let Some(d) = device(exe) { cmd.args(["--device", &d]); } }
-        no_window(&mut cmd);
-        let child = cmd.spawn().context("cannot start llama-server")?;
-        let job = tie_to_us(&child);
-        let agent = ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(5)).timeout_read(Duration::from_secs(180)).build();
-        let mut m = Model { child, _job: job, port, key, name: file.name.clone(), agent };
-        let start = Instant::now();
-        loop {
-            if m.agent.get(&format!("http://127.0.0.1:{port}/health")).call().is_ok() { return Ok(m); }
-            if let Some(s) = m.child.try_wait()? { bail!("the model server stopped while loading ({s})"); }
-            if start.elapsed() > Duration::from_secs(120) { bail!("the model took longer than 2 minutes to load"); }
-            std::thread::sleep(Duration::from_millis(100));
-        }
+    pub fn start(file: &ModelFile, progress: &dyn Fn(&str)) -> Result<Model> { Ok(Model { name: file.name.clone(), at: At::Here(Server::start(file, progress)?) }) }
+
+    /// A model on Fenvyr's service. Nothing is sent until the first question.
+    pub fn cloud(name: &str) -> Result<Model> {
+        let (name, _) = cloud::MODELS.iter().find(|m| m.0 == name).with_context(|| format!("there is no cloud model {name}. Choose from {}", cloud::MODELS.map(|m| m.0).join(", ")))?;
+        Ok(Model { name: name.to_string(), at: At::Cloud(cloud::account().context("the cloud models need a key. Connect with: cloud connect ADDRESS KEY")?) })
     }
 
     /// Sends a chat and calls `on` with each piece of text as it arrives.
@@ -82,6 +63,55 @@ impl Model {
 
     /// `extra` adds request settings, such as a JSON schema the answer must follow.
     pub fn chat_with(&self, messages: &[(&str, String)], temperature: f32, max_tokens: usize, extra: Value, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<(String, Usage)> {
+        let s = match &self.at { At::Here(s) => s, At::Cloud(a) => return a.chat(&self.name, messages, temperature, max_tokens, &extra, cancel, on) };
+        let _work = s.guard.work();
+        let r = s.answer(messages, temperature, max_tokens, extra, cancel, on);
+        match s.guard.stopped() { Some(why) => bail!("{why}"), None => r }
+    }
+}
+
+impl Server {
+    fn start(file: &ModelFile, progress: &dyn Fn(&str)) -> Result<Server> {
+        let exe = which("llama-server").with_context(|| format!("llama-server is missing. Run {} once (see docs/INSTALL.md)", crate::proc::SETUP))?;
+        let gpu = std::env::var("FENVYR_GPU_LAYERS").unwrap_or_else(|_| "99".into());
+        progress(&format!("loading {}", file.name));
+        match Self::launch(&exe, file, &gpu) {
+            Ok(m) => Ok(m),
+            // A graphics card that is too small or has an old driver fails here.
+            Err(e) if gpu != "0" && !e.to_string().starts_with("the watchdog") => { progress("the graphics card could not load it, using the processor"); Self::launch(&exe, file, "0") }
+            Err(e) => Err(e),
+        }
+    }
+
+    fn launch(exe: &std::path::Path, file: &ModelFile, gpu: &str) -> Result<Server> {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")?.local_addr()?.port();
+        let key = random_key();
+        let mut cmd = Command::new(exe);
+        // The key goes through the environment: arguments are visible to other programs.
+        cmd.args(["--host", "127.0.0.1", "--port", &port.to_string(), "-c", &CONTEXT.to_string(), "-ngl", gpu, "-np", "1", "--no-webui", "-m"]).arg(&file.path)
+            .env("LLAMA_API_KEY", &key).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+        // A larger model leaves less room for its memory of the conversation, so that is packed.
+        if file.bytes > 2_000_000_000 { cmd.args(["-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"]); }
+        if gpu != "0" { if let Some(d) = device(exe) { cmd.args(["--device", &d]); } }
+        watchdog::hide_secrets(&mut cmd);
+        no_window(&mut cmd);
+        let child = cmd.spawn().context("cannot start llama-server")?;
+        let job = tie_to_us(&child);
+        let agent = ureq::AgentBuilder::new().timeout_connect(Duration::from_secs(5)).timeout_read(Duration::from_secs(180)).build();
+        let guard = watchdog::guard(&child, Kind::Model, false);
+        let _work = guard.work();
+        let mut m = Server { child, guard, _job: job, port, key, agent };
+        let start = Instant::now();
+        loop {
+            if m.agent.get(&format!("http://127.0.0.1:{port}/health")).call().is_ok() { return Ok(m); }
+            if let Some(why) = m.guard.stopped() { bail!("{why}"); }
+            if let Some(s) = m.child.try_wait()? { bail!("the model server stopped while loading ({s})"); }
+            if start.elapsed() > Duration::from_secs(120) + m.guard.rested() { bail!("the model took longer than 2 minutes to load"); }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+    }
+
+    fn answer(&self, messages: &[(&str, String)], temperature: f32, max_tokens: usize, extra: Value, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<(String, Usage)> {
         let mut body = json!({ "messages": messages.iter().map(|(r, c)| json!({ "role": r, "content": c })).collect::<Vec<_>>(),
             "temperature": temperature, "max_tokens": max_tokens, "seed": 7, "stream": true, "cache_prompt": true });
         for (k, v) in extra.as_object().into_iter().flatten() { body[k] = v.clone(); }
@@ -96,6 +126,8 @@ impl Model {
             let Some(data) = line.strip_prefix("data: ") else { continue };
             if data == "[DONE]" { break; }
             let v: Value = serde_json::from_str(data).unwrap_or_default();
+            // A graphics card that gives up in the middle is reported inside the stream.
+            if !v["error"].is_null() { bail!("the model stopped: {} Try again, or start Fenvyr with FENVYR_GPU_LAYERS=0 to use the processor", v["error"]["message"].as_str().unwrap_or("it gave no reason.")); }
             if let Some(t) = v["choices"][0]["delta"]["content"].as_str() { tokens += 1; out.push_str(t); on(t); }
         }
         Ok((out, Usage { tokens, seconds: start.elapsed().as_secs_f64() }))
