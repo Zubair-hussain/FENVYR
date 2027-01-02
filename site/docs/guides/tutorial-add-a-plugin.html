@@ -36,9 +36,10 @@
 <pre><code>fenvyr plugin add C:\plugins\names
 fenvyr plugin off names
 fenvyr plugins</code></pre>
-<p>There are three kinds: <code>audit</code> (a list of rules, like sightaud), <code>prompt</code> (instructions for the model) and <code>run</code> (a program). Look at <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/plugins"><code>plugins</code></a> for examples. A plugin of the kind <code>run</code> can do anything a program can, so add only the ones you trust.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Source of this page: docs/TUTORIAL.md</a></p>
+<p>There are three kinds: <code>audit</code> (a list of rules, like sightaud), <code>prompt</code> (instructions for the model) and <code>run</code> (a program). Look at <a href="https://github.com/Zubair-hussain/FENVYR/blob/main/plugins"><code>plugins</code></a> for examples. A plugin of the kind <code>run</code> can do anything a program can, so add only the ones you trust.</p>
+<p><code>prompt</code> texts may hold <code>{text}</code> (what was typed), <code>{file}</code> (a source file with line numbers) or <code>{input}</code> (a text, or a file that holds it). <code>&quot;model&quot;: &quot;words&quot;</code> uses the general model instead of the one for code. An <code>audit</code> plugin with <code>&quot;alone&quot;: true</code> runs only with its own command, and not as part of <code>/sightaud</code>.</p><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/docs/TUTORIAL.md">Source of this page: docs/TUTORIAL.md</a></p>
 
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/tutorial-make-pictures-and-videos.html">← Make pictures and videos</a></span><span>24</span><span><a rel="next" href="../guides/tutorial-use-it-in-scripts.html">Use it in scripts →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../guides/tutorial-make-pictures-and-videos.html">← Make pictures and videos</a></span><span>25</span><span><a rel="next" href="../guides/tutorial-call-a-skill-from-claude-code-or-codex.html">Call a skill from Claude Code or… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
