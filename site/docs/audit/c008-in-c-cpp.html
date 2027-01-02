@@ -24,7 +24,7 @@
 <h1>Predictable temporary file name in C++</h1>
 <p>Rule C008 reads C++ files (.cc, .cpp, .cxx, .c++, .hpp, .hh, .hxx, .ipp).</p><p><strong>Severity:</strong> medium. <strong>Weakness:</strong> <a href="../audit/cwe-377.html">CWE-377</a>.</p><h2>How to fix it</h2><p>Use mkstemp.</p><h2>Code the rule reports</h2><pre><code>tmpnam(b);</code></pre><h2>Code it accepts</h2><pre><code>mkstemp(b);</code></pre><h2>Check your project</h2><pre><code>fenvyr sightaud path/to/your/project --fail-on medium</code></pre>
 <h2>See also</h2><ul><li><a href="../audit/c008-predictable-temporary-file-name.html">Rule C008</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c007-in-c-cpp.html">← rand() is predictable in C++</a></span><span>205</span><span><a rel="next" href="../audit/c009-in-c-cpp.html">Allocation size may overflow in… →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../audit/c007-in-c-cpp.html">← rand() is predictable in C++</a></span><span>359</span><span><a rel="next" href="../audit/c009-in-c-cpp.html">Allocation size may overflow in… →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
