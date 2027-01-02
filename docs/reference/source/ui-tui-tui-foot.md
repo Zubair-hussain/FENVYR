@@ -44,7 +44,7 @@ func (m *Model) foot() string {
 }
 ```
 
-[ui/internal/tui/tui.go, lines 546 to 574](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L546-L574)
+[ui/internal/tui/tui.go, lines 652 to 680](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui.go#L652-L680)
 
 ## See also
 
