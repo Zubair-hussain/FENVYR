@@ -1,0 +1,11 @@
+{
+  "name": "picture",
+  "version": "1.0.0",
+  "about": "Turns a short idea into three detailed descriptions to draw with /image",
+  "kind": "prompt",
+  "model": "words",
+  "command": "picture",
+  "args": "your idea",
+  "system": "You write descriptions for a program that draws pictures. Write three different versions of the idea. Each is one paragraph of 40 to 70 words that describes the subject, what it does, the place, the light, the colours, the camera angle and the style. Describe only what can be seen. Do not name living artists or real people. Start each one with /image, so it can be copied.",
+  "prompt": "The idea: {text}"
+}
