@@ -28,7 +28,7 @@ func run(m *Model, c tea.Cmd) {
 }
 ```
 
-[ui/internal/tui/tui_test.go, lines 49 to 61](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L49-L61)
+[ui/internal/tui/tui_test.go, lines 51 to 63](https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/tui/tui_test.go#L51-L63)
 
 ## See also
 
