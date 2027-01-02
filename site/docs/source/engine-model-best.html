@@ -25,9 +25,9 @@
 <p>Code questions go to a coding model, everything else to a general one. With only one kind installed, that one answers both.</p><h2>Signature</h2><pre><code>pub fn best(code: bool) -&gt; Option&lt;ModelFile&gt;</code></pre><h2>Source</h2><pre><code>pub fn best(code: bool) -&gt; Option&lt;ModelFile&gt; {
     let all = installed();
     all.iter().rev().find(|m| m.name.to_lowercase().contains(&quot;cod&quot;) == code).or(all.last()).cloned()
-}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L36-L39">engine/src/model.rs, lines 36 to 39</a></p>
+}</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L42-L45">engine/src/model.rs, lines 42 to 45</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-installed.html">← installed in engine/src/model.rs</a></span><span>675</span><span><a rel="next" href="../source/engine-model-start.html">start in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-installed.html">← installed in engine/src/model.rs</a></span><span>853</span><span><a rel="next" href="../source/engine-model-usable.html">usable in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
