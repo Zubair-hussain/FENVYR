@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cover in engine/src/cloud.rs | Fenvyr</title>
+<meta name="description" content="cover in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-cover.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="cover in engine/src/cloud.rs | Fenvyr">
+<meta property="og:description" content="cover in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-cover.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "cover in engine/src/cloud.rs", "description": "cover in engine/src/cloud.rs. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-cover.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "cover in engine/src/cloud.rs", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/engine-cloud-cover.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>cover in engine/src/cloud.rs</h1>
+<h2>Signature</h2><pre><code>fn cover(&amp;mut self, text: &amp;str) -&gt; String</code></pre><h2>Source</h2><pre><code>    fn cover(&amp;mut self, text: &amp;str) -&gt; String {
+        // In each rule, the group is the secret itself.
+        static RULES: LazyLock&lt;Vec&lt;Regex&gt;&gt; = LazyLock::new(|| [
+            r&quot;-----BEGIN [A-Z ]*PRIVATE KEY-----([\s\S]+?)-----END&quot;,
+            r&quot;\b((?:AKIA|ASIA)[A-Z0-9]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|glpat-[\w-]{20,}|xox[abprs]-[\w-]{10,}|AIza[\w-]{35}|(?:sk|pk|rk)[-_][\w-]{20,}|npm_[A-Za-z0-9]{30,}|hf_[A-Za-z0-9]{30,}|fv_[\w-]{43}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{5,})&quot;,
+            r#&quot;(?i)(?:password|passwd|passphrase|pwd|secret|token|api_?-?key|access_?-?key|private_?-?key|credentials?)\w*[&quot;&#x27;`]?\s*(?::=|=&gt;|[:=])\s*[&quot;&#x27;`]([^&quot;&#x27;`\s]{6,})[&quot;&#x27;`]&quot;#,
+            r&quot;(?im)^\s*(?:export\s+)?[A-Z0-9_]*(?:PASSWORD|PASSWD|SECRET|TOKEN|API_?KEY|ACCESS_?KEY|PRIVATE_?KEY)[A-Z0-9_]*=([^\s\x22&#x27;`(){};]{6,})\s*$&quot;,
+            r&quot;(?i)\b[a-z][a-z0-9+.-]*://[^\s:/@]+:([^\s:/@]{3,})@&quot;,
+        ].iter().map(|r| Regex::new(r).unwrap()).collect());
+        let mut text = text.to_string();
+        for r in RULES.iter() {
+            let mut out = String::with_capacity(text.len());
+            let mut at = 0;
+            for m in r.captures_iter(&amp;text).filter_map(|c| c.get(1)) {
+                if m.as_str().contains(STANDS_FOR) { continue; }
+                let n = self.0.iter().position(|s| s == m.as_str()).unwrap_or_else(|| { self.0.push(m.as_str().into()); self.0.len() - 1 });
+                out += &amp;text[at..m.start()];
+                out += &amp;format!(&quot;{STANDS_FOR}_{n}_&quot;);
+                at = m.end();
+            }
+            out += &amp;text[at..];
+            text = out;
+        }
+        text
+    }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs">engine/src/cloud.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/cloud.rs#L240-L264">engine/src/cloud.rs, lines 240 to 264</a></p>
+<h2>See also</h2><ul><li><a href="../source/engine-cloud.html">engine/src/cloud.rs</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-cloud-refused.html">← refused in engine/src/cloud.rs</a></span><span>707</span><span><a rel="next" href="../source/engine-cloud-uncover.html">uncover in engine/src/cloud.rs →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
