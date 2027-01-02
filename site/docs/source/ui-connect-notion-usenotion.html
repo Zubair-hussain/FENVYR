@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>useNotion in ui/internal/connect/notion.go | Fenvyr</title>
+<meta name="description" content="useNotion in ui/internal/connect/notion.go. Signature, source code and callers of this function in Fenvyr.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-usenotion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Fenvyr">
+<meta property="og:title" content="useNotion in ui/internal/connect/notion.go | Fenvyr">
+<meta property="og:description" content="useNotion in ui/internal/connect/notion.go. Signature, source code and callers of this function in Fenvyr.">
+<meta property="og:url" content="https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-usenotion.html">
+<meta property="og:image" content="https://zubair-hussain.github.io/FENVYR/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "useNotion in ui/internal/connect/notion.go", "description": "useNotion in ui/internal/connect/notion.go. Signature, source code and callers of this function in Fenvyr.", "url": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-usenotion.html", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Fenvyr", "url": "https://zubair-hussain.github.io/FENVYR/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fenvyr", "item": "https://zubair-hussain.github.io/FENVYR/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://zubair-hussain.github.io/FENVYR/docs/"}, {"@type": "ListItem", "position": 3, "name": "useNotion in ui/internal/connect/notion.go", "item": "https://zubair-hussain.github.io/FENVYR/docs/source/ui-connect-notion-usenotion.html"}]}]}</script>
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../icon.svg" alt="" width="28" height="28">Fenvyr</a><a href="../index.html">Contents</a><a href="../../index.html#install">Install</a><a href="https://github.com/Zubair-hussain/FENVYR">GitHub</a></header>
+<main>
+<p class="crumbs">Source reference</p>
+<h1>useNotion in ui/internal/connect/notion.go</h1>
+<h2>Signature</h2><pre><code>func useNotion(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error)</code></pre><h2>Source</h2><pre><code>func useNotion(ctx context.Context, _ *Hub, text string, emit func(string, any)) (result, error) {
+	head := notionHead(keys(notion)[&quot;key&quot;])
+	id, ok := notionPage(text)
+	if strings.Contains(text, &quot; &quot;) {
+		ok = false
+	}
+	if !ok &amp;&amp; strings.HasPrefix(text, &quot;https://&quot;) {
+		return result{}, errors.New(&quot;paste the link of a page in Notion&quot;)
+	}
+	if ok {
+		emit(&quot;progress&quot;, &quot;reading the page&quot;)
+		var page struct {
+			Markdown  string
+			Truncated bool
+		}
+		if err := getJSON(ctx, &quot;Notion&quot;, notionAPI+&quot;/pages/&quot;+id+&quot;/markdown?markdown_version=v2&quot;, head, &amp;page); err != nil {
+			return result{}, err
+		}
+		out := strings.TrimSpace(page.Markdown)
+		if out == &quot;&quot; {
+			out = &quot;This page is empty.&quot;
+		}
+		if page.Truncated {
+			out += &quot;\n\n(Notion sent only the first part of this page.)&quot;
+		}
+		return result{Answer: out}, nil
+	}
+	emit(&quot;progress&quot;, &quot;asking Notion&quot;)
+	ask := map[string]any{&quot;page_size&quot;: 30, &quot;filter&quot;: map[string]string{&quot;property&quot;: &quot;object&quot;, &quot;value&quot;: &quot;page&quot;}}
+	title := &quot;Pages that changed last&quot;
+	if text != &quot;&quot; {
+		ask[&quot;query&quot;], title = text, &quot;Pages in Notion&quot;
+	} else {
+		ask[&quot;sort&quot;] = map[string]string{&quot;timestamp&quot;: &quot;last_edited_time&quot;, &quot;direction&quot;: &quot;descending&quot;}
+	}
+	body, err := json.Marshal(ask)
+	if err != nil {
+		return result{}, err
+	}
+	res, err := fetch(ctx, &quot;Notion&quot;, &quot;POST&quot;, notionAPI+&quot;/search&quot;, head, body)
+	if err != nil {
+		return result{}, err
+	}
+	var got struct {
+		Results []struct {
+			URL        string
+			Changed    string `json:&quot;last_edited_time&quot;`
+			Properties map[string]struct {
+				Type  string
+				Title []struct {
+					Text string `json:&quot;plain_text&quot;`
+				}
+			}
+		}
+	}
+	if err := decode(&quot;Notion&quot;, res, &amp;got); err != nil {
+		return result{}, err
+	}
+	var b strings.Builder
+	fmt.Fprintf(&amp;b, &quot;### %s\n\n&quot;, title)
+// … 26 more lines</code></pre><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/ui/internal/connect/notion.go#L48-L133">ui/internal/connect/notion.go, lines 48 to 133</a></p>
+<h2>See also</h2><ul><li><a href="../source/ui-connect-notion.html">ui/internal/connect/notion.go</a></li></ul>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/ui-connect-notion-notionpage.html">← notionPage in…</a></span><span>1146</span><span><a rel="next" href="../source/ui-connect-places-test-with.html">with in… →</a></span></nav>
+</main>
+<footer>Fenvyr is free and open source, under the MIT license.</footer>
+<script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
+</body>
+</html>
