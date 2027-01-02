@@ -26,9 +26,9 @@
     if let Ok(d) = std::env::var(&quot;FENVYR_DEVICE&quot;) { return Some(d); }
     let o = run(Command::new(exe).arg(&quot;--list-devices&quot;), std::path::Path::new(&quot;.&quot;), None, Duration::from_secs(20)).ok()?;
     pick_device(&amp;format!(&quot;{}\n{}&quot;, o.stdout, o.stderr))
-}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L107-L111">engine/src/model.rs, lines 107 to 111</a></p>
+}</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs">engine/src/model.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/model.rs#L150-L154">engine/src/model.rs, lines 150 to 154</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-model.html">engine/src/model.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-chat-with.html">← chat_with in engine/src/model.rs</a></span><span>680</span><span><a rel="next" href="../source/engine-model-pick-device.html">pick_device in engine/src/model.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-model-piece.html">← piece in engine/src/model.rs</a></span><span>863</span><span><a rel="next" href="../source/engine-model-pick-device.html">pick_device in engine/src/model.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
