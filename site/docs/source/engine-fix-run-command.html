@@ -24,12 +24,12 @@
 <h1>run_command in engine/src/fix.rs</h1>
 <h2>Signature</h2><pre><code>pub fn run_command(root: &amp;Path, argv: &amp;[String]) -&gt; Result&lt;crate::proc::Output&gt;</code></pre><h2>Source</h2><pre><code>pub fn run_command(root: &amp;Path, argv: &amp;[String]) -&gt; Result&lt;crate::proc::Output&gt; {
     let exe = which(&amp;argv[0]).with_context(|| format!(&quot;{} was not found&quot;, argv[0]))?;
-    let o = run(Command::new(exe).args(&amp;argv[1..]).env(&quot;GOTOOLCHAIN&quot;, &quot;local&quot;), root, None, Duration::from_secs(120))?;
+    let o = run_with_secrets(Command::new(exe).args(&amp;argv[1..]).env(&quot;GOTOOLCHAIN&quot;, &quot;local&quot;), root, None, Duration::from_secs(120))?;
     if o.timed_out { bail!(&quot;`{}` ran for more than 2 minutes&quot;, argv.join(&quot; &quot;)); }
     Ok(o)
 }</code></pre><h2>Called from</h2><ul><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs">engine/src/fix.rs</a></li><li><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/serve.rs">engine/src/serve.rs</a></li></ul><p class=src><a href="https://github.com/Zubair-hussain/FENVYR/blob/main/engine/src/fix.rs#L278-L283">engine/src/fix.rs, lines 278 to 283</a></p>
 <h2>See also</h2><ul><li><a href="../source/engine-fix.html">engine/src/fix.rs</a></li></ul>
-<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-fix-is-test.html">← is_test in engine/src/fix.rs</a></span><span>608</span><span><a rel="next" href="../source/engine-fix-error-line.html">error_line in engine/src/fix.rs →</a></span></nav>
+<nav class="turn" aria-label="Pages"><span><a rel="prev" href="../source/engine-fix-is-test.html">← is_test in engine/src/fix.rs</a></span><span>786</span><span><a rel="next" href="../source/engine-fix-error-line.html">error_line in engine/src/fix.rs →</a></span></nav>
 </main>
 <footer>Fenvyr is free and open source, under the MIT license.</footer>
 <script src="https://zubair-agent.vercel.app/widget/widget.js" data-context="fenvyr" data-color="#265c5f" data-name="Zubair" data-fullname="Zubair Hussain" defer></script>
