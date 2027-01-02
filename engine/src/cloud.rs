@@ -15,11 +15,12 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
+use std::net::{IpAddr, ToSocketAddrs};
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
-use std::sync::LazyLock;
+use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant};
 
 pub const MODELS: [(&str, &str); 3] = [
@@ -91,18 +92,43 @@ impl Account {
 
     /// How long the key works, and how much of this month is used.
     fn about(&self) -> Result<Value> {
-        let (_end, lines) = curl(self.request("/v1/account", None, 20))?;
-        let all: Vec<String> = lines.iter().collect();
-        let (status, body) = all.split_last().map(|(s, b)| (s.as_str(), b.join("\n"))).unwrap_or_default();
-        if status != "200" { return Err(refused(status, &body)); }
+        let body = self.reach(|way| {
+            let (_end, lines) = curl(self.request("/v1/account", None, 20) + way)?;
+            let all: Vec<String> = lines.iter().collect();
+            let (status, body) = all.split_last().map(|(s, b)| (status(s), b.join("\n"))).unwrap_or_default();
+            if status == "200" { Ok(body) } else { Err(failed(status, &body)) }
+        }).map_err(anyhow::Error::from)?;
         serde_json::from_str(&body).context("the cloud service gave an answer that cannot be read")
+    }
+
+    /// The service has several addresses, and some networks block one of them. curl stays
+    /// with the first, so the others are tried here. Only when nothing was sent yet: a
+    /// question is never asked twice.
+    fn reach<T>(&self, mut one: impl FnMut(&str) -> Result<T, Failed>) -> Result<T, Failed> {
+        static GOOD: Mutex<String> = Mutex::new(String::new());
+        let first = GOOD.lock().unwrap().clone();
+        let mut last = match one(&first) { Err(Failed::Unreached(e)) => e, r => return r };
+        for way in std::iter::once(String::new()).chain(self.ways()).filter(|w| *w != first) {
+            match one(&way) { Err(Failed::Unreached(e)) => last = e, r => { *GOOD.lock().unwrap() = way; return r; } }
+        }
+        Err(Failed::Unreached(last))
+    }
+
+    /// One line for curl for every address of the service.
+    fn ways(&self) -> Vec<String> {
+        let Some(host) = self.address.strip_prefix("https://") else { return vec![] };
+        let at = if host.contains(':') { host.to_string() } else { format!("{host}:443") };
+        let mut all: Vec<IpAddr> = at.to_socket_addrs().map(|a| a.map(|a| a.ip()).collect()).unwrap_or_default();
+        all.sort_by_key(|a| a.is_ipv6());
+        all.dedup();
+        all.iter().map(|a| match a { IpAddr::V4(a) => format!("resolve = \"{at}:{a}\"\n"), IpAddr::V6(a) => format!("resolve = \"{at}:[{a}]\"\n") }).collect()
     }
 
     /// What curl reads from its input. Arguments would be visible to other programs.
     fn request(&self, path: &str, body: Option<&str>, seconds: u32) -> String {
         let quote = |s: &str| format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n").replace('\r', "\\r").replace('\t', "\\t"));
         let proto = if self.address.starts_with("https") { "=https" } else { "=http" };
-        let mut c = format!("url = {}\nproto = \"{proto}\"\nsilent\nno-buffer\nconnect-timeout = 15\nmax-time = {seconds}\nheader = {}\nwrite-out = \"\\n%{{http_code}}\"\n", quote(&format!("{}{path}", self.address)), quote(&format!("Authorization: Bearer {}", self.key)));
+        let mut c = format!("url = {}\nproto = \"{proto}\"\nsilent\nno-buffer\nconnect-timeout = 15\nmax-time = {seconds}\nheader = {}\nwrite-out = \"\\n%{{http_code}} %{{time_appconnect}}\"\n", quote(&format!("{}{path}", self.address)), quote(&format!("Authorization: Bearer {}", self.key)));
         if let Some(b) = body { c += &format!("header = \"Content-Type: application/json\"\nheader = \"Expect:\"\ndata-raw = {}\n", quote(b)); }
         c
     }
@@ -121,18 +147,18 @@ impl Account {
         let start = Instant::now();
         for wait in [3, 6, 12, 0] {
             watchdog::sent(name, body.len(), hidden.0.len());
-            match self.answer(&body, &hidden, cancel, on) {
+            match self.reach(|way| self.answer(way, &body, &hidden, cancel, on)) {
                 // Too many questions at once: a repair asks several in a row.
                 Err(Failed::Busy(_)) if wait > 0 => for _ in 0..wait * 5 { if cancel.load(Relaxed) { bail!("stopped"); } std::thread::sleep(Duration::from_millis(200)); },
-                Err(Failed::Busy(e) | Failed::Other(e)) => return Err(e),
+                Err(e) => return Err(e.into()),
                 Ok((text, tokens)) => return Ok((text, Usage { tokens, seconds: start.elapsed().as_secs_f64() })),
             }
         }
         unreachable!("the last try always returns")
     }
 
-    fn answer(&self, body: &str, hidden: &Hidden, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<(String, u64), Failed> {
-        let (_end, lines) = curl(self.request("/v1/chat/completions", Some(body), 600))?;
+    fn answer(&self, way: &str, body: &str, hidden: &Hidden, cancel: &AtomicBool, on: &mut dyn FnMut(&str)) -> Result<(String, u64), Failed> {
+        let (_end, lines) = curl(self.request("/v1/chat/completions", Some(body), 600) + way)?;
         let (mut out, mut shown, mut tokens, mut done) = (String::new(), 0, 0, false);
         let mut other: Vec<String> = vec![];
         loop {
@@ -149,9 +175,8 @@ impl Account {
             let end = if hidden.0.is_empty() { out.len() } else { out.rfind('\n').map_or(0, |i| i + 1) };
             if end > shown { on(&hidden.uncover(&out[shown..end])); shown = end; }
         }
-        let status = other.pop().unwrap_or_default();
-        if status == "429" { return Err(Failed::Busy(refused(&status, &other.join("\n")))); }
-        if status != "200" { return Err(refused(&status, &other.join("\n")).into()); }
+        let last = other.pop().unwrap_or_default();
+        if status(&last) != "200" { return Err(failed(status(&last), &other.join("\n"))); }
         if !done { return Err(anyhow!("the connection ended in the middle of an answer").into()); }
         if shown < out.len() { on(&hidden.uncover(&out[shown..])); }
         let out = hidden.uncover(&out);
@@ -161,8 +186,20 @@ impl Account {
     }
 }
 
-enum Failed { Busy(anyhow::Error), Other(anyhow::Error) }
+enum Failed { Busy(anyhow::Error), Unreached(anyhow::Error), Other(anyhow::Error) }
 impl From<anyhow::Error> for Failed { fn from(e: anyhow::Error) -> Self { Failed::Other(e) } }
+impl From<Failed> for anyhow::Error { fn from(f: Failed) -> Self { match f { Failed::Busy(e) | Failed::Unreached(e) | Failed::Other(e) => e } } }
+
+/// curl ends with the status and the time it took to get a safe connection. Without one,
+/// nothing was sent.
+fn status(last: &str) -> &str {
+    match last.split_once(' ') { Some(("000", t)) if t.trim().parse() == Ok(0.0) => "unreached", Some((s, _)) => s, None => last }
+}
+
+fn failed(status: &str, body: &str) -> Failed {
+    let e = refused(status, body);
+    match status { "429" => Failed::Busy(e), "unreached" => Failed::Unreached(e), _ => Failed::Other(e) }
+}
 
 struct Ends(Child, #[allow(dead_code)] Option<Job>);
 impl Drop for Ends { fn drop(&mut self) { let _ = self.0.kill(); let _ = self.0.wait(); } }
@@ -189,7 +226,7 @@ fn refused(status: &str, body: &str) -> anyhow::Error {
     match (status, said) {
         (_, Some(s)) => anyhow!("{s}"),
         ("404", _) => anyhow!("the cloud service does not know this key"),
-        ("" | "000", _) => anyhow!("the cloud could not be reached. Check your internet connection. Models on this computer work without it"),
+        ("" | "000" | "unreached", _) => anyhow!("the cloud could not be reached. Check your internet connection. Models on this computer work without it"),
         (s, _) => anyhow!("the cloud service did not answer properly ({s})"),
     }
 }
@@ -322,5 +359,17 @@ mod tests {
         for a in ["http://example.com", "https://a.b/path", "https://a.b\"x", "https://me@a.b", "ftp://a", "http://127.0.0.1.evil.com"] { assert!(Account::new(a, &key()).is_err(), "{a}"); }
         assert!(Account::new("https://gate.example.workers.dev/", &key()).is_ok());
         assert!(Account::new("https://a.b", "fv_short").is_err());
+    }
+
+    #[test] fn another_address_is_tried_only_when_nothing_was_sent() {
+        let a = Account::new("https://127.0.0.1:9", &key()).unwrap();
+        assert_eq!(a.ways(), ["resolve = \"127.0.0.1:9:127.0.0.1\"\n"]);
+        assert_eq!((status("000 0.000000"), status("000 0.210000"), status("404 0.1"), status("")), ("unreached", "000", "404", ""));
+        let mut asked = vec![];
+        let r = a.reach(|w| { asked.push(w.to_string()); if w.is_empty() { Err(failed("unreached", "")) } else { Ok(7) } });
+        assert!(matches!(r, Ok(7)) && asked.len() == 2, "{asked:?}");
+        // The address that worked comes first from then on, and other failures are final.
+        let mut n = 0;
+        assert!(a.reach(|w| -> Result<(), Failed> { n += 1; assert!(!w.is_empty()); Err(failed("000", "")) }).is_err() && n == 1);
     }
 }
